@@ -1,0 +1,87 @@
+/* Failover demo. Visitors, the load balancer and two web servers in one
+   row. A server that is stopped or out of the pool switches to the
+   second ink; tokens and frames come from project.css. */
+.lb-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.2fr);
+    gap: 0 2.2rem;
+    align-items: center;
+}
+.lb-node, .lb-web {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: .35rem;
+    text-align: center;
+    font: 600 .88rem/1.3 var(--body);
+}
+.lb-node img { width: var(--figure-size); }
+/* Arrows use the same shape as .trace-path. */
+.lb-node + .lb-node::before, .lb-web::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--figure-size) / 2);
+    right: calc(100% + .3rem);
+    width: 1.6rem;
+    height: .7rem;
+    transform: translateY(-50%);
+    background: var(--case-edge);
+    clip-path: polygon(0 43%, calc(100% - 7px) 43%, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, calc(100% - 7px) 57%, 0 57%);
+}
+.lb-servers { display: grid; gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.lb-web {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    gap: .75rem;
+    padding: .35rem .5rem .35rem .35rem;
+    border-radius: var(--inset-radius);
+    text-align: left;
+}
+.lb-web::before { top: 50%; }
+.lb-web img { width: calc(var(--figure-size) * .72); }
+.lb-web > div { display: grid; gap: .1rem; min-width: 0; }
+.lb-state { color: var(--accent); font-weight: 600; font-size: .84rem; }
+.lb-count { color: var(--text-secondary); font: 500 .78rem/1.4 var(--mono); }
+.lb-count b { color: var(--text-primary); }
+
+.lb-web:is([data-state=up], [data-state=rising]) .lb-off,
+.lb-web:is([data-state=failing], [data-state=down]) .lb-on { display: none; }
+.lb-web:is([data-state=failing], [data-state=down]) { --accent: var(--ink-alt); }
+.lb-web[data-state=down] img, .lb-web[data-state=rising] img { opacity: .55; }
+.lb-web[data-state=down]::before { opacity: .35; }
+
+.lb-status { min-height: 3em; margin-top: 1.1rem; color: var(--text-primary); text-align: center; }
+.trace-demo .lb-settings { margin-top: .4rem; font-size: .84rem; text-align: center; }
+.lb-settings code { display: block; margin-top: .3rem; font: var(--code-font); color: var(--accent); }
+
+/* Each request lights up the server that received it. */
+.lb-web.lb-miss { --accent: var(--ink-alt); }
+@media (prefers-reduced-motion: no-preference) {
+    .lb-web.lb-hit, .lb-web.lb-miss { animation: lb-request .38s ease-out; }
+    .lb-web.lb-hit::before, .lb-web.lb-miss::before { animation: lb-arrow .38s ease-out; }
+}
+@keyframes lb-request {
+    from { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+    to { background: transparent; }
+}
+@keyframes lb-arrow {
+    from { background: var(--accent); }
+}
+
+/* The build path has four roles. */
+#diagram .trace-path ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#diagram .trace-path li { overflow-wrap: anywhere; }
+
+/* The flow stacks while the demo panel is narrow, before the frame does. */
+@media (max-width: 1000px) {
+    .lb-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem; }
+    .lb-servers { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+    .lb-web { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: .4rem .25rem; }
+    .lb-web::before { display: none; }
+    .lb-node, .lb-web { font-size: .8rem; }
+    .lb-count { font-size: .72rem; }
+}
+@media (max-width: 760px) {
+    #diagram .trace-path li { font-size: clamp(.62rem, 2.9vw, .9rem); }
+}

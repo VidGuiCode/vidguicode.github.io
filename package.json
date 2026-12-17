@@ -1,0 +1,25 @@
+{
+  "name": "vidguicode-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website with image optimization tools",
+  "private": true,
+  "scripts": {
+    "optimize-images": "node scripts/optimize-images.js",
+    "clean-image": "node scripts/clean-image.js",
+    "audit-translations": "node scripts/audit-translations.js",
+    "scaffold-project": "node scripts/scaffold-project.js",
+    "audit-project-components": "node scripts/audit-project-components.js",
+    "scaffold-certification": "node scripts/scaffold-certification.js",
+    "sync-project-dates": "node scripts/project-dates.js",
+    "preflight": "node scripts/preflight.js",
+    "build": "node scripts/build.js",
+    "dev": "node scripts/dev-server.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.0",
+    "svgo": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,613 @@
+/* Case studies. Shared layout, reading modes and components for every
+   projects/project-*.html page. Project files keep only their own demo.
+
+   1. Tokens          5. Sidebar
+   2. Layout (sheet)  6. Figures
+   3. Hero            7. Demos
+   4. Reading modes   8. Diagrams
+      and article     9. Responsive */
+
+/* 1. Tokens ------------------------------------------------------------ */
+.case-page {
+    /* Sheet geometry. Nav, sheet and footer share one content edge. */
+    --sheet-pad: clamp(1.5rem, 3.2vw, 3rem);
+    --sheet-width: min(1120px + 2 * var(--sheet-pad), 100% - 2 * var(--gutter));
+    --grid: var(--canvas-grid);
+}
+.project-case-study {
+    /* Figure frames */
+    --figure-gap: 1.5rem 0 2rem;
+    --figure-padding: clamp(1.25rem, 3vw, 2rem);
+    --figure-radius: .75rem;
+    --figure-size: clamp(4.5rem, 9vw, 6.25rem);
+    --figure-title: clamp(1.35rem, 2.4vw, 1.75rem);
+    --scene-width: 30rem;
+    /* Controls and panels inside a figure */
+    --inset: var(--bg-primary);
+    --inset-radius: .6rem;
+    --control-radius: .45rem;
+    --control-font: 600 .94rem/1.3 var(--body);
+    --code-font: 500 .85rem/1.6 var(--mono);
+    /* Article rhythm */
+    --section-gap: 1.6rem;
+    --section-rule: var(--border);
+}
+
+/* 2. Layout: grid canvas and centre sheet ------------------------------ */
+.case-page {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--canvas);
+}
+.case-page > :is(main, .site-footer) {
+    width: var(--sheet-width);
+    padding-inline: var(--sheet-pad);
+    background: var(--sheet);
+    border-inline: 1px solid var(--sheet-edge);
+}
+.case-page .navbar { width: calc(var(--sheet-width) - 2 * var(--sheet-pad)); }
+.project-case-study {
+    flex: 1;
+    padding-top: 1.15rem;
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+.case-page > .site-footer { margin-top: 0; }
+.case-navigation { display: flex; align-items: center; justify-content: space-between; gap: .15rem 1rem; flex-wrap: wrap; }
+.case-navigation .project-updated svg { display: none; }
+.bottom-back { color: var(--accent); }
+
+/* 3. Hero -------------------------------------------------------------- */
+.project-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(18rem, 34%, 23rem);
+    gap: clamp(2rem, 7vw, 6rem);
+    align-items: center;
+    margin: 2rem auto 2.5rem;
+}
+.project-hero:has(.hero-photo) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 43%);
+    gap: clamp(2rem, 5vw, 4.5rem);
+}
+.project-hero:has(.case-intro:only-child) { grid-template-columns: minmax(0, 1fr); }
+.case-intro:only-child :is(.case-lead, .case-work) { max-width: 70ch; }
+.hero-photo { min-width: 0; }
+.hero-photo img { object-fit: contain; }
+.hero-photo.hero-artwork { max-width: 14rem; justify-self: center; }
+.hero-photo.hero-portrait { max-width: 18rem; justify-self: center; }
+/* A drawn scene: wider than .hero-artwork, no frame and no zoom. A scene
+   that needs one drawing per theme holds both, marked .on-dark and .on-light. */
+.hero-photo.hero-scene { width: 100%; max-width: var(--scene-width); justify-self: center; }
+.hero-scene img { display: block; width: 100%; height: auto; }
+[data-theme="light"] .hero-scene .on-dark, [data-theme="dark"] .hero-scene .on-light { display: none; }
+.hero-photo figcaption { margin-top: .55rem; font-size: .85rem; line-height: 1.45; color: var(--text-secondary); }
+.case-title { display: flex; align-items: center; gap: clamp(.85rem, 2vw, 1.3rem); }
+.case-intro h1 {
+    font-size: clamp(2.4rem, 5vw, 4.25rem);
+    line-height: 1.04;
+    text-wrap: balance;
+    letter-spacing: -.05em;
+}
+.case-title h1 { font-size: clamp(2.15rem, 4vw, 3.65rem); min-width: 0; overflow-wrap: anywhere; }
+/* Words in the title that carry a project ink, e.g. two products. */
+.case-title .ink { color: var(--accent); }
+.case-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: clamp(2.75rem, 5vw, 3.75rem);
+    aspect-ratio: 1;
+    padding: .4rem;
+    background: var(--case-wash);
+    border-radius: .65rem;
+}
+.case-icon img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.case-icon svg { width: 90%; height: auto; color: var(--accent); stroke-width: 1.5; }
+.case-lead {
+    max-width: 68ch;
+    margin-top: 1.5rem;
+    color: var(--text-primary);
+    font-size: clamp(1.06rem, 1.8vw, 1.25rem);
+    font-weight: 450;
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+.case-work { max-width: 57ch; margin-top: .75rem; color: var(--text-secondary); line-height: 1.7; text-wrap: pretty; }
+
+/* 4a. Reading modes. The active underline uses the project ink. -------- */
+.view-toggle { position: relative; display: flex; gap: 1.65rem; border-bottom: 1px solid var(--border); }
+.view-toggle button {
+    min-height: 44px;
+    padding: .65rem 0;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary);
+    font: 600 .92rem/1.35 var(--body);
+}
+.view-toggle button:hover { color: var(--accent); }
+.view-toggle button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.section-picker { margin-left: auto; align-self: center; }
+.section-picker summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 44px;
+    min-width: 44px;
+    list-style: none;
+    color: var(--text-secondary);
+    font: 500 .9rem/1.35 var(--body);
+    cursor: pointer;
+}
+.section-picker summary::-webkit-details-marker { display: none; }
+.section-picker summary svg { width: 18px; height: 18px; }
+.section-picker[open] summary, .section-picker summary:hover { color: var(--accent); }
+.section-picker nav {
+    position: absolute;
+    z-index: 5;
+    right: 0;
+    top: calc(100% + .4rem);
+    width: min(100%, 22rem);
+    max-height: min(58svh, 29rem);
+    overflow: auto;
+    padding: .35rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--inset-radius);
+    box-shadow: 0 .8rem 2rem rgb(0 0 0 / 18%);
+}
+.section-picker a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .55rem .8rem;
+    color: var(--text-primary);
+    font-size: .92rem;
+    line-height: 1.4;
+    text-decoration: none;
+    border-radius: .35rem;
+}
+.section-picker a:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    color: var(--accent);
+}
+
+/* 4b. Article ---------------------------------------------------------- */
+.project-meta-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(18rem, 31%, 22rem);
+    gap: clamp(2.2rem, 5.4vw, 4.5rem);
+    margin-block: 2.2rem;
+    align-items: start;
+}
+#case-article, .project-sidebar { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+#case-article { gap: var(--section-gap); }
+#case-article > section { min-width: 0; }
+#case-article > section:not([hidden]) ~ section:not([hidden]) {
+    border-top: 1px solid var(--section-rule);
+    padding-top: var(--section-gap);
+}
+#case-article > section:target h2 { color: var(--accent); }
+#case-article h2 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); margin-bottom: .6rem; }
+#case-article h3 { margin: 1.1rem 0 .5rem; }
+#case-article h4 { margin: .9rem 0 .35rem; font-size: 1rem; letter-spacing: -.015em; }
+#case-article p { color: var(--text-secondary); line-height: 1.7; max-width: 68ch; text-wrap: pretty; }
+#case-article :not(h2, h3, h4, summary) + p { margin-top: .75rem; }
+#case-article :is(table, .table-scroll, .case-gallery, .arch-diagram, .system-diagram) + p { margin-top: 1rem; }
+/* Illustrated headings: a washed icon tile left of the heading text. */
+.illustrated-heading { display: flex; align-items: center; gap: .8rem; }
+#case-article .illustrated-heading img {
+    width: 2.4rem;
+    height: auto;
+    flex: none;
+    box-sizing: content-box;
+    padding: .42rem;
+    border-radius: .65rem;
+    background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+/* Prose lists. Component lists (with a class) keep their own layout. */
+:where(#case-article) :is(ul, ol) { margin-block: .75rem; padding-left: 1.3rem; line-height: 1.7; }
+:where(#case-article) li::marker { color: var(--accent); }
+#case-article :is(ul, ol):not([class]) { max-width: 68ch; color: var(--text-secondary); }
+#case-article :is(ul, ol):not([class]) > li + li { margin-top: .3rem; }
+#case-article li > :is(ul, ol) { margin-block: .3rem 0; }
+/* Definition lists: term above its description. */
+:where(#case-article) dl { display: grid; gap: 1rem; margin-block: 1rem; }
+:where(#case-article) dt { font-weight: 600; color: var(--text-primary); }
+:where(#case-article) dd { margin: .25rem 0 0; color: var(--text-secondary); line-height: 1.55; text-wrap: pretty; }
+/* Tables. On phones a wide table scrolls sideways inside the article. */
+:where(#case-article) table { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: .9rem; text-align: left; }
+:where(#case-article) :is(th, td) {
+    padding: .7rem .45rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: break-word;
+}
+:where(#case-article) td { color: var(--text-secondary); }
+:where(#case-article) thead th { border-bottom-color: var(--border-strong); font-weight: 600; }
+:where(#case-article) caption { padding-bottom: .5rem; text-align: left; color: var(--muted); font-size: .85rem; }
+.table-scroll { max-width: 100%; overflow-x: auto; margin-top: 1rem; }
+.table-scroll > table { margin-top: 0; min-width: 32rem; }
+/* Code */
+#case-article code { font-size: .92em; color: var(--text-primary); }
+#case-article pre {
+    max-width: 100%;
+    margin-top: .75rem;
+    padding: .9rem;
+    border-radius: var(--inset-radius);
+    background: var(--bg-secondary);
+    font-size: .9rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+#case-article pre code { font-size: inherit; }
+#case-article details { margin-top: 1rem; }
+#case-article summary { font-weight: 500; color: var(--accent); }
+/* Monospace commands shown as their own line. */
+:is(.trace-path, .cli-output, .quota-demo) code, #case-article :is(.cli-command, .az-command) {
+    display: block;
+    font: var(--code-font);
+    color: var(--accent);
+    overflow-wrap: anywhere;
+}
+#case-article :is(.cli-command, .az-command) { margin-top: .6rem; }
+
+/* 5. Sidebar. The technology list doubles as links into the article. --- */
+.project-sidebar {
+    gap: 1.65rem;
+    color: var(--text-secondary);
+    font-size: .9rem;
+    line-height: 1.5;
+}
+.project-sidebar h2 {
+    font-size: 1.12rem;
+    color: var(--text-primary);
+    letter-spacing: -.025em;
+    margin-bottom: .6rem;
+}
+.case-tools { background: var(--surface); border-radius: var(--figure-radius); padding: 1.2rem 1.35rem; }
+.case-tools > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2rem;
+    cursor: pointer;
+    color: var(--text-primary);
+    font: 600 1.2rem/1.35 var(--display);
+}
+.case-tools > summary::-webkit-details-marker { display: none; }
+.case-tools > summary::after {
+    content: "";
+    width: .62rem;
+    height: .62rem;
+    flex: none;
+    margin: 0 .45rem .25rem;
+    border: solid var(--accent);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.case-tools[open] > summary::after { transform: rotate(225deg); margin-block: .3rem 0; }
+.case-tools > summary:hover { color: var(--accent); }
+.case-tools[open] > summary { margin-bottom: .6rem; }
+.case-tools > p { font-size: .86rem; line-height: 1.55; margin-bottom: .65rem; }
+.stack-row { padding: .45rem 0 .65rem; }
+.stack-target {
+    display: flex;
+    gap: .65rem;
+    color: var(--text-primary);
+    align-items: center;
+    font-weight: 600;
+    min-height: 27px;
+    text-decoration: none;
+}
+a.stack-target { width: fit-content; min-height: 36px; }
+a.stack-target:hover span { text-decoration: underline; text-underline-offset: .2em; }
+a.stack-target svg:last-child { width: 14px; height: 14px; }
+.stack-target svg { width: 17px; height: 17px; color: var(--accent); }
+.stack-names { margin: .1rem 0 0 calc(17px + .65rem); font-size: .85rem; line-height: 1.7; }
+.stack-names a { text-decoration: underline dotted var(--accent); text-underline-offset: .22em; }
+.stack-names a:hover { text-decoration-style: solid; }
+.tools-toggle { overflow-anchor: none; min-height: 44px; font-size: .9rem; font-weight: 600; color: var(--accent); }
+.tools-toggle:hover { text-decoration: underline; }
+.tools-toggle[aria-expanded="false"] span:last-child,
+.tools-toggle[aria-expanded="true"] span:first-child { display: none; }
+.case-resources { display: flex; flex-wrap: wrap; margin-top: .55rem; gap: .1rem 1.15rem; }
+.case-source {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 40px;
+    color: var(--accent);
+    font-size: .92rem;
+    font-weight: 550;
+    text-decoration: none;
+}
+.case-source .lucide-globe { display: none; }
+.sidebar-link {
+    display: flex;
+    gap: .85rem;
+    align-items: center;
+    position: relative;
+    padding: .65rem 0;
+    border-top: 1px solid var(--border);
+    min-height: 52px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 550;
+    line-height: 1.4;
+}
+.sidebar-link small { display: block; color: var(--muted); font-weight: 400; font-size: .82rem; margin-top: .15rem; }
+.sidebar-link > svg:last-child { align-self: center; margin-left: auto; color: var(--muted); }
+.credential-links .credential-logo, .credential-links .sidebar-link > svg:first-child {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    padding: .26rem;
+    border: 1px solid var(--border);
+}
+.case-source:hover, .sidebar-link:hover span:nth-child(2),
+.tool-names summary:hover, .asset-card a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.asset-card { border-top: 1px solid var(--border); }
+.asset-card:has(> span) { display: flex; gap: .75rem; align-items: baseline; justify-content: space-between; padding-block: .55rem; }
+.asset-card h3:not(.sr-only) { font: 550 .9rem/1.5 var(--body); letter-spacing: normal; }
+.asset-card a { color: var(--accent); display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; text-decoration: none; }
+.asset-card > span { font-size: .82rem; color: var(--muted); text-align: right; }
+.art-download {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: .45rem;
+    color: var(--accent);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.art-download:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+/* 6. Figures. Keep each figure inside the section it illustrates and let
+   smaller displays open it at its original resolution. ------------------ */
+.case-gallery:has(figure) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: .9rem;
+    margin-top: 1rem;
+}
+.case-gallery:has(figure + figure) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.case-gallery:has(.portrait-photo + .portrait-photo) { max-width: 32rem; }
+.case-gallery:has(figure:not(.portrait-photo) + .portrait-photo) { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+.case-gallery:has(.wide-photo) { grid-template-columns: minmax(0, 1fr); }
+.case-gallery .wide-photo + figure { max-width: 27rem; }
+.case-photo { min-width: 0; }
+.case-photo figcaption { display: flex; align-items: baseline; gap: .55rem; }
+.case-photo figcaption::before { content: ""; flex: none; width: .43rem; height: .43rem; background: var(--accent); }
+.case-photo:not(:only-child) img { max-height: 19rem; }
+.case-photo.portrait-photo:only-child { max-width: 17rem; }
+.case-photo.portrait-photo img { max-height: 23rem; }
+figcaption { margin-top: .5rem; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+.project-image-wrapper {
+    display: grid;
+    place-items: center;
+    position: relative;
+    border-radius: var(--inset-radius);
+    overflow: hidden;
+    background: var(--surface);
+    cursor: zoom-in;
+}
+.project-image-wrapper:hover { box-shadow: 0 0 0 2px var(--accent); }
+.project-image-wrapper img { width: 100%; max-height: 25rem; object-fit: contain; }
+.project-image-wrapper svg {
+    position: absolute;
+    top: .55rem;
+    right: .55rem;
+    padding: .38rem;
+    width: 28px;
+    height: 28px;
+    color: white;
+    background: rgb(10 10 12 / 85%);
+}
+.image-toolbar { display: flex; align-items: center; gap: .35rem; margin-top: .5rem; }
+.image-toolbar .counter { font: .85rem var(--mono); min-width: 3.4rem; text-align: center; }
+.image-toolbar button, .image-toolbar a { color: inherit; border-color: var(--border); }
+.image-modal {
+    background: var(--surface);
+    color: var(--text-primary);
+    width: min(94vw, 1440px);
+    height: 92vh;
+    height: 92dvh;
+    max-height: none;
+    max-width: none;
+    padding: 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--inset-radius);
+}
+.image-modal[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: .8rem; }
+.image-modal .image-toolbar { margin: 0; }
+.image-modal a { margin-left: auto; }
+.image-modal img { width: 100%; height: 100%; object-fit: contain; }
+#image-caption { text-align: center; font-size: .92rem; color: var(--text-secondary); max-height: 20dvh; overflow-y: auto; }
+
+/* 7. Demos. One frame, one picker, one action button for every project.
+   Each project file owns only the layout of its own example. ------------ */
+.case-visual {
+    padding: var(--figure-padding);
+    background: var(--surface);
+    margin: var(--figure-gap);
+    border-radius: var(--figure-radius);
+    scroll-margin-top: 6rem;
+}
+.case-visual h2 {
+    font: 700 var(--figure-title)/1.2 var(--display);
+    letter-spacing: -.035em;
+    text-wrap: balance;
+}
+.case-visual :is(button, label) { cursor: pointer; min-height: 44px; }
+.case-visual :is(button, label):has(:focus-visible),
+.case-visual button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.case-visual :is(input[type=radio], input[type=checkbox], input[type=range]) { accent-color: var(--accent); }
+.case-visual input[type=range] { display: block; width: 100%; height: 2rem; cursor: pointer; }
+.case-visual input[type=range]:disabled { cursor: default; }
+/* Picker: buttons with aria-pressed, or labels around hidden radios. */
+.space-picker {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    gap: .35rem;
+}
+.space-picker :is(button, label) {
+    position: relative;
+    display: grid;
+    align-items: center;
+    padding: .6rem .9rem;
+    min-height: 44px;
+    border: 0;
+    border-radius: var(--control-radius);
+    background: var(--inset);
+    color: var(--text-primary);
+    font: var(--control-font);
+    text-align: center;
+    cursor: pointer;
+}
+.space-picker input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.space-picker :is(button, label):hover { color: var(--accent); }
+.space-picker :is(button[aria-pressed=true], label:has(:checked)) { color: var(--bg-primary); background: var(--accent); }
+/* A choice tied to one ink shows that ink before it is chosen. */
+.space-picker [data-ink]:not([aria-pressed=true], :has(:checked)) { color: var(--accent); }
+/* Action: the one filled button that runs a demo. */
+.case-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-height: 44px;
+    margin-top: 1rem;
+    padding: .6rem 1rem;
+    border: 0;
+    border-radius: var(--control-radius);
+    background: var(--accent);
+    color: var(--bg-primary);
+    font: var(--control-font);
+    cursor: pointer;
+}
+.case-action:disabled { opacity: .6; cursor: default; }
+.case-action[aria-disabled=true] { cursor: progress; }
+/* Trace demo: picker on the left, a three-step path on the right. */
+.trace-demo { display: grid; gap: 1.25rem 5%; align-items: center; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.trace-demo .space-picker { flex-direction: column; }
+.trace-demo .space-picker button { text-align: left; }
+.trace-demo p { color: var(--text-secondary); line-height: 1.5; margin-top: .65rem; }
+.trace-path ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.4rem;
+}
+.trace-path li {
+    position: relative;
+    text-align: center;
+    font: 600 clamp(.85rem, 1.35vw, 1.05rem) var(--mono);
+}
+.trace-path img { width: var(--figure-size); margin: 0 auto .5rem; }
+.trace-path li + li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(var(--figure-size) / 2);
+    transform: translate(-50%, -50%);
+    width: calc(100% - var(--figure-size) - 1rem);
+    height: .7rem;
+    background: var(--case-edge);
+    clip-path: polygon(0 43%, calc(100% - 7px) 43%, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, calc(100% - 7px) 57%, 0 57%);
+}
+.trace-path code { margin-top: .6rem; }
+
+/* 8. Diagrams. A framed drawing inside the article. -------------------- */
+.system-diagram { container-type: inline-size; }
+.system-diagram > *, .arch-diagram {
+    margin-top: 1rem;
+    padding: clamp(1rem, 2.5vw, 1.6rem);
+    border-radius: var(--figure-radius);
+    background-color: var(--surface);
+    font-size: .9rem;
+}
+.system-diagram h2 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); margin-bottom: .6rem; }
+.system-diagram svg { color: var(--accent); }
+.arch-strip-label {
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--accent);
+    font: 600 1.1rem var(--display);
+}
+
+/* 9. Responsive -------------------------------------------------------- */
+@media (max-width: 900px) {
+    /* The sheet becomes the page: full bleed, no side edges. */
+    .case-page { --sheet-pad: var(--gutter); --sheet-width: 100%; }
+    .case-page > :is(main, .site-footer) { border-inline: 0; }
+}
+@media (max-width: 850px) {
+    .project-meta-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .project-sidebar { display: contents; }
+    .case-tools > summary { min-height: 2.25rem; }
+    .case-tools { padding: .85rem 1.15rem; }
+}
+@media (max-width: 760px) {
+    .project-case-study {
+        --figure-padding: 1rem;
+        --figure-gap: 1rem 0 1.6rem;
+        --figure-size: clamp(3rem, 16vw, 5rem);
+    }
+    .project-hero:has(.hero-photo) { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+    .project-hero .hero-photo { width: min(100%, 30rem); justify-self: center; }
+    .hero-photo.hero-artwork { width: min(100%, 10rem); }
+    .hero-photo.hero-portrait { width: min(100%, 14rem); }
+    .project-hero .hero-photo.hero-scene { width: min(100%, 24rem); }
+    .project-hero .hero-photo img { max-height: 19rem; }
+    .case-intro .case-title h1 { font-size: clamp(1.65rem, 7.25vw, 2.3rem); }
+    .illustrated-heading { gap: .65rem; }
+    #case-article .illustrated-heading img { width: 2rem; padding: .34rem; }
+    .trace-demo { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+    .space-picker :is(button, label) { flex: 1; padding-inline: .5rem; }
+    /* Short choices sit in one row on phones. */
+    .space-picker[data-picker="row"] { flex-direction: row; }
+    .space-picker[data-picker="row"] :is(button, label) {
+        flex: 1 0 auto;
+        padding-inline: .25rem;
+        text-align: center;
+        font-size: clamp(.78rem, 3.7vw, .94rem);
+    }
+    .trace-path ol { margin: .5rem 0 1rem; }
+    .trace-path li { font-size: clamp(.72rem, 3.2vw, .95rem); }
+}
+@media (max-width: 600px) {
+    .project-case-study { padding-top: .45rem; }
+    .project-updated { font-size: .79rem; }
+    .project-hero { margin-block: 1rem; }
+    .project-meta-grid { margin-block: 1.1rem 1.4rem; }
+    .case-title h1 { font-size: clamp(1.65rem, 7.25vw, 2.2rem); }
+    .case-icon { width: 2.25rem; padding: .25rem; }
+    .case-lead { margin-top: .8rem; }
+    .case-navigation { gap: .1rem .7rem; }
+    .case-work { margin-top: .6rem; line-height: 1.55; }
+    .view-toggle { gap: 1.2rem; }
+    .view-toggle button { font-size: .88rem; }
+    .view-toggle:has(.section-picker:not([hidden])) { gap: clamp(.5rem, 3vw, 1.2rem); }
+    .section-picker summary span { display: none; }
+    #case-article p { font-size: .975rem; line-height: 1.62; }
+    /* A bare table scrolls inside its own box instead of squeezing words. */
+    #case-article :not(.table-scroll) > table:not(.arch-diagram table) { display: block; overflow-x: auto; }
+    #case-article table:not(.arch-diagram table) :is(th, td) { min-width: 7.5rem; }
+    #case-article table:not(.arch-diagram table) :is(th, td):first-child { min-width: 6rem; }
+
+    .case-gallery:has(figure + figure) { gap: .7rem; }
+    .case-gallery:is(:has(figure:not(.portrait-photo) + figure), :has(figure:not(.portrait-photo) + .portrait-photo)) { grid-template-columns: minmax(0, 1fr); }
+    .case-photo.portrait-photo img { max-height: 15rem; }
+    .case-gallery:has(figure:not(.portrait-photo)) .portrait-photo { max-width: 12rem; }
+    .case-photo figcaption { font-size: .81rem; }
+    .case-photo:not(:only-child) .project-image-wrapper svg { top: .25rem; right: .25rem; width: 23px; height: 23px; padding: .23rem; }
+    .image-modal { width: 100vw; height: 100dvh; padding: .6rem; border: 0; border-radius: 0; }
+}

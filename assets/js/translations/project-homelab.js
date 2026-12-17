@@ -1,1054 +1,576 @@
-/**
- * Homelab project page translations
- * Languages: English (en), Portuguese (pt), Luxembourgish (lu), German (de), French (fr)
- */
-
-(function() {
-    'use strict';
-    const extra = {
-        "project.homelab.subtitle": {
-            en: "My home lab grew from a media server into a self-hosted platform I use for file storage, streaming, custom apps, and AI workflows.",
-            pt: "O meu laboratório doméstico evoluiu de um servidor multimédia para uma plataforma que alojo e utilizo para armazenar ficheiros, fazer streaming, executar aplicações próprias e automatizar tarefas com IA.",
-            lu: "Mäi Homelab ass vun engem Medieserver zu enger Plattform gewuess, déi ech selwer hosten a fir Dateien, Streaming, eegen Apps an AI-Workflows benotzen.",
-            de: "Mein Homelab entwickelte sich von einem Medienserver zu einer selbst gehosteten Plattform, die ich für Dateispeicherung, Streaming, eigene Apps und KI-Workflows nutze.",
-            fr: "Mon homelab est passé d’un serveur multimédia à une plateforme que j’héberge et que j’utilise pour stocker des fichiers, diffuser des médias, faire tourner mes applications et automatiser des tâches avec l’IA."
-        },
-        "project.homelab.contribution": {
-            en: "I designed the lab to separate incoming traffic, application workloads, and storage. I built shared passkey sign-in and apps for job applications and vocabulary practice.",
-            pt: "Concebi o laboratório para separar o tráfego de entrada, as aplicações e o armazenamento. Criei um início de sessão partilhado com passkeys e aplicações para candidaturas a empregos e prática de vocabulário.",
-            lu: "Ech hunn de Lab esou entworf, datt erakommenden Trafic, d’Aarbechtslaascht vun den Apps an d’Späichere getrennt sinn. Ech hunn e gemeinsame Login mat Passkeys an Apps fir Bewerbungen a Vokabeltraining gebaut.",
-            de: "Ich entwarf das Lab so, dass eingehender Datenverkehr, Anwendungslast und Speicher getrennt sind. Ich entwickelte eine gemeinsame Passkey-Anmeldung und Apps für Bewerbungen und Vokabeltraining.",
-            fr: "J’ai conçu le lab pour séparer le trafic entrant, l’exécution des applications et le stockage. J’ai mis en place une connexion commune par passkey et créé des applications pour les candidatures et l’apprentissage du vocabulaire."
-        },
-        "project.homelab.examples.title": {
-            en: "Apps I built",
-            pt: "Aplicações que criei",
-            lu: "Apps, déi ech gebaut hunn",
-            de: "Anwendungen, die ich gebaut habe",
-            fr: "Les applications que j’ai créées"
-        },
-        "project.homelab.examples.career": {
-            en: "<strong>Job application workspace.</strong> I built a tool that imports CVs into structured fields, suggests edits for a specific job, and exports a PDF. I accept or reject each suggested edit.",
-            pt: "<strong>Área de candidaturas.</strong> Criei uma ferramenta que importa currículos para campos estruturados, sugere alterações para uma vaga e exporta um PDF. Aceito ou rejeito cada sugestão.",
-            lu: "<strong>Bewerbungsplattform.</strong> Ech hunn en Tool gebaut, dat CVen a strukturéiert Felder importéiert, Ännerunge fir eng konkret Plaz virschléit an e PDF exportéiert. Ech huelen all Virschlag un oder refuséieren en.",
-            de: "<strong>Bewerbungsplattform.</strong> Ich habe ein Tool gebaut, das Lebensläufe in strukturierte Felder importiert, Änderungen für eine konkrete Stelle vorschlägt und ein PDF exportiert. Jeden Vorschlag kann ich annehmen oder ablehnen.",
-            fr: "<strong>Espace de candidature.</strong> J’ai créé un outil qui importe les CV dans des champs structurés, propose des modifications adaptées à une offre et exporte un PDF. J’accepte ou je refuse chaque proposition."
-        },
-        "project.homelab.examples.learning": {
-            en: "<strong>Vocabulary trainer.</strong> I built a tool that turns a term into a short explanation, flashcards, and links to related terms. Spaced repetition brings difficult terms back for review.",
-            pt: "<strong>Treino de vocabulário.</strong> Criei uma ferramenta que gera uma explicação curta, cartões de estudo e ligações a termos relacionados. A repetição espaçada volta a apresentar os termos mais difíceis.",
-            lu: "<strong>Vokabeltrainer.</strong> Ech hunn en Tool gebaut, dat fir e Begrëff eng kuerz Erklärung, Léierkaarten a Linken op verbonne Begrëffer erstellt. Schwéier Begrëffer kommen a mat Ofstand geplangte Widderhuelungen erëm.",
-            de: "<strong>Vokabeltrainer.</strong> Ich habe ein Tool gebaut, das zu einem Begriff eine kurze Erklärung, Karteikarten und Links zu verwandten Begriffen erstellt. Schwierige Begriffe tauchen in zeitlich verteilten Wiederholungen erneut auf.",
-            fr: "<strong>Outil d’apprentissage du vocabulaire.</strong> J’ai créé un outil qui produit une courte explication, des cartes mémoire et des liens vers des termes associés. La répétition espacée fait revenir les termes difficiles."
-        },
-        "project.homelab.examples.video": {
-            en: "<strong>AI video generator.</strong> I choose a start and an end image, see the estimated cost, and submit a background job. The page shows progress until the short clip is ready.",
-            pt: "<strong>Gerador de vídeo com IA.</strong> Escolho uma imagem inicial e uma final, vejo o custo estimado e envio a tarefa para execução em segundo plano. A página mostra o progresso até o vídeo estar pronto.",
-            lu: "<strong>KI-Videogenerator.</strong> Ech wielen e Start- an e Schlussbild, gesinn déi geschate Käschten a starten eng Aufgab am Hannergrond. D’Säit weist de Fortschrëtt, bis de kuerze Clip fäerdeg ass.",
-            de: "<strong>KI-Videogenerator.</strong> Ich wähle ein Start- und ein Endbild, sehe die geschätzten Kosten und starte einen Hintergrundauftrag. Die Seite zeigt den Fortschritt an, bis der kurze Clip fertig ist.",
-            fr: "<strong>Générateur vidéo par IA.</strong> Je choisis une image de départ et une image de fin, je vois le coût estimé et je lance une tâche en arrière-plan. La page affiche la progression jusqu’à ce que le clip soit prêt."
-        },
-        "project.homelab.examples.knowledge": {
-            en: "<strong>Searchable knowledge base.</strong> AI assistants can save notes and transcripts through MCP. Keyword search and local embeddings help them retrieve relevant passages for later tasks.",
-            pt: "<strong>Base de conhecimento pesquisável.</strong> Os assistentes de IA podem guardar notas e transcrições através de MCP. A pesquisa por palavras-chave e os embeddings locais ajudam a recuperar passagens relevantes para outras tarefas.",
-            lu: "<strong>Wëssensbasis mat Sichfunktioun.</strong> KI-Assistenten kënnen Notizen an Transkriptiounen iwwer MCP späicheren. Mat enger Schlësselwuertsich a lokalen Embeddings fanne si passend Passagë fir spéider Aufgaben.",
-            de: "<strong>Durchsuchbare Wissensbasis.</strong> KI-Assistenten können Notizen und Transkripte über MCP speichern. Stichwortsuche und lokale Embeddings helfen ihnen, später passende Passagen abzurufen.",
-            fr: "<strong>Base de connaissances consultable.</strong> Les assistants IA peuvent enregistrer des notes et des transcriptions via MCP. La recherche par mots-clés et les embeddings locaux les aident à retrouver des passages pertinents pour d’autres tâches."
-        },
-        "project.homelab.section.what.core.analytics": {
-            en: "<strong>Administration dashboard.</strong> I can check how long agent runs take and what they cost.",
-            pt: "<strong>Painel de administração.</strong> Posso consultar a duração e o custo das execuções dos agentes.",
-            lu: "<strong>Administratiounspanel.</strong> Ech gesinn, wéi laang d’Agenten hir Aufgaben ausféieren a wat dat kascht.",
-            de: "<strong>Admin-Dashboard.</strong> Ich kann Dauer und Kosten der Agentenläufe einsehen.",
-            fr: "<strong>Tableau de bord d’administration.</strong> Je consulte la durée et le coût des exécutions des agents."
-        },
-        "project.homelab.section.what.media.game": {
-            en: "<strong>Game server plan</strong>: I planned a containerized game server with persistent world data.",
-            pt: "<strong>Plano para um servidor de jogo</strong>: Planeei um servidor de jogo em contentor com dados persistentes do mundo.",
-            lu: "<strong>Plang fir e Spillserver</strong>: Ech hunn e Spillserver am Container mat persistente Weltdaten geplangt.",
-            de: "<strong>Spielserver-Plan</strong>: Ich plante einen containerisierten Spielserver mit persistenten Weltdaten.",
-            fr: "<strong>Projet de serveur de jeu</strong> : J’ai préparé le plan d’un serveur de jeu conteneurisé avec des données de monde persistantes."
-        },
-        "project.homelab.section.what.media.zfs": {
-            en: "<strong>ZFS memory tuning</strong>: I limited the filesystem cache to leave memory available for applications running alongside storage.",
-            pt: "<strong>Ajuste da memória ZFS</strong>: Limitei a cache do sistema de ficheiros para reservar memória para as aplicações que partilham o ambiente de armazenamento.",
-            lu: "<strong>ZFS-Späicher optiméieren</strong>: Ech hunn de Cache vum Dateisystem limitéiert, fir datt Apps nieft dem Späicherservice genuch RAM hunn.",
-            de: "<strong>ZFS-Speicheroptimierung</strong>: Ich begrenzte den Dateisystem-Cache, damit Anwendungen neben dem Speicherdienst genug Arbeitsspeicher haben.",
-            fr: "<strong>Réglage de la mémoire ZFS</strong> : J’ai limité le cache du système de fichiers afin de laisser de la mémoire aux applications qui partagent l’environnement de stockage."
-        },
-        "project.homelab.arch.strip": {
-            en: "Architecture overview",
-            pt: "Visão geral da arquitetura",
-            lu: "Iwwersiicht vun der Architektur",
-            de: "Architekturübersicht",
-            fr: "Vue d’ensemble de l’architecture"
-        },
-        "project.homelab.glance.agents.value": {
-            en: "AI",
-            pt: "IA",
-            lu: "KI",
-            de: "KI",
-            fr: "IA"
-        },
-        "project.homelab.glance.apps.value": {
-            en: "Apps",
-            pt: "Apps",
-            lu: "Apps",
-            de: "Apps",
-            fr: "Apps"
-        },
-        "project.homelab.glance.nodes.value": {
-            en: "Hybrid",
-            pt: "Híbrida",
-            lu: "Hybrid",
-            de: "Hybrid",
-            fr: "Hybride"
-        },
-        "project.homelab.badge": {
-            en: "INFRASTRUCTURE",
-            pt: "INFRAESTRUTURA",
-            lu: "Infrastruktur",
-            de: "INFRASTRUKTUR",
-            fr: "INFRASTRUCTURE"
-        },
-        "project.homelab.section.setup.title": {
-            en: "From Media Server to Personal Cloud",
-            pt: "De servidor multimédia a cloud pessoal",
-            lu: "Vum Medieserver zur perséinlecher Cloud",
-            de: "Vom Medienserver zur persönlichen Cloud",
-            fr: "Du serveur multimédia au cloud personnel"
-        },
-        "project.homelab.section.setup.body": {
-            en: "I started with media streaming and expanded the lab into a platform for my own applications, shared sign-in, AI workflows, and storage. I use it to test changes and solve problems that come up when you run your own services.",
-            pt: "Comecei pelo streaming multimédia e transformei o laboratório numa plataforma para as minhas aplicações, autenticação partilhada, fluxos de IA e armazenamento. Uso-a para testar alterações e resolver problemas reais de operação.",
-            lu: "Ech hu mat Mediestreaming ugefaangen an doraus eng Plattform fir meng Apps, e gemeinsame Login, KI-Workflows a Späicher gebaut. Ech benotze se fir Ännerungen ze testen a Problemer aus dem reelle Betrib ze léisen.",
-            de: "Ich begann mit Medienstreaming und entwickelte daraus eine Plattform für eigene Anwendungen, gemeinsame Anmeldung, KI-Workflows und Speicher. Damit teste ich Änderungen und löse Probleme aus dem laufenden Betrieb.",
-            fr: "J’ai commencé par le streaming multimédia, puis j’ai ajouté mes applications, une connexion partagée, des workflows IA et du stockage. Je m’en sers pour tester des changements et résoudre des problèmes d’exploitation concrets."
-        },
-        "project.homelab.technical.goal.title": {
-            en: "Technical design goal",
-            pt: "Objetivo técnico de conceção",
-            lu: "Technescht Designzil",
-            de: "Technisches Designziel",
-            fr: "Objectif de conception technique"
-        },
-        "project.homelab.technical.goal.body": {
-            en: "I designed this as a real-world learning environment, not a lab that only works on paper. The architecture separates public entry, compute and storage so I can experiment safely, keep services recoverable and work within the limits of quiet, low-power hardware at home.",
-            pt: "Concebi isto como um ambiente de aprendizagem do mundo real, não como um laboratório que só funciona no papel. A arquitetura separa a entrada pública, a computação e o armazenamento para que eu possa experimentar em segurança, manter os serviços recuperáveis e trabalhar dentro dos limites de hardware silencioso e de baixo consumo em casa.",
-            lu: "Ech hunn dëst als Léierëmfeld aus der realer Welt entworf, net als Lab dat nëmmen um Pabeier funktionéiert. D'Architektur trennt den ëffentlechen Zougang, Compute a Storage, fir datt ech sécher experimentéiere kann, Servicer erëmhierstellbar halen an an de Grenze vu roueger, energiespuerender Hardware doheem schaffe kann.",
-            de: "Ich habe dies als Lernumgebung für die reale Welt entworfen, nicht als Labor, das nur auf dem Papier funktioniert. Die Architektur trennt öffentlichen Zugang, Rechenleistung und Speicher, damit ich sicher experimentieren, Dienste wiederherstellbar halten und innerhalb der Grenzen leiser, stromsparender Hardware zu Hause arbeiten kann.",
-            fr: "J'ai conçu cela comme un environnement d'apprentissage concret, pas comme un laboratoire qui ne fonctionne que sur le papier. L'architecture sépare l'entrée publique, le calcul et le stockage afin que je puisse expérimenter en sécurité, garder les services récupérables et travailler dans les limites d'un matériel domestique silencieux et peu énergivore."
-        },
-        "project.homelab.section.what.title": {
-            en: "What Runs On It",
-            pt: "O que corre nele",
-            lu: "Wat drop leeft",
-            de: "Was darauf läuft",
-            fr: "Ce qui tourne dessus"
-        },
-        "project.homelab.section.what.body": {
-            en: "The main roles are edge traffic, shared application services, workers, and storage.",
-            pt: "As principais funções são o tráfego de entrada, os serviços comuns das aplicações, as tarefas em segundo plano e o armazenamento.",
-            lu: "D’Haaptrolle sinn den erakommende Verkéier, gemeinsam Servicer fir Apps, Hannergrondaarbechten a Späicher.",
-            de: "Die wichtigsten Rollen sind eingehender Datenverkehr, gemeinsame Anwendungsdienste, Hintergrundaufgaben und Speicher.",
-            fr: "Les principaux rôles sont le trafic entrant, les services partagés des applications, les tâches de fond et le stockage."
-        },
-        "project.homelab.section.what.k3s.title": {
-            en: "K3s Cluster",
-            pt: "Cluster K3s",
-            lu: "K3s Cluster",
-            de: "K3s-Cluster",
-            fr: "Cluster K3s"
-        },
-        "project.homelab.section.what.gateway.title": {
-            en: "Cloud Gateway",
-            pt: "Gateway na cloud",
-            lu: "Cloud-Gateway",
-            de: "Cloud-Gateway",
-            fr: "Passerelle cloud"
-        },
-        "project.homelab.nodes.primary.title": {
-            en: "Application platform",
-            pt: "Plataforma de aplicações",
-            lu: "Plattform fir Apps",
-            de: "Anwendungsplattform",
-            fr: "Plateforme d’applications"
-        },
-        "project.homelab.nodes.worker.title": {
-            en: "Compute workloads",
-            pt: "Tarefas de computação",
-            lu: "Rechenaarbechten",
-            de: "Rechenaufgaben",
-            fr: "Charges de calcul"
-        },
-        "project.homelab.nodes.gateway.title": {
-            en: "Cloud Gateway",
-            pt: "Gateway na Cloud",
-            lu: "Cloud-Gateway",
-            de: "Cloud-Gateway",
-            fr: "Passerelle cloud"
-        },
-        "project.homelab.nodes.storage.title": {
-            en: "Storage and backups",
-            pt: "Armazenamento e cópias de segurança",
-            lu: "Späicher a Backuppen",
-            de: "Speicher und Backups",
-            fr: "Stockage et sauvegardes"
-        },
-        "project.homelab.section.why.title": {
-            en: "Why I Built It",
-            pt: "Porque o construí",
-            lu: "Firwat ech et gebaut hunn",
-            de: "Warum ich es gebaut habe",
-            fr: "Pourquoi je l’ai construit"
-        },
-        "project.homelab.section.why.body1": {
-            en: "I wanted a safe place to experiment. This was my <strong>first substantial personal project</strong>. I started with Jellyfin and grew the setup into a platform for services I could run and maintain myself.",
-            pt: "Queria um espaço seguro para experimentar. Foi o meu <strong>primeiro projeto pessoal de maior dimensão</strong>. Comecei com Jellyfin e ampliei o sistema até ter uma plataforma para serviços que podia correr e manter.",
-            lu: "Ech wollt eng sécher Plaz fir ze experimentéieren. Dat war mäin <strong>éischte gréissere perséinleche Projet</strong>. Ech hu mat Jellyfin ugefaangen an doraus eng Plattform fir Servicer gebaut, déi ech selwer bedreiwen an ënnerhale konnt.",
-            de: "Ich wollte einen sicheren Ort zum Experimentieren. Das war mein <strong>erstes größeres persönliches Projekt</strong>. Ich begann mit Jellyfin und baute die Einrichtung zu einer Plattform für Dienste aus, die ich selbst betreiben und warten konnte.",
-            fr: "Je voulais un espace sûr pour expérimenter. C’était mon <strong>premier projet personnel d’envergure</strong>. Je suis parti de Jellyfin pour créer une plateforme de services que je pouvais héberger et entretenir moi-même."
-        },
-        "project.homelab.section.why.body2": {
-            en: "I wanted tools that fit the way I work. Two examples are a QR generator and an app for tracking items and payments.",
-            pt: "Queria ferramentas adaptadas à minha forma de trabalhar. Dois exemplos são um gerador de códigos QR e uma aplicação para registar artigos e pagamentos.",
-            lu: "Ech wollt Tools, déi zu menger Aarbechtsweis passen. Zwee Beispiller sinn en QR-Code-Generator an eng App fir Artikelen a Bezuelungen ze verfollegen.",
-            de: "Ich wollte Werkzeuge, die zu meiner Arbeitsweise passen. Zwei Beispiele sind ein QR-Code-Generator und eine App für Artikel und Zahlungen.",
-            fr: "Je voulais des outils adaptés à ma façon de travailler. Deux exemples sont un générateur de codes QR et une application de suivi des articles et des paiements."
-        },
-        "project.homelab.section.why.body3": {
-            en: "Working within limits on power, memory, and compute taught me to separate workloads and share sign-in between applications. <strong>I built custom apps and an agent framework</strong> to put those design decisions to work.",
-            pt: "Trabalhar com limites de energia, memória e computação ensinou-me a separar cargas e a partilhar a autenticação. <strong>Criei aplicações próprias e um framework de agentes</strong> para pôr essas escolhas em prática.",
-            lu: "Limite bei Stroum, RAM a Rechenleeschtung hu mech geléiert, Workloads ze trennen an de Login fir méi Apps ze deelen. <strong>Ech hunn eegen Apps an en Agent-Framework gebaut</strong>, fir dës Entscheedungen ëmzesetzen.",
-            de: "Grenzen bei Strom, Speicher und Rechenleistung haben mir gezeigt, wie ich Aufgaben trenne und die Anmeldung zwischen Anwendungen teile. <strong>Ich entwickelte eigene Apps und ein Agenten-Framework</strong>, um diese Entscheidungen umzusetzen.",
-            fr: "Les limites d’énergie, de mémoire et de calcul m’ont appris à séparer les charges et à partager l’authentification entre les applications. <strong>J’ai créé des applications et un framework d’agents</strong> pour mettre ces choix en pratique."
-        },
-        "project.homelab.section.lessons.title": {
-            en: "Lessons Learned",
-            pt: "Lições aprendidas",
-            lu: "Wat ech geléiert hunn",
-            de: "Gelerntes",
-            fr: "Leçons retenues"
-        },
-        "project.homelab.section.lessons.arm.title": {
-            en: "ARM has quirks",
-            pt: "ARM tem quirks",
-            lu: "ARM huet seng Launen",
-            de: "ARM hat Eigenheiten",
-            fr: "ARM a ses bizarreries"
-        },
-        "project.homelab.section.lessons.arm.body": {
-            en: "Not all Docker images support ARM64. Finding compatible alternatives and tweaking configs taught me to read docs carefully.",
-            pt: "Nem todas as imagens Docker suportam ARM64. Encontrar alternativas compatíveis e ajustar configs ensinou-me a ler a documentação com atenção.",
-            lu: "Net all Docker-Images ënnerstëtzen ARM64. Kompatibel Alternativen ze fannen an d'Configs unzepassen huet mech geléiert, d'Dokumentatioun genee ze liesen.",
-            de: "Nicht alle Docker-Images unterstützen ARM64. Kompatible Alternativen zu finden und Configs anzupassen, hat mich gelehrt, Dokus genau zu lesen.",
-            fr: "Toutes les images Docker ne gèrent pas ARM64. Chercher des alternatives compatibles et ajuster les configs m’a appris à lire la doc attentivement."
-        },
-        "project.homelab.section.lessons.dns.title": {
-            en: "DNS is powerful",
-            pt: "DNS é poderoso",
-            lu: "DNS ass staark",
-            de: "DNS ist mächtig",
-            fr: "Le DNS est puissant"
-        },
-        "project.homelab.section.lessons.dns.body": {
-            en: "Managing records in Cloudflare and understanding how traffic flows made the whole system click.",
-            pt: "Gerir registos no Cloudflare e entender o fluxo de tráfego fez o sistema ganhar sentido.",
-            lu: "Duerch d'Managen vun den DNS-Records an d'Verstoe vum Traffic-Floss huet de System fir mech Sënn gemaach.",
-            de: "DNS-Einträge in Cloudflare zu managen und den Traffic-Flow zu verstehen, ließ alles zusammenpassen.",
-            fr: "Gérer les enregistrements dans Cloudflare et comprendre les flux a fait déclic."
-        },
-        "project.homelab.section.lessons.speech.title": {
-            en: "Faster local speech",
-            pt: "Síntese de voz local mais rápida",
-            lu: "Méi séier lokal Sproochsynthes",
-            de: "Schnellere lokale Sprachsynthese",
-            fr: "Synthèse vocale locale plus rapide"
-        },
-        "project.homelab.section.lessons.speech.body": {
-            en: "In a July 2026 test, a lighter text-to-speech engine cut response time from about 2.5 seconds to roughly half a second per sentence through the same gateway. The faster voice sounded less natural.",
-            pt: "Num teste em julho de 2026, um motor de síntese de voz mais leve reduziu o tempo de resposta de cerca de 2,5 segundos para cerca de meio segundo por frase, através do mesmo gateway. A voz mais rápida soava menos natural.",
-            lu: "An engem Test am Juli 2026 huet eng méi liicht Sproochsynthes d’Äntwertzäit iwwer dee selwechte Gateway vun ongeféier 2,5 Sekonnen op ronn eng hallef Sekonn pro Saz verkierzt. Déi méi séier Stëmm huet manner natierlech geklongen.",
-            de: "In einem Test im Juli 2026 verkürzte eine schlankere Sprachsynthese die Antwortzeit über dasselbe Gateway von etwa 2,5 Sekunden auf rund eine halbe Sekunde pro Satz. Die schnellere Stimme klang weniger natürlich.",
-            fr: "Lors d’un test en juillet 2026, un moteur de synthèse vocale plus léger a ramené le temps de réponse d’environ 2,5 secondes à près d’une demi-seconde par phrase via la même passerelle. La voix plus rapide sonnait moins naturelle."
-        },
-        "project.homelab.section.lessons.cost.title": {
-            en: "Cost-conscious infrastructure",
-            pt: "Infra consciente de custos",
-            lu: "Käschtebewosst Infra",
-            de: "Kostenbewusste Infrastruktur",
-            fr: "Infra soucieuse des coûts"
-        },
-        "project.homelab.section.lessons.cost.body": {
-            en: "Running on low-power devices and free-tier cloud taught me to optimize before scaling.",
-            pt: "Correr em dispositivos de baixo consumo e cloud gratuita ensinou-me a optimizar antes de escalar.",
-            lu: "Op niddereg-Stroum Geräter a Free-Tier Cloud lafen huet mech geléiert ze optimiséieren éier ech skalaéieren.",
-            de: "Auf stromsparenden Geräten und Free-Tier-Cloud zu laufen, lehrte mich zu optimieren, bevor ich skaliere.",
-            fr: "Tourner sur du matériel basse conso et du cloud gratuit m’a appris à optimiser avant de scaler."
-        },
-        "project.homelab.section.lessons.security.title": {
-            en: "Security is a journey",
-            pt: "Segurança é uma jornada",
-            lu: "Sécherheet ass eng Rees",
-            de: "Sicherheit ist eine Reise",
-            fr: "La sécurité est un parcours"
-        },
-        "project.homelab.section.lessons.security.body": {
-            en: "Implementing SSO, token blacklisting, and audit logging taught me that authentication is more than just passwords.",
-            pt: "Implementar SSO, blacklist de tokens e auditoria mostrou-me que autenticação é mais do que senhas.",
-            lu: "SSO, Token Blacklisting an Audit Logging ëmsetzen huet gewisen datt Authentifikatioun méi wéi Passwierder ass.",
-            de: "SSO, Token-Blacklisting und Audit-Logs zu bauen zeigte mir, dass Auth mehr ist als Passwörter.",
-            fr: "Mettre en place SSO, blacklist de tokens et journaux d’audit m’a montré que l’authentification, ce n’est pas que des mots de passe."
-        },
-        "project.homelab.section.lessons.hybrid.title": {
-            en: "Hybrid architecture complexity",
-            pt: "Complexidade da arquitetura híbrida",
-            lu: "Komplexitéit vun der Hybrid Architektur",
-            de: "Komplexität der Hybrid-Architektur",
-            fr: "Complexité de l'architecture hybride"
-        },
-        "project.homelab.section.lessons.hybrid.body": {
-            en: "Using Docker Compose and K3s together taught me to plan how workloads discover and reach each other.",
-            pt: "Usar Docker Compose e K3s em conjunto ensinou-me a planear como as cargas de trabalho se descobrem e comunicam entre si.",
-            lu: "Docker Compose a K3s zesumme benotzen huet mech geléiert, ze plangen, wéi d’Workloads sech fannen a matenee kommunizéieren.",
-            de: "Docker Compose und K3s gemeinsam einzusetzen, lehrte mich, die Erreichbarkeit und Diensterkennung von Workloads zu planen.",
-            fr: "Utiliser Docker Compose et K3s ensemble m’a appris à planifier comment les charges de travail se découvrent et communiquent."
-        },
-        "project.homelab.section.lessons.environment.title": {
-            en: "Environment matters",
-            pt: "O ambiente importa",
-            lu: "D'Ëmfeld zielt",
-            de: "Die Umgebung zählt",
-            fr: "L'environnement compte"
-        },
-        "project.homelab.section.lessons.environment.body": {
-            en: "Limited power, noise, and space shaped my hardware choices. I favored efficient components and measured how the system behaved under load.",
-            pt: "Os limites de energia, ruído e espaço orientaram as escolhas de hardware. Preferi componentes eficientes e medi o comportamento do sistema sob carga.",
-            lu: "Limite bei Stroum, Kaméidi a Plaz hu meng Hardwarewiel bestëmmt. Ech hu spuersam Komponente gewielt a gemooss, wéi de System ënner Laascht leeft.",
-            de: "Stromverbrauch, Lärm und Platz waren bei der Hardwarewahl entscheidend. Ich setzte auf effiziente Komponenten und maß das Verhalten unter Last.",
-            fr: "Les contraintes d’énergie, de bruit et d’espace ont orienté mes choix de matériel. J’ai privilégié les composants efficaces et mesuré le comportement du système en charge."
-        },
-        "project.homelab.section.lessons.localai.title": {
-            en: "Local AI has a hardware ceiling",
-            pt: "A IA local tem um limite de hardware",
-            lu: "Lokal KI huet eng Hardware-Grenz",
-            de: "Lokale KI hat eine Hardware-Grenze",
-            fr: "L'IA locale a un plafond matériel"
-        },
-        "project.homelab.section.lessons.localai.body": {
-            en: "I tested local models on a real research prompt. Responses took 4 to 20 minutes against a 10-second target. That led me to use local models for background tasks and hosted models when response time matters.",
-            pt: "Testei modelos locais com um pedido real de pesquisa. As respostas demoraram entre 4 e 20 minutos, perante um objetivo de 10 segundos. Passei a usar modelos locais para tarefas em segundo plano e modelos alojados quando o tempo de resposta é importante.",
-            lu: "Ech hu lokal Modeller mat enger reeller Rechercheufro getest. D’Äntwerten hu 4 bis 20 Minutte gebraucht, bei engem Zil vun 10 Sekonnen. Dofir benotzen ech lokal Modeller fir Hannergrondaarbechten a gehost Modeller, wann d’Äntwertzäit wichteg ass.",
-            de: "Ich testete lokale Modelle mit einer echten Rechercheanfrage. Die Antworten dauerten 4 bis 20 Minuten bei einem Ziel von 10 Sekunden. Daher nutze ich lokale Modelle für Hintergrundaufgaben und gehostete Modelle, wenn die Antwortzeit wichtig ist.",
-            fr: "J’ai testé des modèles locaux sur une vraie demande de recherche. Les réponses ont pris de 4 à 20 minutes pour un objectif de 10 secondes. J’utilise donc les modèles locaux pour les tâches de fond et des modèles hébergés lorsque le temps de réponse compte."
-        },
-        "project.homelab.section.lessons.mobile.title": {
-            en: "Works on Wi-Fi, fails on mobile",
-            pt: "Funciona no Wi-Fi, falha nos dados móveis",
-            lu: "Leeft um WLAN, net op mobilen Donnéeën",
-            de: "Geht im WLAN, scheitert mobil",
-            fr: "Ça marche en Wi-Fi, pas en données mobiles"
-        },
-        "project.homelab.section.lessons.mobile.body": {
-            en: "Every service timed out on roaming mobile data while Wi-Fi worked instantly. The cause was oversized TCP packets lost inside the carrier's tunnel. Capping the packet size at the edge fixed it, and the obvious suspect, HTTP/3, turned out to be a red herring.",
-            pt: "Todos os serviços davam timeout com dados móveis em roaming, enquanto o Wi-Fi funcionava logo. A causa eram pacotes TCP demasiado grandes perdidos dentro do túnel do operador. Limitar o tamanho dos pacotes no edge resolveu, e o suspeito óbvio, o HTTP/3, era uma pista falsa.",
-            lu: "All Service ass mat mobilen Donnéeën am Roaming an en Timeout gelaf, während WLAN direkt funktionéiert huet. D'Ursaach waren ze grouss TCP-Paketen, déi am Tunnel vum Provider verluer gaange sinn. D'Paketgréisst um Edge ze begrenzen huet et geléist, an den offensichtleche Verdächtegen, HTTP/3, war eng falsch Spuer.",
-            de: "Jeder Dienst lief mit mobilen Daten im Roaming in einen Timeout, während WLAN sofort funktionierte. Die Ursache waren zu große TCP-Pakete, die im Tunnel des Netzbetreibers verloren gingen. Die Paketgröße am Edge zu begrenzen löste es, und der naheliegende Verdacht, HTTP/3, war eine falsche Fährte.",
-            fr: "Tous les services expiraient en données mobiles à l'étranger alors que le Wi-Fi marchait tout de suite. La cause : des paquets TCP trop gros perdus dans le tunnel de l'opérateur. Limiter la taille des paquets en bordure a réglé le problème, et le suspect évident, HTTP/3, était une fausse piste."
-        },
-        "project.homelab.section.lessons.cooling.title": {
-            en: "Measure, then cool",
-            pt: "Medir primeiro, arrefecer depois",
-            lu: "Fir d'éischt moossen, dann killen",
-            de: "Erst messen, dann kühlen",
-            fr: "Mesurer, puis refroidir"
-        },
-        "project.homelab.section.lessons.cooling.body": {
-            en: "I added fan control based on the warmest drive. The fans switch to full speed if a sensor fails. The readings recorded after the change were lower.",
-            pt: "Adicionei um controlo das ventoinhas com base no disco mais quente. Se um sensor falhar, as ventoinhas passam à velocidade máxima. As temperaturas registadas após a alteração foram mais baixas.",
-            lu: "Ech hunn d’Ventilatore sou agestallt, datt si sech no der wäermster Festplack riichten. Wann e Sensor ausfält, lafe si mat voller Vitess. D’Temperaturen no der Ännerung ware méi niddreg.",
-            de: "Ich habe eine Lüftersteuerung eingerichtet, die sich nach dem wärmsten Laufwerk richtet. Fällt ein Sensor aus, laufen die Lüfter auf voller Drehzahl. Nach der Änderung waren die gemessenen Temperaturen niedriger.",
-            fr: "J’ai ajouté un contrôle des ventilateurs basé sur le disque le plus chaud. Si un capteur tombe en panne, les ventilateurs passent à pleine vitesse. Les températures relevées après la modification étaient plus basses."
-        },
-        "project.homelab.section.next.title": {
-            en: "What's Next",
-            pt: "O que vem a seguir",
-            lu: "Wat kënnt als nächst",
-            de: "Wie geht es weiter",
-            fr: "Et après"
-        },
-        "project.homelab.sidebar.tech.k3s": {
-            en: "K3s Kubernetes",
-            pt: "K3s Kubernetes",
-            lu: "K3s Kubernetes",
-            de: "K3s Kubernetes",
-            fr: "K3s Kubernetes"
-        },
-        "project.homelab.sidebar.tech.compose": {
-            en: "Docker Compose",
-            pt: "Docker Compose",
-            lu: "Docker Compose",
-            de: "Docker Compose",
-            fr: "Docker Compose"
-        },
-        "project.homelab.sidebar.features.cli": {
-            en: "Packaged CLI for terminal workflows",
-            pt: "CLI empacotada para fluxos no terminal",
-            lu: "Paketéiert CLI fir Aarbecht am Terminal",
-            de: "Paketierte CLI für Terminal-Workflows",
-            fr: "CLI empaquetée pour les workflows dans le terminal"
-        },
-        "project.homelab.sidebar.tech.cli": {
-            en: "Python + Typer CLI",
-            pt: "CLI em Python com Typer",
-            lu: "Python + Typer CLI",
-            de: "CLI mit Python und Typer",
-            fr: "CLI Python avec Typer"
-        },
-        "project.homelab.section.what.compose.cli": {
-            en: "<strong>Task workflow across CLI and MCP.</strong> I built a Python CLI that lets a coding agent pick up a task and log its progress. The agent can check service health through MCP, then record its result in the shared task log.",
-            pt: "<strong>Fluxo de tarefas com CLI e MCP.</strong> Criei uma CLI em Python que permite a um agente de programação assumir uma tarefa e registar o progresso. O agente pode consultar o estado dos serviços via MCP e guardar o resultado no registo partilhado.",
-            lu: "<strong>Aufgaben iwwer CLI a MCP.</strong> Ech hunn eng Python-CLI gebaut, mat där e Codéierungsagent eng Aufgab iwwerhëlt a säi Fortschrëtt festhält. Iwwer MCP kann hien de Status vu Servicer nokucken an d’Resultat am gemeinsamen Aufgabeprotokoll späicheren.",
-            de: "<strong>Aufgabenablauf über CLI und MCP.</strong> Ich habe eine Python-CLI gebaut, mit der ein Coding-Agent eine Aufgabe übernehmen und den Fortschritt protokollieren kann. Über MCP kann er den Zustand von Diensten prüfen und das Ergebnis im gemeinsamen Aufgabenprotokoll festhalten.",
-            fr: "<strong>Suivi des tâches avec la CLI et MCP.</strong> J’ai créé une CLI en Python qui permet à un agent de code de prendre une tâche et de consigner sa progression. Il peut vérifier l’état des services via MCP, puis inscrire le résultat dans le journal partagé."
-        },
-        "project.homelab.section.what.core.title": {
-            en: "Application Platform",
-            pt: "Plataforma de aplicações",
-            lu: "Plattform fir Apps",
-            de: "Anwendungsplattform",
-            fr: "Plateforme d’applications"
-        },
-        "project.homelab.section.what.core.list": {
-            en: "<strong>Unified backend control plane</strong>: FastAPI + SQLAlchemy + Alembic + SQLite drive authentication, permissions, app registration, audit logs, AI orchestration, and cross-app state.",
-            pt: "<strong>Plano de controlo backend unificado</strong>: FastAPI + SQLAlchemy + Alembic + SQLite suportam autenticação, permissões, registo de apps, logs de auditoria, orquestração de IA e estado partilhado entre aplicações.",
-            lu: "<strong>Eenheetleche Backend-Control-Plane</strong>: FastAPI + SQLAlchemy + Alembic + SQLite bedreiwen Authentifikatioun, Rechter, App-Registréierung, Audit-Logs, AI-Orchestratioun an e gemeinsame Status tëscht den Apps.",
-            de: "<strong>Einheitliche Backend-Control-Plane</strong>: FastAPI + SQLAlchemy + Alembic + SQLite steuern Authentifizierung, Berechtigungen, App-Registrierung, Audit-Logs, KI-Orchestrierung und gemeinsamen Status über mehrere Apps hinweg.",
-            fr: "<strong>Plan de contrôle backend unifié</strong> : FastAPI + SQLAlchemy + Alembic + SQLite gèrent l'authentification, les permissions, l'enregistrement des apps, les journaux d'audit, l'orchestration IA et l'état partagé entre applications."
-        },
-        "project.homelab.section.what.core.auth": {
-            en: "<strong>Passwordless, federated login</strong>: I built an OIDC provider and an OAuth 2.0 consent flow. Users sign in with passkeys, and applications and AI assistants receive scoped tokens.",
-            pt: "<strong>Autenticação federada sem palavra-passe</strong>: Criei um fornecedor OIDC e um fluxo de consentimento OAuth 2.0. Os utilizadores entram com chaves de acesso, e as aplicações e assistentes de IA recebem tokens com permissões limitadas.",
-            lu: "<strong>Federéierte Login ouni Passwuert</strong>: Ech hunn en OIDC-Provider an en OAuth-2.0-Accordsprozess gebaut. Leit melle sech mat Passkeys un, an Apps a KI-Assistente kréien Tokenen mat begrenzte Rechter.",
-            de: "<strong>Passwortlose, föderierte Anmeldung</strong>: Ich entwickelte einen OIDC-Anbieter und einen OAuth-2.0-Zustimmungsablauf. Nutzer melden sich mit Passkeys an. Anwendungen und KI-Assistenten erhalten Tokens mit begrenzten Berechtigungen.",
-            fr: "<strong>Connexion fédérée sans mot de passe</strong> : J’ai créé un fournisseur OIDC et un parcours de consentement OAuth 2.0. Les utilisateurs se connectent avec des clés d’accès. Les applications et assistants IA reçoivent des jetons aux permissions limitées."
-        },
-        "project.homelab.section.what.core.surfaces": {
-            en: "<strong>Real-time and generative surfaces</strong>: self-hosted voice/video rooms (LiveKit/WebRTC) and an AI keyframe video generator that turns a start and end frame into a short clip - both behind the same SSO and edge security.",
-            pt: "<strong>Superfícies em tempo real e generativas</strong>: salas de voz/vídeo self-hosted (LiveKit/WebRTC) e um gerador de vídeo por keyframes de IA que transforma um frame inicial e final num clipe curto - ambos atrás do mesmo SSO e segurança de edge.",
-            lu: "<strong>Echtzäit- a generativ Flächen</strong>: self-hosted Voice-/Video-Raim (LiveKit/WebRTC) an en AI-Keyframe-Videogenerator deen aus engem Start- an Enn-Frame e kuerze Clip mécht - béid hannert deemselwechte SSO an Edge-Sécherheet.",
-            de: "<strong>Echtzeit- und generative Flächen</strong>: selbst gehostete Voice-/Video-Räume (LiveKit/WebRTC) und ein KI-Keyframe-Videogenerator, der aus einem Start- und Endframe einen kurzen Clip macht - beide hinter demselben SSO und Edge-Schutz.",
-            fr: "<strong>Surfaces temps réel et génératives</strong> : des salles voix/vidéo auto-hébergées (LiveKit/WebRTC) et un générateur vidéo par images-clés IA qui transforme une image de début et de fin en un court clip - toutes deux derrière le même SSO et la sécurité d'edge."
-        },
-        "project.homelab.section.what.core.suite": {
-            en: "<strong>Other custom apps.</strong> An app launcher brings together tools for web captures, item and payment tracking, agent activity, music intake, voice and video rooms, and QR codes.",
-            pt: "<strong>Outras aplicações próprias.</strong> Um portal reúne ferramentas para guardar páginas, registar artigos e pagamentos, consultar a atividade dos agentes, importar música, usar salas de voz e vídeo e gerar códigos QR.",
-            lu: "<strong>Aner eegen Apps.</strong> En App-Portal bréngt Tools zesumme fir Websäiten ze späicheren, Artikelen a Bezuelungen ze verfollegen, Agentenaktivitéit ze gesinn, Musek bäizefügen, Stëmm- a Videoraim ze benotzen an QR-Coden ze generéieren.",
-            de: "<strong>Weitere eigene Anwendungen.</strong> Ein Portal bündelt Werkzeuge für Webinhalte, Artikel und Zahlungen, Agentenaktivität, Musikimport, Sprach- und Videoräume sowie QR-Codes.",
-            fr: "<strong>Autres applications maison.</strong> Un portail réunit des outils de capture web, de suivi des articles et paiements, de suivi des agents, d’ajout de musique, de salons audio et vidéo et de génération de codes QR."
-        },
-        "project.homelab.section.what.core.killswitch": {
-            en: "<strong>Central app controls</strong>: A shared application registry lets me disable access to individual apps.",
-            pt: "<strong>Controlo central das aplicações</strong>: Um registo comum permite desativar o acesso a aplicações individuais.",
-            lu: "<strong>Zentral Kontroll vun Apps</strong>: Iwwer e gemeinsame Regëster kann ech den Zougang zu eenzelnen Apps ausschalten.",
-            de: "<strong>Zentrale App-Steuerung</strong>: Über ein gemeinsames Anwendungsverzeichnis kann ich den Zugriff auf einzelne Apps deaktivieren.",
-            fr: "<strong>Gestion centralisée des applications</strong> : Un registre commun me permet de désactiver l’accès à une application."
-        },
-        "project.homelab.section.what.core.mcp": {
-            en: "<strong>AI assistant bridge (MCP)</strong>: AI clients connect through single sign-on and consent, the server mints a scoped token for them, and they get tools for tasks, research, calendars, mail and security briefs.",
-            pt: "<strong>Ponte para assistentes de IA (MCP)</strong>: os clientes de IA ligam-se por single sign-on e consentimento, o servidor cria-lhes um token com âmbito limitado e recebem ferramentas para tarefas, pesquisa, calendários, email e resumos de segurança.",
-            lu: "<strong>Bréck fir KI-Assistenten (MCP)</strong>: KI-Clienten verbanne sech iwwer Single Sign-on an Zoustëmmung, de Server erstellt hinnen e begrenzten Token, a si kréien Tools fir Aufgaben, Recherche, Kalenneren, Mail a Sécherheetsiwwersiichten.",
-            de: "<strong>Brücke für KI-Assistenten (MCP)</strong>: KI-Clients verbinden sich per Single Sign-on und Zustimmung, der Server erstellt ihnen ein begrenztes Token, und sie erhalten Tools für Aufgaben, Recherche, Kalender, Mail und Sicherheitsberichte.",
-            fr: "<strong>Pont pour assistants IA (MCP)</strong> : les clients IA se connectent par authentification unique et consentement, le serveur leur crée un jeton limité, et ils obtiennent des outils pour les tâches, la recherche, les calendriers, les e-mails et les synthèses de sécurité."
-        },
-        "project.homelab.section.what.apps.title": {
-            en: "Agent + Worker Layer",
-            pt: "Camada de agentes + workers",
-            lu: "Agenten- a Worker-Schicht",
-            de: "Agenten- und Worker-Schicht",
-            fr: "Couche agents + workers"
-        },
-        "project.homelab.section.what.apps.retriever": {
-            en: "<strong>Research agent</strong>: Researches the web through a private meta-search backend and headless browsing, then returns structured briefs.",
-            pt: "<strong>Agente de pesquisa</strong>: Pesquisa a web através de um backend de meta-pesquisa privado e navegação headless, devolvendo depois briefs estruturados.",
-            lu: "<strong>Recherche-Agent</strong>: Fuerscht am Web iwwer e private Meta-Search-Backend an Headless-Browsing an liwwert dono strukturéiert Briefings zeréck.",
-            de: "<strong>Recherche-Agent</strong>: Recherchiert im Web über ein privates Meta-Search-Backend und Headless-Browsing und liefert anschließend strukturierte Briefings zurück.",
-            fr: "<strong>Agent de recherche</strong> : Recherche sur le web via un backend de méta-recherche privé et de la navigation headless, puis renvoie des briefs structurés."
-        },
-        "project.homelab.section.what.apps.term": {
-            en: "<strong>Term-mastery agent</strong>: Generates summaries, flashcards, and remediation workflows for learning content.",
-            pt: "<strong>Agente de term-mastery</strong>: Gera resumos, flashcards e workflows de remediação para conteúdos de aprendizagem.",
-            lu: "<strong>Term-Mastery-Agent</strong>: Generéiert Resuméen, Flashcards a Remediation-Workflows fir Léierinhalter.",
-            de: "<strong>Term-Mastery-Agent</strong>: Generiert Zusammenfassungen, Lernkarten und Remediation-Workflows für Lerninhalte.",
-            fr: "<strong>Agent term-mastery</strong> : Génère des résumés, flashcards et workflows de remédiation pour le contenu d'apprentissage."
-        },
-        "project.homelab.section.what.apps.security": {
-            en: "<strong>Security triage agent</strong>: Correlates edge alerts, access logs, sessions, and approval-gated write actions for admin review.",
-            pt: "<strong>Agente de triagem de segurança</strong>: Correlaciona alertas de edge, logs de acesso, sessões e ações de escrita sujeitas a aprovação para revisão do admin.",
-            lu: "<strong>Security-Triage-Agent</strong>: Korreléiert Edge-Alerts, Access-Logs, Sessiounen an approval-gated Schreib-Aktioune fir d'Admin-Review.",
-            de: "<strong>Security-Triage-Agent</strong>: Korreliert Edge-Alerts, Zugriffslogs, Sitzungen und genehmigungspflichtige Schreibaktionen für die Admin-Prüfung.",
-            fr: "<strong>Agent de triage sécurité</strong> : Corrèle les alertes edge, logs d'accès, sessions et actions d'écriture soumises à approbation pour revue admin."
-        },
-        "project.homelab.section.what.apps.guardrails": {
-            en: "<strong>Shared guardrails</strong>: Every agent runs behind kill switches, token/cost/runtime budgets, tool allowlists, concurrency caps, and blocked-action logging.",
-            pt: "<strong>Guardrails partilhados</strong>: Cada agente corre atrás de kill switches, orçamentos de tokens/custos/runtime, allowlists de ferramentas, limites de concorrência e registo de ações bloqueadas.",
-            lu: "<strong>Gedeelt Guardrails</strong>: All Agent leeft hannert Kill-Switches, Token-/Käschten-/Runtime-Budgeten, Tool-Allowlists, Concurrency-Limiten an engem Logging vu blockéierten Aktiounen.",
-            de: "<strong>Geteilte Guardrails</strong>: Jeder Agent läuft hinter Kill-Switches, Token-/Kosten-/Laufzeit-Budgets, Tool-Allowlists, Concurrency-Limits und der Protokollierung blockierter Aktionen.",
-            fr: "<strong>Guardrails partagés</strong> : Chaque agent fonctionne derrière des kill switches, des budgets de jetons/coûts/runtime, des allowlists d'outils, des plafonds de concurrence et une journalisation des actions bloquées."
-        },
-        "project.homelab.section.what.apps.governance": {
-            en: "<strong>Governance triage agent</strong>: watches internal session, permission, and account anomalies with a graded action policy - low-risk fixes auto-execute, high-blast-radius actions enter a human approval queue.",
-            pt: "<strong>Agente de triagem de governança</strong>: vigia anomalias internas de sessões, permissões e contas com uma política de ações graduada - correções de baixo risco executam automaticamente, ações de grande impacto entram numa fila de aprovação humana.",
-            lu: "<strong>Governance-Triage-Agent</strong>: iwwerwaacht intern Anomalien bei Sessiounen, Permissiounen a Konten mat enger graduéierter Aktiounspolitik - Korrekturen mat klengem Risiko lafen automatesch, Aktiounen mat groussem Impakt kommen an eng mënschlech Genehmegungs-Schlaang.",
-            de: "<strong>Governance-Triage-Agent</strong>: überwacht interne Anomalien bei Sessions, Berechtigungen und Konten mit einer abgestuften Aktionspolitik - risikoarme Korrekturen laufen automatisch, Aktionen mit großer Tragweite landen in einer menschlichen Freigabe-Warteschlange.",
-            fr: "<strong>Agent de triage de gouvernance</strong> : surveille les anomalies internes de sessions, permissions et comptes avec une politique d'actions graduée - les correctifs à faible risque s'exécutent automatiquement, les actions à fort impact passent par une file d'approbation humaine."
-        },
-        "project.homelab.section.what.apps.infra": {
-            en: "<strong>Infrastructure monitoring agent</strong>: runs probes across nodes, containers, temperatures, and backup freshness, then an optional AI layer triages findings into a recovery-aware signal feed. A paired repair agent proposes a bounded fix and only applies it after my approval.",
-            pt: "<strong>Agente de monitorização da infraestrutura</strong>: corre verificações em nós, containers, temperaturas e frescura dos backups, e uma camada de IA opcional faz a triagem dos resultados num feed de sinais que acompanha a recuperação. Um agente de reparação associado propõe uma correção limitada e só a aplica depois da minha aprovação.",
-            lu: "<strong>Infrastruktur-Monitoring-Agent</strong>: leeft Proben iwwer Noden, Container, Temperaturen an d'Aktualitéit vun de Backups, an eng optional KI-Schicht sortéiert d'Resultater an e Signal-Feed, deen d'Erhuelung matverfollegt. E Reparatur-Agent dobäi proposéiert eng begrenzte Léisung a setzt se eréischt no menger Zoustëmmung ëm.",
-            de: "<strong>Infrastruktur-Monitoring-Agent</strong>: führt Prüfungen über Knoten, Container, Temperaturen und Backup-Aktualität aus, und eine optionale KI-Schicht sortiert die Funde in einen Signal-Feed, der die Wiederherstellung mitverfolgt. Ein zugehöriger Reparatur-Agent schlägt eine begrenzte Korrektur vor und wendet sie erst nach meiner Freigabe an.",
-            fr: "<strong>Agent de supervision de l'infrastructure</strong> : lance des sondes sur les nœuds, les conteneurs, les températures et la fraîcheur des sauvegardes, puis une couche IA optionnelle trie les résultats dans un flux de signaux qui suit la reprise. Un agent de réparation associé propose un correctif limité et ne l'applique qu'après mon accord."
-        },
-        "project.homelab.section.what.apps.quality": {
-            en: "<strong>Quality-check agent</strong>: verifies content summaries and crawls, spots login walls and empty captures, and tries one bounded rescue scrape before it refreshes the result.",
-            pt: "<strong>Agente de controlo de qualidade</strong>: verifica resumos e crawls de conteúdo, deteta páginas de login e capturas vazias, e tenta uma recuperação limitada antes de atualizar o resultado.",
-            lu: "<strong>Qualitéitskontroll-Agent</strong>: iwwerpréift Resuméen a Crawls, erkennt Login-Mauere an eidel Captures, a probéiert eng begrenzte Rettung, ier en d'Resultat aktualiséiert.",
-            de: "<strong>Qualitätsprüfungs-Agent</strong>: prüft Zusammenfassungen und Crawls, erkennt Login-Sperren und leere Erfassungen und versucht einen begrenzten Rettungs-Scrape, bevor er das Ergebnis aktualisiert.",
-            fr: "<strong>Agent de contrôle qualité</strong> : vérifie les résumés et les crawls, repère les murs de connexion et les captures vides, et tente une récupération limitée avant de mettre le résultat à jour."
-        },
-        "project.homelab.section.what.apps.drafting": {
-            en: "<strong>Drafting and CV agents</strong>: one writes replies to a conversation for mandatory human review and never sends anything itself. The other reviews a CV, tailors it to a job posting and returns edits that I accept or reject.",
-            pt: "<strong>Agentes de redação e de CV</strong>: um escreve respostas a uma conversa para revisão humana obrigatória e nunca envia nada sozinho. O outro revê um CV, adapta-o a uma oferta de emprego e devolve alterações que eu aceito ou rejeito.",
-            lu: "<strong>Redaktiouns- a CV-Agenten</strong>: deen een schreift Äntwerten op e Gespréich fir eng obligatoresch mënschlech Kontroll a schéckt selwer ni eppes of. Deen aneren iwwerpréift e CV, passt en un eng Stellenannonce un a gëtt Ännerunge zréck, déi ech unhuelen oder refuséieren.",
-            de: "<strong>Entwurfs- und CV-Agenten</strong>: einer schreibt Antworten auf ein Gespräch zur verpflichtenden menschlichen Prüfung und versendet nie selbst etwas. Der andere prüft einen Lebenslauf, passt ihn an eine Stellenanzeige an und liefert Änderungen, die ich annehme oder ablehne.",
-            fr: "<strong>Agents de rédaction et de CV</strong> : l'un rédige des réponses à une conversation pour une relecture humaine obligatoire et n'envoie jamais rien lui-même. L'autre relit un CV, l'adapte à une offre d'emploi et renvoie des modifications que j'accepte ou refuse."
-        },
-        "project.homelab.section.what.apps.localai": {
-            en: "<strong>Local AI</strong>: I use Ollama to run language models and generate embeddings. Local inference handles background and batch workloads. Hosted models handle latency-sensitive agent workflows.",
-            pt: "<strong>IA local</strong>: Uso Ollama para executar modelos de linguagem e gerar embeddings. A inferência local serve tarefas em segundo plano e em lote. Os modelos alojados servem fluxos de agentes sensíveis à latência.",
-            lu: "<strong>Lokal KI</strong>: Mat Ollama lafen Sproochmodeller an ech generéieren Embeddings. Lokal Inferenz iwwerhëlt Hannergrond- a Batchaarbechten. Gehost Modeller déngen Agent-Workflows mat kuerzer Äntwertzäit.",
-            de: "<strong>Lokale KI</strong>: Mit Ollama betreibe ich Sprachmodelle und erzeuge Embeddings. Lokale Inferenz übernimmt Hintergrund- und Stapelaufgaben. Gehostete Modelle übernehmen zeitkritische Agenten-Workflows.",
-            fr: "<strong>IA locale</strong> : J’utilise Ollama pour exécuter des modèles de langage et produire des embeddings. L’inférence locale sert aux tâches de fond et aux traitements par lots. Les modèles hébergés servent aux workflows d’agents sensibles à la latence."
-        },
-        "project.homelab.section.what.apps.decision": {
-            en: "<strong>Decision engine</strong>: A lightweight model scores or classifies text and flags potential prompt injection for review.",
-            pt: "<strong>Motor de decisão</strong>: Um modelo leve pontua ou classifica texto e assinala possíveis injeções de prompts para análise.",
-            lu: "<strong>Entscheedungsmotor</strong>: E liichte Modell bewäert oder klasséiert Text a markéiert méiglech Prompt-Injektioune fir eng Iwwerpréiwung.",
-            de: "<strong>Entscheidungsmodul</strong>: Ein leichtgewichtiges Modell bewertet oder klassifiziert Text und markiert mögliche Prompt-Injection-Versuche zur Prüfung.",
-            fr: "<strong>Moteur de décision</strong> : Un modèle léger note ou classe les textes et signale les tentatives potentielles d’injection de prompt."
-        },
-        "project.homelab.section.what.apps.knowledge": {
-            en: "<strong>Agent memory and knowledge base</strong>: Combines full-text and vector search over curated notes, documentation, and transcripts, using local embeddings.",
-            pt: "<strong>Memória e base de conhecimento dos agentes</strong>: Combina pesquisa textual e vetorial sobre notas, documentação e transcrições selecionadas, com embeddings locais.",
-            lu: "<strong>Agentegediechtnes a Wëssensbasis</strong>: Kombinéiert Volltext- a Vektorsich iwwer ausgewielten Notizen, Dokumentatioun an Transkriptioune mat lokalen Embeddings.",
-            de: "<strong>Agentengedächtnis und Wissensbasis</strong>: Kombiniert Volltext- und Vektorsuche in ausgewählten Notizen, Dokumentationen und Transkripten mit lokalen Embeddings.",
-            fr: "<strong>Mémoire et base de connaissances des agents</strong> : Combine recherche plein texte et vectorielle dans des notes, de la documentation et des transcriptions sélectionnées, avec des embeddings locaux."
-        },
-        "project.homelab.section.what.apps.ingest": {
-            en: "<strong>Video to transcript</strong>: a worker turns a video link into a timestamped, chunked transcript that agents can read, using human-written subtitles first and Whisper as the fallback.",
-            pt: "<strong>De vídeo a transcrição</strong>: um worker transforma um link de vídeo numa transcrição com marcas de tempo e dividida em partes que os agentes conseguem ler, usando primeiro legendas escritas por pessoas e o Whisper como alternativa.",
-            lu: "<strong>Vu Video op Transkriptioun</strong>: e Worker mécht aus engem Video-Link eng Transkriptioun mat Zäitmarken an Deeler, déi d'Agente liese kënnen, mat vu Mënsche geschriwwenen Ënnertitelen als éischt Wiel a Whisper als Ersatz.",
-            de: "<strong>Vom Video zum Transkript</strong>: ein Worker macht aus einem Videolink ein zeitgestempeltes, in Abschnitte geteiltes Transkript, das Agenten lesen können, mit von Menschen geschriebenen Untertiteln zuerst und Whisper als Rückfall.",
-            fr: "<strong>De la vidéo à la transcription</strong> : un worker transforme un lien vidéo en transcription horodatée et découpée que les agents peuvent lire, en utilisant d'abord les sous-titres écrits par des humains et Whisper en secours."
-        },
-        "project.homelab.section.what.apps.modes": {
-            en: "<strong>Two run modes</strong>: Fixed pipelines handle predictable tasks, and adaptive model-driven workflows handle tasks that need more judgment.",
-            pt: "<strong>Dois modos de execução</strong>: Fluxos fixos tratam tarefas previsíveis e fluxos adaptativos com modelos tratam as que exigem mais avaliação.",
-            lu: "<strong>Zwee Modi</strong>: Fix Prozesser iwwerhuele viraussehbar Aufgaben. Adaptiv Prozesser mat Modeller iwwerhuelen Aufgaben, déi méi Ofweie verlaangen.",
-            de: "<strong>Zwei Ausführungsmodi</strong>: Feste Abläufe übernehmen planbare Aufgaben. Adaptive, modellgestützte Abläufe werden für Aufgaben eingesetzt, die mehr Abwägung brauchen.",
-            fr: "<strong>Deux modes d’exécution</strong> : Des workflows fixes traitent les tâches prévisibles, et des workflows adaptatifs pilotés par des modèles traitent celles qui demandent davantage de discernement."
-        },
-        "project.homelab.section.what.media.title": {
-            en: "Storage + Media Plane (NAS)",
-            pt: "Plano de armazenamento + multimédia (NAS)",
-            lu: "Storage- a Medien-Ebene (NAS)",
-            de: "Storage- und Medien-Ebene (NAS)",
-            fr: "Plan stockage + média (NAS)"
-        },
-        "project.homelab.section.what.media.truenas": {
-            en: "<strong>TrueNAS SCALE + ZFS</strong>: Separate storage node with mirrored HDD bulk storage, SSD hot tier, and service-specific datasets.",
-            pt: "<strong>TrueNAS SCALE + ZFS</strong>: Nó de armazenamento separado com armazenamento massivo em HDD espelhado, camada hot em SSD e datasets específicos por serviço.",
-            lu: "<strong>TrueNAS SCALE + ZFS</strong>: Separéierte Storage-Node mat gespigeltem HDD-Bulk-Storage, enger SSD-Hot-Tier a service-spezifeschen Datasets.",
-            de: "<strong>TrueNAS SCALE + ZFS</strong>: Separater Storage-Knoten mit gespiegeltetem HDD-Bulk-Storage, SSD-Hot-Tier und dienstspezifischen Datasets.",
-            fr: "<strong>TrueNAS SCALE + ZFS</strong> : Nœud de stockage séparé avec stockage massif sur HDD en miroir, tier hot sur SSD et datasets spécifiques par service."
-        },
-        "project.homelab.section.what.media.services": {
-            en: "<strong>Full self-hosted media</strong>: Jellyfin with hardware transcoding, fed by a Radarr/Sonarr/Jellyseerr/Bazarr/Jackett acquisition pipeline with ClamAV scanning; Immich for photos; Nextcloud for files; Navidrome + Lidarr + Soulseek for music; Forgejo for Git hosting.",
-            pt: "<strong>Media completa e self-hosted</strong>: Jellyfin com transcodificação por hardware, alimentado por um pipeline Radarr/Sonarr/Jellyseerr/Bazarr/Jackett com análise ClamAV; Immich para fotos; Nextcloud para ficheiros; Navidrome + Lidarr + Soulseek para música; Forgejo para alojamento Git.",
-            lu: "<strong>Komplett self-hosted Medien</strong>: Jellyfin mat Hardware-Transcoding, gefiddert vun enger Radarr/Sonarr/Jellyseerr/Bazarr/Jackett Pipeline mat ClamAV-Scan; Immich fir Fotoen; Nextcloud fir Fichieren; Navidrome + Lidarr + Soulseek fir Musek; Forgejo fir Git-Hosting.",
-            de: "<strong>Vollständig selbst gehostete Medien</strong>: Jellyfin mit Hardware-Transcoding, gespeist von einer Radarr/Sonarr/Jellyseerr/Bazarr/Jackett-Pipeline mit ClamAV-Scan; Immich für Fotos; Nextcloud für Dateien; Navidrome + Lidarr + Soulseek für Musik; Forgejo für Git-Hosting.",
-            fr: "<strong>Médias entièrement auto-hébergés</strong> : Jellyfin avec transcodage matériel, alimenté par un pipeline Radarr/Sonarr/Jellyseerr/Bazarr/Jackett avec analyse ClamAV ; Immich pour les photos ; Nextcloud pour les fichiers ; Navidrome + Lidarr + Soulseek pour la musique ; Forgejo pour l'hébergement Git."
-        },
-        "project.homelab.section.what.media.object": {
-            en: "<strong>S3-compatible object storage</strong>: Dual MinIO tiers keep hot objects on SSD and move colder data to HDD through lifecycle rules.",
-            pt: "<strong>Armazenamento de objetos compatível com S3</strong>: Dois tiers de MinIO mantêm os objetos quentes em SSD e movem os dados mais frios para HDD através de regras de ciclo de vida.",
-            lu: "<strong>S3-kompatibele Object-Storage</strong>: Zwee MinIO-Tiers halen waarm Objeten op SSD a verréckelen déi méi kal Donnéeën iwwer Lifecycle-Reegelen op HDD.",
-            de: "<strong>S3-kompatibler Object-Storage</strong>: Zwei MinIO-Tiers halten heiße Objekte auf SSD und verschieben kältere Daten per Lifecycle-Regeln auf HDD.",
-            fr: "<strong>Stockage objet compatible S3</strong> : Deux tiers MinIO gardent les objets chauds sur SSD et déplacent les données plus froides vers HDD via des règles de cycle de vie."
-        },
-        "project.homelab.section.what.media.backup": {
-            en: "<strong>Versioned backups.</strong> A nightly job copies core databases and service configuration. It keeps previous versions and records checksums.",
-            pt: "<strong>Cópias de segurança com versões.</strong> Uma tarefa noturna copia as bases de dados principais e a configuração dos serviços. Mantém versões anteriores e regista somas de verificação.",
-            lu: "<strong>Versionéiert Backuppen.</strong> All Nuecht kopéiert eng Aufgab déi wichtegst Datebanken an d’Konfiguratioun vun de Servicer. Si behält al Versiounen a späichert Prüfsummen.",
-            de: "<strong>Versionierte Sicherungen.</strong> Ein nächtlicher Auftrag kopiert die wichtigsten Datenbanken und Dienstkonfigurationen. Er behält frühere Versionen und speichert Prüfsummen.",
-            fr: "<strong>Sauvegardes versionnées.</strong> Une tâche nocturne copie les principales bases de données et les configurations des services. Elle conserve les versions précédentes et enregistre les sommes de contrôle."
-        },
-        "project.homelab.section.what.media.rack": {
-            en: "<strong>Power and cooling</strong>: I monitor power use and use drive temperatures to control airflow.",
-            pt: "<strong>Energia e arrefecimento</strong>: Monitorizo o consumo e ajusto o fluxo de ar em função das temperaturas dos discos.",
-            lu: "<strong>Stroum a Killung</strong>: Ech iwwerwaachen de Stroumverbrauch a steieren de Loftstroum no der Temperatur vun de Placken.",
-            de: "<strong>Strom und Kühlung</strong>: Ich überwache den Stromverbrauch und steuere den Luftstrom nach den Laufwerkstemperaturen.",
-            fr: "<strong>Énergie et refroidissement</strong> : Je surveille la consommation et règle le flux d’air selon la température des disques."
-        },
-        "project.homelab.section.what.k3s.ingress": {
-            en: "<strong>Traefik ingress</strong>: Host-based routing and a clean path to declarative microservice deployments.",
-            pt: "<strong>Traefik ingress</strong>: Routing baseado em hosts e um caminho limpo para deployments declarativos de microsserviços.",
-            lu: "<strong>Traefik-Ingress</strong>: Host-baséiert Routing an e propperen Wee fir deklarativ Microservice-Deployments.",
-            de: "<strong>Traefik-Ingress</strong>: Host-basiertes Routing und ein sauberer Weg zu deklarativen Microservice-Deployments.",
-            fr: "<strong>Ingress Traefik</strong> : Routage basé sur l'hôte et voie claire vers des déploiements déclaratifs de microservices."
-        },
-        "project.homelab.section.what.k3s.portainer": {
-            en: "<strong>Portainer</strong>: Cluster visibility and day-to-day Kubernetes management.",
-            pt: "<strong>Portainer</strong>: Visibilidade do cluster e gestão diária de Kubernetes.",
-            lu: "<strong>Portainer</strong>: Visibilitéit iwwer de Cluster an deeglecht Kubernetes-Management.",
-            de: "<strong>Portainer</strong>: Sichtbarkeit über den Cluster und tägliches Kubernetes-Management.",
-            fr: "<strong>Portainer</strong> : Visibilité sur le cluster et gestion quotidienne de Kubernetes."
-        },
-        "project.homelab.section.what.k3s.qr": {
-            en: "<strong>QR microservice</strong>: A React + Vite service running in K3s as the current reference workload for the cluster.",
-            pt: "<strong>Microsserviço QR</strong>: Um serviço em React + Vite a correr em K3s como workload de referência atual do cluster.",
-            lu: "<strong>QR-Microservice</strong>: E React- + Vite-Service, deen am K3s leeft an am Moment d'Referenz-Workload fir de Cluster ass.",
-            de: "<strong>QR-Microservice</strong>: Ein React- + Vite-Service, der in K3s läuft und aktuell als Referenz-Workload für den Cluster dient.",
-            fr: "<strong>Microservice QR</strong> : Un service React + Vite exécuté dans K3s comme workload de référence actuel du cluster."
-        },
-        "project.homelab.section.what.k3s.images": {
-            en: "<strong>Private multi-arch image flow</strong>: Images are prepared for ARM64 and x86_64 and distributed through a private registry workflow.",
-            pt: "<strong>Fluxo privado de imagens multi-arquitetura</strong>: As imagens são preparadas para ARM64 e x86_64 e distribuídas através de um workflow com registry privado.",
-            lu: "<strong>Private Multi-Arch-Image-Flow</strong>: D'Images gi fir ARM64 an x86_64 preparéiert an iwwer e private Registry-Workflow verdeelt.",
-            de: "<strong>Privater Multi-Arch-Image-Flow</strong>: Images werden für ARM64 und x86_64 vorbereitet und über einen privaten Registry-Workflow verteilt.",
-            fr: "<strong>Flux privé d'images multi-architecture</strong> : Les images sont préparées pour ARM64 et x86_64 puis distribuées via un workflow de registre privé."
-        },
-        "project.homelab.section.what.gateway.caddy": {
-            en: "<strong>Caddy at the edge</strong>: Automatic TLS, strict security headers, structured logs, compression, and route-level rate limits.",
-            pt: "<strong>Caddy na edge</strong>: TLS automático, cabeçalhos de segurança rigorosos, logs estruturados, compressão e rate limits ao nível da rota.",
-            lu: "<strong>Caddy un der Edge</strong>: Automateschen TLS, strikt Sécherheets-Headeren, strukturéiert Logs, Kompressioun a Rate-Limits op Route-Niveau.",
-            de: "<strong>Caddy an der Edge</strong>: Automatisches TLS, strikte Sicherheits-Header, strukturierte Logs, Kompression und Rate-Limits auf Routenebene.",
-            fr: "<strong>Caddy à l'edge</strong> : TLS automatique, en-têtes de sécurité stricts, logs structurés, compression et limitations de débit au niveau des routes."
-        },
-        "project.homelab.section.what.gateway.crowdsec": {
-            en: "<strong>CrowdSec</strong>: Filters suspicious traffic at the edge.",
-            pt: "<strong>CrowdSec</strong>: Filtra tráfego suspeito à entrada.",
-            lu: "<strong>CrowdSec</strong>: Filtert verdächtege Verkéier um Gateway.",
-            de: "<strong>CrowdSec</strong>: Filtert verdächtigen Datenverkehr am Gateway.",
-            fr: "<strong>CrowdSec</strong> : Filtre le trafic suspect en entrée."
-        },
-        "project.homelab.section.what.gateway.wireguard": {
-            en: "<strong>WireGuard</strong>: Used to protect traffic between infrastructure components.",
-            pt: "<strong>WireGuard</strong>: Protege o tráfego entre os componentes da infraestrutura.",
-            lu: "<strong>WireGuard</strong>: Schützt de Verkéier tëscht de Komponente vun der Infrastruktur.",
-            de: "<strong>WireGuard</strong>: Schützt den Datenverkehr zwischen Infrastrukturkomponenten.",
-            fr: "<strong>WireGuard</strong> : Protège le trafic entre les composants de l’infrastructure."
-        },
-        "project.homelab.section.what.gateway.admin": {
-            en: "<strong>Administrative access</strong>: Management access is separate from application traffic.",
-            pt: "<strong>Acesso administrativo</strong>: O acesso de gestão está separado do tráfego das aplicações.",
-            lu: "<strong>Administrativen Zougang</strong>: Zougang fir d’Verwaltung ass vum Verkéier vun den Apps getrennt.",
-            de: "<strong>Administrationszugriff</strong>: Der Verwaltungszugriff ist vom Anwendungsverkehr getrennt.",
-            fr: "<strong>Accès d’administration</strong> : L’accès de gestion est séparé du trafic des applications."
-        },
-        "project.homelab.section.what.gateway.api": {
-            en: "<strong>Security telemetry</strong>: Gateway logs and alerts inform monitoring and incident triage.",
-            pt: "<strong>Telemetria de segurança</strong>: Os registos e alertas do gateway ajudam a monitorizar e a analisar incidentes.",
-            lu: "<strong>Sécherheetsdaten</strong>: Loggen an Alerte vum Gateway hëllefe bei der Iwwerwaachung an der Analys vun Incidenten.",
-            de: "<strong>Sicherheitstelemetrie</strong>: Gateway-Protokolle und Warnungen unterstützen die Überwachung und die Analyse von Vorfällen.",
-            fr: "<strong>Télémétrie de sécurité</strong> : Les journaux et les alertes de la passerelle alimentent la supervision et le tri des incidents."
-        },
-        "project.homelab.sidebar.tech.truenas": {
-            en: "TrueNAS SCALE + ZFS",
-            pt: "TrueNAS SCALE + ZFS",
-            lu: "TrueNAS SCALE + ZFS",
-            de: "TrueNAS SCALE + ZFS",
-            fr: "TrueNAS SCALE + ZFS"
-        },
-        "project.homelab.sidebar.tech.vpn": {
-            en: "WireGuard",
-            pt: "WireGuard",
-            lu: "WireGuard",
-            de: "WireGuard",
-            fr: "WireGuard"
-        },
-        "project.homelab.sidebar.tech.edge": {
-            en: "Caddy + CrowdSec",
-            pt: "Caddy + CrowdSec",
-            lu: "Caddy + CrowdSec",
-            de: "Caddy + CrowdSec",
-            fr: "Caddy + CrowdSec"
-        },
-        "project.homelab.sidebar.tech.cluster": {
-            en: "Traefik + Portainer",
-            pt: "Traefik + Portainer",
-            lu: "Traefik + Portainer",
-            de: "Traefik + Portainer",
-            fr: "Traefik + Portainer"
-        },
-        "project.homelab.sidebar.tech.backend": {
-            en: "FastAPI + SQLAlchemy",
-            pt: "FastAPI + SQLAlchemy",
-            lu: "FastAPI + SQLAlchemy",
-            de: "FastAPI + SQLAlchemy",
-            fr: "FastAPI + SQLAlchemy"
-        },
-        "project.homelab.sidebar.tech.data": {
-            en: "SQLite + Alembic + MinIO",
-            pt: "SQLite + Alembic + MinIO",
-            lu: "SQLite + Alembic + MinIO",
-            de: "SQLite + Alembic + MinIO",
-            fr: "SQLite + Alembic + MinIO"
-        },
-        "project.homelab.sidebar.tech.auth": {
-            en: "Passkeys + JWT SSO + OIDC/OAuth",
-            pt: "Passkeys + JWT SSO + OIDC/OAuth",
-            lu: "Passkeys + JWT SSO + OIDC/OAuth",
-            de: "Passkeys + JWT SSO + OIDC/OAuth",
-            fr: "Passkeys + JWT SSO + OIDC/OAuth"
-        },
-        "project.homelab.sidebar.tech.rtc": {
-            en: "LiveKit (WebRTC rooms)",
-            pt: "LiveKit (salas WebRTC)",
-            lu: "LiveKit (WebRTC-Raim)",
-            de: "LiveKit (WebRTC-Räume)",
-            fr: "LiveKit (salles WebRTC)"
-        },
-        "project.homelab.sidebar.tech.video": {
-            en: "Qwen Wan + Seedance (image-to-video)",
-            pt: "Qwen Wan + Seedance (imagem para vídeo)",
-            lu: "Qwen Wan + Seedance (Bild op Video)",
-            de: "Qwen Wan + Seedance (Bild zu Video)",
-            fr: "Qwen Wan + Seedance (image vers vidéo)"
-        },
-        "project.homelab.sidebar.tech.email": {
-            en: "Resend (transactional email)",
-            pt: "Resend (email transacional)",
-            lu: "Resend (transaktionnel E-Mail)",
-            de: "Resend (transaktionale E-Mail)",
-            fr: "Resend (email transactionnel)"
-        },
-        "project.homelab.sidebar.tech.frontend": {
-            en: "SvelteKit, React, TypeScript",
-            pt: "SvelteKit, React, TypeScript",
-            lu: "SvelteKit, React, TypeScript",
-            de: "SvelteKit, React, TypeScript",
-            fr: "SvelteKit, React, TypeScript"
-        },
-        "project.homelab.sidebar.tech.agents": {
-            en: "AI Agents with Guardrails",
-            pt: "Agentes de IA com salvaguardas",
-            lu: "KI-Agenten mat Sécherheetsreegelen",
-            de: "KI-Agenten mit Sicherheitsregeln",
-            fr: "Agents IA avec garde-fous"
-        },
-        "project.homelab.sidebar.tech.worker": {
-            en: "Playwright + Sharp + SearXNG",
-            pt: "Playwright + Sharp + SearXNG",
-            lu: "Playwright + Sharp + SearXNG",
-            de: "Playwright + Sharp + SearXNG",
-            fr: "Playwright + Sharp + SearXNG"
-        },
-        "project.homelab.sidebar.tech.localai": {
-            en: "Ollama (local models and embeddings)",
-            pt: "Ollama (modelos locais e embeddings)",
-            lu: "Ollama (lokal Modeller an Embeddings)",
-            de: "Ollama (lokale Modelle und Embeddings)",
-            fr: "Ollama (modèles locaux et embeddings)"
-        },
-        "project.homelab.sidebar.tech.search": {
-            en: "sqlite-vec + FTS5 (hybrid search)",
-            pt: "sqlite-vec + FTS5 (pesquisa híbrida)",
-            lu: "sqlite-vec + FTS5 (hybrid Sich)",
-            de: "sqlite-vec + FTS5 (hybride Suche)",
-            fr: "sqlite-vec + FTS5 (recherche hybride)"
-        },
-        "project.homelab.sidebar.tech.speech": {
-            en: "Whisper, Kokoro, Piper (speech)",
-            pt: "Whisper, Kokoro, Piper (voz)",
-            lu: "Whisper, Kokoro, Piper (Sprooch)",
-            de: "Whisper, Kokoro, Piper (Sprache)",
-            fr: "Whisper, Kokoro, Piper (voix)"
-        },
-        "project.homelab.sidebar.tech.media": {
-            en: "Jellyfin, Immich, Nextcloud, Navidrome",
-            pt: "Jellyfin, Immich, Nextcloud, Navidrome",
-            lu: "Jellyfin, Immich, Nextcloud, Navidrome",
-            de: "Jellyfin, Immich, Nextcloud, Navidrome",
-            fr: "Jellyfin, Immich, Nextcloud, Navidrome"
-        },
-        "project.homelab.sidebar.features.topology": {
-            en: "Hybrid cloud and local infrastructure",
-            pt: "Infraestrutura híbrida na cloud e local",
-            lu: "Hybrid Infrastruktur an der Cloud a lokal",
-            de: "Hybride Cloud- und lokale Infrastruktur",
-            fr: "Infrastructure hybride cloud et locale"
-        },
-        "project.homelab.sidebar.features.rack": {
-            en: "Power monitoring and temperature-based cooling",
-            pt: "Monitorização do consumo e arrefecimento por temperatura",
-            lu: "Stroum iwwerwaachen a jee no Temperatur killen",
-            de: "Stromüberwachung und temperaturabhängige Kühlung",
-            fr: "Suivi de la consommation et refroidissement piloté par la température"
-        },
-        "project.homelab.sidebar.features.exposure": {
-            en: "Protected gateway and separate administrative access",
-            pt: "Gateway protegido e acesso administrativo separado",
-            lu: "Geschützte Gateway a getrennten administrativen Zougang",
-            de: "Geschütztes Gateway und getrennter Administrationszugriff",
-            fr: "Passerelle protégée et accès d’administration séparé"
-        },
-        "project.homelab.sidebar.features.auth": {
-            en: "Passwordless passkeys + custom JWT SSO + 2FA",
-            pt: "Passkeys sem palavra-passe + SSO JWT personalizado + 2FA",
-            lu: "Passkeys ouni Passwuert + personaliséiert JWT-SSO + 2FA",
-            de: "Passwortlose Passkeys + eigenes JWT-SSO + 2FA",
-            fr: "Passkeys sans mot de passe + SSO JWT personnalisé + 2FA"
-        },
-        "project.homelab.sidebar.features.federated": {
-            en: "OIDC provider + OAuth 2.0 for AI connectors",
-            pt: "Provedor OIDC + OAuth 2.0 para conectores de IA",
-            lu: "OIDC-Provider + OAuth 2.0 fir AI-Connectoren",
-            de: "OIDC-Provider + OAuth 2.0 für KI-Connectoren",
-            fr: "Fournisseur OIDC + OAuth 2.0 pour connecteurs IA"
-        },
-        "project.homelab.sidebar.features.apps": {
-            en: "Custom apps sharing a backend and sign-in",
-            pt: "Aplicações próprias com backend e autenticação partilhados",
-            lu: "Eegen Apps mat gemeinsamem Backend a Login",
-            de: "Eigene Apps mit gemeinsamem Backend und gemeinsamer Anmeldung",
-            fr: "Applications avec backend et authentification partagés"
-        },
-        "project.homelab.sidebar.features.realtime": {
-            en: "Self-hosted voice/video rooms (LiveKit)",
-            pt: "Salas de voz/vídeo self-hosted (LiveKit)",
-            lu: "Self-hosted Voice-/Video-Raim (LiveKit)",
-            de: "Selbst gehostete Voice-/Video-Räume (LiveKit)",
-            fr: "Salles voix/vidéo auto-hébergées (LiveKit)"
-        },
-        "project.homelab.sidebar.features.video": {
-            en: "AI keyframe-to-video generation",
-            pt: "Geração de vídeo por keyframes de IA",
-            lu: "AI-Keyframe-zu-Video-Generéierung",
-            de: "KI-Keyframe-zu-Video-Generierung",
-            fr: "Génération vidéo par images-clés IA"
-        },
-        "project.homelab.sidebar.features.agents": {
-            en: "AI agents with approval controls",
-            pt: "Agentes de IA com controlos de aprovação",
-            lu: "KI-Agenten mat Geneemegungskontrollen",
-            de: "KI-Agenten mit Freigabekontrollen",
-            fr: "Agents IA avec contrôles d’approbation"
-        },
-        "project.homelab.sidebar.features.localai": {
-            en: "Self-hosted OpenAI-compatible AI gateway",
-            pt: "Gateway de IA self-hosted compatível com OpenAI",
-            lu: "Self-hosted KI-Gateway, OpenAI-kompatibel",
-            de: "Selbst gehostetes, OpenAI-kompatibles KI-Gateway",
-            fr: "Passerelle IA auto-hébergée compatible OpenAI"
-        },
-        "project.homelab.sidebar.features.nas": {
-            en: "Dedicated NAS with hot/cold object storage",
-            pt: "NAS dedicado com armazenamento de objetos hot/cold",
-            lu: "Dedizéierten NAS mat Hot/Cold-Object-Storage",
-            de: "Dediziertes NAS mit Hot/Cold-Object-Storage",
-            fr: "NAS dédié avec stockage objet hot/cold"
-        },
-        "project.homelab.sidebar.features.cooling": {
-            en: "Fan control driven by drive temperatures",
-            pt: "Ventoinhas controladas pela temperatura dos discos",
-            lu: "Ventilatioun no der Temperatur vun de Placken",
-            de: "Lüftersteuerung nach Festplattentemperatur",
-            fr: "Ventilation pilotée par la température des disques"
-        },
-        "project.homelab.sidebar.features.mediafull": {
-            en: "Full media, photos, files, and music stack",
-            pt: "Stack completa de multimédia, fotos, ficheiros e música",
-            lu: "Komplett Stack fir Medien, Fotoen, Fichieren a Musek",
-            de: "Vollständiger Stack für Medien, Fotos, Dateien und Musik",
-            fr: "Stack complète pour médias, photos, fichiers et musique"
-        },
-        "project.homelab.sidebar.features.compute": {
-            en: "Compute offload for browser and image workloads",
-            pt: "Offload computacional para workloads de browser e imagem",
-            lu: "Compute-Offload fir Browser- a Bild-Workloads",
-            de: "Compute-Offload für Browser- und Bild-Workloads",
-            fr: "Offload de calcul pour les workloads navigateur et image"
-        },
-        "project.homelab.sidebar.features.deploy": {
-            en: "Mixed Docker Compose + K3s deployment model",
-            pt: "Modelo de deployment misto com Docker Compose + K3s",
-            lu: "Gemëschte Deployment-Modell mat Docker Compose + K3s",
-            de: "Gemischtes Deployment-Modell mit Docker Compose + K3s",
-            fr: "Modèle de déploiement mixte Docker Compose + K3s"
-        },
-        "project.homelab.glance.nodes.label": {
-            en: "cloud and local infrastructure",
-            pt: "infraestrutura na cloud e local",
-            lu: "Cloud a lokal Infrastruktur",
-            de: "Cloud und lokale Infrastruktur",
-            fr: "infrastructure cloud et locale"
-        },
-        "project.homelab.glance.uptime.label": {
-            en: "maintained since March 2025",
-            pt: "mantido desde março de 2025",
-            lu: "zënter Mäerz 2025 gepflegt",
-            de: "seit März 2025 gepflegt",
-            fr: "maintenu depuis mars 2025"
-        },
-        "project.homelab.glance.status.value": {
-            en: "Active",
-            pt: "Ativo",
-            lu: "Aktiv",
-            de: "Aktiv",
-            fr: "Actif"
-        },
-        "project.homelab.glance.apps.label": {
-            en: "custom web apps I built",
-            pt: "apps web criadas por mim",
-            lu: "Web-Apps déi ech selwer gebaut hunn",
-            de: "selbst gebaute Web-Apps",
-            fr: "apps web que j'ai créées"
-        },
-        "project.homelab.glance.agents.label": {
-            en: "AI assistants with guardrails",
-            pt: "assistentes de IA com salvaguardas",
-            lu: "AI-Assistenten mat Sécherheetsgrenzen",
-            de: "KI-Assistenten mit Schutzmechanismen",
-            fr: "assistants IA avec garde-fous"
-        },
-        "project.homelab.arch.title": {
-            en: "How it fits together",
-            pt: "Como tudo se encaixa",
-            lu: "Wéi alles zesummespillt",
-            de: "Wie alles zusammenspielt",
-            fr: "Comment tout s'articule"
-        },
-        "project.homelab.arch.internet": {
-            en: "Incoming requests",
-            pt: "Pedidos recebidos",
-            lu: "Entréeënd Ufroen",
-            de: "Eingehende Anfragen",
-            fr: "Requêtes entrantes"
-        },
-        "project.homelab.arch.rack": {
-            en: "Self-hosted services",
-            pt: "Serviços autoalojados",
-            lu: "Selwer gehost Servicer",
-            de: "Selbst gehostete Dienste",
-            fr: "Services auto-hébergés"
-        },
-        "project.homelab.arch.tunnel": {
-            en: "Protected connection",
-            pt: "Ligação protegida",
-            lu: "Geschützte Verbindung",
-            de: "Geschützte Verbindung",
-            fr: "Connexion protégée"
-        },
-        "project.homelab.arch.note": {
-            en: "The gateway handles incoming requests. Applications, compute, and data storage have separate roles.",
-            pt: "O gateway trata os pedidos recebidos. As aplicações, a computação e o armazenamento têm funções distintas.",
-            lu: "De Gateway behandelt erakommend Ufroen. Apps, Rechenaarbecht a Späicher hunn ënnerschiddlech Rollen.",
-            de: "Das Gateway verarbeitet eingehende Anfragen. Anwendungen, Rechenleistung und Datenspeicher haben getrennte Aufgaben.",
-            fr: "La passerelle traite les requêtes entrantes. Les applications, le calcul et le stockage ont des rôles distincts."
-        },
-        "project.homelab.does.title": {
-            en: "What it actually does",
-            pt: "O que faz na prática",
-            lu: "Wat et tatsächlech mécht",
-            de: "Was es tatsächlich macht",
-            fr: "Ce qu'il fait concrètement"
-        },
-        "project.homelab.does.media.title": {
-            en: "Your own Netflix, Photos & Drive",
-            pt: "O teu próprio Netflix, Fotos e Drive",
-            lu: "Däin eegene Netflix, Fotoen & Drive",
-            de: "Dein eigenes Netflix, Fotos & Drive",
-            fr: "Ton propre Netflix, Photos et Drive"
-        },
-        "project.homelab.does.media.desc": {
-            en: "Stream films, back up phone photos, sync files and play music - self-hosted, no monthly subscriptions.",
-            pt: "Vê filmes, faz backup das fotos do telemóvel, sincroniza ficheiros e ouve música - tudo self-hosted, sem subscrições mensais.",
-            lu: "Filmer kucken, Telefon-Fotoen sécheren, Fichiere synchroniséieren a Musek lauschteren - alles self-hosted, ouni méintlech Abonnementer.",
-            de: "Filme streamen, Handy-Fotos sichern, Dateien synchronisieren und Musik hören - self-hosted, ohne monatliche Abos.",
-            fr: "Regarder des films, sauvegarder les photos du téléphone, synchroniser des fichiers et écouter de la musique - self-hosted, sans abonnements mensuels."
-        },
-        "project.homelab.does.apps.title": {
-            en: "A suite of web apps I built",
-            pt: "Um conjunto de apps web que construí",
-            lu: "Eng Rei Web-Apps déi ech gebaut hunn",
-            de: "Eine ganze Reihe selbst gebauter Web-Apps",
-            fr: "Toute une série d'apps web que j'ai construites"
-        },
-        "project.homelab.does.apps.desc": {
-            en: "Apps for job applications, vocabulary, video, and knowledge search share one sign-in.",
-            pt: "As aplicações para candidaturas, vocabulário, vídeo e pesquisa de conhecimento partilham a mesma autenticação.",
-            lu: "Apps fir Bewerbungen, Vokabelen, Videoen an d’Sich a menge Notizen deelen ee Login.",
-            de: "Anwendungen für Bewerbungen, Vokabeltraining, Video und Wissenssuche nutzen dieselbe Anmeldung.",
-            fr: "Les applications de candidature, de vocabulaire, de vidéo et de recherche partagent la même connexion."
-        },
-        "project.homelab.does.agents.title": {
-            en: "AI agents that do real work",
-            pt: "Agentes de IA que fazem trabalho real",
-            lu: "AI-Agenten déi richteg Aarbecht maachen",
-            de: "KI-Agenten, die echte Arbeit leisten",
-            fr: "Des agents IA qui font un vrai travail"
-        },
-        "project.homelab.does.agents.desc": {
-            en: "Research, study, security, writing, CV coaching and infrastructure helpers that run safely behind strict limits and ask before they act.",
-            pt: "Ajudantes de pesquisa, estudo, segurança, escrita, CV e infraestrutura que correm em segurança dentro de limites rígidos e pedem autorização antes de agir.",
-            lu: "Hëllefe fir Recherche, Léieren, Sécherheet, Schreiwen, CV an Infrastruktur, déi sécher bannent strenge Grenze lafen a froen, ier se handelen.",
-            de: "Helfer für Recherche, Lernen, Sicherheit, Schreiben, Lebenslauf und Infrastruktur, die sicher in strengen Grenzen laufen und fragen, bevor sie handeln.",
-            fr: "Des assistants pour la recherche, l'étude, la sécurité, l'écriture, le CV et l'infrastructure, qui tournent en sécurité dans des limites strictes et demandent avant d'agir."
-        },
-        "project.homelab.does.secure.title": {
-            en: "Shared sign-in with passkeys",
-            pt: "Autenticação partilhada com passkeys",
-            lu: "Gemeinsame Login mat Passkeys",
-            de: "Gemeinsame Anmeldung mit Passkeys",
-            fr: "Connexion commune avec des clés d’accès"
-        },
-        "project.homelab.does.secure.desc": {
-            en: "Sign in with a passkey. A protected gateway handles traffic, and applications share identity and permission checks.",
-            pt: "Inicie sessão com uma chave de acesso. Um gateway protegido trata o tráfego e as aplicações partilham a identidade e a verificação de permissões.",
-            lu: "Mell dech mat engem Passkey un. E geschützte Gateway iwwerhëlt de Verkéier, an d’Apps deelen d’Identitéit an d’Kontroll vun de Rechter.",
-            de: "Die Anmeldung erfolgt per Passkey. Ein geschütztes Gateway verarbeitet den Datenverkehr, und die Anwendungen nutzen gemeinsame Identitäts- und Berechtigungsprüfungen.",
-            fr: "La connexion se fait avec une clé d’accès. Une passerelle protégée traite le trafic, et les applications partagent la gestion des identités et des permissions."
-        },
-        "project.homelab.next.voice": {
-            en: "Improve the voice assistant workflow",
-            pt: "Melhorar o fluxo do assistente de voz",
-            lu: "Den Oflaf mam Stëmmassistent verbesseren",
-            de: "Den Ablauf mit dem Sprachassistenten verbessern",
-            fr: "Améliorer le fonctionnement de l’assistant vocal"
-        },
-        "project.homelab.next.video": {
-            en: "Explore a node-based editor for video workflows",
-            pt: "Explorar um editor de nós para fluxos de vídeo",
-            lu: "En Editor mat Kniet fir Video-Workflows ausprobéieren",
-            de: "Einen knotenbasierten Editor für Videoabläufe erproben",
-            fr: "Explorer un éditeur à nœuds pour les workflows vidéo"
-        },
-        "project.homelab.next.career": {
-            en: "Keep improving the job application workspace",
-            pt: "Continuar a melhorar a área de candidaturas",
-            lu: "D’Bewerbungsplattform weider verbesseren",
-            de: "Die Bewerbungsplattform weiter verbessern",
-            fr: "Continuer à améliorer l’espace de candidature"
-        },
-        "project.homelab.next.restore": {
-            en: "Test a database restore in isolation",
-            pt: "Testar o restauro da base de dados num ambiente isolado",
-            lu: "D’Restauratioun vun enger Datebank isoléiert testen",
-            de: "Eine Datenbankwiederherstellung isoliert testen",
-            fr: "Tester la restauration d’une base de données dans un environnement isolé"
-        },
-    };
-    Object.assign(translations, extra);
-})();
+Object.assign(translations, {
+    "project.homelab.result": {
+        en: "I import my CV and choose a job. The app suggests edits for that role. I accept or reject each one before exporting a PDF.",
+        pt: "Importo o meu CV e escolho uma vaga. A aplicação sugere alterações para essa vaga. Aceito ou rejeito cada uma antes de exportar o PDF.",
+        lu: "Ech importéiere mäi CV a wielen eng Plaz aus. D’App proposéiert Ännerungen, déi ech eenzel unhuelen oder refuséieren, éier ech de PDF exportéieren.",
+        de: "Ich importiere meinen Lebenslauf und wähle eine Stelle aus. Die App schlägt passende Änderungen vor. Vor dem PDF-Export prüfe ich jeden Vorschlag einzeln.",
+        fr: "J’importe mon CV et je choisis une offre. L’application propose des modifications adaptées au poste. Je les accepte ou les refuse une par une avant d’exporter le PDF."
+    },
+    "project.homelab.storage.title": {
+        en: "What protects my data",
+        pt: "O que protege os meus dados",
+        lu: "Wat meng Donnéeë schützt",
+        de: "Was meine Daten schützt",
+        fr: "Ce qui protège mes données"
+    },
+    "project.homelab.apps.title": {
+        en: "What runs on each machine",
+        pt: "O que corre em cada máquina",
+        lu: "Wat op all Maschinn leeft",
+        de: "Was auf welchem Rechner läuft",
+        fr: "Ce qui tourne sur chaque machine"
+    },
+    "project.homelab.apps": {
+        en: "The Pi and the laptop use different processors. An image built only for the laptop won’t run natively on the Pi. I build both variants and publish them to a private registry.",
+        pt: "O Pi e o portátil usam processadores diferentes. Uma imagem criada apenas para o portátil não corre nativamente no Pi. Compilo ambas as variantes e publico-as num registo privado.",
+        lu: "De Pi an de Laptop hu verschidde Prozessoren. En Image fir de Laptop eleng leeft net nativ um Pi. Ech bauen déi zwou Varianten a publizéieren se an engem private Registry.",
+        de: "Pi und Laptop verwenden unterschiedliche Prozessoren. Ein reines x86-64-Image läuft auf dem Pi nicht nativ. Ich baue beide Varianten und veröffentliche sie in einer privaten Registry.",
+        fr: "Le Pi et le portable ont des processeurs différents. Une image conçue uniquement pour le portable ne tourne pas nativement sur le Pi. Je crée les deux variantes et les publie dans un registre privé."
+    },
+    "project.homelab.ai.title": {
+        en: "Where AI runs and what limits it",
+        pt: "Onde corre a IA e o que a limita",
+        lu: "Wou d’KI leeft a wat se limitéiert",
+        de: "Wo die KI läuft und was sie begrenzt",
+        fr: "Où tourne l’IA et ce qui la limite"
+    },
+    "project.homelab.ai": {
+        en: "Ollama runs the local language models and the embeddings. Every agent runs inside the same limits:",
+        pt: "O Ollama executa os modelos de linguagem locais e os embeddings. Todos os agentes funcionam dentro dos mesmos limites:",
+        lu: "Ollama bedreift déi lokal Sproochmodeller an d’Embeddings. All Agent leeft bannent deene selwechte Limitten:",
+        de: "Ollama betreibt die lokalen Sprachmodelle und die Embeddings. Jeder Agent läuft innerhalb derselben Grenzen:",
+        fr: "Ollama exécute les modèles de langage locaux et les embeddings. Chaque agent fonctionne dans les mêmes limites :"
+    },
+    "project.homelab.voice.title": {
+        en: "What I lost with a faster voice",
+        pt: "O que perdi com uma voz mais rápida",
+        lu: "Wat bei der méi séierer Stëmm verluer goung",
+        de: "Der Nachteil der schnelleren Stimme",
+        fr: "Le compromis pour une voix plus rapide"
+    },
+    "project.homelab.voice": {
+        en: "In a July 2026 test, I switched speech engines behind the same gateway. Response time fell from about 2.5 seconds to 0.5 seconds per sentence. The faster voice sounded less natural.",
+        pt: "Num teste em julho de 2026, troquei o motor de voz mantendo a mesma ligação. O tempo por frase desceu de cerca de 2,5 para 0,5 segundos. A voz mais rápida soava menos natural.",
+        lu: "Am Juli 2026 hunn ech zwou Stëmmen iwwer dee selwechte Gateway getest. D'Zäit pro Saz ass vu ronn 2,5 op 0,5 Sekonne gefall. Déi méi séier Stëmm huet manner natierlech geklongen.",
+        de: "Im Juli 2026 testete ich zwei Sprachsysteme über dasselbe Gateway. Die Antwortzeit sank von etwa 2,5 auf 0,5 Sekunden pro Satz. Die schnellere Stimme klang weniger natürlich.",
+        fr: "En juillet 2026, j’ai testé deux moteurs vocaux avec la même passerelle. Le temps de réponse est passé d’environ 2,5 à 0,5 seconde par phrase. La voix rapide semblait moins naturelle."
+    },
+    "project.homelab.story.title": {
+        en: "Building my own cloud at home",
+        pt: "Como construí a minha nuvem em casa",
+        lu: "Meng eege Cloud doheem",
+        de: "Wie ich meine eigene Cloud zu Hause aufgebaut habe",
+        fr: "Comment j’ai construit mon propre cloud à la maison"
+    },
+    "project.homelab.story.lead": {
+        en: "I started with a media server. Today I run my own cloud on four machines. An edge server connects me to the Raspberry Pi, laptop and NAS I keep at home.",
+        pt: "Comecei com um servidor multimédia. Hoje, a minha nuvem funciona em quatro máquinas. Um servidor de borda liga-me ao Raspberry Pi, ao portátil e ao NAS que tenho em casa.",
+        lu: "Ech hu mat engem Medieserver ugefaangen. Haut leeft meng eege Cloud op véier Maschinnen. En Edge-Server verbënnt mech mat mengem Raspberry Pi, mengem Laptop a mengem NAS doheem.",
+        de: "Angefangen hat es mit einem Medienserver. Heute läuft meine Cloud auf vier Geräten. Über einen Edge-Server erreiche ich meinen Raspberry Pi, meinen Laptop und mein NAS zu Hause.",
+        fr: "J’ai commencé avec un serveur multimédia. Aujourd’hui, mon cloud repose sur quatre machines. Un serveur en périphérie me relie au Raspberry Pi, à l’ordinateur portable et au NAS que je garde chez moi."
+    },
+    "project.homelab.story.work": {
+        en: "I built a shared sign-in for my apps and host them on the Raspberry Pi. I send long jobs like video transcription to the laptop so the Pi can keep answering requests.",
+        pt: "Criei um início de sessão comum para as minhas aplicações e alojo-as no Raspberry Pi. Envio tarefas demoradas, como a transcrição de vídeos, para o portátil. Assim, o Pi continua a responder aos pedidos.",
+        lu: "Ech hu fir meng Appen e gemeinsame Login gebaut. Si lafen um Raspberry Pi. De Laptop iwwerhëlt laang Aufgaben ewéi d’Transkriptioun vu Videoen, fir datt de Pi weider op Ufroe reagéiere kann.",
+        de: "Ich habe für meine Apps eine gemeinsame Anmeldung entwickelt. Die Apps laufen auf dem Raspberry Pi. Lange Aufgaben wie die Transkription von Videos übernimmt der Laptop, damit der Pi weiter Anfragen beantworten kann.",
+        fr: "J’ai créé un système de connexion commun à mes applications, que j’héberge sur le Raspberry Pi. Je confie les tâches longues comme la transcription vidéo au portable pour que le Pi continue à répondre aux requêtes."
+    },
+    "project.homelab.photo": {
+        en: "My home lab rack and network equipment",
+        pt: "O meu bastidor e o equipamento de rede em casa",
+        lu: "Mäi Rack mat der Netzwierkausrüstung doheem",
+        de: "Mein Serverrack mit Netzwerktechnik zu Hause",
+        fr: "Ma baie de serveurs et mon matériel réseau à la maison"
+    },
+    "project.homelab.route": {
+        en: "Four machines, four jobs",
+        pt: "Quatro máquinas, quatro funções",
+        lu: "Véier Maschinnen, véier Aufgaben",
+        de: "Vier Geräte, vier Aufgaben",
+        fr: "Quatre machines, quatre rôles"
+    },
+    "project.homelab.edge": {
+        en: "Edge server",
+        pt: "Servidor de borda",
+        lu: "Edge-Server",
+        de: "Edge-Server",
+        fr: "Serveur en périphérie"
+    },
+    "project.homelab.forward": {
+        en: "When I’m away, this server forwards my requests to my home network.",
+        pt: "Quando estou fora, este servidor encaminha os meus pedidos para a rede de casa.",
+        lu: "Wann ech ënnerwee sinn, leet dëse Server meng Ufroen u mäin Heemnetz weider.",
+        de: "Wenn ich unterwegs bin, leitet dieser Server meine Anfragen ins Heimnetz weiter.",
+        fr: "Quand je suis en déplacement, ce serveur transmet mes demandes à mon réseau domestique."
+    },
+    "project.homelab.tunnel": {
+        en: "Encrypted WireGuard tunnel",
+        pt: "Túnel WireGuard cifrado",
+        lu: "Verschlësselte WireGuard-Tunnel",
+        de: "Verschlüsselter WireGuard-Tunnel",
+        fr: "Tunnel WireGuard chiffré"
+    },
+    "project.homelab.story.problem": {
+        en: "Keeping the rack quiet and tracking its cost",
+        pt: "Como reduzo o ruído e acompanho os custos",
+        lu: "Kaméidi a Stroumkäschten am Bléck",
+        de: "Lautstärke und Stromkosten im Blick",
+        fr: "Surveiller le bruit et le coût de la baie"
+    },
+    "project.homelab.problem": {
+        en: "I can hear the fans at home. My controller checks the CPU and the hottest drive and uses whichever calls for more cooling. I also match the rack’s measured energy use to the current electricity tariff in Luxembourg.",
+        pt: "Como os servidores estão em casa, o ruído das ventoinhas importa. O controlador compara a temperatura do processador e a do disco mais quente e aplica a velocidade mais alta das duas curvas de ventilação. Também cruzo o consumo do bastidor com a tarifa de eletricidade em vigor no Luxemburgo.",
+        lu: "Well d’Server doheem stinn, ass de Kaméidi vun de Ventilatore wichteg. Meng Steierung wielt déi méi héich Vitesse aus de Killkurve vum Prozessor an der wäermster Festplack. Ech vergläichen de Stroumverbrauch vum Rack mam aktuelle Stroumtarif zu Lëtzebuerg.",
+        de: "Zu Hause höre ich die Lüfter. Meine Steuerung vergleicht die Lüfterkurven für die CPU und die wärmste Festplatte und wählt die höhere Drehzahl. Außerdem verknüpfe ich den gemessenen Stromverbrauch des Racks mit dem aktuellen Stromtarif in Luxemburg.",
+        fr: "Chez moi, j’entends les ventilateurs. Mon contrôleur compare les vitesses requises par le processeur et le disque le plus chaud et retient la plus élevée. Je rapproche aussi la consommation de la baie du tarif actuel de l’électricité au Luxembourg."
+    },
+    "project.homelab.story.role": {
+        en: "Apps I built",
+        pt: "Aplicações que desenvolvi",
+        lu: "Apps, déi ech entwéckelt hunn",
+        de: "Meine selbst entwickelten Apps",
+        fr: "Les applications que j’ai créées"
+    },
+    "project.homelab.role": {
+        en: "I built a shared sign-in service so I can use the same passkey across my apps.",
+        pt: "Criei um serviço de autenticação comum para poder usar a mesma chave de acesso nas minhas aplicações.",
+        lu: "Ech hunn en zentrale Login gebaut, fir dee selwechte Passkey a mengen Apps ze benotzen.",
+        de: "Ich habe einen zentralen Anmeldedienst entwickelt, damit ich für meine Apps denselben Passkey nutzen kann.",
+        fr: "J’ai créé un service de connexion commun pour utiliser la même clé d’accès dans mes applications."
+    },
+    "project.homelab.story.result": {
+        en: "Services I host",
+        pt: "Serviços que alojo",
+        lu: "Déngschter, déi ech hosten",
+        de: "Dienste, die ich selbst betreibe",
+        fr: "Les services que j’héberge"
+    },
+    "project.homelab.access.title": {
+        en: "How a request reaches an app",
+        pt: "Como um pedido chega a uma aplicação",
+        lu: "Wéi eng Ufro bei eng App kënnt",
+        de: "Wie eine Anfrage eine App erreicht",
+        fr: "Comment une requête atteint une application"
+    },
+    "project.homelab.access": {
+        en: "I built an OpenID Connect provider with FastAPI. A passkey verifies the user. The OAuth 2.0 consent screen shows which permissions the app requests.",
+        pt: "Criei um fornecedor OpenID Connect com FastAPI. Uma chave de acesso confirma o utilizador. O ecrã de consentimento OAuth 2.0 mostra as permissões pedidas pela aplicação.",
+        lu: "Ech hunn en OpenID Connect-Provider mat FastAPI gebaut. E Passkey bestätegt de Benotzer. Den OAuth 2.0-Dialog weist, wéi eng Rechter d’App ufreet.",
+        de: "Ich habe mit FastAPI einen OpenID-Connect-Anbieter entwickelt. Ein Passkey bestätigt die Person. Der OAuth-2.0-Dialog zeigt, welche Rechte die App anfordert.",
+        fr: "J’ai créé un fournisseur OpenID Connect avec FastAPI. Une clé d’accès confirme l’utilisateur. L’écran de consentement OAuth 2.0 indique les autorisations demandées par l’application."
+    },
+    "project.homelab.pi": {
+        en: "Runs the apps I build and the services they share.",
+        pt: "Executa as aplicações que desenvolvo e os serviços que partilham.",
+        lu: "Hei lafe meng Apps an déi gemeinsam Déngschter.",
+        de: "Hier laufen meine Apps und die Dienste, die sie gemeinsam nutzen.",
+        fr: "Il héberge mes applications et les services qu’elles partagent."
+    },
+    "project.homelab.laptop": {
+        en: "Laptop",
+        pt: "Portátil",
+        lu: "Laptop",
+        de: "Laptop",
+        fr: "Ordinateur portable"
+    },
+    "project.homelab.worker": {
+        en: "Takes heavier jobs off the Pi and runs my local AI models.",
+        pt: "Assume as tarefas mais exigentes do Pi e executa os meus modelos de IA locais.",
+        lu: "Iwwerhëlt déi méi schwéier Aufgabe vum Pi a léisst meng lokal KI-Modeller lafen.",
+        de: "Er übernimmt rechenintensive Aufgaben vom Pi und führt meine lokalen KI-Modelle aus.",
+        fr: "Il soulage le Pi des tâches lourdes et exécute mes modèles d’IA locaux."
+    },
+    "project.homelab.nas": {
+        en: "Stores my photos, files and backups on the home network.",
+        pt: "Guarda as minhas fotos, ficheiros e cópias de segurança na rede de casa.",
+        lu: "Hei späicheren ech meng Fotoen, Fichieren a Sécherungskopien am Heemnetz.",
+        de: "Hier speichere ich Fotos, Dateien und Sicherungskopien im Heimnetz.",
+        fr: "Il stocke mes photos, mes fichiers et mes sauvegardes sur mon réseau domestique."
+    },
+    "project.homelab.scope": {
+        en: "The app then receives a token limited to those permissions. AI assistants use the same flow through MCP. A central app registry lets me turn off access to a single app.",
+        pt: "A aplicação recebe depois um token limitado a essas permissões. Os assistentes de IA usam o mesmo processo através do MCP. Um registo central de aplicações permite-me desativar o acesso a uma única aplicação.",
+        lu: "Duerno kritt d’App en Token, deen op dës Rechter limitéiert ass. KI-Assistente benotzen deeselwechten Oflaf iwwer MCP. Mat engem zentrale Register vun den Apps kann ech den Zougrëff op eng eenzel App ausschalten.",
+        de: "Danach erhält die App ein Token, das auf diese Rechte begrenzt ist. KI-Assistenten nutzen denselben Ablauf über MCP. Über ein zentrales App-Register kann ich den Zugriff auf eine einzelne App abschalten.",
+        fr: "L’application reçoit ensuite un jeton limité à ces droits. Les assistants IA suivent le même processus via MCP. Un registre central des applications me permet de couper l’accès à une seule application."
+    },
+    "project.homelab.registry": {
+        en: "Private container registry",
+        pt: "Registo privado de contentores",
+        lu: "Private Container-Registry",
+        de: "Private Container-Registry",
+        fr: "Registre privé de conteneurs"
+    },
+    "project.homelab.deploy": {
+        en: "I run services with Docker Compose and K3s. In Kubernetes, Traefik routes requests by hostname. I use Portainer to inspect deployments.",
+        pt: "Uso Docker Compose e K3s. No Kubernetes, o Traefik encaminha os pedidos pelo nome do anfitrião. Uso o Portainer para inspecionar as implementações.",
+        lu: "Ech benotzen Docker Compose a K3s. Am Kubernetes leet Traefik d’Ufroen nom Hostnumm weider. Mat Portainer kontrolléieren ech d’Deployments.",
+        de: "Ich betreibe Dienste mit Docker Compose und K3s. In Kubernetes leitet Traefik Anfragen anhand des Hostnamens weiter. Mit Portainer prüfe ich die Deployments.",
+        fr: "J’utilise Docker Compose et K3s. Dans Kubernetes, Traefik achemine les requêtes selon le nom d’hôte. Je vérifie les déploiements dans Portainer."
+    },
+    "project.homelab.nodes": {
+        en: "How I split the workload",
+        pt: "Como distribuo o trabalho",
+        lu: "Wéi ech d’Aarbecht verdeelen",
+        de: "So verteile ich die Aufgaben",
+        fr: "Comment je répartis les tâches"
+    },
+    "project.homelab.edgeTech": {
+        en: "ARM64 · Caddy reverse proxy and HTTPS termination",
+        pt: "ARM64 · Proxy inverso Caddy e terminação HTTPS",
+        lu: "ARM64 · Caddy als Reverse Proxy mat HTTPS-Terminatioun",
+        de: "ARM64 · Caddy als Reverse Proxy mit HTTPS-Terminierung",
+        fr: "ARM64 · Proxy inverse Caddy et terminaison HTTPS"
+    },
+    "project.homelab.piTech": {
+        en: "ARM64 · Application services and shared sign-in",
+        pt: "ARM64 · Aplicações e autenticação comum",
+        lu: "ARM64 · Applikatiounen a gemeinsame Login",
+        de: "ARM64 · Anwendungen und zentraler Anmeldedienst",
+        fr: "ARM64 · Applications et connexion partagée"
+    },
+    "project.homelab.workerTech": {
+        en: "x86-64 · Background jobs and local AI inference",
+        pt: "x86-64 · Tarefas em segundo plano e inferência local de IA",
+        lu: "x86-64 · Hannergrondaufgaben a lokal KI-Inferenz",
+        de: "x86-64 · Hintergrundaufgaben und lokale KI-Inferenz",
+        fr: "x86-64 · Tâches de fond et inférence IA locale"
+    },
+    "project.homelab.nasTech": {
+        en: "TrueNAS SCALE · ZFS datasets, mirrored disks and SSD storage",
+        pt: "TrueNAS SCALE · Dados ZFS, discos em espelho e SSD",
+        lu: "TrueNAS SCALE · ZFS-Datesätz, gespigelt Festplacken an SSDen",
+        de: "TrueNAS SCALE · ZFS-Datasets, gespiegelte Festplatten und SSDs",
+        fr: "TrueNAS SCALE · Jeux de données ZFS, disques en miroir et SSD"
+    },
+    "project.homelab.everyday": {
+        en: "I keep my photos in Immich and sync my files with Nextcloud. When I want to listen to music or watch a film, I stream it from my own collection with Navidrome or Jellyfin.",
+        pt: "Guardo as minhas fotos no Immich e sincronizo os ficheiros com o Nextcloud. Para ouvir música ou ver um filme, uso o Navidrome ou o Jellyfin para aceder à minha coleção.",
+        lu: "Ech späichere meng Fotoen an Immich a synchroniséiere meng Fichiere mat Nextcloud. Wann ech Musek lauschteren oder e Film kucke wëll, benotzen ech Navidrome oder Jellyfin fir op meng Sammlung zouzegräifen.",
+        de: "Meine Fotos liegen in Immich. Mit Nextcloud halte ich meine Dateien auf allen Geräten synchron. Musik aus meiner Sammlung höre ich über Navidrome, Filme schaue ich über Jellyfin.",
+        fr: "Je garde mes photos dans Immich et je synchronise mes fichiers avec Nextcloud. J’écoute ma musique avec Navidrome et je regarde les films de ma collection avec Jellyfin."
+    },
+    "project.homelab.pipeline": {
+        en: "How the knowledge base indexes a video",
+        pt: "Como a base de conhecimento indexa um vídeo",
+        lu: "Wéi d’Wëssensbasis e Video indexéiert",
+        de: "Wie die Wissensdatenbank ein Video indexiert",
+        fr: "Comment la base de connaissances indexe une vidéo"
+    },
+    "project.homelab.captions": {
+        en: "Subtitles",
+        pt: "Legendas",
+        lu: "Ënnertitelen",
+        de: "Untertitel",
+        fr: "Sous-titres"
+    },
+    "project.homelab.captions.body": {
+        en: "The worker looks for human-written subtitles.",
+        pt: "O processo procura legendas escritas por pessoas.",
+        lu: "De Worker sicht no Ënnertitele vu Mënschen.",
+        de: "Der Worker sucht nach manuell erstellten Untertiteln.",
+        fr: "Le processus cherche des sous-titres rédigés par une personne."
+    },
+    "project.homelab.audio.body": {
+        en: "If none exist, Whisper transcribes the audio.",
+        pt: "Se não existirem, o Whisper transcreve o áudio.",
+        lu: "Wa keng do sinn, transkribéiert Whisper den Toun.",
+        de: "Fehlen sie, transkribiert Whisper den Ton.",
+        fr: "À défaut, Whisper transcrit l’audio."
+    },
+    "project.homelab.chunks": {
+        en: "Timestamps",
+        pt: "Marcas de tempo",
+        lu: "Zäitstempelen",
+        de: "Zeitstempel",
+        fr: "Repères"
+    },
+    "project.homelab.chunks.body": {
+        en: "The worker splits the text into timed passages.",
+        pt: "O processo divide o texto em excertos com marcas de tempo.",
+        lu: "De Worker deelt den Text a Passagë mat Zäitstempelen op.",
+        de: "Der Worker teilt den Text in Abschnitte mit Zeitstempeln.",
+        fr: "Le processus découpe le texte en passages horodatés."
+    },
+    "project.homelab.search": {
+        en: "Search",
+        pt: "Pesquisa",
+        lu: "Sich",
+        de: "Suche",
+        fr: "Recherche"
+    },
+    "project.homelab.search.body": {
+        en: "I find a passage by keyword or meaning.",
+        pt: "Encontro o excerto por palavra-chave ou significado.",
+        lu: "Ech fannen e Passage iwwer e Stéchwuert oder de Sënn.",
+        de: "Ich suche nach Stichworten oder nach dem Sinn.",
+        fr: "Je retrouve un passage par mot-clé ou par sens."
+    },
+    "project.homelab.index": {
+        en: "I offload transcription to the laptop so the Pi can keep serving my apps. I combine full-text search for exact terms with locally generated embeddings to find related passages even when I use different words.",
+        pt: "O portátil faz a transcrição para que o Pi continue a servir as aplicações. Combino a pesquisa de termos exatos com representações vetoriais geradas localmente para encontrar excertos relacionados mesmo quando uso outras palavras.",
+        lu: "De Laptop iwwerhëlt d’Transkriptioun, fir datt de Pi meng Apps weider bedénge kann. Ech kombinéieren d’Volltextsich mat lokal generéierten Embeddings. Esou fannen ech och Passagen, déi aner Wierder benotzen.",
+        de: "Ich lagere die Transkription auf den Laptop aus, damit der Pi meine Apps weiter bedienen kann. Die Volltextsuche findet genaue Begriffe. Lokal erzeugte Embeddings helfen mir, passende Stellen auch mit anderen Worten zu finden.",
+        fr: "Je confie la transcription au portable pour que le Pi reste disponible pour mes applications. Je combine la recherche en texte intégral et des représentations vectorielles générées localement pour retrouver un passage même si j’emploie d’autres mots."
+    },
+    "project.homelab.latency": {
+        en: "I tested local models with a real request from my research assistant. My target was 10 seconds, but responses took 4 to 20 minutes. Local models now run background and batch jobs. Hosted models handle interactive requests.",
+        pt: "Testei modelos locais com um pedido real do meu assistente de pesquisa. O meu objetivo era 10 segundos, mas as respostas demoraram entre 4 e 20 minutos. Os modelos locais tratam agora das tarefas em segundo plano e em lote. Os modelos alojados tratam dos pedidos interativos.",
+        lu: "Ech hu lokal Modeller mat enger richteger Ufro vu mengem Rechercheassistent getest. Mäin Zil waren 10 Sekonnen, mee d’Äntwerten hunn 4 bis 20 Minutte gebraucht. Lokal Modeller maachen elo Hannergrond- a Batch-Aufgaben. Extern Modeller äntweren op interaktiv Ufroen.",
+        de: "Ich habe lokale Modelle mit einer echten Anfrage meines Rechercheassistenten getestet. Mein Ziel waren 10 Sekunden, die Antworten dauerten aber 4 bis 20 Minuten. Lokale Modelle übernehmen jetzt Hintergrund- und Stapelaufgaben. Gehostete Modelle beantworten interaktive Anfragen.",
+        fr: "J’ai testé des modèles locaux sur une vraie demande de mon assistant de recherche. Mon objectif était de 10 secondes, mais les réponses ont pris de 4 à 20 minutes. Les modèles locaux gèrent désormais les tâches de fond et par lots. Des modèles hébergés traitent les demandes interactives."
+    },
+    "project.homelab.homeLink": {
+        en: "Connection to my home network",
+        pt: "Ligação à minha rede doméstica",
+        lu: "Verbindung mat mengem Heemnetz",
+        de: "Verbindung ins Heimnetz",
+        fr: "Connexion à mon réseau domestique"
+    },
+    "project.homelab.career": {
+        en: "Job application workspace",
+        pt: "Gestor de candidaturas",
+        lu: "Bewerbungsapp",
+        de: "Bewerbungsmanager",
+        fr: "Gestionnaire de candidatures"
+    },
+    "project.homelab.vocab": {
+        en: "Vocabulary trainer",
+        pt: "Treino de vocabulário",
+        lu: "Vokabeltrainer",
+        de: "Vokabeltrainer",
+        fr: "Entraînement au vocabulaire"
+    },
+    "project.homelab.vocab.body": {
+        en: "I enter a term and get an explanation and flashcards. The app brings difficult terms back for review.",
+        pt: "Introduzo um termo e recebo uma explicação e cartões de estudo. A aplicação volta a apresentar os termos difíceis para revisão.",
+        lu: "Ech ginn e Begrëff an a kréien eng Erklärung a Léierkaarten. D’App weist mir schwéier Begrëffer erëm fir ze widderhuelen.",
+        de: "Ich gebe einen Begriff ein und erhalte eine Erklärung und Lernkarten. Schwierige Begriffe legt mir die App erneut vor.",
+        fr: "Je saisis un terme et j’obtiens une explication et des fiches de révision. L’application me propose de revoir les termes difficiles."
+    },
+    "project.homelab.video": {
+        en: "AI video generator",
+        pt: "Gerador de vídeo com IA",
+        lu: "KI-Videogenerator",
+        de: "KI-Videogenerator",
+        fr: "Générateur de vidéos par IA"
+    },
+    "project.homelab.video.body": {
+        en: "I choose the first and last images, check the estimated cost and let the app generate a short clip in the background.",
+        pt: "Escolho a primeira e a última imagem, verifico o custo estimado e deixo a aplicação gerar um vídeo curto em segundo plano.",
+        lu: "Ech wielen dat éischt an dat lescht Bild, kucken de geschate Präis a loossen d’App am Hannergrond e kuerze Clip generéieren.",
+        de: "Ich wähle das erste und letzte Bild aus und prüfe die geschätzten Kosten. Die App erzeugt im Hintergrund einen kurzen Clip.",
+        fr: "Je choisis la première et la dernière image et je vérifie le coût estimé. L’application génère ensuite une courte vidéo en arrière-plan."
+    },
+    "project.homelab.library": {
+        en: "Searchable knowledge base",
+        pt: "Base de conhecimento pesquisável",
+        lu: "Duerchsichbar Wëssensbasis",
+        de: "Durchsuchbare Wissensdatenbank",
+        fr: "Base de connaissances"
+    },
+    "project.homelab.library.body": {
+        en: "I can search notes and video transcripts by topic. Each video result includes a timestamp for the matching passage.",
+        pt: "Posso pesquisar notas e transcrições de vídeo por tema. Cada resultado de vídeo indica o momento em que aparece o excerto.",
+        lu: "Ech kann Notizen a Videotranskripter nom Thema duerchsichen. Bei all Videotreffer steet den Zäitstempel vum Passage.",
+        de: "Ich durchsuche Notizen und Videotranskripte nach Themen. Bei jedem Videotreffer steht der Zeitstempel der passenden Stelle.",
+        fr: "Je peux chercher un sujet dans mes notes et mes transcriptions vidéo. Chaque résultat vidéo indique à quel moment se trouve le passage."
+    },
+    "project.homelab.path.caddy": {
+        en: "Caddy on the edge server handles HTTPS. It adds security headers and rate limits for each route.",
+        pt: "O Caddy no servidor de borda trata do HTTPS. Acrescenta cabeçalhos de segurança e limites de pedidos por rota.",
+        lu: "Caddy um Edge-Server geréiert HTTPS. Et setzt Sécherheets-Header an Ufrolimitten fir all Route.",
+        de: "Caddy auf dem Edge-Server übernimmt HTTPS. Es setzt Sicherheits-Header und Ratenlimits je Route.",
+        fr: "Caddy sur le serveur périphérique gère le HTTPS. Il ajoute des en-têtes de sécurité et des limites de requêtes par route."
+    },
+    "project.homelab.path.crowdsec": {
+        en: "CrowdSec filters suspicious traffic at the edge.",
+        pt: "O CrowdSec filtra o tráfego suspeito na borda.",
+        lu: "CrowdSec filtert verdächtegen Traffic um Edge.",
+        de: "CrowdSec filtert verdächtigen Datenverkehr am Edge.",
+        fr: "CrowdSec filtre le trafic suspect en périphérie."
+    },
+    "project.homelab.path.tunnel": {
+        en: "A WireGuard tunnel carries the request to my home network.",
+        pt: "Um túnel WireGuard leva o pedido até à minha rede doméstica.",
+        lu: "En WireGuard-Tunnel bréngt d’Ufro an mäin Heemnetz.",
+        de: "Ein WireGuard-Tunnel bringt die Anfrage in mein Heimnetz.",
+        fr: "Un tunnel WireGuard transmet la requête à mon réseau domestique."
+    },
+    "project.homelab.path.pi": {
+        en: "The Raspberry Pi runs the app and the shared sign-in service.",
+        pt: "O Raspberry Pi executa a aplicação e o serviço de autenticação partilhado.",
+        lu: "De Raspberry Pi bedreift d’App an de gemeinsame Login-Service.",
+        de: "Der Raspberry Pi betreibt die App und den gemeinsamen Anmeldedienst.",
+        fr: "Le Raspberry Pi exécute l’application et le service de connexion partagé."
+    },
+    "project.homelab.mtu.title": {
+        en: "Why every service timed out on mobile data",
+        pt: "Porque todos os serviços falhavam com dados móveis",
+        lu: "Firwat all Service iwwer mobil Donnéeën ze laang gebraucht huet",
+        de: "Warum jeder Dienst über mobile Daten in ein Timeout lief",
+        fr: "Pourquoi chaque service expirait en données mobiles"
+    },
+    "project.homelab.mtu": {
+        en: "Every service timed out on roaming mobile data, while Wi-Fi worked. Oversized TCP packets got lost inside the carrier’s tunnel. I capped the packet size at the edge. HTTP/3 was not the cause.",
+        pt: "Todos os serviços excediam o tempo limite com dados móveis em roaming, enquanto o Wi-Fi funcionava. Pacotes TCP demasiado grandes perdiam-se no túnel do operador. Limitei o tamanho dos pacotes na borda. O HTTP/3 não era a causa.",
+        lu: "All Service huet iwwer mobil Donnéeën am Roaming en Timeout kritt, mee de WLAN huet funktionéiert. Ze grouss TCP-Paketer sinn am Tunnel vum Provider verluer gaang. Ech hunn d’Paketgréisst um Edge limitéiert. HTTP/3 war net d’Ursaach.",
+        de: "Über mobile Daten im Roaming lief jeder Dienst in ein Timeout, im WLAN nicht. Zu große TCP-Pakete gingen im Tunnel des Mobilfunkanbieters verloren. Ich habe die Paketgröße am Edge begrenzt. HTTP/3 war nicht die Ursache.",
+        fr: "En itinérance sur les données mobiles, chaque service expirait, alors que le Wi-Fi fonctionnait. Des paquets TCP trop grands se perdaient dans le tunnel de l’opérateur. J’ai limité la taille des paquets en périphérie. HTTP/3 n’était pas la cause."
+    },
+    "project.homelab.hosts.machine": {
+        en: "Machine",
+        pt: "Máquina",
+        lu: "Maschinn",
+        de: "Rechner",
+        fr: "Machine"
+    },
+    "project.homelab.hosts.platform": {
+        en: "Platform",
+        pt: "Plataforma",
+        lu: "Plattform",
+        de: "Plattform",
+        fr: "Plateforme"
+    },
+    "project.homelab.hosts.runs": {
+        en: "Runs",
+        pt: "Executa",
+        lu: "Leeft",
+        de: "Betreibt",
+        fr: "Exécute"
+    },
+    "project.homelab.hosts.piRuns": {
+        en: "My apps and the shared sign-in service (FastAPI)",
+        pt: "As minhas aplicações e o serviço de autenticação partilhado (FastAPI)",
+        lu: "Meng Apps an de gemeinsame Login-Service (FastAPI)",
+        de: "Meine Apps und den gemeinsamen Anmeldedienst (FastAPI)",
+        fr: "Mes applications et le service de connexion partagé (FastAPI)"
+    },
+    "project.homelab.hosts.laptopRuns": {
+        en: "Background jobs, Whisper transcription, local models with Ollama",
+        pt: "Tarefas em segundo plano, transcrição com Whisper, modelos locais com Ollama",
+        lu: "Hannergrondaufgaben, Transkriptioun mat Whisper, lokal Modeller mat Ollama",
+        de: "Hintergrundaufgaben, Transkription mit Whisper, lokale Modelle mit Ollama",
+        fr: "Tâches de fond, transcription avec Whisper, modèles locaux avec Ollama"
+    },
+    "project.homelab.hosts.nasRuns": {
+        en: "ZFS storage, Forgejo, MinIO, Immich, Nextcloud, Jellyfin, Navidrome, nightly backups",
+        pt: "Armazenamento ZFS, Forgejo, MinIO, Immich, Nextcloud, Jellyfin, Navidrome, cópias noturnas",
+        lu: "ZFS-Späicher, Forgejo, MinIO, Immich, Nextcloud, Jellyfin, Navidrome, Backuppen all Nuecht",
+        de: "ZFS-Speicher, Forgejo, MinIO, Immich, Nextcloud, Jellyfin, Navidrome, nächtliche Backups",
+        fr: "Stockage ZFS, Forgejo, MinIO, Immich, Nextcloud, Jellyfin, Navidrome, sauvegardes nocturnes"
+    },
+    "project.homelab.risk.risk": {
+        en: "Risk",
+        pt: "Risco",
+        lu: "Risiko",
+        de: "Risiko",
+        fr: "Risque"
+    },
+    "project.homelab.risk.protection": {
+        en: "Protection",
+        pt: "Proteção",
+        lu: "Schutz",
+        de: "Schutz",
+        fr: "Protection"
+    },
+    "project.homelab.risk.drive": {
+        en: "A drive fails",
+        pt: "Um disco avaria",
+        lu: "Eng Festplack fält aus",
+        de: "Eine Festplatte fällt aus",
+        fr: "Un disque tombe en panne"
+    },
+    "project.homelab.risk.driveFix": {
+        en: "Mirrored hard drives on the NAS",
+        pt: "Discos rígidos espelhados no NAS",
+        lu: "Gespigelt Festplacken um NAS",
+        de: "Gespiegelte Festplatten im NAS",
+        fr: "Disques durs en miroir sur le NAS"
+    },
+    "project.homelab.risk.db": {
+        en: "A database change goes wrong",
+        pt: "Uma alteração na base de dados corre mal",
+        lu: "Eng Ännerung an der Datebank geet schief",
+        de: "Eine Datenbankänderung geht schief",
+        fr: "Une modification de base de données tourne mal"
+    },
+    "project.homelab.risk.dbFix": {
+        en: "Nightly backup of the main databases and settings, with checksums and earlier versions",
+        pt: "Cópia noturna das principais bases de dados e definições, com checksums e versões anteriores",
+        lu: "All Nuecht e Backup vun den Haaptdatebanken an Astellungen, mat Checksummen a méi alen Versiounen",
+        de: "Nächtliches Backup der wichtigsten Datenbanken und Einstellungen, mit Prüfsummen und früheren Versionen",
+        fr: "Sauvegarde nocturne des principales bases et réglages, avec sommes de contrôle et versions précédentes"
+    },
+    "project.homelab.risk.ssd": {
+        en: "The SSDs fill up",
+        pt: "Os SSD ficam cheios",
+        lu: "D’SSDe gi voll",
+        de: "Die SSDs laufen voll",
+        fr: "Les SSD se remplissent"
+    },
+    "project.homelab.risk.ssdFix": {
+        en: "Lifecycle rules move older objects from the SSD MinIO instance to hard drives",
+        pt: "Regras de ciclo de vida movem os objetos antigos da instância MinIO em SSD para discos rígidos",
+        lu: "Lifecycle-Reegele réckelen al Objete vun der MinIO-Instanz op den SSDen op Festplacken",
+        de: "Lifecycle-Regeln verschieben ältere Objekte von der MinIO-Instanz auf SSD auf Festplatten",
+        fr: "Des règles de cycle de vie déplacent les anciens objets de l’instance MinIO sur SSD vers les disques durs"
+    },
+    "project.homelab.risk.memory": {
+        en: "Apps run short of memory",
+        pt: "As aplicações ficam sem memória",
+        lu: "D’Apps hunn ze wéineg Späicher",
+        de: "Apps fehlt Arbeitsspeicher",
+        fr: "Les applications manquent de mémoire"
+    },
+    "project.homelab.risk.memoryFix": {
+        en: "A limit on the ZFS cache in TrueNAS",
+        pt: "Um limite para a cache ZFS no TrueNAS",
+        lu: "Eng Limitt fir de ZFS-Cache am TrueNAS",
+        de: "Eine Grenze für den ZFS-Cache in TrueNAS",
+        fr: "Une limite pour le cache ZFS dans TrueNAS"
+    },
+    "project.homelab.datasets": {
+        en: "Each service has its own ZFS dataset. I run two MinIO instances for S3-compatible storage: one on SSDs and one on hard drives.",
+        pt: "Cada serviço tem o seu próprio dataset ZFS. Uso duas instâncias MinIO para armazenamento compatível com S3: uma em SSD e outra em discos rígidos.",
+        lu: "All Service huet säin eegenen ZFS-Dataset. Ech bedreiwen zwou MinIO-Instanze fir S3-kompatibele Späicher: eng op SSDen an eng op Festplacken.",
+        de: "Jeder Dienst hat ein eigenes ZFS-Dataset. Ich betreibe zwei MinIO-Instanzen für S3-kompatiblen Speicher: eine auf SSDs und eine auf Festplatten.",
+        fr: "Chaque service a son propre dataset ZFS. J’utilise deux instances MinIO pour le stockage compatible S3 : une sur SSD et une sur disques durs."
+    },
+    "project.homelab.guard.budget": {
+        en: "A budget for tokens, cost and runtime",
+        pt: "Um orçamento de tokens, custo e tempo de execução",
+        lu: "E Budget fir Tokens, Käschten a Lafzäit",
+        de: "Ein Budget für Tokens, Kosten und Laufzeit",
+        fr: "Un budget de jetons, de coût et de durée"
+    },
+    "project.homelab.guard.tools": {
+        en: "An allowlist of the tools it may call",
+        pt: "Uma lista das ferramentas que pode chamar",
+        lu: "Eng Lëscht vun den Tools, déi en opruffen däerf",
+        de: "Eine Liste der Werkzeuge, die er aufrufen darf",
+        fr: "Une liste des outils qu’il peut appeler"
+    },
+    "project.homelab.guard.caps": {
+        en: "A concurrency cap and a kill switch",
+        pt: "Um limite de execuções em paralelo e um botão de paragem",
+        lu: "Eng Limitt fir parallel Leef an en Nout-Schalter",
+        de: "Eine Grenze für parallele Läufe und einen Notschalter",
+        fr: "Une limite d’exécutions parallèles et un arrêt d’urgence"
+    },
+    "project.homelab.guard.log": {
+        en: "A log of every blocked action",
+        pt: "Um registo de cada ação bloqueada",
+        lu: "E Logbuch vun all blockéierter Aktioun",
+        de: "Ein Protokoll jeder blockierten Aktion",
+        fr: "Un journal de chaque action bloquée"
+    },
+    "project.homelab.guard.repair": {
+        en: "A repair agent can propose a fix for a service. The fix runs only after I approve it.",
+        pt: "Um agente de reparação pode propor uma correção para um serviço. A correção só corre depois de eu a aprovar.",
+        lu: "E Reparaturagent kann eng Léisung fir e Service virschloen. D’Léisung leeft eréischt, wann ech se ugeholl hunn.",
+        de: "Ein Reparaturagent kann eine Korrektur für einen Dienst vorschlagen. Sie läuft erst, wenn ich sie freigebe.",
+        fr: "Un agent de réparation peut proposer une correction pour un service. Elle ne s’exécute qu’après mon accord."
+    }
+});

@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Theme bootstrap: apply saved/system theme before first paint -->
+    <!-- Apply the theme before the first paint. -->
     <script>
         (function () {
             try {
@@ -15,371 +15,273 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0c">
     <title>Remote Desktop Services (RDS) Documentation | VidGuiCode</title>
-    <meta name="description" content="RDS documentation project: Windows Server 2022 single-server deployment with AD DS, DNS, RD Session Host, RD Web Access, and session-based desktops.">
+    <meta name="description" content="We showed how students can open a school desktop or a single Windows app on a personal laptop.">
     <link rel="canonical" href="https://vidguicode.github.io/projects/project-rds-documentation">
 
-    <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://vidguicode.github.io/projects/project-rds-documentation">
     <meta property="og:title" content="Remote Desktop Services (RDS) Documentation | VidGuiCode">
-    <meta property="og:description" content="RDS documentation project: Windows Server 2022 single-server deployment with AD DS, DNS, RD Session Host, RD Web Access, and session-based desktops.">
-    <meta property="og:image" content="https://vidguicode.github.io/assets/img/formal-profile.webp">
-
-    <!-- Twitter -->
+    <meta property="og:description" content="We showed how students can open a school desktop or a single Windows app on a personal laptop.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/rds-documentation.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Remote Desktop Services (RDS) Documentation | VidGuiCode">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://vidguicode.github.io/projects/project-rds-documentation">
     <meta name="twitter:title" content="Remote Desktop Services (RDS) Documentation | VidGuiCode">
-    <meta name="twitter:description" content="RDS documentation project: Windows Server 2022 single-server deployment with AD DS, DNS, RD Session Host, RD Web Access, and session-based desktops.">
-    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/formal-profile.webp">
+    <meta name="twitter:description" content="We showed how students can open a school desktop or a single Windows app on a personal laptop.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/rds-documentation.jpg">
+    <meta name="twitter:image:alt" content="Remote Desktop Services (RDS) Documentation | VidGuiCode">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Icons - Load locally (version 0.555.0) -->
-    <script src="../assets/js/icons.js" defer></script>
-
-    <!-- Flags - Load locally -->
-    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
-
-    <!-- Fuse.js for fuzzy search -->
-    <script src="../assets/js/fuse.min.js"></script>
-
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
     <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
-
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <script src="../assets/js/translations/core.js"></script>
-    <script src="../assets/js/translations/project-rds.js"></script>
-    <script src="../assets/js/i18n.js"></script>
-    <script src="../assets/js/navbar.js"></script>
-    <script src="../assets/js/project-view.js" defer></script>
-    <script src="../assets/js/projects-data.js"></script>
-    <script src="../assets/js/certifications-data.js"></script>
-    <script src="../assets/js/search.js"></script>
-    <script src="../assets/js/certifications-techstack.js"></script>
-    <style>
-
-        /* The blueprint reads --accent-brand. This is a Windows Server role,
-           so it takes the Microsoft blue instead of the site default blue,
-           which only looked the same by accident. Scoped to <main>. */
-        main {
-            --accent-brand: #0078d4;
-        }
-
-        /* Typography uses centralized scale - see styles.css */
-
-        /* ---- Blue theme: re-key the case-study accents to blue ---- */
-        body {
-            --led-green: #3b82f6;        /* status LEDs → blue */
-            --led-amber: #38bdf8;        /* secondary accent → lighter blue */
-            --accent-primary: #3b82f6;   /* section / accent icons keyed off blue */
-        }
-
-        /* Active view-toggle tab → blue */
-        .view-toggle button.active {
-            background: #3b82f6;
-            color: #fff;
-        }
-
-        /* Headline metrics in blue */
-        .glance-num {
-            color: #3b82f6;
-        }
-
-        /* Overview "what it does" icons → blue-tinted */
-        .does-card .does-icon {
-            background: rgba(59, 130, 246, 0.12);
-            color: #3b82f6;
-        }
-
-        /* Stack-layer headings → blue icons */
-        .stack-head svg,
-        .stack-head i {
-            color: #3b82f6;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/rds.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-rds.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
 </head>
-<body data-view="overview" data-meta-prefix="project.rds.meta">
-    <div class="grid-background"></div>
-
-    <!-- Search Modal (generated by search.js) -->
-    <div id="search-container"></div>
-
-    <!-- Navbar (generated by navbar.js) -->
+<body class="case-page" data-title-key="projects.rds.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
     <div id="navbar-container"></div>
-
-    <main class="container project-case-study">
-        <a href="../projects" class="back-link" data-project-list-back>
-            <i data-lucide="arrow-left"></i>
-            <span data-i18n="project.allProjects">All projects</span>
-        </a>
-
-        <section class="project-hero">
-            <div class="project-title-group">
-                <div class="badge" data-i18n="project.rds.badge">SCHOOL PROJECT</div>
-                <h1 data-i18n="project.rds.title">Remote Desktop Services (RDS)</h1>
-                <p class="subtitle" data-i18n="project.rds.subtitle">We demonstrated that students could sign in to a web portal with a school account and launch a managed Windows desktop or individual apps from a personal laptop without joining the school domain.</p>
-                <p data-i18n="project.rds.contribution">I worked with Andrea to configure the Windows Server 2022 session host and RD Web Access. I helped test access from Windows 11 and co-wrote the step-by-step deployment guide.</p>
-                <div style="margin-top: 1rem;">
-                    <div class="badge lab-badge" style="margin-bottom: 0;" data-i18n="project.rds.labBadge">LAB 08 - WINDOWS SERVER SERVICES</div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="rds-documentation">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-06-26">26 June 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="monitor"></i></span>
+                    <h1 id="story-name" data-i18n="project.rds-documentation.story.title">Remote Desktop Services</h1>
                 </div>
-                <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem;">
-                    <i data-lucide="calendar" style="width: 14px; height: 14px;"></i>
-                    <span data-i18n="project.lastUpdated">Last updated:</span> <span>26/06/2026</span>
-                </p>
+                <p class="case-lead" data-i18n="project.rds-documentation.story.lead">We showed how to open school software on a personal laptop while the software runs on a school server.</p>
+                <p class="case-work" data-i18n="project.rds-documentation.story.work">Andrea and I set up the server and wrote a guide. We tested both a full desktop and a single app.</p>
             </div>
-        </section>
+        </header>
 
-        <section class="project-glance">
-            <div class="view-switch-row">
-                <div class="view-toggle" role="group" aria-label="View mode">
-                    <button type="button" data-view-btn="overview" data-i18n="project.view.overview" aria-pressed="true">Overview</button>
-                    <button type="button" data-view-btn="technical" data-i18n="project.view.technical" aria-pressed="false">Technical</button>
-                </div>
-                <span class="view-hint plain-only" data-i18n="project.view.hint.overview">Plain-English view, built for everyone</span>
-                <span class="view-hint tech-only" data-i18n="project.view.hint.technical">Full technical detail</span>
-            </div>
-
-            <div class="glance-grid">
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">1</div>
-                    <div class="glance-label" data-i18n="project.rds.glance.server.label">Windows Server running every role</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">4</div>
-                    <div class="glance-label" data-i18n="project.rds.glance.roles.label">roles on one server: AD DS, DNS, Session Host and Web Access</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">2</div>
-                    <div class="glance-label" data-i18n="project.rds.glance.connect.label">ways to connect (Remote Desktop + web)</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">BYOD</div>
-                    <div class="glance-label" data-i18n="project.rds.glance.byod.label">personal PCs, never domain-joined</div>
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="preview-title">
+            <div>
+                <h2 id="preview-title" data-i18n="project.rds-documentation.demo.title">What opens on the laptop?</h2>
+                <p data-i18n="project.rds-documentation.demo.hint">Switch between the two views we tested. In both, the school server runs the software.</p>
+                <div class="space-picker" data-picker="row" role="group" aria-labelledby="preview-title">
+                    <button type="button" aria-controls="view-desktop" aria-pressed="true" data-i18n="project.rds-documentation.demo.desktop">Full desktop</button>
+                    <button type="button" aria-controls="view-app" aria-pressed="false" data-i18n="project.rds-documentation.demo.app">Single app</button>
                 </div>
             </div>
-
-            <h2 data-i18n="project.rds.arch.title">How a session reaches the user</h2>
-            <div class="bp bp--hub">
-                <span class="bp-kicker" data-i18n="project.rds.arch.strip">One server, four roles</span>
-                <div class="bp-hub-grid">
-                    <div class="bp-side">
-                        <span class="bp-label" data-i18n="project.rds.arch.label.in">What comes in</span>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="monitor" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.rds.arch.clients">Student PCs</span></span>
-                            <span class="bp-mono">Windows 11 · RDP / HTTPS</span>
-                            <span class="bp-spec" data-i18n="project.rds.arch.clients.spec">personal machines on the lab network, signing in with a domain account</span>
+            <div class="rds-preview" aria-live="polite">
+                <div id="view-desktop">
+                    <div class="rds-screen" aria-hidden="true">
+                        <span class="rds-bar" data-i18n="project.rds-documentation.demo.school">School desktop</span>
+                        <div class="rds-wallpaper">
+                            <div class="rds-shortcuts"><i></i><i></i><i></i></div>
+                            <div class="rds-window">
+                                <span data-i18n="project.rds-documentation.demo.window">School app</span>
+                                <div class="rds-document"><i></i><i></i><i></i></div>
+                            </div>
+                            <div class="rds-taskbar"><i></i><i></i><i></i></div>
                         </div>
                     </div>
-                    <div class="bp-core">
-                        <div class="bp-core-head"><i data-lucide="server" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.rds.arch.core">One server: RDS-SRV01 · lab8.local</span></div>
-                        <div class="bp-core-parts">
-                            <div class="bp-part"><strong>AD DS</strong><span data-i18n="project.rds.arch.adds.spec">domain controller, holds the RDS_Students access group</span></div>
-                            <div class="bp-part"><strong>DNS Server</strong><span data-i18n="project.rds.arch.dns.spec">resolves the lab8.local names</span></div>
-                            <div class="bp-part"><strong>RD Session Host</strong><span data-i18n="project.rds.arch.rds.spec">runs the shared desktop and the published apps</span></div>
-                            <div class="bp-part"><strong>RD Web Access</strong><span data-i18n="project.rds.arch.web.spec">browser portal over a self-signed certificate</span></div>
-                        </div>
-                    </div>
-                    <div class="bp-side">
-                        <span class="bp-label" data-i18n="project.rds.arch.label.out">What goes out</span>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="monitor-dot" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.rds.arch.desktop">Desktop session</span></span>
-                            <span class="bp-mono">mstsc.exe</span>
-                            <span class="bp-spec" data-i18n="project.rds.arch.desktop.spec">the full managed Windows desktop</span>
-                        </div>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="layout" class="bp-icon" aria-hidden="true"></i><span>RemoteApps</span></span>
-                            <span class="bp-mono">.rdp</span>
-                            <span class="bp-spec" data-i18n="project.rds.arch.remoteapp.spec">a single published app in its own window</span>
-                        </div>
-                    </div>
+                    <p data-i18n="project.rds-documentation.demo.desktopText">The whole window shows the school desktop. I can open several school apps inside it.</p>
                 </div>
-                <p class="bp-note" data-i18n="project.rds.arch.note" data-i18n-html="true">All four roles are installed on that one machine, not on separate servers. Only members of the <code>RDS_Students</code> security group get a session. RD Web Access is published over a self-signed certificate, and clients resolve the server name through a local hosts-file entry - no client ever joins the domain.</p>
-            </div>
-
-            <div class="plain-only">
-                <h2 data-i18n="project.rds.does.title">What it actually does</h2>
-                <div class="does-grid">
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="monitor"></i></div>
-                        <h3 data-i18n="project.rds.does.desktop.title">One Windows desktop for everyone</h3>
-                        <p data-i18n="project.rds.does.desktop.desc">Students open the same managed Windows desktop and apps from their own laptops - nothing to install.</p>
+                <div id="view-app" hidden>
+                    <div class="rds-screen" aria-hidden="true">
+                        <span class="rds-bar" data-i18n="project.rds-documentation.demo.personal">Personal desktop</span>
+                        <div class="rds-wallpaper">
+                            <div class="rds-shortcuts"><i></i><i></i><i></i></div>
+                            <div class="rds-window">
+                                <span data-i18n="project.rds-documentation.demo.window">School app</span>
+                                <div class="rds-document"><i></i><i></i><i></i></div>
+                            </div>
+                            <div class="rds-taskbar"><i></i><i></i><i></i></div>
+                        </div>
                     </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="key"></i></div>
-                        <h3 data-i18n="project.rds.does.login.title">Sign in with your school account</h3>
-                        <p data-i18n="project.rds.does.login.desc">Your domain username and password decide what you can open. No setup is needed on each PC.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="globe"></i></div>
-                        <h3 data-i18n="project.rds.does.web.title">Launch it from a browser</h3>
-                        <p data-i18n="project.rds.does.web.desc">A web page (RD Web Access) lets you start the full desktop or a single app with one click.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="shield"></i></div>
-                        <h3 data-i18n="project.rds.does.secure.title">Your PC stays untouched</h3>
-                        <p data-i18n="project.rds.does.secure.desc">Personal computers never join the school domain - everything runs on the server over the local network.</p>
-                    </div>
+                    <p data-i18n="project.rds-documentation.demo.appText">Only the school app opens. My own desktop and files stay in view.</p>
                 </div>
             </div>
         </section>
-
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="release-title">
+            <div>
+                <h2 id="release-title" data-i18n="project.rds-documentation.path.title">How a session starts</h2>
+                <div class="space-picker" role="group" aria-labelledby="release-title">
+                    <button type="button" aria-controls="path-access" aria-pressed="true" data-i18n="project.rds-documentation.path.access">Check access</button>
+                    <button type="button" aria-controls="path-desktop" aria-pressed="false" data-i18n="project.rds-documentation.path.desktop">Open a desktop</button>
+                    <button type="button" aria-controls="path-app" aria-pressed="false" data-i18n="project.rds-documentation.path.app">Launch a RemoteApp</button>
+                </div>
+            </div>
+            <div aria-live="polite">
+                <div class="trace-path" id="path-access">
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/rds-documentation/laptop.png" width="200" height="200" alt="">Windows 11</li>
+                            <li><img src="../assets/img/projects/diagrams/rds-documentation/pass.png" width="200" height="200" alt="">Active Directory</li>
+                            <li><img src="../assets/img/projects/diagrams/rds-documentation/edge.png" width="200" height="200" alt="">RDS</li>
+                    </ol>
+                    <p data-i18n="project.rds-documentation.path.accessText">We used a school account to sign in from a personal Windows 11 laptop. Active Directory group membership determined access. The laptop stayed outside the domain.</p>
+                </div>
+                <div class="trace-path" id="path-desktop" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/rds-documentation/laptop.png" width="200" height="200" alt="">mstsc.exe</li>
+                            <li><img src="../assets/img/projects/diagrams/rds-documentation/edge.png" width="200" height="200" alt="">RD Session Host</li>
+                            <li><img src="../assets/img/projects/diagrams/rds-documentation/desktop.png" width="200" height="200" alt="">Desktop</li>
+                    </ol>
+                    <p data-i18n="project.rds-documentation.path.desktopText">The Windows client connects over RDP. RD Session Host runs the desktop on the server and sends the display to the laptop.</p>
+                </div>
+                <div class="trace-path" id="path-app" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/rds-documentation/edge.png" width="200" height="200" alt="">RD Web Access</li>
+                            <li><img src="../assets/img/projects/diagrams/rds-documentation/pass.png" width="200" height="200" alt="">.rdp</li>
+                            <li><img src="../assets/img/projects/diagrams/rds-documentation/windows.png" width="200" height="200" alt="">RemoteApp</li>
+                    </ol>
+                    <p data-i18n="project.rds-documentation.path.appText">RD Web Access provides an .rdp file for the selected app. The Windows client opens it and displays the app in its own window.</p>
+                </div>
+            </div>
+        </section>
         <div class="project-meta-grid">
-            <!-- Main Content -->
-            <article>
-                <div class="card">
-                    <i data-lucide="monitor" class="accent-icon" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
-                    <h2 data-i18n="project.rds.section.overview.title">Overview</h2>
-                    <p data-i18n="project.rds.section.overview.body">We built and documented a centralized Remote Desktop Services environment where students sign in to a shared Windows desktop and applications securely from their own devices using domain credentials, without joining the domain.</p>
-
-                    <div class="tech-only">
-                        <h2 data-i18n="project.rds.stack.title">What Runs On The Server</h2>
-                        <p data-i18n="project.rds.stack.intro" data-i18n-html="true">A single Windows Server 2022 box (<code>RDS-SRV01</code>, domain <code>lab8.local</code>) carries every role: the directory, DNS, the session host, and the web access portal.</p>
-
-                        <div class="stack-diagram">
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="users"></i><h3 data-i18n="project.rds.stack.adds.title">Active Directory Domain Services</h3></div>
-                                <div class="stack-chips"><span>AD DS</span><span>lab8.local</span><span>RDS_Students</span><span>Domain accounts</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.rds.stack.adds.body" data-i18n-html="true"><strong>Domain controller for <code>lab8.local</code></strong>: holds the user accounts and the <code>RDS_Students</code> security group that decides who is allowed a remote session.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="globe"></i><h3 data-i18n="project.rds.stack.dns.title">DNS &amp; Name Resolution</h3></div>
-                                <div class="stack-chips"><span>DNS Server</span><span>A records</span><span>hosts file</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.rds.stack.dns.body" data-i18n-html="true"><strong>DNS runs on the same server</strong> to resolve the domain. External client PCs reach the host through a <code>hosts</code>-file entry that maps the server name to its LAN IP.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="monitor"></i><h3 data-i18n="project.rds.stack.rds.title">Remote Desktop Services</h3></div>
-                                <div class="stack-chips"><span>Session-based</span><span>Quick Start</span><span>RD Session Host</span><span>Connection Broker</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.rds.stack.rds.body" data-i18n-html="true"><strong>Single-server session-based deployment</strong> (Quick Start): the RD Session Host serves a shared Windows desktop and published RemoteApps, brokered on the same box.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="layout"></i><h3 data-i18n="project.rds.stack.web.title">RD Web Access</h3></div>
-                                <div class="stack-chips"><span>RD Web Access</span><span>IIS</span><span>self-signed TLS</span><span>.rdp</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.rds.stack.web.body" data-i18n-html="true"><strong>Browser portal over HTTPS</strong>: students sign in and launch <code>.rdp</code> files for a full desktop or individual apps. Served with a self-signed certificate for the lab network.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="network"></i><h3 data-i18n="project.rds.stack.clients.title">Clients &amp; Networking</h3></div>
-                                <div class="stack-chips"><span>Windows 11</span><span>bridged LAN</span><span>mstsc</span><span>BYOD</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.rds.stack.clients.body" data-i18n-html="true"><strong>Physical Windows 11 PCs</strong> on a bridged LAN connect with <code>mstsc</code> using domain credentials - without ever joining the domain.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div><!-- /.tech-only -->
-
-                    <h2 data-i18n="project.rds.practiced.title">What I Practiced</h2>
-                    <div class="does-grid">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="users"></i></div>
-                            <h3 data-i18n="project.rds.practiced.ad.title">Active Directory &amp; groups</h3>
-                            <p data-i18n="project.rds.practiced.ad.desc">Standing up a domain, creating users, and gating access with a security group.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="monitor"></i></div>
-                            <h3 data-i18n="project.rds.practiced.rds.title">Centralized desktop delivery</h3>
-                            <p data-i18n="project.rds.practiced.rds.desc">Configuring session-based RDS so one server serves desktops and apps to many clients.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="shield-check"></i></div>
-                            <h3 data-i18n="project.rds.practiced.security.title">Access &amp; certificates</h3>
-                            <p data-i18n="project.rds.practiced.security.desc">Group-based authorization, a self-signed TLS certificate, and client-side name resolution.</p>
-                        </div>
-                    </div>
-
-                    <h2 data-i18n="project.rds.section.assets.title">Deliverables &amp; Assets</h2>
-                    <p data-i18n="project.rds.section.assets.body">Scenario description, step-by-step documentation, presentation, and live demonstration.</p>
-
-                    <div class="asset-card" data-asset-icon="file-text">
-                        <h3>
-                            <span data-i18n="project.rds.asset.documentation.title">Documentation</span>
-                        </h3>
-                        <p data-i18n="project.rds.asset.documentation.desc">View the full RDS implementation documentation we co-wrote for the lab delivery.</p>
-                        <a href="../assets/docs/projects/rds-documentation/rds-documentation.pdf" target="_blank" rel="noopener noreferrer">
-                            <span data-i18n="project.rds.asset.documentation.button">Download Documentation (PDF)</span>
-                        </a>
-                    </div>
-
-                    <div class="asset-card" data-asset-icon="presentation">
-                        <h3>
-                            <span data-i18n="project.rds.asset.presentation.title">Presentation</span>
-                        </h3>
-                        <p data-i18n="project.rds.asset.presentation.desc">View the slides we created together and presented during the graded demonstration.</p>
-                        <a href="../assets/docs/projects/rds-documentation/rds-presentation.pdf" target="_blank" rel="noopener noreferrer">
-                            <span data-i18n="project.rds.asset.presentation.button">Download Presentation (PDF)</span>
-                        </a>
-                    </div>
-                </div>
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.rds-documentation.story.problem">School software on a private laptop</h2>
+                    <p data-i18n="project.rds.problem">Students needed to use school software on their own laptops. We wanted the school to manage the apps while students kept control of their computers.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.rds-documentation.story.role">From sign-in to a setup guide</h2>
+                    <p data-i18n="project.rds.role">Andrea and I set up a Windows server and a sign-in page. I helped test access from Windows 11 and co-wrote the setup guide.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.rds-documentation.story.result">A full desktop or just one app</h2>
+                    <p data-i18n="project.rds.result">We signed in with a school account and opened a full desktop or a single app. The software ran on the server. The laptop stayed outside the school domain.</p>
+                </section>
+                <section id="roles" data-reading="technical">
+                    <h2 data-i18n="project.rds.roles.title" id="roles-title">Run the lab on one server</h2>
+                    <table aria-labelledby="roles-title">
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.rds.setup.host">Server</th>
+                                <td data-i18n="project.rds.setup.hostValue">VirtualBox VM, bridged adapter, 4 to 6 GB RAM, 40 to 60 GB disk</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.rds.setup.os">Operating system</th>
+                                <td>Windows Server 2022 Standard (Desktop Experience)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.rds.setup.names">Names</th>
+                                <td data-i18n="project.rds.setup.namesValue" data-i18n-html>Host <code>RDS-SRV01</code>, new forest <code>lab8.local</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.rds.setup.roles">Roles</th>
+                                <td>AD DS, DNS, RD Session Host, RD Connection Broker, RD Web Access</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.rds.setup.deployment">Deployment</th>
+                                <td data-i18n="project.rds.setup.deploymentValue" data-i18n-html>Quick Start, session-based desktop, collection <code>QuickSessionCollection</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.rds.setup.clients">Clients</th>
+                                <td data-i18n="project.rds.setup.clientsValue">Personal Windows 11 laptops outside the domain</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.rds.roles.quickstart">Quick Start puts all RDS roles on one server. This suits a lab. A production setup uses a standard deployment across several servers.</p>
+                    <p data-i18n="project.rds.roles.sessions">RD Web Access lists the available resources. RD Connection Broker directs the connection to RD Session Host. That host runs either a full desktop or a single RemoteApp in the student’s session.</p>
+                </section>
+                <section id="identity" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/rds-documentation/pass.png" width="200" height="200" alt=""><span data-i18n="project.rds.identity.title">Decide who can start a session</span></h2>
+                    <ol>
+                        <li data-i18n="project.rds.identity.group" data-i18n-html>Created the global security group <code>RDS_Students</code> with two test students.</li>
+                        <li data-i18n="project.rds.identity.collection" data-i18n-html>In the collection’s User Groups, removed <code>Domain Users</code> and added <code>LAB8\RDS_Students</code>.</li>
+                        <li data-i18n="project.rds.identity.cert" data-i18n-html>Created a self-signed certificate for <code>RDS-SRV01.lab8.local</code> on RD Web Access and trusted it on the clients.</li>
+                    </ol>
+                    <p data-i18n="project.rds.identity.result">After step 2, only members of RDS_Students could start a session in the collection.</p>
+                </section>
+                <section id="client" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/rds-documentation/windows.png" width="200" height="200" alt=""><span data-i18n="project.rds.client.heading">Why RemoteApp needed a hosts file entry</span></h2>
+                    <p data-i18n="project.rds.client.cause">The .rdp file from RD Web Access contains the server hostname, not its IP address. The school DNS did not know lab8.local. Without a fix, Windows showed “Remote Desktop can’t find the computer”.</p>
+                    <p data-i18n="project.rds.client.fix">We added one line to the hosts file on each client:</p>
+                    <pre><code># C:\Windows\System32\drivers\etc\hosts
+&lt;server IP&gt;  RDS-SRV01.lab8.local</code></pre>
+                    <p data-i18n="project.rds.client.alternative">An internal VirtualBox network with the server as DHCP and DNS would avoid this step. We kept the bridged network so that real laptops could connect.</p>
+                </section>
+                <section id="tests" data-reading="technical">
+                    <h2 data-i18n="project.rds.tests.title" id="tests-title">How we tested access</h2>
+                    <table aria-labelledby="tests-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.rds.tests.test">Test</th>
+                                <th scope="col" data-i18n="project.rds.tests.method">Method</th>
+                                <th scope="col" data-i18n="project.rds.tests.result">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.rds.tests.desktop">Full desktop</th>
+                                <td data-i18n="project.rds.tests.desktopMethod" data-i18n-html><code>mstsc</code> to <code>RDS-SRV01.lab8.local</code> with a domain account</td>
+                                <td data-i18n="project.rds.tests.desktopResult">The session opened</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">RemoteApp</th>
+                                <td data-i18n="project.rds.tests.appMethod" data-i18n-html>Signed in at <code>/rdweb</code>, opened the downloaded .rdp file</td>
+                                <td data-i18n="project.rds.tests.appResult">The app opened with the Remote Desktop icon. We opened YouTube in it.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
             </article>
-
-            <!-- Sidebar -->
             <aside class="project-sidebar">
-                <div class="card">
-                    <div id="category-section" data-project-id="rds-documentation" style="display: none;">
-                        <h3 data-i18n="project.sidebar.category">Category</h3>
-                        <div class="line"></div>
-                        <div id="project-categories" class="project-certifications" style="margin-top: 0.75rem;"></div>
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Windows Server 2022 · RDS · Active Directory · DNS</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="project-files">
+                    <h2 data-i18n="case.files">Project files</h2>
+                    <div class="asset-card" data-asset-icon="file-text">
+                        <h3 class="sr-only" data-i18n="case.report">Report (PDF)</h3>
+                        <a href="../assets/docs/projects/rds-documentation/rds-documentation.pdf" download><i data-lucide="download"></i><span data-i18n="case.report">Report (PDF)</span></a>
                     </div>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.techStack">Tech Stack</h3>
-                    <div class="line"></div>
-                    <ul class="tech-stack-list">
-                        <li><i data-lucide="server"></i> <span data-i18n="project.rds.sidebar.tech.server2022">Windows Server 2022</span></li>
-                        <li><i data-lucide="users"></i> <span data-i18n="project.rds.sidebar.tech.adds">Active Directory Domain Services</span></li>
-                        <li><i data-lucide="globe"></i> <span data-i18n="project.rds.sidebar.tech.dns">DNS Server</span></li>
-                        <li><i data-lucide="monitor"></i> <span data-i18n="project.rds.sidebar.tech.rds">Remote Desktop Services</span></li>
-                        <li><i data-lucide="layout"></i> <span data-i18n="project.rds.sidebar.tech.rdweb">RD Web Access</span></li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.rds.sidebar.config.title">Key Configuration</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.rds.sidebar.config.sessionBased">Session-based deployment</li>
-                        <li data-i18n="project.rds.sidebar.config.groupAccess">Security group access control</li>
-                        <li data-i18n="project.rds.sidebar.config.selfSigned">Self-signed certificate</li>
-                        <li data-i18n="project.rds.sidebar.config.hostsFile">Hosts file name resolution</li>
-                        <li data-i18n="project.rds.sidebar.config.bridgedLan">Bridged LAN access</li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.rds.sidebar.deliverables.title">Deliverables</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.rds.sidebar.deliverables.docPdf">Documentation PDF</li>
-                        <li data-i18n="project.rds.sidebar.deliverables.presentation">Presentation</li>
-                        <li data-i18n="project.rds.sidebar.deliverables.demo">Live demo</li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.certifications">Certifications Used</h3>
-                    <div class="line"></div>
-                    <p class="sidebar-description" style="margin-top: 0.5rem; margin-bottom: 0.75rem;" data-i18n="project.sidebar.certificationsDesc">These certifications helped enhance this project:</p>
-                    <div class="project-certifications" data-project="rds-documentation">
-                        <div class="cert-badge-placeholder">badge-Microsoft-PowerPoint-Associate</div>
-                        <div class="cert-badge-placeholder">badge-Microsoft-Word-Associate</div>
+                    <div class="asset-card" data-asset-icon="presentation">
+                        <h3 class="sr-only" data-i18n="case.slides">Presentation (PDF)</h3>
+                        <a href="../assets/docs/projects/rds-documentation/rds-presentation.pdf" download><i data-lucide="download"></i><span data-i18n="case.slides">Presentation (PDF)</span></a>
                     </div>
-                </div>
+                </section>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
             </aside>
         </div>
-
-        <footer style="margin-top: 4rem;">
-            <p data-i18n="footer.copyright">&copy; 2026 Guilherme Videira Marques.</p>
-        </footer>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
     </main>
-
-    <script src="../assets/js/script.js"></script>
-    <script src="../assets/js/project-page-init.js" defer></script>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
 </body>
 </html>

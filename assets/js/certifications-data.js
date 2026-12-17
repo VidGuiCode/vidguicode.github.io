@@ -2,7 +2,7 @@
  * Certifications Data
  * Central source of truth for all certifications and badges.
  * No database required - all relationships defined here.
- * 
+ *
  * Generic Certification Levels:
  * - Beginner: Entry-level or foundational knowledge (e.g. "Fundamentals", "Foundational")
  * - Intermediate: Role-ready, hands-on experience (e.g. "Associate")
@@ -54,7 +54,7 @@ const CERTIFICATIONS = [
         image: 'assets/img/certifications/badge-azure-az900.webp',
         externalUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/',
         credlyUrl: 'https://www.credly.com/badges/241c91cc-eda3-4440-a17f-94f741d7d22d/public_url',
-        description: 'Demonstrates foundational knowledge of cloud services and how those services are provided with Microsoft Azure.',
+        description: 'The exam covered how Azure provides computing, storage and networking. It also tested how to manage access and estimate costs.',
         descriptionKey: 'cert.azure.az900.description', // Translation key
         examScore: 771, // Official exam score (pass 700)
         skills: ['Cloud Concepts', 'Azure Services', 'Security & Compliance', 'Azure Pricing'],
@@ -79,12 +79,12 @@ const CERTIFICATIONS = [
         image: 'assets/img/certifications/badge-microsoft-powerpoint-associate.webp',
         externalUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/mos-powerpoint-associate-m365-apps/',
         credlyUrl: 'https://www.credly.com/badges/855f023f-6d1b-450a-bc31-996cb29c9470/public_url',
-        description: 'Demonstrates competency in creating, managing, and delivering effective presentations using Microsoft PowerPoint.',
+        description: 'I used PowerPoint to organise slides, place graphics and media, and set up transitions for a presentation.',
         descriptionKey: 'cert.powerpoint.associate.description', // Translation key
         examScore: 850, // Official exam score
         skills: ['Presentation Design', 'Slide Management', 'Graphics & Media', 'Transitions & Animations'],
         skillsKeys: ['cert.powerpoint.associate.skills.design', 'cert.powerpoint.associate.skills.management', 'cert.powerpoint.associate.skills.graphics', 'cert.powerpoint.associate.skills.transitions'], // Translation keys
-        relatedProjects: ['pif', 'gradingdino', 'unraid-nas'], // Used in project documentation and presentations
+        relatedProjects: ['pif', 'gradingdino', 'unraid-nas', 'teams-broadcast', 'rds-documentation'],
         relatedFormations: [], // IDs of related formations/trainings
         dateEarned: '2025-10-20', // October 20, 2025
         expiryDate: null,
@@ -104,12 +104,12 @@ const CERTIFICATIONS = [
         image: 'assets/img/certifications/badge-microsoft-word-associate.webp',
         externalUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/mos-word-associate-m365-apps/',
         credlyUrl: 'https://www.credly.com/badges/8d584202-b65d-4bde-a815-75de44ffe648/public_url',
-        description: 'Demonstrates competency in creating and managing professional documents using Microsoft Word.',
+        description: 'I used Word to organise documents with tables, lists and references. The exam also covered formatting and collaboration.',
         descriptionKey: 'cert.word.associate.description', // Translation key
         examScore: 960, // Official exam score
         skills: ['Document Management', 'Formatting', 'Tables & Lists', 'References & Collaboration'],
         skillsKeys: ['cert.word.associate.skills.management', 'cert.word.associate.skills.formatting', 'cert.word.associate.skills.tables', 'cert.word.associate.skills.references'], // Translation keys
-        relatedProjects: ['pif', 'gradingdino', 'unraid-nas'], // Used in project documentation
+        relatedProjects: ['pif', 'gradingdino', 'unraid-nas', 'rds-documentation'],
         relatedFormations: [], // IDs of related formations/trainings
         dateEarned: '2025-11-17', // November 17, 2025
         expiryDate: null,
@@ -129,7 +129,7 @@ const CERTIFICATIONS = [
         image: 'assets/img/certifications/badge-microsoft-word-expert.webp',
         externalUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/mos-word-expert-m365-apps/',
         credlyUrl: 'https://www.credly.com/badges/0ca263bf-4549-4f54-aa46-2a4144528ef5/public_url',
-        description: 'Demonstrates advanced expertise in creating and managing complex documents using Microsoft Word, including advanced formatting, custom document elements, macros, and automation.',
+        description: 'The exam covered how to format complex documents, reuse custom elements and automate repeated tasks with Word macros.',
         descriptionKey: 'cert.word.expert.description', // Translation key
         examScore: 790, // Official exam score
         skills: ['Advanced Formatting', 'Custom Document Elements', 'Macros & Automation', 'Advanced Word Features'],
@@ -150,14 +150,134 @@ const CERTIFICATIONS = [
  */
 const FORMATIONS = [
     {
+        id: 'lgk-mock-2026',
+        name: 'Job interview simulation',
+        nameKey: 'formation.mock.name',
+        provider: 'NTT DATA',
+        category: 'Professional Development',
+        description: 'LGK and NTT DATA organised a day of job interview simulations for our class. In my 30-minute interview with NTT DATA, I presented my profile and answered questions as in a real hiring process. I received positive feedback and a good grade.',
+        descriptionKey: 'formation.mock.description',
+        dateCompleted: '2026-01-08',
+        durationKey: 'formation.mock.duration',
+        duration: '30 min',
+        format: 'In-person',
+        location: 'Lycée Guillaume Kroll (LGK)',
+        relatedCertifications: [],
+        skills: ['Job interviews', 'Self-presentation', 'Professional communication'],
+        skillsKeys: ['formation.mock.skills.interview', 'formation.mock.skills.presentation', 'formation.mock.skills.communication'],
+        tags: ['EXTEX'],
+        logo: 'assets/img/logos/ntt-data-logo.webp',
+    },
+    {
+        id: 'lgk-management-2026',
+        name: 'Starting work and project management',
+        nameKey: 'formation.management.name',
+        provider: 'Jamey Jager',
+        category: 'Professional Development',
+        description: 'Jamey Jager, a CTO who works with our school, led three sessions on working life. He started as a cloud engineer himself. He presented his career, his company and a normal working day, and showed us what this career can lead to. In June, he compared ways to manage IT projects and showed how his team plans and delivers its work.',
+        descriptionKey: 'formation.management.description',
+        dateCompleted: '2026-06-09',
+        durationKey: 'formation.management.duration',
+        duration: '7 h (3 sessions)',
+        format: 'In-person',
+        location: 'Lycée Guillaume Kroll (LGK)',
+        relatedCertifications: [],
+        skills: ['Project management methods', 'Cloud engineering careers', 'Working life in IT'],
+        skillsKeys: ['formation.management.skills.methods', 'formation.management.skills.career', 'formation.management.skills.working'],
+        tags: ['EXTEX'],
+        logo: 'assets/img/logos/lgk-mark.webp',
+    },
+    {
+        id: 'lgk-french-2026',
+        name: 'Job interview simulation in French',
+        nameKey: 'formation.french.name',
+        provider: 'Devoteam',
+        category: 'Professional Development',
+        description: 'LGK organised a second interview simulation, this time in French and at the Devoteam office in Windhof. Noah Gallo from Devoteam interviewed me as a candidate. This interview also went well: I received positive feedback and a good grade.',
+        descriptionKey: 'formation.french.description',
+        dateCompleted: '2026-06-16',
+        durationKey: 'formation.french.duration',
+        duration: 'Half-day',
+        format: 'In-person',
+        location: 'Devoteam, Windhof',
+        relatedCertifications: [],
+        skills: ['Job interviews', 'Professional French', 'Self-presentation'],
+        skillsKeys: ['formation.french.skills.interview', 'formation.french.skills.french', 'formation.french.skills.presentation'],
+        tags: ['EXTEX'],
+        logo: 'assets/img/logos/devoteam-logo.webp',
+    },
+    {
+        id: 'lgk-ansible-2026',
+        name: 'Ansible automation',
+        nameKey: 'formation.ansible.name',
+        provider: 'Devoteam',
+        category: 'Infrastructure',
+        description: 'Julien Louveau from Devoteam taught Ansible in four sessions at LGK. In the lab, each of us automated a web infrastructure on four servers: an HAProxy load balancer, two Nginx web servers and a PostgreSQL database. One playbook built everything and a second removed it. Ansible Vault protected the passwords. I documented my lab as a project.',
+        descriptionKey: 'formation.ansible.description',
+        dateCompleted: '2026-11-26',
+        durationKey: 'formation.ansible.duration',
+        duration: '14 h (4 sessions)',
+        format: 'In-person',
+        location: 'Lycée Guillaume Kroll (LGK)',
+        relatedCertifications: [],
+        relatedProjects: ['ansible-web-infrastructure'],
+        skills: ['Ansible', 'Ansible Vault', 'HAProxy', 'Nginx', 'PostgreSQL'],
+        tags: ['EXTEX'],
+        logo: 'assets/img/logos/ansible-logo.svg',
+    },
+    {
+        id: 'lgk-devops-2026',
+        name: 'Hybrid cloud DevOps workshop',
+        nameKey: 'formation.devops.name',
+        provider: 'Devoteam',
+        category: 'Cloud Computing',
+        description: 'Julien Louveau from Devoteam led a DevOps workshop over three days at LGK. I used Terraform to create virtual machines on Proxmox VE and a container registry on Azure. I installed Kubernetes, built images with GitHub Actions, deployed them with Argo CD and monitored the app with Prometheus and Grafana.',
+        descriptionKey: 'formation.devops.description',
+        dateCompleted: '2026-12-14',
+        durationKey: 'formation.devops.duration',
+        duration: '18 h (3 days)',
+        format: 'In-person',
+        location: 'Lycée Guillaume Kroll (LGK)',
+        relatedCertifications: [],
+        relatedProjects: ['hybrid-cloud-devops'],
+        skills: ['Terraform', 'Kubernetes', 'GitHub Actions', 'Argo CD', 'Prometheus', 'Grafana'],
+        tags: ['EXTEX'],
+        logo: 'assets/img/logos/devoteam-logo.webp',
+    },
+    {
+        id: 'lgk-mistral-2026',
+        name: 'Sovereign AI with Mistral',
+        nameKey: 'formation.mistral.name',
+        provider: 'NTT DATA',
+        category: 'Artificial Intelligence',
+        description: "Seyed Ziaeddin Alborzi and Amine Mhamdi from NTT DATA led an afternoon workshop on sovereign AI at LGK. They explained how AI language models work, with topics such as mixture of experts and chunking, and why it matters where your data goes. They presented Mistral as a European alternative and showed how its models can run locally. Two NVIDIA DGX Spark computers were on site for us to try. In team missions, I called Mistral models from Python, gave an assistant rules with a system prompt and compared small and large models. The last mission introduced RAG, which lets a model answer from your own documents.",
+        descriptionKey: 'formation.mistral.description',
+        descriptionImages: [
+            { src: 'assets/img/trainings/mistral/missionHelp.webp', altKey: 'formation.mistral.image3', alt: "Me in the purple hoodie, working on a mission while a trainer from NTT DATA helps our team" },
+            { src: 'assets/img/trainings/mistral/classGroupPictureMistral.webp', altKey: 'formation.mistral.image1', alt: "Our class with the NTT DATA trainers after the workshop" },
+            { src: 'assets/img/trainings/mistral/nvidiaDgxSpark.webp', altKey: 'formation.mistral.image2', alt: "One of the NVIDIA DGX Spark computers we could try" },
+        ],
+        dateCompleted: '2026-12-16',
+        durationKey: 'formation.mistral.duration',
+        duration: '3 h',
+        format: 'In-person',
+        location: 'Lycée Guillaume Kroll (LGK)',
+        relatedCertifications: [],
+        skills: ['Large language models', 'Mistral API', 'System prompts', 'RAG', 'Local AI models'],
+        skillsKeys: ['formation.mistral.skills.llm', 'formation.mistral.skills.mistral', 'formation.mistral.skills.prompts', 'formation.mistral.skills.rag', 'formation.mistral.skills.local'],
+        tags: ['EXTEX'],
+        logo: 'assets/img/logos/mistral-logo.webp',
+    },
+    {
         id: 'azure-fundamentals-training',
         name: 'Azure Fundamentals (AZ-900) Training',
         nameKey: 'formation.azure.az900.name',
         provider: 'Deep',
         category: 'Cloud Computing',
-        description: 'Attended a full-day training course (9h-17h) covering Azure Fundamentals concepts as preparation for the AZ-900 certification exam. Hosted by Deep (POST Luxembourg Group) and conducted by a trainer from their team, as part of my BTS Cloud Computing program at LGK.',
+        description: 'I took this course with Deep to prepare for AZ-900. We covered Azure services, security and pricing as part of my cloud computing programme.',
         descriptionKey: 'formation.azure.az900.description',
         dateCompleted: '2025-11-27', // Date when training was completed
+        durationKey: 'formation.azure.az900.duration',
         duration: '1 day', // Duration of training
         format: 'In-person', // Format: 'In-person', 'Online', 'Hybrid'
         location: 'Lycée Guillaume Kroll (LGK)', // Location/context
@@ -174,9 +294,10 @@ const FORMATIONS = [
         nameKey: 'formation.pluralsight.az900.name',
         provider: 'Pluralsight',
         category: 'Cloud Computing',
-        description: 'Finished the full Azure Fundamentals (AZ-900) learning path on Pluralsight. Total time spent: ~19h. This preparation contributed to passing the AZ-900 certification exam.',
+        description: 'I completed the Azure Fundamentals learning path on Pluralsight before I passed the AZ-900 exam.',
         descriptionKey: 'formation.pluralsight.az900.description',
         dateCompleted: '2025-12-17', // Last viewed Dec 17, 2025
+        durationKey: 'formation.pluralsight.az900.duration',
         duration: '~19h', // Total view time (My Paths)
         format: 'Online',
         location: 'Pluralsight',
@@ -192,9 +313,10 @@ const FORMATIONS = [
         nameKey: 'formation.pl900.name',
         provider: 'Deep',
         category: 'Cloud Computing',
-        description: 'Attended a full-day training course (9h-17h) covering PL-900 concepts and Power Platform fundamentals. Hosted by Deep (POST Luxembourg Group) and conducted by a trainer from their team, as part of my BTS Cloud Computing program at LGK.',
+        description: 'Deep introduced the Microsoft Power Platform tools and the concepts in the PL-900 exam. The course was part of my cloud computing programme.',
         descriptionKey: 'formation.pl900.description',
         dateCompleted: '2025-12-05', // Date when training was completed
+        durationKey: 'formation.pl900.duration',
         duration: '1 day (9h-17h)', // Duration of training
         format: 'In-person', // Format: 'In-person', 'Online', 'Hybrid'
         location: 'Lycée Guillaume Kroll (LGK)', // Location/context
@@ -211,9 +333,10 @@ const FORMATIONS = [
         nameKey: 'formation.sustainablecloud.name',
         provider: 'ARHS Group',
         category: 'Cloud Computing',
-        description: 'Attended a 3-hour presentation/workshop on Sustainable Cloud, focusing on environmental impact and sustainable practices in cloud computing. Hosted by ARHS Group and conducted by a representative from their team, as part of my BTS Cloud Computing program at LGK.',
+        description: 'We looked at the environmental impact of cloud services. ARHS Group presented ways to reduce that impact when teams run applications in the cloud.',
         descriptionKey: 'formation.sustainablecloud.description',
         dateCompleted: '2026-01-06', // January 6, 2026
+        durationKey: 'formation.sustainablecloud.duration',
         duration: '3 hours', // Duration of training (rounded from 2h45)
         format: 'In-person', // Format: 'In-person', 'Online', 'Hybrid'
         location: 'Lycée Guillaume Kroll (LGK)', // Location/context
@@ -231,19 +354,22 @@ const FORMATIONS = [
         nameKey: 'formation.luxconnect.name',
         provider: 'LuxConnect',
         category: 'Infrastructure',
-        description: 'Visited the Tier IV LuxConnect data center in Bettembourg with my Cloud Computing class (both 1st and 2nd year students), organized by the 2nd year students through LGK. What stood out most was the incredible level of organization, everything is color-coded and labeled, from power lines to cooling systems. The redundancy is impressive: dual power paths, UPS systems, generators that kick in within seconds, and the facility can run autonomously for days. Efficiency metrics are excellent (PUE ~1.5, WUE ~0.2), and they even reuse waste heat. It\'s no surprise they\'ve maintained zero SLA downtime since 2009 with this level of structure and redundancy.',
+        description: 'At LuxConnect, I could follow the colour codes from the power lines to the cooling systems. We saw how two power paths, batteries and generators keep the data centre running. The site also reuses waste heat.',
         descriptionKey: 'formation.luxconnect.description',
         descriptionImages: [
             {
                 src: 'assets/img/trainings/luxconnect/badgeLuxconnect.webp',
+                altKey: 'formation.luxconnect.image1',
                 alt: 'LuxConnect Visitor Badge'
             },
             {
                 src: 'assets/img/trainings/luxconnect/classGroupPictureLuxconnect.webp',
+                altKey: 'formation.luxconnect.image2',
                 alt: 'LuxConnect Data Center Visit - Class Group Photo'
             }
         ],
         dateCompleted: '2026-01-09', // January 9, 2026
+        durationKey: 'formation.luxconnect.duration',
         duration: '4 hours', // Duration of visit
         format: 'In-person', // Format: 'In-person', 'Online', 'Hybrid'
         location: 'LuxConnect, Bettembourg', // Location/context
@@ -260,9 +386,10 @@ const FORMATIONS = [
         nameKey: 'formation.restena.phishing.name',
         provider: 'Fondation Restena',
         category: 'Security',
-        description: 'Attended a 3-hour presentation/workshop on Phishing, focusing on various phishing methods, prevention techniques, and social engineering. Hosted by Fondation Restena and conducted by a representative from their team, as part of my BTS Cloud Computing program at LGK.',
+        description: 'Fondation Restena showed how phishing messages try to win a reader’s trust. We covered common warning signs and ways to recognise these messages.',
         descriptionKey: 'formation.restena.phishing.description',
         dateCompleted: '2025-12-16', // December 16, 2025
+        durationKey: 'formation.restena.phishing.duration',
         duration: '3 hours', // Duration of training
         format: 'In-person', // Format: 'In-person', 'Online', 'Hybrid'
         location: 'Lycée Guillaume Kroll (LGK)', // Location/context
@@ -278,9 +405,10 @@ const FORMATIONS = [
         nameKey: 'formation.blockchain.intro.name',
         provider: 'The Blockchain Academy',
         category: 'Blockchain',
-        description: 'A three-session introduction to blockchain - what it is, how it works, and why it matters. We set up Metamask, explored the Sepolia testnet and faucets, and mined Sepolia ETH; covered mining mechanics, its ethics, and more theory; and finished hands-on with NFTs - minting them, using IPFS to understand where they live, trading them peer-to-peer with a neighbour, and voting through a Metamask-based app for NFT holders. The Blockchain Academy at Lycée Guillaume Kroll (LGK), BTS Cloud Computing.',
+        description: 'I set up MetaMask and used the Sepolia test network. We created and exchanged digital tokens, traced their files with IPFS and tried a voting app for token holders.',
         descriptionKey: 'formation.blockchain.intro.description',
         dateCompleted: '2026-02-03', // February 3, 2026 (final of three sessions)
+        durationKey: 'formation.blockchain.intro.duration',
         duration: '9 hours (3 sessions)', // Duration of training
         format: 'In-person', // Format: 'In-person', 'Online', 'Hybrid'
         location: 'Lycée Guillaume Kroll (LGK)', // Location/context
@@ -296,9 +424,10 @@ const FORMATIONS = [
         nameKey: 'formation.awsrecap2026.name',
         provider: 'ARHS Group',
         category: 'Cloud Computing',
-        description: 'Attended the afternoon AWS re:Invent re:Cap 2026 recap hosted and presented by ARHS Group in Belval, Luxembourg. Their team shared takeaways and demos from the event, covering Amazon Connect, security topics, the Kiro coding IDE, Model Context Protocol (MCP), and AI models and demonstrations they are working on. I attended as part of the Lycée Guillaume Kroll student group, representing the school through the BTS Cloud Computing program.',
+        description: 'I joined my school’s group in Belval. ARHS Group showed Amazon Connect, the Kiro code editor and how AI tools use the Model Context Protocol.',
         descriptionKey: 'formation.awsrecap2026.description',
         dateCompleted: '2026-03-04', // March 4, 2026
+        durationKey: 'formation.awsrecap2026.duration',
         duration: 'Half-day (from 13:00)', // Afternoon session
         format: 'In-person', // Format: 'In-person', 'Online', 'Hybrid'
         location: 'Belval, Luxembourg', // Location/context
@@ -312,13 +441,15 @@ const FORMATIONS = [
     },
     {
         id: 'aws-architecture-workshop',
+        relatedProjects: ['aws-image-converter'],
         name: 'AWS Architecture Workshop',
         nameKey: 'formation.awsarchitecture.name',
         provider: 'ARHS Group',
         category: 'Cloud Computing',
-        description: 'Attended a 28-hour AWS Architecture workshop led by Arnaud Charlier from ARHS Group. The workshop introduced AWS, its core cloud services, architecture concepts, and practical labs for working with AWS services, as part of my BTS Cloud Computing program at LGK.',
+        description: 'Arnaud Charlier from ARHS Group introduced the main AWS services. I worked through practical labs to see how those services fit into a cloud application.',
         descriptionKey: 'formation.awsarchitecture.description',
         dateCompleted: '2026-05-13', // Final workshop session
+        durationKey: 'formation.awsarchitecture.duration',
         duration: '28 hours',
         format: 'In-person',
         location: 'Lycée Guillaume Kroll (LGK)',
@@ -334,9 +465,10 @@ const FORMATIONS = [
         nameKey: 'formation.luxembourgarmy.name',
         provider: 'Armée du Luxembourg',
         category: 'Security',
-        description: 'Visited the Luxembourg Army as part of our BTS Cloud Computing class at LGK. The visit covered how the military operates and its career paths, but what stood out most from a technical perspective was their satellite capabilities - Luxembourg\'s investment in space and defense communication is impressive. We also got insight into their cybersecurity operations and IT infrastructure. It was a good look at how national defense intersects with the kind of tech and infrastructure work we study.',
+        description: 'My class visited the Luxembourg Army to learn about its work and careers. I was especially interested in satellite communications, cybersecurity and the IT infrastructure behind them.',
         descriptionKey: 'formation.luxembourgarmy.description',
         dateCompleted: '2026-03-13', // March 13, 2026
+        durationKey: 'formation.luxembourgarmy.duration',
         duration: 'Half-day',
         format: 'In-person',
         location: 'Luxembourg',
@@ -348,13 +480,14 @@ const FORMATIONS = [
     },
     {
         id: 'az040-powershell-training',
-        name: 'Automating Administration with PowerShell (AZ-040) Training',
+        name: 'Automating Administration with PowerShell (AZ-040)',
         nameKey: 'formation.az040.name',
         provider: 'Deep',
         category: 'Infrastructure',
-        description: 'Attended a 5-day advanced training course on automating Windows Server administration with PowerShell. Covered scripting fundamentals, pipeline usage, remote management, and task automation for administrator roles. Hosted by Deep (POST Luxembourg Group) and conducted by a trainer from their team, as part of my BTS Cloud Computing program at LGK.',
+        description: 'I studied how to automate Windows Server tasks in PowerShell. We covered scripts, remote administration and how to pass results from one command to the next.',
         descriptionKey: 'formation.az040.description',
         dateCompleted: '2026-03-27', // March 23-27, 2026
+        durationKey: 'formation.az040.duration',
         duration: '5 days',
         format: 'In-person',
         location: 'Lycée Guillaume Kroll (LGK)',
@@ -371,9 +504,10 @@ const FORMATIONS = [
         nameKey: 'formation.quantum.name',
         provider: 'Deep',
         category: 'Cloud Computing',
-        description: 'Attended a presentation introducing quantum computing concepts, covering the fundamentals of how quantum computers work, their potential applications, and what they mean for the future of computing and cloud infrastructure. Hosted by Deep (POST Luxembourg Group) and conducted by a trainer from their team, as part of my BTS Cloud Computing program at LGK.',
+        description: 'Deep explained how quantum computers work. We explored potential uses and what they could mean for cloud infrastructure.',
         descriptionKey: 'formation.quantum.description',
         dateCompleted: '2026-03-03', // March 3, 2026
+        durationKey: 'formation.quantum.duration',
         duration: '2 hours',
         format: 'In-person',
         location: 'Lycée Guillaume Kroll (LGK)',
@@ -391,9 +525,10 @@ const FORMATIONS = [
         provider: 'Lycée Guillaume Kroll (LGK)',
         group: 'outreach',
         category: 'Outreach',
-        description: 'At the Lycée Guillaume Kroll Open Day, I represented the BTS Cloud Computing program and spoke with future students and parents about what the course is like, what we work on, and where an IT path can lead. I also created a promotional video for the Diplôme de Technicien en Informatique path under a tight deadline and helped prepare the event.',
+        description: 'I spoke with future students and parents about the BTS Cloud Computing programme and careers in IT. I also made a video for the computer technician programme and helped organise the open day.',
         descriptionKey: 'formation.lgkopenday.description',
         dateCompleted: '2026-05-16', // May 16, 2026
+        durationKey: 'formation.lgkopenday.duration',
         duration: '1 day',
         format: 'In-person',
         location: 'Lycée Guillaume Kroll (LGK)',
@@ -493,7 +628,7 @@ function getAllProviders() {
  * @returns {array} Array of certification objects
  */
 function getCertificationsByProject(projectSlug) {
-    return CERTIFICATIONS.filter(cert => 
+    return CERTIFICATIONS.filter(cert =>
         cert.relatedProjects.includes(projectSlug)
     );
 }
@@ -541,21 +676,11 @@ function getAllFormations() {
  * @returns {array} Array of formation objects sorted by dateCompleted (newest first)
  */
 function getFormationsSortedByDate() {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0); // Set to start of day for accurate comparison
-    
-    return [...FORMATIONS]
-        .filter(formation => {
-            // Only include formations that have been completed (date is in the past or today)
-            if (!formation.dateCompleted) return false;
-            const completedDate = new Date(formation.dateCompleted);
-            completedDate.setHours(0, 0, 0, 0);
-            return completedDate <= today;
-        })
-        .sort((a, b) => {
-            if (!a.dateCompleted || !b.dateCompleted) return 0;
-            return new Date(b.dateCompleted) - new Date(a.dateCompleted); // Newest first
-        });
+    const now = new Date();
+    const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    // Compare calendar dates without shifting a completion date across time zones.
+    return FORMATIONS.filter(item => item.dateCompleted && item.dateCompleted <= today)
+        .sort((a, b) => b.dateCompleted.localeCompare(a.dateCompleted));
 }
 
 /**
@@ -564,7 +689,7 @@ function getFormationsSortedByDate() {
  * @returns {array} Array of formation objects
  */
 function getFormationsByCertification(certId) {
-    return FORMATIONS.filter(formation => 
+    return FORMATIONS.filter(formation =>
         formation.relatedCertifications && formation.relatedCertifications.includes(certId)
     );
 }
@@ -588,29 +713,16 @@ function getCertificationsByFormation(formationId) {
  * @returns {array} Combined array with type indicator
  */
 function getAllItemsSorted() {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0); // Set to start of day for accurate comparison
-    
-    const certs = CERTIFICATIONS.map(cert => ({ ...cert, type: 'certification' }));
-    
-    // Filter out future formations
-    const forms = FORMATIONS
-        .filter(formation => {
-            // Only include formations that have been completed (date is in the past or today)
-            if (!formation.dateCompleted) return false;
-            const completedDate = new Date(formation.dateCompleted);
-            completedDate.setHours(0, 0, 0, 0);
-            return completedDate <= today;
-        })
-        .map(form => ({ ...form, type: 'formation' }));
-    
-    // Sort certifications by rank, formations by date (newest first)
-    const sortedCerts = certs.sort((a, b) => b.level.rank - a.level.rank);
-    const sortedForms = forms.sort((a, b) => {
-        if (!a.dateCompleted || !b.dateCompleted) return 0;
-        return new Date(b.dateCompleted) - new Date(a.dateCompleted);
-    });
-    
-    // Certifications first, then formations
-    return [...sortedCerts, ...sortedForms];
+    return [
+        ...getCertificationsSortedByRank().map(item => ({ ...item, type: 'certification' })),
+        ...getFormationsSortedByDate().map(item => ({ ...item, type: 'formation' }))
+    ];
+}
+
+// Catalogue logos are decorative. The adjacent heading gives the full name.
+function credentialImage(item) {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const src = item.image || (dark ? item.logoDark : item.logoLight) || item.logo;
+    if (!src) return createIcon('book-open');
+    return `<img class="credential-logo" src="/${src}" width="48" height="48" loading="lazy" alt="">`;
 }

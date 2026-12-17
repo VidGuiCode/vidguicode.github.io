@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Theme bootstrap: apply saved/system theme before first paint -->
+    <!-- Apply the theme before the first paint. -->
     <script>
         (function () {
             try {
@@ -14,819 +14,263 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0c">
-    <title>Cylro - Website Operations Platform | VidGuiCode</title>
-    <meta name="description" content="Cylro is a website operations platform in development for teams managing multiple websites from one organised Space.">
+    <title>Cylro | VidGuiCode</title>
+    <meta name="description" content="Teams build and manage websites in one workspace, reuse designs and choose who can work on each site.">
     <link rel="canonical" href="https://vidguicode.github.io/projects/project-cylro">
 
-    <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://vidguicode.github.io/projects/project-cylro">
-    <meta property="og:title" content="Cylro - Website Operations Platform | VidGuiCode">
-    <meta property="og:description" content="Cylro is a website operations platform in development for teams managing multiple websites from one organised Space.">
-    <meta property="og:image" content="https://vidguicode.github.io/assets/img/projects/cylro/thumbnail.webp">
-
-    <!-- Twitter -->
+    <meta property="og:title" content="Cylro | VidGuiCode">
+    <meta property="og:description" content="Teams build and manage websites in one workspace, reuse designs and choose who can work on each site.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/cylro.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cylro | VidGuiCode">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://vidguicode.github.io/projects/project-cylro">
-    <meta name="twitter:title" content="Cylro - Website Operations Platform | VidGuiCode">
-    <meta name="twitter:description" content="Cylro is a website operations platform in development for teams managing multiple websites from one organised Space.">
-    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/projects/cylro/thumbnail.webp">
+    <meta name="twitter:title" content="Cylro | VidGuiCode">
+    <meta name="twitter:description" content="Teams build and manage websites in one workspace, reuse designs and choose who can work on each site.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/cylro.jpg">
+    <meta name="twitter:image:alt" content="Cylro | VidGuiCode">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Icons - Load locally (version 0.555.0) -->
-    <script src="../assets/js/icons.js" defer></script>
-
-    <!-- Flags - Load locally -->
-    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
-
-    <!-- Fuse.js for fuzzy search -->
-    <script src="../assets/js/fuse.min.js"></script>
-
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
     <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
-
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <script src="../assets/js/translations/core.js"></script>
-    <script src="../assets/js/translations/project-cylro.js"></script>
-    <script src="../assets/js/i18n.js"></script>
-    <script src="../assets/js/navbar.js"></script>
-    <script src="../assets/js/project-view.js" defer></script>
-    <script src="../assets/js/projects-data.js"></script>
-    <script src="../assets/js/certifications-data.js"></script>
-    <script src="../assets/js/search.js"></script>
-    <script src="../assets/js/certifications-techstack.js"></script>
-    <style>
-        /* Typography uses centralized scale - see styles.css */
-
-        /* ── Cylro brand accent (purple) ──────────────────────────────
-           Current Cylro brand violet: #6F5CFF.
-           Luminous purple in dark mode (LED energy), a deeper purple in
-           light mode for contrast. This token drives every accent on the
-           page so the look stays Cylro-branded instead of the default green. */
-        :root {
-            --cy-accent: #7d5fc8;                        /* light mode */
-            --cy-accent-soft: rgba(125, 95, 200, 0.12);
-        }
-        [data-theme="dark"] {
-            --cy-accent: #9c7dff;                        /* dark mode (default) */
-            --cy-accent-soft: rgba(156, 125, 255, 0.16);
-        }
-
-        /* The shared blueprint component reads --accent-brand, so point that
-           at the Cylro violet and the opening visualisation is branded like
-           the rest of the page. Scoped to <main> so the navbar and search
-           keep the site-wide palette. */
-        main {
-            --accent-brand: var(--cy-accent);
-        }
-
-        .title-accent {
-            color: var(--cy-accent);
-            font-weight: 600;
-            margin-left: 0;
-        }
-
-        /* Cylro logo theme switching */
-        [data-theme="dark"] .cylro-logo-dark {
-            display: block;
-        }
-        [data-theme="dark"] .cylro-logo-light {
-            display: none;
-        }
-        [data-theme="light"] .cylro-logo-dark {
-            display: none;
-        }
-        [data-theme="light"] .cylro-logo-light {
-            display: block;
-        }
-
-        /* Cylro title layout: the current standalone mark, not the old wordmark. */
-        .cylro-title-inline {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1.25rem;
-            line-height: 1.2;
-        }
-
-        .cylro-title-wrapper {
-            position: relative;
-            z-index: 0;
-        }
-
-        .cylro-logo-inline {
-            display: inline-grid;
-            place-items: center;
-            flex: 0 0 96px;
-            width: 96px;
-            height: 96px;
-            line-height: 1;
-            pointer-events: none;
-        }
-
-        .cylro-logo-inline img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: contain;
-            pointer-events: none;
-        }
-
-        .cylro-title-inline .title-accent {
-            display: inline;
-            white-space: normal;
-            position: relative;
-            z-index: 1;
-        }
-
-        .cylro-project-link,
-        .cylro-project-updated,
-        .project-title-group .subtitle {
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Mobile: adjust logo size and ensure text wraps naturally */
-        @media (max-width: 768px) {
-            .cylro-title-inline {
-                display: flex;
-                max-width: 100%;
-                gap: 0.85rem;
-            }
-
-            .cylro-logo-inline {
-                flex-basis: 64px;
-                width: 64px;
-                height: 64px;
-            }
-
-            .cylro-logo-inline img {
-                width: 100%;
-                height: 100%;
-            }
-
-            .cylro-title-wrapper h1 {
-                font-size: clamp(1.95rem, 5.5vw + 0.85rem, 2.45rem);
-                line-height: 1.1;
-            }
-
-            .cylro-title-inline .title-accent {
-                display: inline;
-                max-width: 100%;
-                font-size: inherit;
-                line-height: inherit;
-            }
-
-            /* Show mobile text, hide desktop text */
-            .cylro-title-line1,
-            .cylro-title-line2 {
-                display: none !important;
-            }
-
-            .cylro-title-mobile-line1,
-            .cylro-title-mobile-line2 {
-                display: inline !important;
-            }
-        }
-
-        /* Small mono meta line inside roadmap cards */
-        .does-meta {
-            font-family: 'SF Mono', 'Roboto Mono', monospace;
-            font-size: var(--fs-xs);
-            letter-spacing: -0.02em;
-            color: var(--text-secondary);
-            margin-bottom: 0.5rem;
-        }
-
-        /* ── Purple accent across case-study components ───────────────
-           Retint the default green LED accents to Cylro purple. The
-           semantic amber (external operator/client) and grey (EU infra)
-           LEDs in the architecture diagram are intentionally left as-is. */
-        .glance-stat .glance-led {
-            background: var(--cy-accent);
-            box-shadow: 0 0 6px var(--cy-accent);
-        }
-        .arch-strip .led-g,
-        .arch-led {
-            background: var(--cy-accent);
-            box-shadow: 0 0 5px var(--cy-accent);
-        }
-        /* Green left-border stripe on platform units + stack layers →
-           purple. .is-external (amber) and .is-internet (grey) keep their
-           semantic colour via higher-specificity rules in styles.css. */
-        .arch-unit,
-        .stack-layer {
-            border-left-color: var(--cy-accent);
-        }
-        .journey-num {
-            border-left-color: var(--cy-accent);
-        }
-        .accent-icon {
-            color: var(--cy-accent);
-        }
-        .does-card .does-icon {
-            background: var(--cy-accent-soft);
-            color: var(--cy-accent);
-        }
-        .view-toggle button.active {
-            background: var(--cy-accent);
-        }
-
-        /* Three-card rows inside the narrower article column stay on one row */
-        @media (min-width: 1024px) {
-            .does-grid.cy-three { grid-template-columns: repeat(3, 1fr); }
-        }
-
-        /* Honest-scope note under claim-sensitive sections */
-        .cy-note {
-            margin-top: 0.85rem;
-            padding-left: 0.85rem;
-            border-left: 2px solid var(--border-color);
-            font-size: var(--fs-small);
-            color: var(--text-secondary);
-        }
-
-        /* Compact jump links for the longer technical view */
-        .cylro-tech-nav {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.45rem;
-            margin: 1.25rem 0 1.5rem;
-            padding: 0.75rem 1rem;
-            border: 1px solid var(--border-color);
-            border-left: 3px solid var(--cy-accent);
-            border-radius: 8px;
-            background: var(--bg-secondary);
-            font-size: var(--fs-small);
-        }
-        .cylro-tech-nav-label {
-            color: var(--text-secondary);
-            margin-right: 0.15rem;
-        }
-        .cylro-tech-nav a {
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-            color: var(--text-primary);
-            text-decoration: none;
-            background: var(--bg-tertiary);
-        }
-        .cylro-tech-nav a:hover,
-        .cylro-tech-nav a:focus-visible {
-            color: var(--bg-primary);
-            background: var(--cy-accent);
-            outline: none;
-        }
-        .stack-layer, .cylro-section-anchor { scroll-margin-top: 6rem; }
-
-        .cylro-stack-heading {
-            margin: 1rem 0 0.5rem;
-            font-size: var(--fs-small);
-        }
-
-        .project-sidebar .tech-stack-list svg {
-            flex-shrink: 0;
-        }
-
-        @media (max-width: 640px) {
-            .cylro-tech-nav { align-items: flex-start; }
-            .cylro-tech-nav-label { width: 100%; }
-        }
-
-        /* Keep custom styles minimal for consistency with other project pages */
-    </style>
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/cylro.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-cylro.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+    <script defer src="../assets/js/cylro-demo.js"></script>
 </head>
-<body data-view="overview">
-    <div class="grid-background"></div>
-
-    <!-- Search Modal (generated by search.js) -->
-    <div id="search-container"></div>
-
-    <!-- Navbar (generated by navbar.js) -->
+<body class="case-page" data-title-key="projects.cylro.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
     <div id="navbar-container"></div>
-
-    <main class="container project-case-study">
-
-        <a href="../projects" class="back-link" data-project-list-back>
-            <i data-lucide="arrow-left"></i>
-            <span data-i18n="project.allProjects">All projects</span>
-        </a>
-
-        <section class="project-hero">
-            <div class="project-title-group">
-                <div class="badge" data-i18n="projects.status.inDevelopment">In Development</div>
-                <div class="cylro-title-wrapper" style="margin-bottom: 1rem;">
-                    <h1 class="cylro-title-inline" style="margin: 0;">
-                        <span class="cylro-logo-inline">
-                            <img src="../assets/img/projects/cylro/cylro-mark-polished-white.svg" alt="Cylro Logo" class="cylro-logo-dark">
-                            <img src="../assets/img/projects/cylro/cylro-mark-polished-black.svg" alt="Cylro Logo" class="cylro-logo-light">
-                        </span>
-                        <span class="title-accent">
-                            <span class="cylro-title-line1" data-i18n="project.cylro.hero.accent.line1">Website Operations</span>
-                            <span class="cylro-title-line2" data-i18n="project.cylro.hero.accent.line2">Platform</span>
-                            <span class="cylro-title-mobile-line1" data-i18n="project.cylro.hero.accent.mobile.line1" style="display: none;">Website Operations</span>
-                            <span class="cylro-title-mobile-line2" data-i18n="project.cylro.hero.accent.mobile.line2" style="display: none;">Platform</span>
-                        </span>
-                    </h1>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="cylro">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-16">16 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><img src="../assets/img/projects/cylro/cylro-app-icon-brand.svg" width="56" height="56" alt=""></span>
+                    <h1 data-i18n="projects.cylro.title">Cylro</h1>
                 </div>
-                <p class="subtitle" data-i18n="project.cylro.hero.subtitle">We launched cylro.com for early-access requests. The platform for managing and publishing multiple websites from one workspace is in pre-release.</p>
-                <p data-i18n="project.cylro.hero.contribution">I co-founded Cylro with Jim and lead engineering as CTO. I designed the multi-site architecture and built the Node.js backend for site-level permissions and static publishing.</p>
-                <p class="cylro-project-link" style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;">
-                    <a href="https://cylro.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">cylro.com</a>
-                </p>
-                <p class="cylro-project-updated" style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem;">
-                    <i data-lucide="calendar" style="width: 14px; height: 14px;"></i>
-                    <span data-i18n="project.lastUpdated">Last updated:</span> <span>09/09/2026</span>
-                </p>
+                <p class="case-lead" data-i18n="project.cylro.story.lead">I co-founded Cylro with Jim in Luxembourg. Teams can build and manage several websites in one workspace. They can request early access.</p>
+                <p class="case-work" data-i18n="project.cylro.story.work">As CTO, I designed the shared workspace and built the permission checks. A team member can edit a page without having the right to publish it. I also run the systems our team uses to build Cylro.</p>
+                <div class="case-resources">
+                    <a class="case-source" href="https://cylro.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="globe"></i>cylro.com<i data-lucide="arrow-up-right"></i></a>
+                    <a class="case-source" href="https://cylro.com/en/faq/" target="_blank" rel="noopener noreferrer"><span data-i18n="project.cylro.link">Cylro FAQ and early access</span><i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="space-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="space-heading">
+            <div>
+                <h2 data-i18n="project.cylro.demo.title" id="space-heading">One workspace, two websites</h2>
+                <p data-i18n="project.cylro.demo.hint">Try editing a headline in this example. Switch sites to see how each keeps its own content.</p>
+                <div class="space-picker" role="group" aria-labelledby="space-heading">
+                    <button type="button" aria-pressed="true" aria-controls="festival-site"><span data-i18n="project.cylro.demo.event">Festival</span></button>
+                    <button type="button" aria-pressed="false" aria-controls="press-site"><span data-i18n="project.cylro.demo.press">Press office</span></button>
+                </div>
+            </div>
+            <div class="space-site" id="festival-site">
+                <div class="space-fields">
+                    <label for="festival-headline"><span data-i18n="project.cylro.demo.edit">Article headline</span></label>
+                    <input id="festival-headline" type="text" maxlength="60" autocomplete="off" aria-controls="festival-preview">
+                    <label class="cover"><input type="checkbox" checked> <span data-i18n="project.cylro.demo.cover">Night cover</span></label>
+                </div>
+                <figure id="festival-preview">
+                    <img src="../assets/img/projects/cylro/echo-night.jpg" width="900" height="450" alt="">
+                    <figcaption><span data-i18n="project.cylro.demo.news">Festival news</span><strong data-i18n="project.cylro.demo.first">Meet the artists</strong></figcaption>
+                </figure>
+            </div>
+            <div class="space-site" id="press-site" hidden>
+                <div class="space-fields">
+                    <label for="press-headline"><span data-i18n="project.cylro.demo.edit">Article headline</span></label>
+                    <input id="press-headline" type="text" maxlength="60" autocomplete="off" aria-controls="press-preview">
+
+                </div>
+                <figure id="press-preview">
+                    <img src="../assets/img/projects/cylro/echo-press.jpg" width="900" height="450" alt="">
+                    <figcaption><span data-i18n="project.cylro.demo.media">Press releases</span><strong data-i18n="project.cylro.demo.second">Press passes now available</strong></figcaption>
+                </figure>
             </div>
         </section>
-
-        <section class="project-glance">
-            <div class="view-switch-row">
-                <div class="view-toggle" role="group" aria-label="View mode">
-                    <button type="button" data-view-btn="overview" data-i18n="project.view.overview" aria-pressed="true">Overview</button>
-                    <button type="button" data-view-btn="technical" data-i18n="project.view.technical" aria-pressed="false">Technical</button>
-                </div>
-                <span class="view-hint plain-only" data-i18n="project.view.hint.overview">Plain-English view, built for everyone</span>
-                <span class="view-hint tech-only" data-i18n="project.view.hint.technical">Full technical detail</span>
-            </div>
-
-            <div class="glance-grid">
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num" data-i18n="project.cylro.glance.status.value">Pre-release</div>
-                    <div class="glance-label" data-i18n="project.cylro.glance.status.label">private alpha we're targeting for around November 2026</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">1</div>
-                    <div class="glance-label" data-i18n="project.cylro.glance.space.label">Space holding an organisation's sites, people, access, and publishing</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num" data-i18n="project.cylro.glance.output.value">Static</div>
-                    <div class="glance-label" data-i18n="project.cylro.glance.output.label">output we publish into object storage, instead of a container per site</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">2</div>
-                    <div class="glance-label" data-i18n="project.cylro.glance.founders.label">of us building the product and running the company</div>
+        <section class="space-demo trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="trace-heading">
+            <div>
+                <h2 data-i18n="project.cylro.sim.title" id="trace-heading">What happens behind the editor?</h2>
+                <p data-i18n="project.cylro.sim.intro">Follow a request through Cylro.</p>
+                <div class="space-picker" role="group" aria-labelledby="trace-heading">
+                    <button type="button" aria-pressed="true" aria-controls="trace-edit"><span data-i18n="project.cylro.sim.edit">Edit a page</span></button>
+                    <button type="button" aria-pressed="false" aria-controls="trace-read"><span data-i18n="project.cylro.sim.read">Load site data</span></button>
+                    <button type="button" aria-pressed="false" aria-controls="trace-build"><span data-i18n="project.cylro.sim.build">Publish a site</span></button>
                 </div>
             </div>
-
-            <h2 data-i18n="project.cylro.arch.title">How it fits together</h2>
-            <div class="bp bp--stack">
-                <span class="bp-kicker" data-i18n="project.cylro.arch.kicker">One Space, many sites</span>
-
-                <div class="bp-tiers">
-                    <div class="bp-tier">
-                        <span class="bp-tier-name"><i data-lucide="layout" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.cylro.arch.layer.work">Studio and modules</span></span>
-                        <div class="bp-tier-items">
-                            <span class="bp-chip">Nuxt 4 · SSR</span>
-                            <span class="bp-chip">Blog</span>
-                            <span class="bp-chip">FAQ</span>
-                            <span class="bp-chip">Collections</span>
-                            <span class="bp-chip">Forms</span>
-                        </div>
-                        <span class="bp-tier-spec" data-i18n="project.cylro.arch.studio.spec">page structure, blocks, content and media, per website</span>
-                    </div>
-
-                    <div class="bp-tier">
-                        <span class="bp-tier-name"><i data-lucide="server" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.cylro.arch.core">Cylro backend</span></span>
-                        <div class="bp-tier-items">
-                            <span class="bp-chip">Node.js</span>
-                            <span class="bp-chip">Express</span>
-                            <span class="bp-chip">SuperTokens</span>
-                        </div>
-                        <span class="bp-tier-spec" data-i18n="project.cylro.arch.part.perm.desc">Spaces, roles, Crews and website scopes</span>
-                    </div>
-
-                    <div class="bp-tier">
-                        <span class="bp-tier-name"><i data-lucide="database" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.cylro.arch.part.data">Data</span></span>
-                        <div class="bp-tier-items">
-                            <span class="bp-chip">PostgreSQL</span>
-                            <span class="bp-chip">pgvector</span>
-                            <span class="bp-chip">Redis</span>
-                        </div>
-                        <span class="bp-tier-spec" data-i18n="project.cylro.arch.part.data.desc">PostgreSQL with pgvector, and Redis for cache</span>
-                    </div>
-
-                    <div class="bp-tier">
-                        <span class="bp-tier-name"><i data-lucide="globe" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.cylro.arch.layer.delivery">Static delivery</span></span>
-                        <div class="bp-tier-items">
-                            <span class="bp-chip">S3 compatible</span>
-                            <span class="bp-chip">custom domain</span>
-                            <span class="bp-chip">CDN next</span>
-                        </div>
-                        <span class="bp-tier-spec" data-i18n="project.cylro.arch.domain.spec">served straight from storage, with no container per site</span>
-                    </div>
-                </div>
-
-                <p class="bp-note" data-i18n="project.cylro.arch.note">No client ever reaches the database, the storage or the identity service on its own. Studio, the modules and every permission check go through the one backend, and what a visitor finally loads is plain static files rather than a running container for each site.</p>
+            <div class="trace-path" id="trace-edit">
+                <ol><li><img src="../assets/img/projects/diagrams/cylro/windows.png" width="200" height="200" alt="">Vue</li><li><img src="../assets/img/projects/diagrams/cylro/pass.png" width="200" height="200" alt="">SuperTokens</li><li><img src="../assets/img/projects/diagrams/cylro/api.png" width="200" height="200" alt="">Express</li></ol>
+                <p data-i18n="project.cylro.sim.editPath">The Vue editor sends the edit to the API. SuperTokens identifies the user. My Express code checks whether they can edit this particular site.</p>
             </div>
-
-            <div class="plain-only">
-                <h2 data-i18n="project.cylro.does.title">What we're building Cylro to do</h2>
-                <div class="does-grid">
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="layers"></i></div>
-                        <h3 data-i18n="project.cylro.does.spaces.title">Run many sites from one Space</h3>
-                        <p data-i18n="project.cylro.does.spaces.desc">A Space brings your websites, people, access, teams, and operational context together, instead of one isolated installation per site.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="layout"></i></div>
-                        <h3 data-i18n="project.cylro.does.studio.title">Give editing one workspace</h3>
-                        <p data-i18n="project.cylro.does.studio.desc">We're building Studio for page structure, visual design, reusable blocks, content, media, and themes, per website.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="boxes"></i></div>
-                        <h3 data-i18n="project.cylro.does.modules.title">Add only what a site needs</h3>
-                        <p data-i18n="project.cylro.does.modules.desc">You enable modules such as Blog, FAQ, Collections, and Forms per website, instead of stacking plugins on every site.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="git-branch"></i></div>
-                        <h3 data-i18n="project.cylro.does.publish.title">Publish with a way back</h3>
-                        <p data-i18n="project.cylro.does.publish.desc">Sites publish as static output, and we're building versioned publishing so you can restore an earlier version or take a site offline.</p>
-                    </div>
-                </div>
+            <div class="trace-path" id="trace-read" hidden>
+                <ol><li><img src="../assets/img/projects/diagrams/cylro/api.png" width="200" height="200" alt="">API</li><li><img src="../assets/img/projects/diagrams/cylro/cache.png" width="200" height="200" alt="">Redis</li><li><img src="../assets/img/projects/diagrams/cylro/database.png" width="200" height="200" alt="">PostgreSQL</li></ol>
+                <p data-i18n="project.cylro.sim.readPath">The API checks Redis for a cached result. On a cache miss, it queries PostgreSQL for the site data.</p>
             </div>
-
-            <div class="tech-only">
-                <h2 data-i18n="project.cylro.tech.title">Technical foundations</h2>
-                <div class="does-grid">
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="monitor"></i></div>
-                        <h3 data-i18n="project.cylro.tech.frontend.title">Server-rendered Nuxt frontend</h3>
-                        <p data-i18n="project.cylro.tech.frontend.desc">Nuxt 4 with SSR, Vue 3, Pinia, and Tailwind CSS. I keep it as a separate layer that only reaches the product through our backend API.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="server"></i></div>
-                        <h3 data-i18n="project.cylro.tech.backend.title">One backend as the controller</h3>
-                        <p data-i18n="project.cylro.tech.backend.desc">I run API access, authentication, permission checks, rate limiting, publishing, and deployment workflows through one Node.js and Express layer.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="database"></i></div>
-                        <h3 data-i18n="project.cylro.tech.data.title">PostgreSQL, pgvector, Redis</h3>
-                        <p data-i18n="project.cylro.tech.data.desc">PostgreSQL holds our structured application data, pgvector is in place for where we're heading with AI, and Redis is the caching layer.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="globe"></i></div>
-                        <h3 data-i18n="project.cylro.tech.delivery.title">Static delivery from object storage</h3>
-                        <p data-i18n="project.cylro.tech.delivery.desc">We export sites as HTML and assets into S3-compatible storage and serve them over a custom domain, with CDN delivery as the next step.</p>
-                    </div>
-                </div>
+            <div class="trace-path" id="trace-build" hidden>
+                <ol><li><img src="../assets/img/projects/diagrams/cylro/code.png" width="200" height="200" alt="">Node.js</li><li><img src="../assets/img/projects/diagrams/cylro/page.png" width="200" height="200" alt="">HTML</li><li><img src="../assets/img/projects/diagrams/cylro/storage.png" width="200" height="200" alt="">S3</li></ol>
+                <p data-i18n="project.cylro.sim.buildPath">The backend turns the draft into HTML and stores a separate version in S3-compatible storage. The public domain serves those files.</p>
             </div>
         </section>
-
         <div class="project-meta-grid">
-            <!-- Main Content -->
-            <article>
-                <div class="card">
-                    <i data-lucide="layout" class="accent-icon" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
-
-                    <div class="plain-only">
-                    <h2 data-i18n="project.cylro.section.idea.title">The Idea</h2>
-                    <p data-i18n="project.cylro.section.idea.p1">We're building Cylro for organisations that create and manage multiple public-facing websites across clients, brands, and internal teams.</p>
-                    <p data-i18n="project.cylro.section.idea.p2">We want websites to be easier to create, organise, publish, and maintain, without every organisation having to assemble its own separate CMS, hosting, domain, media, access, and publishing systems.</p>
-                    <p data-i18n="project.cylro.section.idea.p3">We keep the focus deliberately narrow: company websites, landing pages, portfolios, blogs, and content hubs. Cylro isn't a general application-hosting platform, and it isn't a build-anything-with-AI product.</p>
-
-                    <h2 data-i18n="project.cylro.section.why.title">Why This Exists</h2>
-                    <div class="journey">
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">01</span></div>
-                            <div class="journey-body"><p data-i18n="project.cylro.section.why.p1">It started with my own frustration: separate CMS installations, plugins, hosting dashboards, domains, and the same setup work repeated for every new website.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">02</span></div>
-                            <div class="journey-body"><p data-i18n="project.cylro.section.why.p2">Our first idea was an open-source CMS that organisations could self-host or run as a managed service. Working through it, we found the harder problem was operations rather than the editor: who's allowed to change what, how a change goes live, and how you get back when it shouldn't have.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">03</span></div>
-                            <div class="journey-body"><p data-i18n="project.cylro.section.why.p3">That turned into one website operations platform for many sites: Spaces, Studio, structured editing, design systems, access boundaries, controlled publishing, and lightweight static delivery. We're reimagining website operations, not claiming to have invented a category.</p></div>
-                        </div>
-                    </div>
-
-                    <h2 data-i18n="project.cylro.section.inside.title">Inside a Space</h2>
-                    <div class="does-grid">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="layers"></i></div>
-                            <h3 data-i18n="project.cylro.inside.spaces.title">Spaces</h3>
-                            <p data-i18n="project.cylro.inside.spaces.desc">A Space is your organisation's working environment and ownership boundary: your people, access, websites, teams, and the responsibility for keeping those sites maintained.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="users"></i></div>
-                            <h3 data-i18n="project.cylro.inside.crews.title">Crews and roles</h3>
-                            <p data-i18n="project.cylro.inside.crews.desc">We built Crews for agencies and larger teams with specialised people on different clients. Roles and scoped permissions decide who can view, edit, publish, or manage. We'll settle the exact vocabulary during the alpha.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="layout"></i></div>
-                            <h3 data-i18n="project.cylro.inside.studio.title">Studio</h3>
-                            <p data-i18n="project.cylro.inside.studio.desc">The website workspace: settings, page structure, visual design, reusable blocks, content, media, and themes for one site, wired into the operational controls of the wider Space.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="palette"></i></div>
-                            <h3 data-i18n="project.cylro.inside.design.title">Design system</h3>
-                            <p data-i18n="project.cylro.inside.design.desc">A design layer for components, structural rules, colours, themes, fonts, icons, and brand guidelines. Shared styling applies consistently across a site, or a designer can switch it off when they want direct control.</p>
-                        </div>
-                    </div>
-                    <p data-i18n="project.cylro.section.inside.modules">On top of that, modules add specialised capability only where a site needs it. Turn on the blog module and that website gets an area for writing articles, editing them, adding images, and managing related content. Collections and the modules we add later follow the same principle, because we don't want to end up with an unstructured plugin collection. Settings, domains, SEO, forms, client-facing access, and analytics are things we're still shaping.</p>
-
-                    <h2 data-i18n="project.cylro.section.publish.title">Publishing and Recovery</h2>
-                    <div class="does-grid cy-three">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="layout"></i></div>
-                            <div class="does-meta">STEP 01</div>
-                            <h3 data-i18n="project.cylro.publish.build.title">Build it in Studio</h3>
-                            <p data-i18n="project.cylro.publish.build.desc">You put a website together in Studio, then our backend runs the build and publishing workflow for it.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="cloud"></i></div>
-                            <div class="does-meta">STEP 02</div>
-                            <h3 data-i18n="project.cylro.publish.export.title">Publish as static output</h3>
-                            <p data-i18n="project.cylro.publish.export.desc">We export the result as HTML and static assets into object storage, where a custom domain, and CDN delivery, can serve it to your visitors.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="archive"></i></div>
-                            <div class="does-meta">STEP 03</div>
-                            <h3 data-i18n="project.cylro.publish.recover.title">Keep a way back</h3>
-                            <p data-i18n="project.cylro.publish.recover.desc">We're making publishing versioned, so you can go back to a previous published version, restore it, or take a website offline.</p>
-                        </div>
-                    </div>
-                    <p class="cy-note" data-i18n="project.cylro.publish.note">These are controls you trigger yourself. We don't promise automatic rollback, automatic failover, or guaranteed recovery times.</p>
-
-                    <h2 data-i18n="project.cylro.section.role.title">My Role</h2>
-                    <p data-i18n="project.cylro.section.role.p1">I co-founded Cylro with Jim and I'm its technical lead and CTO. I set the technical direction and work hands-on across backend architecture, infrastructure, deployment, security, data flow, service boundaries, and how we design the AI integration.</p>
-                    <p data-i18n="project.cylro.section.role.p2">Jim leads the visual, frontend, and product-vision side. We share the product decisions, the company administration, and the business direction, and we run the whole thing as a two-founder team.</p>
-
-                    <h2 data-i18n="project.cylro.section.timeline.title">Company Timeline</h2>
-                    <div class="does-grid cy-three">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="sprout"></i></div>
-                            <div class="does-meta">2025</div>
-                            <h3 data-i18n="project.cylro.timeline.founded.title">We start Cylro</h3>
-                            <p data-i18n="project.cylro.timeline.founded.desc">Jim and I start Cylro in Luxembourg, moving from an open-source CMS idea to one platform for website operations.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="monitor"></i></div>
-                            <div class="does-meta">2026</div>
-                            <h3 data-i18n="project.cylro.timeline.building.title">Landing page live, product in build</h3>
-                            <p data-i18n="project.cylro.timeline.building.desc">cylro.com is public and people can request early access, while we keep building the platform itself.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="target"></i></div>
-                            <div class="does-meta" data-i18n="project.cylro.timeline.alpha.meta">NOV 2026 · TARGET</div>
-                            <h3 data-i18n="project.cylro.timeline.alpha.title">Private alpha</h3>
-                            <p data-i18n="project.cylro.timeline.alpha.desc">We're targeting a private alpha for around November 2026, if we're ready, to see how deployment, updates, failures, recovery, and the gaps in the product hold up in real conditions.</p>
-                        </div>
-                    </div>
-
-                    <h2 data-i18n="project.cylro.section.now.title">Product status</h2>
-                    <p data-i18n="project.cylro.section.now.p1">Cylro is pre-release and we're still building it. Our landing page is live and you can request early access through cylro.com, but the product isn't open for general use. We're not making any availability, pricing, or service commitments yet.</p>
-
-                    <h2 data-i18n="project.cylro.internal.title">Cylro’s internal platform</h2>
-                    <p data-i18n="project.cylro.internal.intro">I brought Cylro’s Git hosting, continuous integration (CI), private access, project management, monitoring, and backups together on one self-managed Debian server. I designed and built the platform and run it for our team.</p>
-                    <p data-i18n="project.cylro.internal.overview">I moved the website operations product’s repository to Forgejo and migrated our project management tool, Plane.</p>
-
-                    <h3 data-i18n="project.cylro.internal.layout.title">How the server is organised</h3>
-                    <p data-i18n="project.cylro.internal.layout.body">I run the company tools in separate Docker containers so I can update them individually. Caddy handles HTTPS, and staff connect through the NetBird VPN to use private tools. Automated builds and tests run in their own Docker environment with limits on resource use and network access. I monitor the services and store encrypted backups offsite, where they’re available if I need to rebuild the server.</p>
-                    </div>
-
-                    <div class="tech-only">
-                        <h2 data-i18n="project.cylro.technical.goal.title">How I built it</h2>
-                        <p data-i18n="project.cylro.technical.goal.body">I built Cylro as one multi-website application rather than a collection of isolated site installs. A Space gives websites, people, and access their organisational context; I keep the Nuxt frontend as its own layer; and the Node.js backend is the single controlled path to data, permissions, publishing, and service coordination. We publish the websites themselves as static output, which keeps a live site independent of the application that produced it.</p>
-
-                        <nav class="cylro-tech-nav" aria-label="Technical section navigation">
-                            <span class="cylro-tech-nav-label" data-i18n="project.cylro.techNav.label">Jump to</span>
-                            <a href="#cylro-tech-frontend" data-i18n="project.cylro.techNav.frontend">Frontend</a>
-                            <a href="#cylro-tech-backend" data-i18n="project.cylro.techNav.backend">Backend</a>
-                            <a href="#cylro-tech-data" data-i18n="project.cylro.techNav.data">Data</a>
-                            <a href="#cylro-tech-publishing" data-i18n="project.cylro.techNav.publishing">Publishing</a>
-                            <a href="#cylro-tech-infrastructure" data-i18n="project.cylro.techNav.infrastructure">Infrastructure</a>
-                            <a href="#cylro-tech-ai" data-i18n="project.cylro.techNav.ai">AI</a>
-                            <a href="#cylro-tech-security" data-i18n="project.cylro.techNav.security">Security</a>
-                            <a href="#cylro-internal-platform" data-i18n="project.cylro.internal.title">Cylro’s internal platform</a>
-                        </nav>
-
-                        <div class="stack-diagram">
-                            <div class="stack-layer" id="cylro-tech-frontend">
-                                <div class="stack-head"><i data-lucide="monitor"></i><h3 data-i18n="project.cylro.stack.frontend.title">Frontend: Nuxt 4, server-rendered</h3></div>
-                                <div class="stack-chips"><span>Nuxt 4</span><span>Vue 3</span><span>Pinia</span><span>Tailwind CSS</span><span>SSR</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.stack.frontend.b1" data-i18n-html><strong>A layer of its own</strong>: I keep the frontend separate from the backend so it can evolve on its own and stay easier to maintain.</li>
-                                    <li data-i18n="project.cylro.stack.frontend.b2" data-i18n-html><strong>API-only access</strong>: Nuxt talks to the backend through an API. The client never queries the database directly.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer" id="cylro-tech-backend">
-                                <div class="stack-head"><i data-lucide="server"></i><h3 data-i18n="project.cylro.stack.backend.title">Application layer: Node.js and Express</h3></div>
-                                <div class="stack-chips"><span>Node.js</span><span>Express</span><span>REST API</span><span>Rate limiting</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.stack.backend.b1" data-i18n-html><strong>One controller for the product</strong>: I route API communication, data access, authentication, permission checks, rate limiting, publishing, deployment workflows, and service coordination through the backend.</li>
-                                    <li data-i18n="project.cylro.stack.backend.b2" data-i18n-html><strong>Rules in one place</strong>: I enforce our product rules at the backend boundary instead of re-implementing them per client or per service.</li>
-                                    <li data-i18n="project.cylro.stack.backend.b3" data-i18n-html><strong>The path for future AI actions</strong>: I'm designing the AI capabilities we plan to act through this same backend, not around it.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer" id="cylro-tech-data">
-                                <div class="stack-head"><i data-lucide="database"></i><h3 data-i18n="project.cylro.stack.data.title">Data and caching</h3></div>
-                                <div class="stack-chips"><span>PostgreSQL</span><span>pgvector</span><span>Redis</span><span>JSON columns</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.stack.data.b1" data-i18n-html><strong>PostgreSQL as our system of record</strong>: open source, widely supported, and flexible enough for our structured application data, with JSON where that helps.</li>
-                                    <li data-i18n="project.cylro.stack.data.b2" data-i18n-html><strong>pgvector for where we're heading with AI</strong>: I've made room for vector search, contextual retrieval, and semantic lookup. That's direction, not a public feature we've shipped.</li>
-                                    <li data-i18n="project.cylro.stack.data.b3" data-i18n-html><strong>Redis as the caching layer</strong>: the backend reads frequently requested and short-lived data from Redis first, which cuts repeated reads against PostgreSQL.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="lock"></i><h3 data-i18n="project.cylro.stack.identity.title">Identity and access</h3></div>
-                                <div class="stack-chips"><span>SuperTokens</span><span>Roles</span><span>Crews</span><span>Scoped permissions</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.stack.identity.b1" data-i18n-html><strong>SuperTokens behind the backend</strong>: I chose it over our earlier Keycloak direction because it fit our authentication and backend-connection requirements better. Keycloak is no longer part of the stack.</li>
-                                    <li data-i18n="project.cylro.stack.identity.b2" data-i18n-html><strong>Identity isn't the permission model</strong>: SuperTokens establishes who someone is. Our backend connects that identity to Spaces, roles, Crews, website scopes, product actions, and publishing rights.</li>
-                                    <li data-i18n="project.cylro.stack.identity.b3" data-i18n-html><strong>Room for separate identity contexts</strong>: I designed the architecture so we can later handle external website visitors separately from the people operating a Space.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer" id="cylro-tech-publishing">
-                                <div class="stack-head"><i data-lucide="globe"></i><h3 data-i18n="project.cylro.stack.publishing.title">Publishing and delivery</h3></div>
-                                <div class="stack-chips"><span>Static export</span><span>S3-compatible storage</span><span>Custom domains</span><span>CDN</span><span>Versioned publishing</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.stack.publishing.b1" data-i18n-html><strong>Static output instead of a container per site</strong>: a build produces HTML and static assets, so I don't run a dedicated application container for every customer website.</li>
-                                    <li data-i18n="project.cylro.stack.publishing.b2" data-i18n-html><strong>Object storage as the origin</strong>: we store the published output in S3-compatible storage and point a custom domain at it, with CDN delivery for reach and to keep pressure off our application servers.</li>
-                                    <li data-i18n="project.cylro.stack.publishing.b3" data-i18n-html><strong>Rollback and recovery you trigger yourself</strong>: going back to a previous published version, restoring it, or taking a site offline are your actions. We don't promise automatic rollback, automatic failover, or guaranteed recovery times.</li>
-                                    <li data-i18n="project.cylro.stack.publishing.b4" data-i18n-html><strong>Dynamic behaviour in the browser</strong>: client-side JavaScript covers what a static site needs, so we don't have to server-render every page permanently. E-commerce and heavier dynamic cases are future work.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer" id="cylro-tech-infrastructure">
-                                <div class="stack-head"><i data-lucide="container"></i><h3 data-i18n="project.cylro.stack.infra.title">Containers and infrastructure</h3></div>
-                                <div class="stack-chips"><span>Docker</span><span>Docker Compose</span><span>Service boundaries</span><span data-i18n="project.cylro.stack.infra.provisioningChip">Terraform + cloud-init (planned)</span><span data-i18n="project.cylro.stack.infra.ansibleChip">Ansible (under consideration)</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.stack.infra.b1" data-i18n-html><strong>Separate services, separate responsibilities</strong>: I designed the Nuxt frontend, Node.js backend, PostgreSQL, Redis, the authentication service, and the supporting services as distinct container boundaries.</li>
-                                    <li data-i18n="project.cylro.stack.infra.b2" data-i18n-html><strong>Docker for development and delivery images</strong>: Compose covers our local development and delivery-image workflows. It isn't what I intend to run in production.</li>
-                                    <li data-i18n="project.cylro.stack.infra.b3" data-i18n-html><strong>Provisioning on Hetzner</strong> is planned with Terraform, which will create the production servers and networking, including IP addresses. The Terraform configuration will pass cloud-init settings to each server so it can run its initial setup automatically on first boot.</li>
-                                    <li data-i18n="project.cylro.stack.infra.ansible" data-i18n-html><strong>Ansible is an option for configuration and recovery.</strong> We’re considering playbooks to apply the remaining server configuration after first boot and repeat those steps when rebuilding a server during recovery.</li>
-                                    <li data-i18n="project.cylro.stack.infra.b4" data-i18n-html><strong>Deployment platform still being decided</strong>: I'm evaluating a visual container-deployment platform for releases, updates, service health, and operational visibility during the alpha. I haven't fixed the final choice or the multi-server approach.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer" id="cylro-tech-ai">
-                                <div class="stack-head"><i data-lucide="brain"></i><h3 data-i18n="project.cylro.stack.ai.title">AI orchestration direction</h3></div>
-                                <div class="stack-chips"><span>Umbrella agent</span><span>Bounded capabilities</span><span>Backend-enforced</span><span>Human approval</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.stack.ai.b1" data-i18n-html><strong>Assistance, not our identity</strong>: optional help with content drafting, SEO suggestions, review, layout ideas, and routine website or access tasks. We're not trying to replace the people running the websites.</li>
-                                    <li data-i18n="project.cylro.stack.ai.b2" data-i18n-html><strong>The orchestration model I'm planning</strong>: you'd talk to an umbrella agent that understands the request and delegates bounded work to specialised capabilities.</li>
-                                    <li data-i18n="project.cylro.stack.ai.b3" data-i18n-html><strong>No unrestricted authority</strong>: I'm designing every consequential action to go through the backend, get checked against our product rules and your permissions, be explained back to you, wait for your approval, and only then run.</li>
-                                    <li data-i18n="project.cylro.stack.ai.b4" data-i18n-html><strong>We choose the provider, you don't bring your own model</strong>: we provide the AI experience, and we can change model and provider on quality, cost, availability, performance, and European hosting options. The orchestration harness isn't finished, and we have no live public AI features.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer" id="cylro-tech-security">
-                                <div class="stack-head"><i data-lucide="shield-check"></i><h3 data-i18n="project.cylro.stack.security.title">Security and operational validation</h3></div>
-                                <div class="stack-chips"><span>Backend enforcement</span><span>Container health</span><span>Operations view</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.stack.security.b1" data-i18n-html><strong>No direct client access to core services</strong>: sensitive product actions go through the backend, where I enforce permissions, product rules, rate limits, authentication checks, publishing, and operational requests.</li>
-                                    <li data-i18n="project.cylro.stack.security.b3" data-i18n-html><strong>Monitoring is still evolving</strong>: I'm building an internal operations view to bring service status and operational signals together, alongside the baseline container logs and health the deployment platform gives us.</li>
-                                    <li data-i18n="project.cylro.stack.security.b4" data-i18n-html><strong>What the alpha has to prove</strong>: failures, redeployments, restoration paths, backup behaviour, recovery of published site versions, and re-upload and service recovery. Until it has, I'm not claiming uptime, recovery targets, complete monitoring coverage, or production-proven backups.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="git-branch"></i><h3 data-i18n="project.cylro.stack.workflow.title">How we work</h3></div>
-                                <div class="stack-chips"><span>Forgejo</span><span>Branches</span><span>AI-assisted</span><span>Human-reviewed</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.stack.workflow.b1" data-i18n-html><strong>AI-supported, human-reviewed</strong>: AI speeds up exploration, implementation, debugging, and code investigation. We keep the product decisions, the technical direction, the review, and the call on what actually enters the product.</li>
-                                    <li data-i18n="project.cylro.stack.workflow.b2" data-i18n-html><strong>Validated through hands-on local use</strong>: I test changes locally by actually operating the product, not only in isolation.</li>
-                                    <li data-i18n="project.cylro.stack.workflow.b3" data-i18n-html><strong>We use branches in Forgejo</strong> to keep parallel work separate and reduce conflicts.</li>
-                                    <li data-i18n="project.cylro.stack.workflow.b4" data-i18n-html><strong>Our release workflow is still taking shape.</strong> We’re working toward an end-to-end product release pipeline, a dedicated staging environment, and broader automated test coverage for the alpha.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <h2 id="cylro-internal-platform" class="cylro-section-anchor" data-i18n="project.cylro.internal.title">Cylro’s internal platform</h2>
-                        <p data-i18n="project.cylro.internal.intro">I brought Cylro’s Git hosting, continuous integration (CI), private access, project management, monitoring, and backups together on one self-managed Debian server. I designed and built the platform and run it for our team.</p>
-                        <div class="stack-diagram">
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="git-branch"></i><h3 data-i18n="project.cylro.internal.migration.title">Git and project management migrations</h3></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.internal.migration.body">I moved the product repository to our self-hosted Forgejo instance. For Plane, I used an encrypted backup, restored it on the same application version, checked the container images, and planned the switch to the new server.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="container"></i><h3 data-i18n="project.cylro.internal.ci.title">CI job isolation</h3></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.internal.ci.body">CI jobs run code from the repository and its dependencies on a server shared with company tools. I configured the runners to use rootless Docker to limit host privileges, capped resource usage so a job couldn’t starve other services, and restricted network access to keep jobs away from private services.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="lock"></i><h3 data-i18n="project.cylro.internal.access.title">Private access and HTTPS</h3></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.internal.access.body">I set up NetBird so staff could reach private services over a VPN. I delegated DNS-01 certificate challenges to a dedicated DNS service, so Caddy could renew HTTPS certificates for VPN-only services without a token that could modify the primary DNS zone.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="shield-check"></i><h3 data-i18n="project.cylro.internal.changes.title">Access changes with rollback</h3></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.internal.changes.body">Before changing server access, I scheduled an automatic rollback. I verified access in a new session, cancelled the rollback, and recorded the result.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="database"></i><h3 data-i18n="project.cylro.internal.recovery.title">Monitoring and recovery</h3></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.cylro.internal.recovery.body">I set up service health checks, metrics, and alerts, and configured restic to encrypt backups before sending them offsite. The Plane migration included a restore of that service. I also successfully restored the full internal platform on a fresh server.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h2 data-i18n="project.cylro.section.next.title">What I'm Working On</h2>
-                    <div class="does-grid cy-three">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="boxes"></i></div>
-                            <h3 data-i18n="project.cylro.next.core.title">Core product</h3>
-                            <p data-i18n="project.cylro.next.core.body">Getting Spaces, Crews, Studio, the design layer, modules, publishing, and recovery to work as one coherent system rather than separate features.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="server-cog"></i></div>
-                            <h3 data-i18n="project.cylro.next.ops.title">Deployment and operations</h3>
-                            <p data-i18n="project.cylro.next.ops.body">We’re planning to automate Cylro’s production server setup on Hetzner with Terraform and cloud-init. We’re also considering Ansible to make configuration and recovery repeatable.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="target"></i></div>
-                            <h3 data-i18n="project.cylro.next.alpha.title">Private alpha</h3>
-                            <p data-i18n="project.cylro.next.alpha.body">Preparing a small, closely supported alpha for around November 2026, and being clear about what's ready before anyone starts.</p>
-                        </div>
-                    </div>
-                </div>
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.cylro.story.problem">Why we built Cylro</h2>
+                    <p data-i18n="project.cylro.problem">Jim and I kept setting up the same tools for each website. Even a small update meant switching between the editor, plugins and a hosting dashboard.</p>
+                    <p data-i18n="project.cylro.builder">Now we can reuse a template, arrange blocks in the visual Builder and pick photos from each site’s media library. Cylro maintains the blog, forms and collections modules for us.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.cylro.story.role">A second site from the same design</h2>
+                    <p data-i18n="project.cylro.role">The festival team can duplicate its site to start a press site. The copy stays unpublished while the team changes the layout and adds a contact form. A Crew gives the press team access to just that site.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.cylro.story.result">What I run behind Cylro</h2>
+                    <p data-i18n="project.cylro.result">Our team relies on its own code hosting and project tracker. I moved both to a Debian server, set up encrypted offsite backups and restored the whole platform on a fresh server.</p>
+                </section>
+                <section id="cylro-tech-stack" data-reading="technical">
+                    <h2 id="stack-title" data-i18n="project.cylro.stack.title">Which service does what</h2>
+                    <table aria-labelledby="stack-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.cylro.stack.layer">Layer</th>
+                                <th scope="col" data-i18n="project.cylro.stack.tech">Technology</th>
+                                <th scope="col" data-i18n="project.cylro.stack.job">Job</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row" data-i18n="project.cylro.stack.editor">Editor</th><td data-i18n="project.cylro.stack.editorTech">Nuxt 4 with server-side rendering, Vue 3, Pinia, Tailwind CSS</td><td data-i18n="project.cylro.stack.editorJob">The visual Builder</td></tr>
+                            <tr><th scope="row">API</th><td>Node.js, Express</td><td data-i18n="project.cylro.stack.apiJob">Access checks, rate limits and publishing</td></tr>
+                            <tr><th scope="row" data-i18n="project.cylro.stack.identity">Identity</th><td>SuperTokens</td><td data-i18n="project.cylro.stack.identityJob">Identifies the user</td></tr>
+                            <tr><th scope="row" data-i18n="project.cylro.stack.data">Data</th><td data-i18n="project.cylro.stack.dataTech">PostgreSQL with pgvector</td><td data-i18n="project.cylro.stack.dataJob">Site data</td></tr>
+                            <tr><th scope="row">Cache</th><td>Redis</td><td data-i18n="project.cylro.stack.cacheJob">Frequent, short-lived reads</td></tr>
+                            <tr><th scope="row" data-i18n="project.cylro.stack.releases">Releases</th><td data-i18n="project.cylro.stack.releasesTech">S3-compatible storage</td><td data-i18n="project.cylro.stack.releasesJob">Static HTML for each release</td></tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.cylro.stack.boundary">The editor reaches data, storage and sign-in only through the API. No client queries the database directly.</p>
+                    <p data-i18n="project.cylro.stack.pgvector">pgvector leaves room for future search features. It is not a public feature yet.</p>
+                </section>
+                <section id="cylro-tech-backend" data-reading="technical">
+                    <h2 id="perm-title" data-i18n="project.cylro.backend.title">Who can edit and who can publish</h2>
+                    <p data-i18n="project.cylro.backend">A Space groups sites and people. A Crew gives several teammates the same access. A person gets access to a site directly or through a Crew.</p>
+                    <table aria-labelledby="perm-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.cylro.perm.action">Action</th>
+                                <th scope="col" data-i18n="project.cylro.perm.check">Permission the API checks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row" data-i18n="project.cylro.perm.space">Manage Space members</th><td data-i18n="project.cylro.perm.spaceCheck">Space role</td></tr>
+                            <tr><th scope="row" data-i18n="project.cylro.perm.edit">Edit a draft</th><td data-i18n="project.cylro.perm.editCheck">Edit permission on that site</td></tr>
+                            <tr><th scope="row" data-i18n="project.cylro.perm.publish">Publish a site</th><td data-i18n="project.cylro.perm.publishCheck">Publish permission on that site</td></tr>
+                            <tr><th scope="row" data-i18n="project.cylro.perm.settings">Change site settings</th><td data-i18n="project.cylro.perm.settingsCheck">Settings permission on that site</td></tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.cylro.permissionExample">SuperTokens only identifies the user. My code in the Express API maps that identity to Spaces, roles, Crews and site permissions. Edit permission alone does not let a person publish.</p>
+                    <h3 data-i18n="project.cylro.auth.title">Why SuperTokens</h3>
+                    <p data-i18n="project.cylro.auth">We first planned to use Keycloak. I chose SuperTokens because it fit our sign-in and backend connection needs better. Keycloak is no longer part of the stack.</p>
+                </section>
+                <section id="cylro-tech-publishing" data-reading="technical">
+                    <h2 data-i18n="project.cylro.publishing.title">How a release goes live</h2>
+                    <ol>
+                        <li data-i18n="project.cylro.release.step1">The Node.js backend turns the draft into HTML.</li>
+                        <li data-i18n="project.cylro.release.step2">Cylro checks the layout on several screen sizes.</li>
+                        <li data-i18n="project.cylro.release.step3">The backend saves the release as a separate version in S3-compatible storage.</li>
+                        <li data-i18n="project.cylro.release.step4">The custom domain serves the static files from storage.</li>
+                    </ol>
+                    <p data-i18n="project.cylro.publishing">If the build fails, the current site stays online. Restoring an older version leaves the draft intact. We do not need a container for each website.</p>
+                    <p data-i18n="project.cylro.domain">Each site gets a Cylro address. If a team connects its own domain, Cylro guides the DNS setup and manages the HTTPS certificate.</p>
+                </section>
+                <section id="cylro-tech-infrastructure" data-reading="technical">
+                    <h2 data-i18n="project.cylro.infrastructure.title">How we develop and test changes</h2>
+                    <p data-i18n="project.cylro.infrastructure">The application, the database and the sign-in service each run in their own Docker container. Docker Compose starts them for local development, not for production. I test a change by operating the product locally.</p>
+                </section>
+                <section id="cylro-internal-platform" data-reading="technical">
+                    <h2 id="internal-title" data-i18n="project.cylro.internal.title">Our internal platform and how I restored it</h2>
+                    <table aria-labelledby="internal-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.cylro.int.need">Need</th>
+                                <th scope="col" data-i18n="project.cylro.int.tool">Tool</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row" data-i18n="project.cylro.int.code">Code and CI</th><td>Forgejo, Forgejo Actions</td></tr>
+                            <tr><th scope="row" data-i18n="project.cylro.int.tracking">Project tracking</th><td>Plane</td></tr>
+                            <tr><th scope="row" data-i18n="project.cylro.int.access">Private access</th><td>NetBird</td></tr>
+                            <tr><th scope="row">HTTPS</th><td>Caddy</td></tr>
+                            <tr><th scope="row" data-i18n="project.cylro.int.monitoring">Monitoring</th><td>Uptime Kuma, Prometheus, Grafana, Alertmanager</td></tr>
+                            <tr><th scope="row" data-i18n="project.cylro.int.backups">Offsite backups</th><td>restic</td></tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.cylro.internal">All tools run in separate Docker containers on one Debian server. restic encrypts the backups before it sends them offsite. I restored the full platform on a fresh server.</p>
+                    <p data-i18n="project.cylro.internal.changes">To move Plane, I restored an encrypted backup on the same application version. Before I changed server access, I scheduled an automatic rollback. I cancelled it after I verified access in a new session.</p>
+                </section>
+                <section id="cylro-tech-security" data-reading="technical">
+                    <h2 data-i18n="project.cylro.security.title">Keeping CI jobs away from company tools</h2>
+                    <p data-i18n="project.cylro.security">CI jobs run repository code and its dependencies on the server that also hosts our company tools.</p>
+                    <ul>
+                        <li data-i18n="project.cylro.security.rootless">The runners use rootless Docker to limit host privileges.</li>
+                        <li data-i18n="project.cylro.security.limits">Caps on CPU and memory stop a job from starving other services.</li>
+                        <li data-i18n="project.cylro.security.network">Restricted network access keeps jobs away from private services.</li>
+                    </ul>
+                    <p data-i18n="project.cylro.security.dns">The team reaches private services through NetBird. Caddy renews HTTPS certificates for these services through a dedicated DNS service. It needs no token that can change our main DNS zone.</p>
+                </section>
+                <section id="cylro-tech-ai" data-reading="technical">
+                    <h2 data-i18n="project.cylro.ai.title">Planned support for AI agents</h2>
+                    <p data-i18n="project.cylro.ai">We plan to let teams connect their own compatible AI agent through the Model Context Protocol (MCP). The first version will support draft text and layout changes. People will control publishing.</p>
+                </section>
             </article>
-
-            <!-- Sidebar -->
             <aside class="project-sidebar">
-                <div class="card">
-                    <div id="category-section" data-project-id="cylro" style="display: none;">
-                        <h3 data-i18n="project.sidebar.category">Category</h3>
-                        <div class="line"></div>
-                        <div id="project-categories" class="project-certifications" style="margin-top: 0.75rem;"></div>
-                    </div>
-
-                    <h3 data-i18n="project.sidebar.techStack">Tech Stack</h3>
-                    <div class="line"></div>
-                    <h4 id="cylro-product-stack" class="cylro-stack-heading" data-i18n="project.cylro.sidebar.tech.product">Website operations product</h4>
-                    <ul class="tech-stack-list" aria-labelledby="cylro-product-stack">
-                        <li><i data-lucide="code-2"></i> <span data-i18n="project.cylro.sidebar.tech.nuxt">Nuxt 4 + Vue 3 (SSR)</span></li>
-                        <li><i data-lucide="palette"></i> <span>Pinia + Tailwind CSS</span></li>
-                        <li><i data-lucide="server"></i> <span data-i18n="project.cylro.sidebar.tech.node">Node.js + Express</span></li>
-                        <li><i data-lucide="database"></i> <span data-i18n="project.cylro.sidebar.tech.db">PostgreSQL + pgvector</span></li>
-                        <li><i data-lucide="activity"></i> <span>Redis</span></li>
-                        <li><i data-lucide="lock"></i> <span data-i18n="project.cylro.sidebar.tech.supertokens">SuperTokens</span></li>
-                        <li><i data-lucide="cloud"></i> <span data-i18n="project.cylro.sidebar.tech.s3">S3-compatible object storage</span></li>
-                        <li><i data-lucide="box"></i> <span data-i18n="project.cylro.sidebar.tech.docker">Docker + Docker Compose</span></li>
-                    </ul>
-
-                    <h4 id="cylro-company-stack" class="cylro-stack-heading" data-i18n="project.cylro.sidebar.tech.internal">Internal platform</h4>
-                    <ul class="tech-stack-list" aria-labelledby="cylro-company-stack">
-                        <li><i data-lucide="terminal"></i> <span>Debian + systemd</span></li>
-                        <li><i data-lucide="box"></i> <span>Docker Compose + rootless Docker</span></li>
-                        <li><i data-lucide="git-branch"></i> <span>Forgejo + Forgejo Actions</span></li>
-                        <li><i data-lucide="calendar"></i> <span>Plane</span></li>
-                        <li><i data-lucide="network"></i> <span>NetBird (WireGuard)</span></li>
-                        <li><i data-lucide="shield-check"></i> <span>nftables + CrowdSec</span></li>
-                        <li><i data-lucide="globe"></i> <span>Caddy + Let's Encrypt (DNS-01)</span></li>
-                        <li><i data-lucide="mail"></i> <span>Postfix + OpenDKIM</span></li>
-                        <li><i data-lucide="database"></i> <span>PostgreSQL + MariaDB</span></li>
-                        <li><i data-lucide="activity"></i> <span>Uptime Kuma + Prometheus + Grafana + Alertmanager</span></li>
-                        <li><i data-lucide="hard-drive"></i> <span>restic</span></li>
-                        <li><i data-lucide="lock"></i> <span>Infisical</span></li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.keyFeatures">Key Features</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.cylro.sidebar.features.spaces">Multi-site Spaces with Crews and roles</li>
-                        <li data-i18n="project.cylro.sidebar.features.studio">Studio workspace and design layer</li>
-                        <li data-i18n="project.cylro.sidebar.features.modules">Per-site modules</li>
-                        <li data-i18n="project.cylro.sidebar.features.static">Static publishing to object storage</li>
-                        <li data-i18n="project.cylro.sidebar.features.rollback">Versioned publishing with rollback you trigger</li>
-                        <li data-i18n="project.cylro.sidebar.features.backend">Backend-enforced permissions</li>
-                        <li data-i18n="project.cylro.sidebar.features.ai">Optional AI assistance, in development</li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.cylro.sidebar.role.title">My Role</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.cylro.sidebar.role.item1">Co-founder, technical lead / CTO</li>
-                        <li data-i18n="project.cylro.sidebar.role.item2">Backend and data architecture</li>
-                        <li data-i18n="project.cylro.sidebar.role.item3">Infrastructure and deployment direction</li>
-                        <li data-i18n="project.cylro.sidebar.role.item4">Security approach and service boundaries</li>
-                        <li data-i18n="project.cylro.sidebar.role.item5">AI integration design</li>
-                    </ul>
-                </div>
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Nuxt · Vue · Node.js · PostgreSQL · Docker</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
             </aside>
         </div>
-
-        <footer style="margin-top: 4rem;">
-            <p data-i18n="footer.copyright">&copy; 2026 Guilherme Videira Marques.</p>
-        </footer>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
     </main>
-
-    <script src="../assets/js/script.js"></script>
-    <script src="../assets/js/project-page-init.js" defer></script>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
 </body>
 </html>

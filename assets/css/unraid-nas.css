@@ -1,0 +1,18 @@
+.folder-access dl { margin: 0; }
+.folder-access dl > div, .folder-access dt {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+}
+.folder-access dl > div { justify-content: space-between; padding: .65rem 0; }
+.folder-access dl > div + div { border-top: 1px solid var(--border); }
+.folder-access dt { font-weight: 600; }
+.folder-access img { width: clamp(1.7rem, 3.5vw, 2.5rem); height: auto; }
+.folder-access dd { margin: 0; text-align: right; color: var(--text-secondary); }
+/* A denied folder uses the second ink. */
+.folder-access [data-ink] dd { color: var(--accent); font-weight: 600; }
+@media (max-width: 760px) {
+    .folder-access { font-size: .9rem; }
+    .folder-access dt { gap: .4rem; }
+    .folder-access dd { flex: 0 0 43%; }
+}

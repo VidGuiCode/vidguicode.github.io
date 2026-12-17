@@ -1,0 +1,44 @@
+/* Contact links and the missing-page route */
+.link-hub, .links-page .site-footer { max-width: 46rem; }
+.link-intro {
+    display: grid;
+    grid-template-columns: min(22%, 6rem) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 1.65rem);
+    align-items: center;
+    margin-block: clamp(2rem, 5vw, 4rem) 2rem;
+}
+.link-intro h1 { font-size: clamp(1.35rem, 4vw, 2.25rem); }
+.link-intro p { margin-top: .5rem; color: var(--text-secondary); }
+.link-intro img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--surface); padding: 4px; border: 1px solid var(--border-strong); }
+.link-collection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.link-collection a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: .9rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    text-decoration: none;
+}
+.link-collection a:first-child { grid-column: 1 / -1; color: var(--on-action); background: var(--action); }
+.link-collection a:hover { border-color: var(--accent); }
+.link-collection a:first-child:hover { text-decoration: underline; }
+.link-collection strong { display: block; font: 700 1.1rem/1.35 var(--display); letter-spacing: -.025em; }
+.link-collection small { display: block; margin-top: .2rem; color: var(--muted); line-height: 1.4; }
+.link-collection a:first-child small { color: inherit; }
+.link-collection svg:first-child { width: 1.35rem; height: 1.35rem; }
+.links-page .site-footer { margin-top: 2rem; }
+.missing { padding-block: clamp(3rem, 10vh, 7rem); max-width: 43rem; }
+.missing-path { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.65rem; }
+.missing-path span { font: 600 clamp(3.75rem, 9vw, 6rem)/1 var(--display); letter-spacing: -.05em; }
+.missing-path svg { max-width: 39%; color: var(--muted); }
+.missing p { margin-top: 1rem; color: var(--text-secondary); max-width: 46ch; font-size: 1.05rem; }
+@media (max-width: 650px) {
+    .link-collection { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+    .link-collection a { gap: .85rem; padding: .75rem 1rem; }
+    .link-collection strong { font-size: 1rem; }
+    .link-intro { margin-block: 1.5rem; }
+    .link-intro p { font-size: .9rem; }
+}

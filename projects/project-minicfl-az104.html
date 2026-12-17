@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Theme bootstrap: apply saved/system theme before first paint -->
+    <!-- Apply the theme before the first paint. -->
     <script>
         (function () {
             try {
@@ -15,444 +15,359 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0c">
     <title>MiniCFL - Azure AZ-104 Demonstration | VidGuiCode</title>
-    <meta name="description" content="An Azure AZ-104 administrator demonstration built on a CFL train simulator: Entra ID and RBAC, management groups with Policy, App Service, VNet, and Monitor.">
+    <meta name="description" content="Our team simulated a train from Pétange to Luxembourg. The tracker shows its position, the next station and any delay.">
     <link rel="canonical" href="https://vidguicode.github.io/projects/project-minicfl-az104">
 
-    <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://vidguicode.github.io/projects/project-minicfl-az104">
     <meta property="og:title" content="MiniCFL - Azure AZ-104 Demonstration | VidGuiCode">
-    <meta property="og:description" content="An Azure AZ-104 administrator demonstration built on a CFL train simulator: Entra ID and RBAC, management groups with Policy, App Service, VNet, and Monitor.">
-    <meta property="og:image" content="https://vidguicode.github.io/assets/img/projects/minicfl-az104/minicfl-simulator.webp">
-
-    <!-- Twitter -->
+    <meta property="og:description" content="Our team simulated a train from Pétange to Luxembourg. The tracker shows its position, the next station and any delay.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/minicfl-az104.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MiniCFL - Azure AZ-104 Demonstration | VidGuiCode">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://vidguicode.github.io/projects/project-minicfl-az104">
     <meta name="twitter:title" content="MiniCFL - Azure AZ-104 Demonstration | VidGuiCode">
-    <meta name="twitter:description" content="An Azure AZ-104 administrator demonstration built on a CFL train simulator: Entra ID and RBAC, management groups with Policy, App Service, VNet, and Monitor.">
-    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/projects/minicfl-az104/minicfl-simulator.webp">
+    <meta name="twitter:description" content="Our team simulated a train from Pétange to Luxembourg. The tracker shows its position, the next station and any delay.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/minicfl-az104.jpg">
+    <meta name="twitter:image:alt" content="MiniCFL - Azure AZ-104 Demonstration | VidGuiCode">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Icons - Load locally (version 0.555.0) -->
-    <script src="../assets/js/icons.js" defer></script>
-
-    <!-- Flags - Load locally -->
-    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
-
-    <!-- Fuse.js for fuzzy search -->
-    <script src="../assets/js/fuse.min.js"></script>
-
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
     <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
-
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <script src="../assets/js/translations/core.js"></script>
-    <script src="../assets/js/translations/project-minicfl-az104.js"></script>
-    <script src="../assets/js/i18n.js"></script>
-    <script src="../assets/js/navbar.js"></script>
-    <script src="../assets/js/project-view.js" defer></script>
-    <script src="../assets/js/projects-data.js"></script>
-    <script src="../assets/js/certifications-data.js"></script>
-    <script src="../assets/js/certifications-techstack.js"></script>
-    <script src="../assets/js/search.js"></script>
-    <style>
-        /* Red accent, scoped to this project page */
-        :root {
-            --accent-primary: #e2001a;
-            --led-green: #e2001a;
-        }
-        .does-card .does-icon { background: rgba(226, 0, 26, 0.10); color: #e2001a; }
-
-        /* Project images */
-        .project-image-container { margin: 1.5rem 0 0; padding: 0; }
-        .project-image-caption { margin-top: 0.75rem; color: var(--text-secondary); font-size: 0.9rem; }
-
-        /* Intro: simulator screenshot stacked under the text */
-        .intro-with-image { display: block; margin-top: 1rem; }
-        .intro-with-image .intro-text h2 { margin-top: 0; }
-        .intro-with-image .intro-image { max-width: 720px; margin: 1.75rem 0 0; }
-        .intro-with-image .intro-image img { width: 100%; object-fit: cover; border: 1px solid var(--border-color); }
-
-        /* Architecture image (light-background diagram) */
-        .arch-image img { width: 100%; border: 1px solid var(--border-color); background: #fff; }
-
-    </style>
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/minicfl.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-minicfl-az104.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/minicfl.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
 </head>
-<body data-view="overview">
-    <div class="grid-background"></div>
-
-    <!-- Search Modal (generated by search.js) -->
-    <div id="search-container"></div>
-
-    <!-- Navbar (generated by navbar.js) -->
+<body class="case-page" data-title-key="projects.minicfl-az104.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
     <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="minicfl-az104">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-06-26">26 June 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="route"></i></span>
+                    <h1 id="story-name" data-i18n="project.minicfl-az104.story.title">MiniCFL</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.minicfl-az104.story.lead">Our team simulated a train journey from Pétange to Luxembourg with six stops.</p>
+                <p class="case-work" data-i18n="project.minicfl-az104.story.work">I built the map and the service that moves the train every minute. The map shows the next stop and any delay.</p>
+            </div>
+            <figure class="hero-photo">
+                <a class="project-image-wrapper" href="../assets/img/projects/minicfl-az104/minicfl-simulator.webp" aria-labelledby="gallery-caption-1">
+                    <img src="../assets/img/projects/minicfl-az104/minicfl-simulator.webp" width="1635" height="1228" fetchpriority="high" alt="">
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+                <figcaption id="gallery-caption-1" data-i18n="project.minicfl-az104.image1">The tracker shows the simulated train and its next stop.</figcaption>
+            </figure>
+        </header>
 
-    <main class="container project-case-study">
-
-        <a href="../projects" class="back-link" data-project-list-back>
-            <i data-lucide="arrow-left"></i>
-            <span data-i18n="project.allProjects">All projects</span>
-        </a>
-
-        <section class="project-hero">
-            <div class="project-title-group">
-                <div class="badge" data-i18n="project.minicfl-az104.badge">CLOUD · AZ-104</div>
-                <h1 data-i18n="projects.minicfl-az104.title">MiniCFL - Azure AZ-104 Demonstration</h1>
-                <p class="subtitle" data-i18n="project.minicfl-az104.subtitle">Our three-person team deployed a live tracker for a simulated CFL train. We demonstrated all five AZ-104 skill areas across development and production environments in two Azure regions.</p>
-                <p data-i18n="project.minicfl-az104.contribution">I built the web app and deployed it to Azure App Service using Azure Container Registry. I set up the Azure Function that updates the train position and configured Azure Monitor.</p>
-                <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                    <i data-lucide="calendar" style="width: 14px; height: 14px;"></i>
-                    <span data-i18n="project.lastUpdated">Last updated:</span> <span>26/06/2026</span>
-                </p>
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="train-title">
+            <div>
+                <h2 id="train-title" data-i18n="project.minicfl-az104.demo.title">Follow the train</h2>
+                <p data-i18n="project.minicfl-az104.demo.hint">Select a station, then add a delay to see when the train reaches the remaining stops.</p>
+                <label for="train-delay"><span data-i18n="project.minicfl-az104.demo.delay">Simulated delay</span> <output for="train-delay">0 min</output></label>
+                <input id="train-delay" type="range" min="0" max="15" value="0">
+                <div class="next-station" aria-live="polite" aria-atomic="true">
+                    <span data-i18n="project.minicfl-az104.demo.next">Next stop</span> <strong>Niederkorn · 5 min</strong>
+                    <span hidden data-i18n="project.minicfl-az104.demo.end">End of the line</span>
+                </div>
+            </div>
+            <div class="train-board">
+                <p id="route-time" data-i18n="project.minicfl-az104.demo.time">Minutes from departure</p>
+                <ol aria-labelledby="route-time">
+                    <li><button type="button" aria-pressed="true" data-minute="0"><span>Pétange</span><span>0 min</span></button></li>
+                    <li><button type="button" aria-pressed="false" data-minute="5"><span>Niederkorn</span><span>5 min</span></button></li>
+                    <li><button type="button" aria-pressed="false" data-minute="9"><span>Differdange</span><span>9 min</span></button></li>
+                    <li><button type="button" aria-pressed="false" data-minute="15"><span>Esch-sur-Alzette</span><span>15 min</span></button></li>
+                    <li><button type="button" aria-pressed="false" data-minute="23"><span>Bettembourg</span><span>23 min</span></button></li>
+                    <li><button type="button" aria-pressed="false" data-minute="30"><span>Luxembourg</span><span>30 min</span></button></li>
+                </ol>
             </div>
         </section>
-
-        <section class="project-glance">
-            <div class="view-switch-row">
-                <div class="view-toggle" role="group" aria-label="View mode">
-                    <button type="button" data-view-btn="overview" data-i18n="project.view.overview" aria-pressed="true">Overview</button>
-                    <button type="button" data-view-btn="technical" data-i18n="project.view.technical" aria-pressed="false">Technical</button>
-                </div>
-                <span class="view-hint plain-only" data-i18n="project.view.hint.overview">Plain-English view, built for everyone</span>
-                <span class="view-hint tech-only" data-i18n="project.view.hint.technical">Full technical detail</span>
-            </div>
-
-            <div class="glance-grid">
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">5</div>
-                    <div class="glance-label" data-i18n="project.minicfl-az104.glance.domains.label">AZ-104 skill areas proven</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">2</div>
-                    <div class="glance-label" data-i18n="project.minicfl-az104.glance.regions.label">environments in two Azure regions</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">6</div>
-                    <div class="glance-label" data-i18n="project.minicfl-az104.glance.stations.label">stations on the simulated line</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">1 min</div>
-                    <div class="glance-label" data-i18n="project.minicfl-az104.glance.timer.label">train state refresh by a timer</div>
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="release-title">
+            <div>
+                <h2 id="release-title" data-i18n="project.minicfl-az104.path.title">How the map gets its data</h2>
+                <div class="space-picker" role="group" aria-labelledby="release-title">
+                    <button type="button" aria-controls="path-write" aria-pressed="true" data-i18n="project.minicfl-az104.path.write">Update the position</button>
+                    <button type="button" aria-controls="path-read" aria-pressed="false" data-i18n="project.minicfl-az104.path.read">Display the route</button>
+                    <button type="button" aria-controls="path-monitor" aria-pressed="false" data-i18n="project.minicfl-az104.path.monitor">Monitor the app</button>
                 </div>
             </div>
-
-            <h2 data-i18n="project.minicfl-az104.arch.title">How it fits together</h2>
-            <div class="arch-diagram">
-                <div class="arch-strip">
-                    <span class="led led-g"></span>
-                    <span class="led led-a"></span>
-                    <span class="led led-d"></span>
-                    <span class="arch-strip-label">Request &amp; data flow</span>
+            <div aria-live="polite">
+                <div class="trace-path" id="path-write">
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/minicfl-az104/delay.png" width="200" height="200" alt="">Timer</li>
+                            <li><img src="../assets/img/projects/diagrams/minicfl-az104/train.png" width="200" height="200" alt="">Azure Functions</li>
+                            <li><img src="../assets/img/projects/diagrams/minicfl-az104/database.png" width="200" height="200" alt="">PostgreSQL</li>
+                    </ol>
+                    <p data-i18n="project.minicfl-az104.path.writeText">Every minute, a timer triggers my Azure function. It calculates the train’s new position and writes it to PostgreSQL.</p>
                 </div>
-                <div class="arch-body">
-                    <div class="arch-flow">
-                        <div class="arch-col">
-                            <div class="arch-unit is-internet">
-                                <div class="u-name"><span class="arch-led"></span><span data-i18n="project.minicfl-az104.arch.users">Users (browser)</span></div>
-                            </div>
-                            <div class="arch-conn">&darr;</div>
-                            <div class="arch-unit is-external">
-                                <div class="u-top">
-                                    <div class="u-name"><span class="arch-led"></span><span data-i18n="project.minicfl-az104.arch.app.title">Web App for Containers</span></div>
-                                    <div class="u-meta"><span data-i18n="project.minicfl-az104.arch.app.meta">App Service · image from ACR</span></div>
-                                </div>
-                                <div class="u-spec">app-minicfl-web-dev</div>
-                            </div>
-                        </div>
-
-                        <div class="arch-conn"><span data-i18n="project.minicfl-az104.arch.vnetlink">VNet integration</span>&nbsp;&#8644;</div>
-
-                        <div class="arch-rack">
-                            <div class="arch-rack-label" data-i18n="project.minicfl-az104.arch.vnet">Private VNet (snet-web / snet-db · NSGs)</div>
-                            <div class="arch-unit">
-                                <div class="u-top">
-                                    <div class="u-name"><span class="arch-led"></span><span data-i18n="project.minicfl-az104.arch.db.title">PostgreSQL database VM</span></div>
-                                    <div class="u-meta"><span data-i18n="project.minicfl-az104.arch.db.meta">snet-db · managed disk · public DB access denied</span></div>
-                                </div>
-                                <div class="u-spec">vm-SQL</div>
-                            </div>
-                            <div class="arch-unit">
-                                <div class="u-top">
-                                    <div class="u-name"><span class="arch-led"></span><span data-i18n="project.minicfl-az104.arch.fn.title">Azure Function (timer)</span></div>
-                                    <div class="u-meta"><span data-i18n="project.minicfl-az104.arch.fn.meta">runs every minute · writes train state</span></div>
-                                </div>
-                                <div class="u-spec">func-minicfl-sim-dev</div>
-                            </div>
-                            <div class="arch-unit">
-                                <div class="u-top">
-                                    <div class="u-name"><span class="arch-led"></span><span data-i18n="project.minicfl-az104.arch.mon.title">Azure Monitor</span></div>
-                                    <div class="u-meta"><span data-i18n="project.minicfl-az104.arch.mon.meta">metrics · logs · alerts · action groups</span></div>
-                                </div>
-                                <div class="u-spec">Log Analytics</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="arch-note" data-i18n="project.minicfl-az104.arch.note">Everything sits under a management-group hierarchy with Entra ID + RBAC, Azure Policy, tags and budget alerts. The whole stack is duplicated across rg-minicfl-dev (France Central) and rg-minicfl-prod (Sweden Central).</div>
+                <div class="trace-path" id="path-read" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/minicfl-az104/database.png" width="200" height="200" alt="">PostgreSQL</li>
+                            <li><img src="../assets/img/projects/diagrams/minicfl-az104/windows.png" width="200" height="200" alt="">App Service</li>
+                            <li><img src="../assets/img/projects/diagrams/minicfl-az104/route.png" width="200" height="200" alt="">MiniCFL</li>
+                    </ol>
+                    <p data-i18n="project.minicfl-az104.path.readText">The web app reads the position through its virtual network connection. Visitors see the map in their browser. The database stays private.</p>
                 </div>
-            </div>
-
-            <div class="plain-only">
-                <h2 data-i18n="project.minicfl-az104.does.title">What it actually does</h2>
-                <div class="does-grid">
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="route"></i></div>
-                        <h3 data-i18n="project.minicfl-az104.does.track.title">A live train tracker</h3>
-                        <p data-i18n="project.minicfl-az104.does.track.desc">A web page shows one CFL train moving between Petange and Luxembourg - where it is, the next stop, planned vs. real arrival, and how late it is.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="cloud-cog"></i></div>
-                        <h3 data-i18n="project.minicfl-az104.does.admin.title">Built like a cloud admin</h3>
-                        <p data-i18n="project.minicfl-az104.does.admin.desc">Real users, groups and permissions, organised subscriptions, and rules that decide who can change what - the everyday job of an Azure administrator.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="shield"></i></div>
-                        <h3 data-i18n="project.minicfl-az104.does.secure.title">Private by design</h3>
-                        <p data-i18n="project.minicfl-az104.does.secure.desc">Only the web page faces the internet. The database lives on a private network and can't be reached from outside.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="activity"></i></div>
-                        <h3 data-i18n="project.minicfl-az104.does.watch.title">Watched and on budget</h3>
-                        <p data-i18n="project.minicfl-az104.does.watch.desc">Dashboards, alerts and spending limits keep an eye on health and cost, so nothing breaks or overspends silently.</p>
-                    </div>
+                <div class="trace-path" id="path-monitor" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/minicfl-az104/windows.png" width="200" height="200" alt="">App Service</li>
+                            <li><img src="../assets/img/projects/diagrams/minicfl-az104/pulse.png" width="200" height="200" alt="">Azure Monitor</li>
+                            <li><img src="../assets/img/projects/diagrams/minicfl-az104/database.png" width="200" height="200" alt="">Log Analytics</li>
+                    </ol>
+                    <p data-i18n="project.minicfl-az104.path.monitorText">I built a dashboard in Azure Monitor to track service performance. We used Log Analytics for logs and action groups for alerts.</p>
                 </div>
             </div>
         </section>
-
         <div class="project-meta-grid">
-            <!-- Main Content -->
-            <article>
-                <div class="card">
-                    <div class="intro-with-image">
-                        <div class="intro-text">
-                            <i data-lucide="cloud" class="accent-icon" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
-                            <h2 data-i18n="project.minicfl-az104.section.intro.title">A train you can see, an environment you can administer</h2>
-                            <p data-i18n="project.minicfl-az104.section.intro.body">MiniCFL is a three-person AZ-104 (Azure Administrator) demonstration project we built for the BTS Cloud Computing course. The visible part is deliberately small: a simulator that moves one CFL train along the real Petange → Luxembourg line and shows its live position, next stop, delay and timetable. The train exists to give every Azure resource a concrete reason to be there. Around it our team built and administered a complete environment covering the five AZ-104 skill areas, deployed across a development and a production environment in two different Azure regions.</p>
-                        </div>
-                        <div class="intro-image project-image-container">
-                            <a class="project-image-wrapper" href="../assets/img/projects/minicfl-az104/minicfl-simulator.webp">
-                                <img src="../assets/img/projects/minicfl-az104/minicfl-simulator.webp" alt="The MiniCFL train simulator web app showing the train lane, stations, status panel and timetable" class="project-image" loading="lazy">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.minicfl-az104.story.problem">One railway line for five exam topics</h2>
+                    <p data-i18n="project.minicfl-az104.problem">Our team of three had to demonstrate all five areas of the AZ-104 exam in one working system. We chose a train journey with six stations.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.minicfl-az104.story.role">Making the train move</h2>
+                    <p data-i18n="project.minicfl-az104.role">I built the web app, the service that moves the train and the monitoring dashboard. My teammates set up access rules, budgets, networking and the database.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.minicfl-az104.story.result">A public map and a private database</h2>
+                    <p data-i18n="project.minicfl-az104.result">Visitors could follow the train on a public page. We also tested the network to confirm that the database stayed private.</p>
+                </section>
+                <section id="simulation" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/minicfl-az104/train.png" width="200" height="200" alt=""><span data-i18n="project.minicfl-az104.simulation.title">What the timer function does every minute</span></h2>
+                    <p data-i18n="project.minicfl-az104.simulation" data-i18n-html>A timer trigger runs <code>func-minicfl-sim-dev</code> every minute. Each run calculates the position, the progress on the current segment and the delay. The function writes the new train state to PostgreSQL and logs the run.</p>
+                    <h3 id="train-state-title" data-i18n="project.minicfl-az104.state.title">Train state in PostgreSQL</h3>
+                    <table aria-labelledby="train-state-title">
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.state.position">Position</th>
+                                <td data-i18n="project.minicfl-az104.state.positionValue">Direction, previous stop, next stop, progress on the segment in %</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.state.timing">Timing</th>
+                                <td data-i18n="project.minicfl-az104.state.timingValue">Planned arrival, estimated arrival, delay in minutes</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.state.status">Status (examples)</th>
+                                <td><code>between_stops</code> · <code>waiting_at_station</code> · <code>late</code> · <code>returning</code> · <code>stopped_for_night</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.state.other">Also stored</th>
+                                <td data-i18n="project.minicfl-az104.state.otherValue">Route, stops, update history</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h3 data-i18n="project.minicfl-az104.monitor.title">Monitoring and alerts</h3>
+                    <ul>
+                        <li data-i18n="project.minicfl-az104.monitor.dashboard">One Azure Monitor dashboard shows metrics for the VM, App Service and the function. Application Insights and a Log Analytics workspace supply the data.</li>
+                        <li data-i18n="project.minicfl-az104.monitor.logs">Log Analytics queries trace each simulation update.</li>
+                        <li data-i18n="project.minicfl-az104.monitor.alerts">Alert rules fire when the app is unavailable or the timer stops updating the train. They notify an action group.</li>
+                        <li data-i18n="project.minicfl-az104.monitor.anomalies">Application Insights also runs the Failure Anomalies smart detector.</li>
+                    </ul>
+                </section>
+                <section id="deploy" data-reading="technical">
+                    <h2 id="deploy-title" data-i18n="project.minicfl-az104.deploy.title">Resources in each environment</h2>
+                    <p data-i18n="project.minicfl-az104.deploy">I built the app as a Docker image and pushed it to Azure Container Registry. App Service runs the image as a Web App for Containers. Each environment had its own student subscription and resource group.</p>
+                    <table aria-labelledby="deploy-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.minicfl-az104.env.env">Environment</th>
+                                <th scope="col" data-i18n="project.minicfl-az104.env.rg">Resource group</th>
+                                <th scope="col" data-i18n="project.minicfl-az104.env.region">Region</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.env.dev">Development</th>
+                                <td><code>rg-minicfl-dev</code></td>
+                                <td>France Central</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.env.prod">Production</th>
+                                <td><code>rg-minicfl-prod</code></td>
+                                <td>Sweden Central</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h3 id="dev-resources-title" data-i18n="project.minicfl-az104.res.title" data-i18n-html>Resources in <code>rg-minicfl-dev</code></h3>
+                    <table aria-labelledby="dev-resources-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.minicfl-az104.res.resource">Resource</th>
+                                <th scope="col" data-i18n="project.minicfl-az104.res.name">Name</th>
+                                <th scope="col" data-i18n="project.minicfl-az104.res.owner">Built by</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.res.registry">Container registry</th>
+                                <td><code>acrminicfl001</code></td>
+                                <td data-i18n="project.minicfl-az104.res.me">Me</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.res.web">Web app</th>
+                                <td>App Service · Web App for Containers</td>
+                                <td data-i18n="project.minicfl-az104.res.me">Me</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.res.function">Function app</th>
+                                <td><code>func-minicfl-sim-dev</code> · <code>stminicfl001</code></td>
+                                <td data-i18n="project.minicfl-az104.res.me">Me</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.res.monitor">Monitoring</th>
+                                <td>Application Insights · Log Analytics</td>
+                                <td data-i18n="project.minicfl-az104.res.me">Me</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.res.vnet">Virtual network</th>
+                                <td><code>vnet-minicfl-dev</code> · <code>snet-web-dev</code> · <code>snet-db-dev</code></td>
+                                <td data-i18n="project.minicfl-az104.res.team">A teammate</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.res.nsg">Network security groups</th>
+                                <td><code>nsg-web-dev</code> · <code>nsg-db-dev</code></td>
+                                <td data-i18n="project.minicfl-az104.res.team">A teammate</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.res.db">Database VM</th>
+                                <td><code>vm-minicfl-db-dev</code> · <code>nic-minicfl-db-dev</code></td>
+                                <td data-i18n="project.minicfl-az104.res.team">A teammate</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.minicfl-az104.deploy.prod" data-i18n-html>Production used the same layout in <code>rg-minicfl-prod</code>.</p>
+                </section>
+                <section id="network" data-reading="technical">
+                    <h2 id="network-title" data-i18n="project.minicfl-az104.network.title">How we tested the private database connection</h2>
+                    <p data-i18n="project.minicfl-az104.network">PostgreSQL runs on a VM in the database subnet. The web app reaches it through VNet integration. We used Azure Network Watcher to test each path.</p>
+                    <table aria-labelledby="network-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.minicfl-az104.net.path">Path</th>
+                                <th scope="col" data-i18n="project.minicfl-az104.net.rule">NSG rule</th>
+                                <th scope="col" data-i18n="project.minicfl-az104.net.result">Test result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.net.web">Internet to web subnet</th>
+                                <td data-i18n="project.minicfl-az104.net.webRule" data-i18n-html><code>nsg-web-dev</code> allows HTTP and HTTPS</td>
+                                <td data-i18n="project.minicfl-az104.net.reachable">Reachable</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.net.app">App and function to database</th>
+                                <td data-i18n="project.minicfl-az104.net.appRule" data-i18n-html><code>nsg-db-dev</code> allows this traffic</td>
+                                <td data-i18n="project.minicfl-az104.net.reachable">Reachable</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.minicfl-az104.net.public">Internet to database</th>
+                                <td data-i18n="project.minicfl-az104.net.publicRule" data-i18n-html><code>nsg-db-dev</code> denies public inbound traffic</td>
+                                <td data-i18n="project.minicfl-az104.net.blocked">Blocked</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.minicfl-az104.net.backlog" data-i18n-html><code>nsg-web-dev</code> also restricts admin access. We planned a Load Balancer demo, but it did not fit in the time. It stayed on the backlog.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo">
+                            <a class="project-image-wrapper" href="../assets/img/projects/minicfl-az104/minicfl-architecture.webp" aria-labelledby="gallery-caption-2">
+                                <img src="../assets/img/projects/minicfl-az104/minicfl-architecture.webp" width="2000" height="1565" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
                             </a>
-                            <p class="project-image-caption" data-i18n="project.minicfl-az104.image.sim.caption">The MiniCFL web app: the train lane, six stations, the live status panel and the timetable.</p>
-                        </div>
+                            <figcaption id="gallery-caption-2" data-i18n="project.minicfl-az104.image2">The Azure network connects the public app to the private database.</figcaption>
+                        </figure>
                     </div>
-
-                    <h2 data-i18n="project.minicfl-az104.team.title">Who built what</h2>
-                    <p data-i18n="project.minicfl-az104.team.intro">Three of us split the environment by AZ-104 skill area, so each part had a clear owner.</p>
-                    <div class="does-grid">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="users"></i></div>
-                            <h3>Donnny</h3>
-                            <p data-i18n="project.minicfl-az104.team.donnny.role">Identity &amp; governance - the management-group hierarchy, RBAC role assignments, users and groups, and budgets.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="network"></i></div>
-                            <h3>Marios</h3>
-                            <p data-i18n="project.minicfl-az104.team.marios.role">Networking &amp; database - the NSGs, the VNet, and the VM running the PostgreSQL database.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="cloud-cog"></i></div>
-                            <h3 data-i18n="project.minicfl-az104.team.me.name">Guilherme (me)</h3>
-                            <p data-i18n="project.minicfl-az104.team.me.role">Compute, app &amp; monitoring - the containerised web app on App Service, ACR, the Azure Function timer, and Azure Monitor.</p>
-                        </div>
-                    </div>
-
-                    <div class="tech-only">
-                    <h2 data-i18n="project.minicfl-az104.section.what.title">What runs underneath</h2>
-                    <p data-i18n="project.minicfl-az104.section.what.body">The environment is organised the way the exam expects: governance and identity first, then compute, networking, and operations. Each layer maps to an AZ-104 skill area and to evidence collected in the final report.</p>
-
-                    <div class="stack-diagram">
-                        <div class="stack-layer">
-                            <div class="stack-head"><i data-lucide="users"></i><h3 data-i18n="project.minicfl-az104.section.what.identity.title">Identity &amp; Governance</h3></div>
-                            <div class="stack-chips"><span>Microsoft Entra ID</span><span>RBAC</span><span>Management Groups</span><span>Azure Policy</span><span>Tags</span><span>Budgets</span></div>
-                            <ul class="feature-list stack-detail">
-                                <li data-i18n="project.minicfl-az104.section.what.identity.hierarchy" data-i18n-html><strong>Management-group hierarchy</strong>: Tenant Root → Students → B1CLC → b1clc-beelen, with two student subscriptions (GloDo, VidGu) underneath - a real governance scope above the resource-group level.</li>
-                                <li data-i18n="project.minicfl-az104.section.what.identity.rbac" data-i18n-html><strong>Least-privilege RBAC</strong>: Entra ID users and groups for admins, developers and readers, with roles assigned at resource-group scope (Contributor / Reader) instead of handing out Owner.</li>
-                                <li data-i18n="project.minicfl-az104.section.what.identity.policy" data-i18n-html><strong>Policy, tags &amp; budgets</strong>: Azure Policy enforces allowed regions and required tags; budget alerts protect the student credit before it runs out.</li>
-                            </ul>
-                        </div>
-                        <div class="stack-layer">
-                            <div class="stack-head"><i data-lucide="container"></i><h3 data-i18n="project.minicfl-az104.section.what.compute.title">Compute</h3></div>
-                            <div class="stack-chips"><span>Azure Container Registry</span><span>App Service</span><span>Web App for Containers</span><span>Azure VM</span><span>Managed Disks</span><span>PostgreSQL</span><span>Azure Functions</span><span>Managed Identity</span><span>Storage Account</span><span>Docker</span></div>
-                            <ul class="feature-list stack-detail">
-                                <li data-i18n="project.minicfl-az104.section.what.compute.web" data-i18n-html><strong>Containerised web UI</strong>: the simulator is built as a Docker image, pushed to Azure Container Registry, and run on App Service (Web App for Containers) - the live <code>app-minicfl-web-dev</code> site.</li>
-                                <li data-i18n="project.minicfl-az104.section.what.compute.vm" data-i18n-html><strong>Database VM (IaaS)</strong>: a small Azure VM with a managed disk hosts the PostgreSQL database that stores the route, stops, train state and update history.</li>
-                                <li data-i18n="project.minicfl-az104.section.what.compute.fn" data-i18n-html><strong>Azure Function timer</strong>: a timer-triggered function fires every minute, recalculates the train's position, segment progress and delay, writes the new state to the database, and logs each run. It is backed by a storage account (<code>stminicfl001</code>) and authenticates with a managed identity.</li>
-                            </ul>
-                        </div>
-                        <div class="stack-layer">
-                            <div class="stack-head"><i data-lucide="network"></i><h3 data-i18n="project.minicfl-az104.section.what.network.title">Networking</h3></div>
-                            <div class="stack-chips"><span>Virtual Network</span><span>Subnets</span><span>NSGs</span><span>Network Watcher</span></div>
-                            <ul class="feature-list stack-detail">
-                                <li data-i18n="project.minicfl-az104.section.what.network.vnet" data-i18n-html><strong>Segmented VNet</strong>: <code>vnet-minicfl-dev</code> splits a web subnet (<code>snet-web-dev</code>) from a database subnet (<code>snet-db-dev</code>) so the two tiers are isolated.</li>
-                                <li data-i18n="project.minicfl-az104.section.what.network.nsg" data-i18n-html><strong>NSG rules</strong>: <code>nsg-web-dev</code> allows HTTP/HTTPS and restricts admin access; <code>nsg_db_dev</code> allows the app/function to reach the DB but denies all inbound public database access - proven with connectivity tests.</li>
-                                <li data-i18n="project.minicfl-az104.section.what.network.watcher" data-i18n-html><strong>Network Watcher</strong>: connectivity checks confirm the web tier is reachable while the database stays private inside the VNet.</li>
-                            </ul>
-                        </div>
-                        <div class="stack-layer">
-                            <div class="stack-head"><i data-lucide="activity"></i><h3 data-i18n="project.minicfl-az104.section.what.ops.title">Monitoring &amp; Operations</h3></div>
-                            <div class="stack-chips"><span>Azure Monitor</span><span>Application Insights</span><span>Log Analytics</span><span>Alerts</span><span>Action Groups</span><span>Budgets</span></div>
-                            <ul class="feature-list stack-detail">
-                                <li data-i18n="project.minicfl-az104.section.what.ops.dash" data-i18n-html><strong>One dashboard</strong>: a shared Azure Monitor dashboard, backed by Application Insights and a Log Analytics workspace, collects metrics for the VM, the App Service and the Function in a single view of platform health.</li>
-                                <li data-i18n="project.minicfl-az104.section.what.ops.alerts" data-i18n-html><strong>Alerts &amp; smart detection</strong>: a Failure Anomalies smart detector and alert rules wired to an action group fire when the app is unavailable or the timer stops updating the train.</li>
-                                <li data-i18n="project.minicfl-az104.section.what.ops.logs" data-i18n-html><strong>Logs &amp; cost</strong>: Log Analytics queries trace each simulation update, while budget alerts track spend against the project's total cost.</li>
-                            </ul>
-                        </div>
-                        <div class="stack-layer">
-                            <div class="stack-head"><i data-lucide="route"></i><h3 data-i18n="project.minicfl-az104.section.what.sim.title">The simulation itself</h3></div>
-                            <div class="stack-chips"><span>Petange → Luxembourg</span><span>6 stations</span><span>State model</span><span>Delay logic</span></div>
-                            <ul class="feature-list stack-detail">
-                                <li data-i18n="project.minicfl-az104.section.what.sim.route" data-i18n-html><strong>Real route</strong>: Petange → Niederkorn → Differdange → Esch-sur-Alzette → Bettembourg → Luxembourg, then back, on a roughly 30-minute timetable.</li>
-                                <li data-i18n="project.minicfl-az104.section.what.sim.state" data-i18n-html><strong>Train state model</strong>: direction, previous/next stop, status (<code>between_stops</code>, <code>waiting_at_station</code>, <code>late</code>, <code>returning</code>, <code>stopped_for_night</code>…), segment progress %, planned vs. estimated arrival, and delay in minutes.</li>
-                                <li data-i18n="project.minicfl-az104.section.what.sim.ui" data-i18n-html><strong>Visual lane</strong>: the UI shows the line, station dots, the moving train, direction, planned/estimated arrival, a delay badge and the last update time.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <h2 data-i18n="project.minicfl-az104.arch.real.title">The deployed Azure architecture</h2>
-                    <div class="arch-image project-image-container">
-                        <a class="project-image-wrapper" href="../assets/img/projects/minicfl-az104/minicfl-architecture.webp">
-                            <img src="../assets/img/projects/minicfl-az104/minicfl-architecture.webp" alt="The full MiniCFL Azure architecture diagram: management groups, subscriptions, budgets, RBAC, Entra users and groups, VNet boundary with NSGs, ACR, container web app, Azure Function timer and PostgreSQL database VM" class="project-image" loading="lazy">
-                        </a>
-                        <p class="project-image-caption" data-i18n="project.minicfl-az104.image.arch.caption">The real deployed environment: management groups and budgets, subscriptions, RBAC, the VNet boundary with NSGs, ACR, the container web app, the Function timer and the PostgreSQL database VM.</p>
-                    </div>
-
-                    </div><!-- /.tech-only -->
-
-                    <h2 data-i18n="project.minicfl-az104.section.why.title">Why I built it this way</h2>
-                    <div class="journey">
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">01</span></div>
-                            <div class="journey-body"><p data-i18n="project.minicfl-az104.section.why.body1" data-i18n-html>The AZ-104 course needed a demonstration, not just notes. We wanted a scenario that was <strong>small enough to finish but real enough to administer properly</strong>, so we picked something familiar: the CFL train that runs the Petange → Luxembourg line.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">02</span></div>
-                            <div class="journey-body"><p data-i18n="project.minicfl-az104.section.why.body2" data-i18n-html>The train is only the excuse. The point is the <strong>Azure environment around it</strong>: identity and access, governance, compute, networking, monitoring and cost control. Every resource exists because the simulator needs it - the Function updates the train, the VM stores it, the network protects it, monitoring watches it.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">03</span></div>
-                            <div class="journey-body"><p data-i18n="project.minicfl-az104.section.why.body3" data-i18n-html>We deployed it twice - <strong>dev in France Central and prod in Sweden Central</strong>, across two student subscriptions - and mapped each resource back to an AZ-104 skill area with screenshots in the report. The goal isn't only that the app works, but that we can explain why every piece is there.</p></div>
-                        </div>
-                    </div>
-
-                    <h2 data-i18n="project.minicfl-az104.section.lessons.title">What I learned</h2>
-                    <div class="does-grid">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="key"></i></div>
-                            <h3 data-i18n="project.minicfl-az104.lessons.rbac.title">Least privilege over Owner</h3>
-                            <p data-i18n="project.minicfl-az104.lessons.rbac.body">Assigning roles at resource-group scope and testing what a Reader actually can't do made permissions click far more than handing out Owner ever would.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="lock"></i></div>
-                            <h3 data-i18n="project.minicfl-az104.lessons.private.title">Keep the database private</h3>
-                            <p data-i18n="project.minicfl-az104.lessons.private.body">Splitting subnets and proving with NSGs that the DB is unreachable from the internet taught me network security by doing, not by reading.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="credit-card"></i></div>
-                            <h3 data-i18n="project.minicfl-az104.lessons.cost.title">Tag and budget everything</h3>
-                            <p data-i18n="project.minicfl-az104.lessons.cost.body">On student credit, budget alerts and consistent tags are not optional - they are how you avoid waking up to an empty subscription.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="clock"></i></div>
-                            <h3 data-i18n="project.minicfl-az104.lessons.pressure.title">Scope under pressure</h3>
-                            <p data-i18n="project.minicfl-az104.lessons.pressure.body">We built this under real time pressure, so we cut what didn't fit - a planned Load Balancer demo stayed on the backlog. Knowing what to drop to still ship a coherent environment is its own skill.</p>
-                        </div>
-                    </div>
-
-                    <h2 data-i18n="project.minicfl-az104.section.next.title">What's next</h2>
-                    <div class="does-grid">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="terminal"></i></div>
-                            <h3 data-i18n="project.minicfl-az104.next.iac">Rebuild it with Terraform / Bicep</h3>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="git-branch"></i></div>
-                            <h3 data-i18n="project.minicfl-az104.next.cicd">CI/CD pipeline for the container</h3>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="network"></i></div>
-                            <h3 data-i18n="project.minicfl-az104.next.lb">Add the Load Balancer + scale set</h3>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="shield-check"></i></div>
-                            <h3 data-i18n="project.minicfl-az104.next.backup">Backup &amp; recovery drills</h3>
-                        </div>
-                    </div>
-                </div>
+                </section>
+                <section id="governance" data-reading="technical">
+                    <h2 id="governance-title" data-i18n="project.minicfl-az104.gov.title">Who can change what</h2>
+                    <p data-i18n="project.minicfl-az104.gov.body">A teammate set up identity and cost control. Management groups sit above both student subscriptions. We assigned Contributor or Reader, never Owner.</p>
+                    <table aria-labelledby="governance-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.minicfl-az104.gov.group">Entra ID group</th>
+                                <th scope="col" data-i18n="project.minicfl-az104.gov.role">Role</th>
+                                <th scope="col" data-i18n="project.minicfl-az104.gov.scope">Scope</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">MiniCFL-Admins</th>
+                                <td>Contributor</td>
+                                <td><code>rg-minicfl-dev</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">MiniCFL-Developers</th>
+                                <td>Contributor</td>
+                                <td><code>rg-minicfl-dev</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">MiniCFL-Readers</th>
+                                <td>Reader</td>
+                                <td><code>rg-minicfl-dev</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ul>
+                        <li data-i18n="project.minicfl-az104.gov.policy">Azure Policy allows only approved regions and requires tags.</li>
+                        <li data-i18n="project.minicfl-az104.gov.budgets">Each subscription has a budget. A second budget on the management group tracks the total project cost.</li>
+                        <li data-i18n="project.minicfl-az104.gov.alerts">Budget alerts warned us when we approached the spending limit.</li>
+                    </ul>
+                </section>
             </article>
-
-            <!-- Sidebar -->
             <aside class="project-sidebar">
-                <div class="card">
-                    <div id="category-section" data-project-id="minicfl-az104" style="display: none;">
-                        <h3 data-i18n="project.sidebar.category">Category</h3>
-                        <div class="line"></div>
-                        <div id="project-categories" class="project-certifications" style="margin-top: 0.75rem;"></div>
-                    </div>
-
-                    <h3 data-i18n="project.sidebar.techStack">Tech Stack</h3>
-                    <div class="line"></div>
-                    <ul class="tech-stack-list">
-                        <li><i data-lucide="cloud-cog"></i> <span data-i18n="project.minicfl-az104.sidebar.tech.identity">Microsoft Entra ID + RBAC</span></li>
-                        <li><i data-lucide="layers"></i> <span data-i18n="project.minicfl-az104.sidebar.tech.governance">Management Groups + Azure Policy + Tags</span></li>
-                        <li><i data-lucide="credit-card"></i> <span data-i18n="project.minicfl-az104.sidebar.tech.budgets">Budgets + Cost alerts</span></li>
-                        <li><i data-lucide="container"></i> <span data-i18n="project.minicfl-az104.sidebar.tech.app">ACR + App Service (Web App for Containers)</span></li>
-                        <li><i data-lucide="server"></i> <span data-i18n="project.minicfl-az104.sidebar.tech.vm">Azure VM + Managed Disk</span></li>
-                        <li><i data-lucide="database"></i> <span data-i18n="project.minicfl-az104.sidebar.tech.db">PostgreSQL (train state)</span></li>
-                        <li><i data-lucide="hard-drive"></i> <span data-i18n="project.minicfl-az104.sidebar.tech.storage">Storage account (stminicfl001)</span></li>
-                        <li><i data-lucide="timer"></i> <span data-i18n="project.minicfl-az104.sidebar.tech.fn">Azure Functions (timer trigger)</span></li>
-                        <li><i data-lucide="network"></i> <span data-i18n="project.minicfl-az104.sidebar.tech.network">VNet + Subnets + NSGs</span></li>
-                        <li><i data-lucide="activity"></i> <span data-i18n="project.minicfl-az104.sidebar.tech.monitor">Azure Monitor + Application Insights + Log Analytics</span></li>
-                        <li><i data-lucide="map-pin"></i> <span data-i18n="project.minicfl-az104.sidebar.tech.watcher">Network Watcher</span></li>
-                        <li><i data-lucide="box"></i> <span data-i18n="project.minicfl-az104.sidebar.tech.docker">Docker</span></li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.keyFeatures">Key Features</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.minicfl-az104.sidebar.features.team">Built by a three-person team</li>
-                        <li data-i18n="project.minicfl-az104.sidebar.features.hierarchy">Management-group hierarchy with two subscriptions</li>
-                        <li data-i18n="project.minicfl-az104.sidebar.features.envs">Dev + prod across two Azure regions</li>
-                        <li data-i18n="project.minicfl-az104.sidebar.features.rbac">Least-privilege RBAC at resource-group scope</li>
-                        <li data-i18n="project.minicfl-az104.sidebar.features.container">Containerised web UI from ACR on App Service</li>
-                        <li data-i18n="project.minicfl-az104.sidebar.features.private">Public access to the PostgreSQL DB denied by NSGs</li>
-                        <li data-i18n="project.minicfl-az104.sidebar.features.timer">Function recalculates train state every minute</li>
-                        <li data-i18n="project.minicfl-az104.sidebar.features.monitor">Azure Monitor dashboard, alerts and action groups</li>
-                        <li data-i18n="project.minicfl-az104.sidebar.features.governance">Azure Policy, tags and budget alerts</li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.certifications">Certifications Used</h3>
-                    <div class="line"></div>
-                    <p class="sidebar-description" style="margin-top: 0.5rem; margin-bottom: 0.75rem;" data-i18n="project.sidebar.certificationsDesc">These certifications helped enhance this project:</p>
-                    <div class="project-certifications" data-project="minicfl-az104">
-                        <div class="cert-badge-placeholder">badge-Azure-AZ900</div>
-                    </div>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.training">Related Training</h3>
-                    <div class="line"></div>
-                    <p class="sidebar-description" style="margin-top: 0.5rem; margin-bottom: 0.75rem;" data-i18n="project.sidebar.trainingDesc">Training and workshops connected to this project:</p>
-                    <div class="project-certifications" data-project-training="minicfl-az104">
-                        <div class="formation-badge-placeholder">azure-fundamentals-training</div>
-                        <div class="formation-badge-placeholder">pluralsight-az900</div>
-                    </div>
-                </div>
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Azure App Service · Azure Functions · PostgreSQL · Docker</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
             </aside>
         </div>
-
-        <footer style="margin-top: 4rem;">
-            <p data-i18n="footer.copyright">&copy; 2026 Guilherme Videira Marques.</p>
-        </footer>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
     </main>
-
-    <script src="../assets/js/script.js"></script>
-    <script src="../assets/js/project-page-init.js" defer></script>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
 </body>
 </html>

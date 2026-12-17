@@ -1,0 +1,15 @@
+.converter-controls { margin-top: 1rem; }
+.converter-controls label { display: flex; justify-content: space-between; align-items: center; }
+.converter-controls output, .image-pair strong { color: var(--accent); font: 600 .95rem var(--mono); }
+#quality { margin: -.3rem 0 .55rem; }
+#reset-image { margin-top: 1rem; padding: .6rem .8rem; border-radius: var(--control-radius); font: var(--control-font); }
+.conversion-result { text-align: center; }
+.image-pair img:not([src]) { visibility: hidden; }
+
+.image-pair:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.image-pair img { display: block; width: 100%; aspect-ratio: 3/2; object-fit: contain; border-radius: var(--inset-radius); background: var(--inset); }
+.image-pair figcaption { margin-top: .55rem; font-size: .9rem; }
+.image-pair strong { display: block; margin-top: .25rem; }
+#save-webp { display: inline-block; padding: .85rem .5rem .3rem; color: var(--accent); text-underline-offset: .22em; font-weight: 600; }
+
+#save-webp:not([href]) { visibility: hidden; }

@@ -1,0 +1,55 @@
+.cli-output {
+    background: var(--inset);
+    border-radius: var(--inset-radius);
+    padding: clamp(.85rem, 2vw, 1.25rem);
+}
+.cli-output ul { margin: .9rem 0 0; padding: 0; list-style: none; }
+.cli-output li {
+    display: flex;
+    align-items: baseline;
+    gap: .65rem;
+    padding: .5rem 0;
+    line-height: 1.45;
+    font-size: .95rem;
+}
+.cli-output li code { flex: none; }
+
+.local-timer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: .45rem;
+}
+.local-timer + .local-timer {
+    padding-top: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+.local-timer strong { grid-column: 1 / -1; }
+.local-timer .elapsed {
+    font: 600 clamp(1rem, 3.8vw, 1.65rem) var(--mono);
+    color: var(--accent);
+}
+.local-timer .case-action { margin-top: 0; }
+
+.invoice-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .6rem 0; }
+.invoice-row > :last-child { white-space: nowrap; font-family: var(--mono); }
+.invoice-preview .invoice-row + .invoice-row { border-top: 1px solid var(--border); }
+.invoice-preview code { margin-top: .75rem; }
+#subtotal { color: var(--accent); font-size: 1.4rem; }
+@media (max-width: 400px) {
+    [data-project-id="dolibarr-cli"] .trace-path li { font-size: .68rem; }
+}
+
+.cli-flag { white-space: nowrap; }
+
+.suite-result {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding-top: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+.suite-result img { width: clamp(2.5rem, 6vw, 4rem); height: auto; }
+.suite-result p { margin-top: .35rem; }

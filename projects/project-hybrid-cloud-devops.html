@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>Hybrid Cloud DevOps | VidGuiCode</title>
+    <meta name="description" content="I used Kubernetes to update the service behind Mission Control. The dashboard kept showing live readings as each copy changed version.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-hybrid-cloud-devops">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-hybrid-cloud-devops">
+    <meta property="og:title" content="Hybrid Cloud DevOps | VidGuiCode">
+    <meta property="og:description" content="I used Kubernetes to update the service behind Mission Control. The dashboard kept showing live readings as each copy changed version.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/hybrid-cloud-devops.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Hybrid Cloud DevOps | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hybrid Cloud DevOps | VidGuiCode">
+    <meta name="twitter:description" content="I used Kubernetes to update the service behind Mission Control. The dashboard kept showing live readings as each copy changed version.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/hybrid-cloud-devops.jpg">
+    <meta name="twitter:image:alt" content="Hybrid Cloud DevOps | VidGuiCode">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/hybrid-cloud.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-hybrid-cloud-devops.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/hybrid-cloud.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+</head>
+<body class="case-page" data-title-key="projects.hybrid-cloud-devops.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="hybrid-cloud-devops">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-15">15 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="git-branch"></i></span>
+                    <h1 id="story-name" data-i18n="project.hybrid-cloud-devops.story.title">Hybrid Cloud DevOps</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.hybrid-cloud-devops.story.lead">In a Devoteam workshop, I built a Kubernetes cluster on an on-premises Proxmox server and connected it to Azure. During a software update, the Mission Control dashboard kept showing new readings.</p>
+                <p class="case-work" data-i18n="project.hybrid-cloud-devops.story.work">I separated the build from the rollout. GitHub Actions stored each build in Azure. I picked the version in Git, and Argo CD deployed it to the Kubernetes cluster on Proxmox.</p>
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="mission-title">
+            <div>
+                <h2 id="mission-title" data-i18n="project.hybrid-cloud-devops.demo.title">Mission Control</h2>
+                <p data-i18n="project.hybrid-cloud-devops.demo.intro">Start the simulation. Watch the readings as Kubernetes replaces each copy of the data service.</p>
+                <button type="button" class="case-action" id="deploy-update" hidden>
+                    <span data-i18n="project.hybrid-cloud-devops.demo.start">Deploy update</span>
+                    <span hidden data-i18n="project.hybrid-cloud-devops.demo.replay">Replay update</span>
+                </button>
+            </div>
+            <div class="mission-panel">
+                <div class="mission-stat"><span data-i18n="project.hybrid-cloud-devops.demo.readings">Simulated readings</span><strong id="reading"></strong></div>
+                <svg viewBox="0 0 360 70" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 15H360M0 35H360M0 55H360" stroke="currentColor" opacity=".17"/>
+                    <polyline fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                </svg>
+                <ol class="service-copies">
+                        <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/cube.png" width="200" height="200" alt=""><span>v1.0.1</span></li>
+                        <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/cube.png" width="200" height="200" alt=""><span>v1.0.1</span></li>
+                        <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/cube.png" width="200" height="200" alt=""><span>v1.0.1</span></li>
+                </ol>
+                <div role="status" aria-atomic="true">
+                    <p><span data-i18n="project.hybrid-cloud-devops.demo.progress">Copies updated</span> <span id="copy-count">0 / 3</span></p>
+                    <p hidden data-i18n="project.hybrid-cloud-devops.demo.done">All three copies now run v1.0.2. The dashboard kept receiving data.</p>
+                </div>
+            </div>
+        </section>
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="release-title">
+            <div>
+                <h2 id="release-title" data-i18n="project.hybrid-cloud-devops.release.title">From Git to Kubernetes</h2>
+                <div class="space-picker" role="group" aria-labelledby="release-title">
+                    <button type="button" aria-controls="path-build" aria-pressed="true" data-i18n="project.hybrid-cloud-devops.path.build">Build the image</button>
+                    <button type="button" aria-controls="path-sync" aria-pressed="false" data-i18n="project.hybrid-cloud-devops.path.sync">Select the version</button>
+                    <button type="button" aria-controls="path-roll" aria-pressed="false" data-i18n="project.hybrid-cloud-devops.path.roll">Roll out with Kubernetes</button>
+                </div>
+            </div>
+            <div aria-live="polite">
+                <div class="trace-path" id="path-build">
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/code.png" width="200" height="200" alt="">Go</li>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/branch.png" width="200" height="200" alt="">GitHub Actions</li>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/cube.png" width="200" height="200" alt="">Azure</li>
+                    </ol>
+                    <p data-i18n="project.hybrid-cloud-devops.path.buildText">I changed the Go backend. GitHub Actions built only that image and pushed v1.0.2 to Azure Container Registry. The cluster on Proxmox still ran v1.0.1.</p>
+                    <code>main · backend/ → mission-control-backend:v1.0.2</code>
+                </div>
+                <div class="trace-path" id="path-sync" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/branch.png" width="200" height="200" alt="">Git</li>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/roll.png" width="200" height="200" alt="">Argo CD</li>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/cube.png" width="200" height="200" alt="">Kubernetes</li>
+                    </ol>
+                    <p data-i18n="project.hybrid-cloud-devops.path.syncText">I set the backend version to v1.0.2 in a separate Git repository. Argo CD read the change and applied it to my Kubernetes cluster.</p>
+                    <code>manifests/backend/deployment.yaml · auto-sync · selfHeal</code>
+                </div>
+                <div class="trace-path" id="path-roll" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/cube.png" width="200" height="200" alt="">Azure</li>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/roll.png" width="200" height="200" alt="">Kubernetes</li>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/pulse.png" width="200" height="200" alt="">Mission Control</li>
+                    </ol>
+                    <p data-i18n="project.hybrid-cloud-devops.path.rollText">Kubernetes pulled the image from Azure and replaced the three backend pods in stages. Both React pods stayed on v1.0.1.</p>
+                    <code>3 × Go · v1.0.2 / 2 × React · v1.0.1</code>
+                </div>
+            </div>
+        </section>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.hybrid-cloud-devops.story.problem">Keep the readings coming</h2>
+                    <p data-i18n="project.hybrid-cloud-devops.problem">Devoteam supplied Mission Control for the workshop. One service feeds the dashboard. My task was to update that service while people could still follow the readings.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.hybrid-cloud-devops.story.role">How I controlled the rollout</h2>
+                    <p data-i18n="project.hybrid-cloud-devops.role">I set up separate updates for the dashboard and the data service. I chose the version in Git, then Kubernetes replaced one copy of the service at a time.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.hybrid-cloud-devops.story.result">What I verified</h2>
+                    <p data-i18n="project.hybrid-cloud-devops.result">All three copies of the data service reached version 1.0.2. Both dashboard copies stayed on 1.0.1. I saw fresh readings throughout the test.</p>
+
+                </section>
+                <section id="cluster" data-reading="technical">
+                    <h2 data-i18n="project.hybrid-cloud-devops.cluster.title">Kubernetes on three virtual machines</h2>
+                    <p data-i18n="project.hybrid-cloud-devops.cluster.body">I created an Ubuntu 24.04 template on Proxmox VE. Terraform made three virtual machines from the template. Each machine had 2 virtual CPUs, 8 GB of RAM and a 50 GB disk.</p>
+                    <p data-i18n="project.hybrid-cloud-devops.map.layout">All three nodes ran on one physical server with Proxmox VE 9.2. I used Kubernetes v1.36.4.</p>
+                    <ul class="cluster-roles">
+                        <li><strong data-i18n="project.hybrid-cloud-devops.map.control">1 control plane node</strong> · Kubernetes API · etcd</li>
+                        <li><strong data-i18n="project.hybrid-cloud-devops.map.workers">2 worker nodes</strong> · Mission Control · Go · React</li>
+                    </ul>
+                    <p data-i18n="project.hybrid-cloud-devops.cluster.roles">Kubespray needed a newer version of Ansible than Ubuntu supplied. I installed ansible-core 2.19.15 in a Python virtual environment. I then used Kubespray to install Kubernetes with Calico.</p>
+                    <h3 data-i18n="project.hybrid-cloud-devops.cluster.ssh.title">Why the first clones refused SSH connections</h3>
+                    <p data-i18n="project.hybrid-cloud-devops.cluster.ssh.body">The package upgrade failed on the first boot. The SSH service did not start. I installed the packages in the template and disabled the upgrade on the first boot.</p>
+                    <h3 data-i18n="project.hybrid-cloud-devops.cluster.registry.title">The private registry in Azure</h3>
+                    <p data-i18n="project.hybrid-cloud-devops.cluster.registry.body" data-i18n-html>I checked which regions my Azure for Students subscription allowed. I used Terraform to create the private registry in <code>germanywestcentral</code>.</p>
+                </section>
+                <section id="git" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/roll.png" width="200" height="200" alt=""><span data-i18n="project.hybrid-cloud-devops.git.title">How the release reached the cluster</span></h2>
+                    <h3 data-i18n="project.hybrid-cloud-devops.git.code.title">Application code</h3>
+                    <p data-i18n="project.hybrid-cloud-devops.git.code.body" data-i18n-html>I wrote two GitHub Actions workflows for the private application repository. Each workflow checked its own folder on <code>main</code>. Each build sent the image to Azure with a version tag and the <code>latest</code> tag.</p>
+                    <h3 data-i18n="project.hybrid-cloud-devops.git.config.title">Deployment files</h3>
+                    <p data-i18n="project.hybrid-cloud-devops.git.config.body">I set a fixed image version in a second private repository. A new build alone could not change the running version. Argo CD read the deployment files with a read-only SSH key. It applied the version I selected in Git.</p>
+                    <p data-i18n="project.hybrid-cloud-devops.git.rollout">For the Go update, I changed only the backend image tag to v1.0.2. Kubernetes pulled the image from Azure Container Registry and replaced the three backend pods one at a time. Both React pods kept running v1.0.1.</p>
+                    <p data-i18n="project.hybrid-cloud-devops.git.secrets">I stored the registry credentials in GitHub Actions secrets and a Kubernetes Secret. I kept the credentials out of both repositories.</p>
+                </section>
+                <section id="services" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/pulse.png" width="200" height="200" alt=""><span data-i18n="project.hybrid-cloud-devops.services.title">Health checks and network access</span></h2>
+                    <p data-i18n="project.hybrid-cloud-devops.services.probes" data-i18n-html>The Go backend had no <code>/health</code> endpoint. I used <code>/api/telemetry</code> for the readiness and liveness checks. I used <code>/</code> for the React frontend on Nginx.</p>
+                    <p data-i18n="project.hybrid-cloud-devops.services.network">The lab network had no spare IP addresses for a load balancer. I used NodePort to reach each service through a port on the nodes.</p>
+                </section>
+                                <section id="monitor" data-reading="technical">
+                                    <h2 data-i18n="project.hybrid-cloud-devops.monitor.title">Monitoring in Grafana</h2>
+                                    <p data-i18n="project.hybrid-cloud-devops.monitor.body" data-i18n-html>Argo CD installed the <code>kube-prometheus-stack</code> Helm chart. I set Prometheus to keep metrics for seven days. I created the <strong>Mission Control Pods</strong> dashboard in Grafana to check CPU and memory use per pod.</p>
+                                    <p data-i18n="project.hybrid-cloud-devops.monitor.storage">I gave Prometheus, Grafana and Alertmanager persistent volumes on the local nodes. These volumes let each tool keep its data across pod restarts.</p>
+                                    <details>
+                                        <summary data-i18n="project.hybrid-cloud-devops.monitor.queries">PromQL queries for both panels</summary>
+                                        <h3 data-i18n="project.hybrid-cloud-devops.monitor.cpu">CPU use per pod over five minutes</h3>
+                                        <pre><code>sum(rate(container_cpu_usage_seconds_total{
+                  namespace="mission-control", container!=""
+                }[5m])) by (pod)</code></pre>
+                                        <h3 data-i18n="project.hybrid-cloud-devops.monitor.memory">Memory use per pod in bytes</h3>
+                                        <pre><code>sum(container_memory_working_set_bytes{
+                  namespace="mission-control", container!=""
+                }) by (pod)</code></pre>
+                                    </details>
+                                </section>
+                <section id="checks" data-reading="technical">
+                    <h2 data-i18n="project.hybrid-cloud-devops.checks.title" id="checks-title">Rebuilding the cluster and testing the rollout</h2>
+                    <table aria-labelledby="checks-title" class="checks">
+                        <tbody>
+                            <tr>
+                                <th data-i18n="project.hybrid-cloud-devops.checks.rebuild" scope="row">Rebuild</th>
+                                <td data-i18n="project.hybrid-cloud-devops.checks.rebuild.result">I deleted the three virtual machines and recreated them with Terraform. I connected to each machine over SSH.</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="project.hybrid-cloud-devops.checks.cluster" scope="row">Cluster</th>
+                                <td data-i18n="project.hybrid-cloud-devops.checks.cluster.result" data-i18n-html>All three nodes reported <code>Ready</code>. All system pods reported <code>Running</code>.</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="project.hybrid-cloud-devops.checks.storage" scope="row">Storage</th>
+                                <td data-i18n="project.hybrid-cloud-devops.checks.storage.result" data-i18n-html>The test volume claim reached the <code>Bound</code> state on <code>local-path</code>.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">DNS</th>
+                                <td data-i18n="project.hybrid-cloud-devops.checks.dns.result">The cluster DNS resolved the name of the Kubernetes service.</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="project.hybrid-cloud-devops.checks.registry" scope="row">Registry</th>
+                                <td data-i18n="project.hybrid-cloud-devops.checks.registry.result">I pushed a test image to Azure. I pulled the image and then deleted it from the registry.</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="project.hybrid-cloud-devops.checks.filters" scope="row">Build filters</th>
+                                <td data-i18n="project.hybrid-cloud-devops.checks.filters.result">I changed each folder separately. Each change started only its own workflow.</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="project.hybrid-cloud-devops.checks.release" scope="row">Release</th>
+                                <td data-i18n="project.hybrid-cloud-devops.checks.release.result">The web page showed v1.0.2 and live data. The pod restart count stayed at zero.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="arch-diagram release-panel">
+                                        <div class="arch-strip">
+                                            <span aria-hidden="true" class="led led-g"></span>
+                                            <span aria-hidden="true" class="led led-a"></span>
+                                            <span aria-hidden="true" class="led led-d"></span>
+                                            <span class="arch-strip-label" id="release-name">Mission Control</span>
+                                        </div>
+                                        <div class="arch-body">
+                                            <table aria-labelledby="release-name">
+                                                <thead>
+                                                    <tr>
+                                                        <th data-i18n="project.hybrid-cloud-devops.release.service" scope="col">Component</th>
+                                                        <th data-i18n="project.hybrid-cloud-devops.release.before" scope="col">Before</th>
+                                                        <th data-i18n="project.hybrid-cloud-devops.release.after" scope="col">After</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <th scope="row">Backend<small data-i18n="project.hybrid-cloud-devops.release.backendPods">3 pods</small></th>
+                                                        <td>
+                    <code>v1.0.1</code>
+                    <span aria-hidden="true" class="pods"><i data-lucide="box"></i><i data-lucide="box"></i><i data-lucide="box"></i></span>
+                    </td>
+                                                        <td class="updated">
+                    <i aria-hidden="true" class="version-arrow" data-lucide="arrow-right"></i>
+                    <code>v1.0.2</code>
+                    <span aria-hidden="true" class="pods"><i data-lucide="box"></i><i data-lucide="box"></i><i data-lucide="box"></i></span>
+                    </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th scope="row">Frontend<small data-i18n="project.hybrid-cloud-devops.release.frontendPods">2 pods</small></th>
+                                                        <td>
+                    <code>v1.0.1</code>
+                    <span aria-hidden="true" class="pods"><i data-lucide="box"></i><i data-lucide="box"></i></span>
+                    </td>
+                                                        <td>
+                    <i aria-hidden="true" class="version-arrow" data-lucide="arrow-right"></i>
+                    <code>v1.0.1</code>
+                    <span aria-hidden="true" class="pods"><i data-lucide="box"></i><i data-lucide="box"></i></span>
+                    </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <p class="release-result">
+                    <i aria-hidden="true" data-lucide="activity"></i>
+                    <span data-i18n="project.hybrid-cloud-devops.release.result">Mission Control showed live data throughout the update.</span>
+                    </p>
+                                    </div>
+                </section>
+                <section id="end" data-reading="technical">
+                    <h2 data-i18n="project.hybrid-cloud-devops.end.title">After the test</h2>
+                    <p data-i18n="project.hybrid-cloud-devops.end.body">I used Terraform to delete the private registry and its resource group in Azure. I also deleted the three virtual machines. This freed 24 GB of RAM on the local server.</p>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Kubernetes · Terraform · Azure Container Registry · GitHub Actions · Argo CD · Prometheus · Grafana</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

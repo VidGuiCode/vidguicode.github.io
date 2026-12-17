@@ -1,354 +1,380 @@
-/**
- * Assemblash project page translations.
- * Languages: English (en), Portuguese (pt), Luxembourgish (lu), German (de), French (fr)
- */
-
-(function() {
-    'use strict';
-    const extra = {
-        "projects.assemblash.title": {
-            en: "Assemblash", pt: "Assemblash", lu: "Assemblash", de: "Assemblash", fr: "Assemblash"
-        },
-        "projects.assemblash.desc": {
-            en: "Assemblash is an open-source, local-first visual document engine where people and AI agents work on the same editable document through a web editor, CLI, HTTP API, or MCP.", pt: "O Assemblash é um motor de documentos visuais, open source e local-first, onde pessoas e agentes de IA trabalham no mesmo documento editável através de um editor web, CLI, API HTTP ou MCP.", lu: "Assemblash ass en Open-Source, local-first Engine fir visuell Dokumenter, wou Mënschen an AI-Agenten um selwechten editéierbare Dokument iwwer e Web-Editor, CLI, HTTP API oder MCP schaffen.", de: "Assemblash ist eine Open-Source- und Local-first-Engine für visuelle Dokumente, in der Menschen und KI-Agenten über Web-Editor, CLI, HTTP-API oder MCP am selben bearbeitbaren Dokument arbeiten.", fr: "Assemblash est un moteur de documents visuels open source et local-first, où humains et agents IA travaillent sur le même document modifiable via un éditeur web, une CLI, une API HTTP ou MCP."
-        },
-        "project.assemblash.badge": {
-            en: "RELEASED · V1.13.0", pt: "LANÇADO · V1.13.0", lu: "VERËFFENTLECHT · V1.13.0", de: "VERÖFFENTLICHT · V1.13.0", fr: "PUBLIÉ · V1.13.0"
-        },
-        "project.assemblash.subtitle": {
-            en: "An AI agent can draft a design that you can open and edit locally. Assemblash is available as open-source software for Windows, macOS, and Linux.",
-            pt: "Um agente de IA pode criar um rascunho de um design que podes abrir e editar localmente. O Assemblash está disponível como software de código aberto para Windows, macOS e Linux.",
-            lu: "En AI-Agent kann en Entworf erstellen, deen s du lokal opmaachen a beaarbechte kanns. Assemblash ass als Open-Source-Software fir Windows, macOS a Linux verfügbar.",
-            de: "Ein KI-Agent kann einen Entwurf erstellen, den du lokal öffnen und bearbeiten kannst. Assemblash ist als Open-Source-Software für Windows, macOS und Linux verfügbar.",
-            fr: "Un agent IA peut préparer un brouillon que vous pouvez ouvrir et modifier localement. Assemblash est disponible en open source pour Windows, macOS et Linux."
-        },
-        "project.assemblash.contribution": {
-            en: "I built the Rust engine that powers the editor, command line, and agent tools. They share one edit history, so I can review and undo changes made by an agent.",
-            pt: "Criei o motor em Rust que alimenta o editor, a linha de comandos e as ferramentas para agentes. Todos partilham o mesmo histórico de edição, o que me permite rever e desfazer alterações feitas por um agente.",
-            lu: "Ech hunn d’Rust-Engine fir den Editor, d’Kommandozeil an d’Agenten-Tools gebaut. Si deelen eng Ännerungshistorik, sou datt ech d’Ännerunge vun engem Agent préiwen an zeréckhuele kann.",
-            de: "Ich habe die Rust-Engine für den Editor, die Kommandozeile und die Agentenwerkzeuge gebaut. Sie teilen sich einen Änderungsverlauf, sodass ich Änderungen eines Agenten prüfen und rückgängig machen kann.",
-            fr: "J’ai développé le moteur en Rust qui fait fonctionner l’éditeur, la ligne de commande et les outils pour agents. Ils partagent un historique qui me permet de vérifier et d’annuler les modifications d’un agent."
-        },
-        "project.assemblash.github": {
-            en: "Open source on GitHub", pt: "Open source no GitHub", lu: "Open Source op GitHub", de: "Open Source auf GitHub", fr: "Open source sur GitHub"
-        },
-        "project.assemblash.intro.title": {
-            en: "What it is", pt: "O que é", lu: "Wat et ass", de: "Was es ist", fr: "Ce que c’est"
-        },
-        "project.assemblash.intro.p1": {
-            en: "Assemblash is a local-first, open-source option for Canva-style graphics, templates and repeatable visual assets. It covers less ground than Canva, on purpose. The point is that a document stays structured and editable, on your own machine.", pt: "O Assemblash é uma alternativa local-first e open source para gráficos ao estilo Canva, templates e assets visuais repetíveis. Cobre menos terreno do que o Canva, de propósito. A ideia é que um documento continue estruturado e editável, na tua própria máquina.", lu: "Assemblash ass eng local-first an Open-Source Alternativ fir Grafiken am Canva-Stil, Templates a visuell Assets, déi ëmmer erëm gebraucht ginn. Et deckt mat Absicht manner of wéi Canva. D'Iddi ass, datt en Dokument strukturéiert an editéierbar bleift, op denger eegener Maschinn.", de: "Assemblash ist eine local-first und quelloffene Alternative für Grafiken im Canva-Stil, Vorlagen und wiederkehrende visuelle Assets. Es deckt absichtlich weniger ab als Canva. Die Idee ist, dass ein Dokument strukturiert und bearbeitbar bleibt, auf dem eigenen Rechner.", fr: "Assemblash est une alternative local-first et open source pour les visuels façon Canva, les modèles et les ressources graphiques réutilisables. Il couvre volontairement moins de terrain que Canva. L’idée, c’est qu’un document reste structuré et modifiable, sur votre propre machine."
-        },
-        "project.assemblash.intro.p2": {
-            en: "The idea started when I needed to work on a design away from home, without my laptop or GIMP in front of me. Canva was there, but it is closed source and a few of the features I wanted sat behind a paid plan. I also could not find anything where my AI agents could put together a first draft that was still editable afterwards. So I built Assemblash. An agent can work on another machine and send me a project, I fine-tune it, copy it to my laptop and export it again, without starting over from prompts or being handed a flat image.", pt: "A ideia começou quando precisei de trabalhar num design fora de casa, sem o portátil nem o GIMP à minha frente. O Canva estava ali, mas é closed source e algumas das funcionalidades que eu queria estavam atrás de um plano pago. Também não encontrei nada onde os meus agentes de IA pudessem montar um primeiro rascunho que continuasse editável depois. Por isso construí o Assemblash. Um agente trabalha noutra máquina e envia-me um projeto, eu afino-o, copio-o para o portátil e exporto outra vez, sem recomeçar a partir de prompts nem ficar com uma imagem achatada nas mãos.", lu: "D'Iddi ass entstan, wéi ech ausserhalb vun doheem un engem Design schaffe wollt, ouni mäi Laptop oder GIMP virun mir. Canva war do, mä et ass closed source an e puer vun de Funktiounen, déi ech wollt, waren hannert engem bezuelte Plang. Ech hunn och näischt fonnt, wou meng AI-Agenten en éischten Entworf zesumme setze kéinten, dee duerno nach editéierbar bleift. Also hunn ech Assemblash gebaut. En Agent schafft op enger anerer Maschinn a schéckt mer e Projet, ech feilen drun, kopéieren en op mäi Laptop an exportéieren en nach eng Kéier, ouni vu Prompten nei unzefänken oder mat engem flaache Bild dozestoen.", de: "Die Idee entstand, als ich außer Haus an einem Design arbeiten wollte, ohne Laptop oder GIMP vor mir. Canva war da, aber es ist closed source und ein paar der Funktionen, die ich wollte, steckten hinter einem Bezahlplan. Ich habe auch nichts gefunden, wo meine KI-Agenten einen ersten Entwurf bauen können, der danach noch bearbeitbar bleibt. Also habe ich Assemblash gebaut. Ein Agent arbeitet auf einer anderen Maschine und schickt mir ein Projekt, ich feile daran, kopiere es auf meinen Laptop und exportiere es erneut, ohne bei den Prompts neu anzufangen oder mit einem flachen Bild dazustehen.", fr: "L’idée est venue quand j’ai eu besoin de travailler sur un visuel loin de chez moi, sans mon portable ni GIMP devant moi. Canva était là, mais c’est du closed source et quelques fonctions que je voulais étaient derrière un plan payant. Je n’ai pas non plus trouvé d’outil où mes agents IA pouvaient préparer un premier brouillon qui reste modifiable ensuite. Alors j’ai construit Assemblash. Un agent travaille sur une autre machine et m’envoie un projet, je le peaufine, je le copie sur mon portable et je l’exporte de nouveau, sans repartir des prompts ni me retrouver avec une image aplatie."
-        },
-        "project.assemblash.figure.caption": {
-            en: "This project graphic was composed in Assemblash. I keep the editable project here as a real example.", pt: "Este gráfico do projeto foi composto no Assemblash. Guardo aqui o projeto editável como exemplo real.", lu: "Dës Projetgrafik gouf am Assemblash komponéiert. Ech halen den editéierbare Projet hei als richtegt Beispill.", de: "Diese Projektgrafik wurde in Assemblash gebaut. Das bearbeitbare Projekt liegt hier als echtes Beispiel.", fr: "Ce visuel du projet a été composé dans Assemblash. Je garde ici le projet modifiable comme exemple réel."
-        },
-        "project.assemblash.figure.open": {
-            en: "Open the Assemblash project graphic", pt: "Abrir o gráfico do projeto Assemblash", lu: "D'Assemblash-Projetgrafik opmaachen", de: "Die Assemblash-Projektgrafik öffnen", fr: "Ouvrir le visuel du projet Assemblash"
-        },
-        "project.assemblash.technical.motivation.title": {
-            en: "The handoff problem", pt: "O problema da passagem de trabalho", lu: "De Problem beim Iwwerginn", de: "Das Übergabeproblem", fr: "Le problème de transmission"
-        },
-        "project.assemblash.technical.motivation.p1": {
-            en: "The hard part was never image generation, it was the handoff. My agents run on other machines, and I still want to adjust the result visually on my laptop. A flat PNG breaks that handoff, and re-prompting for small corrections is slow. Assemblash keeps the document model, assets, layers and operation history portable, so an agent-generated draft and my manual edits stay the same project.", pt: "A parte difícil nunca foi gerar imagens, foi a passagem de mãos. Os meus agentes correm noutras máquinas e eu continuo a querer ajustar o resultado visualmente no portátil. Um PNG achatado parte essa passagem, e voltar a pedir por prompt para pequenas correções é lento. O Assemblash mantém portáteis o modelo do documento, os assets, os layers e o histórico de operações, para que um rascunho gerado por um agente e as minhas edições manuais continuem a ser o mesmo projeto.", lu: "Deen haarden Deel war ni d'Bildgeneratioun, mä d'Iwwerginn. Meng Agenten lafen op anere Maschinnen an ech wëll d'Resultat trotzdem visuell op mengem Laptop upassen. E flaache PNG mécht dës Iwwerginn futti, a fir kleng Korrekturen ëmmer nees ze prompten ass lues. Assemblash hält d'Dokumentmodell, d'Assets, d'Layeren an d'Operatiounshistorie portabel, sou datt en Entworf vun engem Agent a meng manuell Ännerungen dee selwechte Projet bleiwen.", de: "Der schwierige Teil war nie die Bildgenerierung, sondern die Übergabe. Meine Agenten laufen auf anderen Maschinen, und ich will das Ergebnis trotzdem visuell auf meinem Laptop anpassen. Ein flaches PNG zerstört diese Übergabe, und für kleine Korrekturen erneut zu prompten ist langsam. Assemblash hält Dokumentmodell, Assets, Layer und Operationshistorie portabel, damit ein von einem Agenten erzeugter Entwurf und meine manuellen Änderungen dasselbe Projekt bleiben.", fr: "Le plus dur n’a jamais été de générer des images, c’était le passage de relais. Mes agents tournent sur d’autres machines, et je veux quand même ajuster le résultat visuellement sur mon portable. Un PNG aplati casse ce passage, et reprompter pour de petites corrections est lent. Assemblash garde portables le modèle de document, les assets, les calques et l’historique des opérations, pour qu’un brouillon généré par un agent et mes retouches manuelles restent le même projet."
-        },
-        "project.assemblash.workflow.title": {
-            en: "One document, several ways to work on it", pt: "Um documento, várias formas de trabalhar nele", lu: "Ee Dokument, verschidde Weeër fir drun ze schaffen", de: "Ein Dokument, mehrere Wege, daran zu arbeiten", fr: "Un document, plusieurs façons d’y travailler"
-        },
-        "project.assemblash.workflow.p1": {
-            en: "A person can inspect and refine a composition in the editor. A script, application, or AI agent can inspect layers, apply an operation, render a preview, and export through the CLI, API, or MCP.", pt: "Uma pessoa pode inspecionar e refinar uma composição no editor. Um script, aplicação ou agente de IA pode inspecionar layers, aplicar uma operação, renderizar uma pré-visualização e exportar através da CLI, API ou MCP.", lu: "Eng Persoun kann eng Kompositioun am Editor inspizéieren a verfeineren. E Script, eng Applikatioun oder en AI-Agent kann Layers inspizéieren, eng Operatioun uwenden, eng Virschau renderen an iwwer CLI, API oder MCP exportéieren.", de: "Eine Person kann eine Komposition im Editor prüfen und verfeinern. Ein Skript, eine Anwendung oder ein KI-Agent kann Ebenen prüfen, eine Operation anwenden, eine Vorschau rendern und über CLI, API oder MCP exportieren.", fr: "Une personne peut examiner et affiner une composition dans l’éditeur. Un script, une application ou un agent IA peut examiner les calques, appliquer une opération, générer un aperçu et exporter via la CLI, l’API ou MCP."
-        },
-        "project.assemblash.workflow.item1": {
-            en: "Structured layers, groups, assets, templates, and reusable styles", pt: "Layers, grupos, assets, templates e estilos reutilizáveis estruturados", lu: "Strukturéiert Layers, Gruppen, Assets, Templates a weiderverwendbar Stiler", de: "Strukturierte Ebenen, Gruppen, Assets, Vorlagen und wiederverwendbare Stile", fr: "Calques, groupes, ressources, modèles et styles réutilisables structurés"
-        },
-        "project.assemblash.workflow.item2": {
-            en: "Editable history: operations can be inspected and undone", pt: "Histórico editável: as operações podem ser inspecionadas e desfeitas", lu: "Editéierbar Historique: Operatioune kënnen inspizéiert an réckgängeg gemaach ginn", de: "Bearbeitbarer Verlauf: Operationen können geprüft und rückgängig gemacht werden", fr: "Historique modifiable : les opérations peuvent être examinées et annulées"
-        },
-        "project.assemblash.workflow.item3": {
-            en: "PNG and SVG export without depending on a cloud service", pt: "Exportação PNG e SVG sem depender de um serviço cloud", lu: "PNG- an SVG-Export ouni Ofhängegkeet vun engem Cloud-Service", de: "PNG- und SVG-Export ohne Abhängigkeit von einem Cloud-Dienst", fr: "Export PNG et SVG sans dépendre d’un service cloud"
-        },
-        "project.assemblash.release.title": {
-            en: "Public release", pt: "Lançamento público", lu: "Ëffentlech Verëffentlechung", de: "Öffentliche Veröffentlichung", fr: "Publication publique"
-        },
-        "project.assemblash.release.p1": {
-            en: "Assemblash v1.13.0, released on 24 October 2026, is the current release. Since 1.8.0 a person and an AI agent can edit the same project at the same time in the open editor, and it has gained free-form path shapes, gradients and background images, styled text with paragraph spacing and justified alignment, hue rotation and invert effects, an optional self-updater, and an interface in English, French and German. The public repository documents the released project, its local-first approach, and its interfaces for people, applications, scripts, and AI agents.", pt: "Assemblash v1.13.0, lançado a 24 de outubro de 2026, é a versão atual. Desde a 1.8.0, uma pessoa e um agente de IA podem editar o mesmo projeto ao mesmo tempo no editor aberto, e ganhou formas com caminhos livres, gradientes e imagens de fundo, texto estilizado com espaçamento entre parágrafos e alinhamento justificado, efeitos de rotação de matiz e inversão, uma atualização automática opcional e uma interface em inglês, francês e alemão. O repositório público documenta o projeto lançado, a sua abordagem local-first e as interfaces para pessoas, aplicações, scripts e agentes de IA.", lu: "Assemblash v1.13.0, verëffentlecht den 24. Oktober 2026, ass déi aktuell Versioun. Zanter 1.8.0 kënnen e Mënsch an en AI-Agent dee selwechte Projet gläichzäiteg am oppenen Editor beaarbechten, an et sinn fräi Pfad-Formen, Faarfverleef an Hannergrondbiller, formatéierten Text mat Ofstand tëscht Paragraphen a Blocksaz, Effeten fir d'Faarftoun ze dréinen an ze invertéieren, en optionalen Self-Update an eng Interface op Englesch, Franséisch an Däitsch dobäikomm. De Public Repository dokumentéiert de verëffentlechte Projet, säi local-first Usaz an d'Interfaces fir Mënschen, Applikatiounen, Scripten an AI-Agenten.", de: "Assemblash v1.13.0 wurde am 24. Oktober 2026 veröffentlicht und ist die aktuelle Version. Seit 1.8.0 können ein Mensch und ein KI-Agent dasselbe Projekt gleichzeitig im geöffneten Editor bearbeiten, und es kamen freie Pfadformen, Farbverläufe und Hintergrundbilder, formatierter Text mit Absatzabstand und Blocksatz, Effekte für Farbtondrehung und Invertieren, ein optionales Selbst-Update sowie eine Oberfläche auf Englisch, Französisch und Deutsch hinzu. Das öffentliche Repository dokumentiert das veröffentlichte Projekt, seinen Local-first-Ansatz und seine Schnittstellen für Menschen, Anwendungen, Skripte und KI-Agenten.", fr: "Assemblash v1.13.0, publié le 24 octobre 2026, est la version actuelle. Depuis la 1.8.0, une personne et un agent IA peuvent modifier le même projet en même temps dans l’éditeur ouvert, et il a gagné les formes à tracé libre, les dégradés et les images d’arrière-plan, le texte stylé avec espacement entre paragraphes et alignement justifié, des effets de rotation de teinte et d’inversion, une mise à jour automatique facultative et une interface en anglais, en français et en allemand. Le dépôt public documente le projet publié, son approche local-first et ses interfaces pour personnes, applications, scripts et agents IA."
-        },
-        "project.assemblash.release.p2": {
-            en: "It is a focused composition engine on purpose, and it does not try to replace a full professional design application. That scope is what keeps it useful for repeatable visual assets and for work that has to stay editable.", pt: "É um motor de composição focado de propósito, e não tenta substituir uma aplicação de design profissional completa. É esse âmbito que o mantém útil para assets visuais repetíveis e para trabalho que tem de continuar editável.", lu: "Et ass mat Absicht e fokusséierte Kompositiouns-Engine, an et probéiert net, eng komplett professionell Design-Applikatioun ze ersetzen. Genee dee Kader hält et nëtzlech fir widderhuelbar visuell Assets a fir Aarbecht, déi editéierbar muss bleiwen.", de: "Es ist bewusst eine fokussierte Kompositions-Engine und versucht nicht, eine vollständige professionelle Designanwendung zu ersetzen. Genau dieser Zuschnitt hält es nützlich für wiederholbare visuelle Assets und für Arbeit, die bearbeitbar bleiben muss.", fr: "C’est volontairement un moteur de composition ciblé, et il ne cherche pas à remplacer une application de design professionnelle complète. C’est ce périmètre qui le garde utile pour des ressources visuelles répétables et pour un travail qui doit rester modifiable."
-        },
-        "project.assemblash.tech.editor": {
-            en: "Browser editor", pt: "Editor no browser", lu: "Browser-Editor", de: "Browser-Editor", fr: "Éditeur navigateur"
-        },
-        "project.assemblash.sidebar.feature1": {
-            en: "Local-first and open source", pt: "Local-first e open source", lu: "Local-first an Open Source", de: "Local-first und Open Source", fr: "Local-first et open source"
-        },
-        "project.assemblash.sidebar.feature2": {
-            en: "Editable visual documents", pt: "Documentos visuais editáveis", lu: "Editéierbar visuell Dokumenter", de: "Bearbeitbare visuelle Dokumente", fr: "Documents visuels modifiables"
-        },
-        "project.assemblash.sidebar.feature3": {
-            en: "Human and agent workflows", pt: "Workflows de pessoas e agentes", lu: "Workflows fir Mënschen an Agenten", de: "Workflows für Menschen und Agenten", fr: "Workflows humains et agents"
-        },
-        "project.assemblash.sidebar.feature4": {
-            en: "CLI, API, and MCP access", pt: "Acesso por CLI, API e MCP", lu: "CLI-, API- an MCP-Zougang", de: "CLI-, API- und MCP-Zugang", fr: "Accès CLI, API et MCP"
-        },
-
-        // ── Glance chips ───────────────────────────────────────────────
-        "project.assemblash.glance.interfaces.label": {
-            en: "ways to open the same document", pt: "formas de abrir o mesmo documento", lu: "Weeër fir dat selwecht Dokument opzemaachen", de: "Wege, dasselbe Dokument zu öffnen", fr: "façons d’ouvrir le même document"
-        },
-        "project.assemblash.glance.platforms.label": {
-            en: "platforms built and tested every release", pt: "plataformas compiladas e testadas em cada versão", lu: "Plattformen, déi bei all Release gebaut an getest ginn", de: "Plattformen, die bei jedem Release gebaut und getestet werden", fr: "plateformes compilées et testées à chaque version"
-        },
-        "project.assemblash.glance.cloud.label": {
-            en: "accounts or AI providers required", pt: "contas ou fornecedores de IA necessários", lu: "Konten oder AI-Provider néideg", de: "Konten oder KI-Anbieter erforderlich", fr: "comptes ou fournisseurs d’IA requis"
-        },
-        "project.assemblash.glance.release.label": {
-            en: "current release, same document schema since 1.0", pt: "versão atual, mesmo schema de documento desde a 1.0", lu: "aktuell Versioun, selwecht Dokumentschema zanter 1.0", de: "aktuelle Version, dasselbe Dokumentschema seit 1.0", fr: "version actuelle, même schéma de document depuis la 1.0"
-        },
-
-        // ── Architecture diagram ───────────────────────────────────────
-        "project.assemblash.arch.title": {
-            en: "How it fits together", pt: "Como tudo se encaixa", lu: "Wéi alles zesummespillt", de: "Wie alles zusammenpasst", fr: "Comment tout s’articule"
-        },
-        "project.assemblash.arch.strip": {
-            en: "One operation layer", pt: "Uma camada de operações", lu: "Eng Operatiounsschicht", de: "Eine Operationsschicht", fr: "Une couche d’opérations"
-        },
-        "project.assemblash.arch.tier.in": {
-            en: "Five ways in", pt: "Cinco formas de entrar", lu: "Fënnef Weeër eran", de: "Fünf Wege hinein", fr: "Cinq portes d’entrée"
-        },
-        "project.assemblash.arch.tier.out": {
-            en: "One document, one history", pt: "Um documento, um histórico", lu: "Ee Dokument, een Historique", de: "Ein Dokument, ein Verlauf", fr: "Un document, un historique"
-        },
-        "project.assemblash.arch.editor": {
-            en: "Reference editor", pt: "Editor de referência", lu: "Referenz-Editor", de: "Referenz-Editor", fr: "Éditeur de référence"
-        },
-        "project.assemblash.arch.editor.spec": {
-            en: "in your browser, served by the binary", pt: "no browser, servido pelo executável", lu: "am Browser, vum Programm selwer geliwwert", de: "im Browser, von der Binärdatei ausgeliefert", fr: "dans le navigateur, servi par l’exécutable"
-        },
-        "project.assemblash.arch.cli.spec": {
-            en: "shell scripts and local workflows", pt: "scripts de shell e workflows locais", lu: "Shell-Scripten a lokal Workflows", de: "Shell-Skripte und lokale Workflows", fr: "scripts shell et workflows locaux"
-        },
-        "project.assemblash.arch.http.spec": {
-            en: "a local endpoint on 127.0.0.1", pt: "um endpoint local em 127.0.0.1", lu: "en lokalen Endpoint op 127.0.0.1", de: "ein lokaler Endpunkt auf 127.0.0.1", fr: "un point d’accès local sur 127.0.0.1"
-        },
-        "project.assemblash.arch.rust.spec": {
-            en: "embed the engine in your own program", pt: "integra o motor no teu próprio programa", lu: "den Motor an däin eegene Programm abauen", de: "die Engine in dein eigenes Programm einbetten", fr: "intégrez le moteur dans votre propre programme"
-        },
-        "project.assemblash.arch.mcp.spec": {
-            en: "AI agents, over the Model Context Protocol", pt: "agentes de IA, através do Model Context Protocol", lu: "AI-Agenten, iwwer de Model Context Protocol", de: "KI-Agenten, über das Model Context Protocol", fr: "agents IA, via le Model Context Protocol"
-        },
-        "project.assemblash.arch.document.spec": {
-            en: "plain files you can read, diff and back up", pt: "ficheiros simples que podes ler, comparar e guardar", lu: "einfach Fichieren, déis du liese, vergläichen a séchere kanns", de: "einfache Dateien, die du lesen, vergleichen und sichern kannst", fr: "des fichiers simples que vous pouvez lire, comparer et sauvegarder"
-        },
-        "project.assemblash.arch.conn.in": {
-            en: "same operations", pt: "as mesmas operações", lu: "déi selwecht Operatiounen", de: "dieselben Operationen", fr: "les mêmes opérations"
-        },
-        "project.assemblash.arch.rack": {
-            en: "validated operation layer", pt: "camada de operações validadas", lu: "validéiert Operatiounsschicht", de: "validierte Operationsschicht", fr: "couche d’opérations validées"
-        },
-        "project.assemblash.arch.ops": {
-            en: "Typed operations", pt: "Operações tipadas", lu: "Typiséiert Operatiounen", de: "Typisierte Operationen", fr: "Opérations typées"
-        },
-        "project.assemblash.arch.ops.meta": {
-            en: "refuse or commit", pt: "recusa ou confirma", lu: "refuséiert oder committéiert", de: "ablehnen oder übernehmen", fr: "refuser ou valider"
-        },
-        "project.assemblash.arch.journal": {
-            en: "Journal", pt: "Registo", lu: "Journal", de: "Journal", fr: "Journal"
-        },
-        "project.assemblash.arch.journal.meta": {
-            en: "with its actor", pt: "com o autor", lu: "mam Auteur", de: "mit Urheber", fr: "avec son auteur"
-        },
-        "project.assemblash.arch.journal.spec": {
-            en: "undo and redo across restarts", pt: "desfazer e refazer entre reinícios", lu: "réckgängeg maachen a widderhuelen iwwer Neistarten", de: "Rückgängig und Wiederholen über Neustarts hinweg", fr: "annuler et rétablir même après redémarrage"
-        },
-        "project.assemblash.arch.document": {
-            en: "Document + history", pt: "Documento + histórico", lu: "Dokument + Historique", de: "Dokument + Verlauf", fr: "Document + historique"
-        },
-        "project.assemblash.arch.render": {
-            en: "Deterministic renderer", pt: "Renderizador determinista", lu: "Deterministesche Renderer", de: "Deterministischer Renderer", fr: "Moteur de rendu déterministe"
-        },
-        "project.assemblash.arch.render.spec": {
-            en: "PNG and SVG export · pinned fonts", pt: "exportação PNG e SVG · fontes fixadas", lu: "PNG- an SVG-Export · fixéiert Schrëften", de: "PNG- und SVG-Export · fixierte Schriften", fr: "export PNG et SVG · polices épinglées"
-        },
-        "project.assemblash.arch.note": {
-            en: "Nothing goes around this gate. A click in the editor, a shell command, an HTTP request and an MCP tool call all become the same validated operation, and each one lands in the history with the name of whoever made it.", pt: "Nada contorna esta passagem. Um clique no editor, um comando de shell, um pedido HTTP e uma chamada de ferramenta MCP tornam-se todos a mesma operação validada, e cada uma fica registada no histórico com o nome de quem a fez.", lu: "Näischt geet un dëser Barrière laanscht. E Klick am Editor, e Shell-Kommando, eng HTTP-Ufro an en MCP-Tool-Opruff ginn all zu der selwechter validéierter Operatioun, an all eenzel landt am Historique mam Numm vun deem, deen se gemaach huet.", de: "Nichts umgeht diese Schranke. Ein Klick im Editor, ein Shell-Befehl, eine HTTP-Anfrage und ein MCP-Tool-Aufruf werden alle zur selben validierten Operation, und jede landet mit dem Namen ihres Urhebers im Verlauf.", fr: "Rien ne contourne ce passage obligé. Un clic dans l’éditeur, une commande shell, une requête HTTP et un appel d’outil MCP deviennent tous la même opération validée, et chacune est inscrite dans l’historique au nom de celui qui l’a faite."
-        },
-
-        // ── Overview: what it actually does ────────────────────────────
-        "project.assemblash.does.title": {
-            en: "What it actually does", pt: "O que faz na prática", lu: "Wat et konkret mécht", de: "Was es konkret macht", fr: "Ce qu’il fait concrètement"
-        },
-        "project.assemblash.does.editable.title": {
-            en: "Files stay editable", pt: "Os ficheiros continuam editáveis", lu: "D'Fichiere bleiwen editéierbar", de: "Dateien bleiben bearbeitbar", fr: "Les fichiers restent modifiables"
-        },
-        "project.assemblash.does.editable.desc": {
-            en: "Text, images, shapes and groups stay separate pieces. You can reopen the file next week and move things around instead of starting the whole design again.", pt: "Texto, imagens, formas e grupos continuam a ser peças separadas. Podes reabrir o ficheiro para a semana e mexer nas coisas em vez de recomeçar o design todo.", lu: "Text, Biller, Formen a Gruppe bleiwe separat Deeler. Du kanns de Fichier nächst Woch nees opmaachen a Saache réckelen, amplaz de ganzen Design nei unzefänken.", de: "Text, Bilder, Formen und Gruppen bleiben einzelne Teile. Du kannst die Datei nächste Woche wieder öffnen und Dinge verschieben, statt das ganze Design neu anzufangen.", fr: "Textes, images, formes et groupes restent des éléments distincts. Vous pouvez rouvrir le fichier la semaine suivante et déplacer des choses au lieu de tout recommencer."
-        },
-        "project.assemblash.does.agents.title": {
-            en: "People and agents, one file", pt: "Pessoas e agentes, um só ficheiro", lu: "Mënschen an Agenten, ee Fichier", de: "Menschen und Agenten, eine Datei", fr: "Humains et agents, un seul fichier"
-        },
-        "project.assemblash.does.agents.desc": {
-            en: "An AI agent can work on the same design with you at the same time, and you see its changes appear in the editor. It can also draft on another machine and hand the file over. Every change is recorded and can be undone.", pt: "Um agente de IA pode trabalhar no mesmo design contigo ao mesmo tempo, e vês as alterações dele a aparecer no editor. Também pode fazer um rascunho noutra máquina e entregar-te o ficheiro. Cada alteração fica registada e pode ser desfeita.", lu: "En AI-Agent kann gläichzäiteg mat dir um selwechten Design schaffen, an du gesäis seng Ännerungen am Editor erschéngen. Hie kann och op enger anerer Maschinn en Entworf maachen an dir de Fichier iwwerginn. All Ännerung gëtt festgehalen a ka réckgängeg gemaach ginn.", de: "Ein KI-Agent kann gleichzeitig mit dir am selben Design arbeiten, und du siehst seine Änderungen im Editor erscheinen. Er kann auch auf einer anderen Maschine einen Entwurf erstellen und dir die Datei übergeben. Jede Änderung wird festgehalten und lässt sich rückgängig machen.", fr: "Un agent IA peut travailler sur le même design en même temps que vous, et vous voyez ses modifications apparaître dans l’éditeur. Il peut aussi créer un brouillon sur une autre machine et vous transmettre le fichier. Chaque modification est enregistrée et peut être annulée."
-        },
-        "project.assemblash.does.local.title": {
-            en: "Runs on your own machine", pt: "Corre na tua própria máquina", lu: "Leeft op denger eegener Maschinn", de: "Läuft auf deiner eigenen Maschine", fr: "Fonctionne sur votre propre machine"
-        },
-        "project.assemblash.does.local.desc": {
-            en: "One small program you download and run. Creating, editing and exporting all work offline. No sign-up, no subscription, and nothing of yours sits on someone else's server.", pt: "Um pequeno programa que descarregas e executas. Criar, editar e exportar funcionam todos offline. Sem registo, sem subscrição, e sem nada teu no servidor de outra pessoa.", lu: "E klenge Programm, deen s du erofluede a starts. Erstellen, Änneren an Exportéiere funktionéieren alleguer offline. Keng Umeldung, keen Abonnement, an näischt vun dir um Server vun engem aneren.", de: "Ein kleines Programm, das du herunterlädst und startest. Erstellen, Bearbeiten und Exportieren laufen alle offline. Keine Registrierung, kein Abo, und nichts von dir liegt auf einem fremden Server.", fr: "Un petit programme que vous téléchargez et lancez. Créer, modifier et exporter fonctionnent tous hors ligne. Pas d’inscription, pas d’abonnement, et rien de ce qui vous appartient ne dort sur le serveur de quelqu’un d’autre."
-        },
-        "project.assemblash.does.repeat.title": {
-            en: "Templates and variants", pt: "Templates e variantes", lu: "Templates a Varianten", de: "Vorlagen und Varianten", fr: "Modèles et variantes"
-        },
-        "project.assemblash.does.repeat.desc": {
-            en: "Turn a finished design into a template with named slots, then fill it in again for every version you need. You get the same result on Windows, Linux or macOS.", pt: "Transforma um design terminado num template com espaços nomeados e volta a preenchê-lo para cada versão de que precisas. O resultado é o mesmo em Windows, Linux ou macOS.", lu: "Maach aus engem fäerdegen Design en Template mat benannte Slots a fëll en fir all Versioun op, déi s du brauchs. D'Resultat ass dat selwecht op Windows, Linux oder macOS.", de: "Mach aus einem fertigen Design eine Vorlage mit benannten Slots und fülle sie für jede Version aus, die du brauchst. Das Ergebnis ist unter Windows, Linux und macOS dasselbe.", fr: "Transformez un visuel terminé en modèle avec des emplacements nommés, puis remplissez-le pour chaque version dont vous avez besoin. Le résultat est le même sous Windows, Linux ou macOS."
-        },
-
-        // ── Technical: what's inside (layer stack) ─────────────────────
-        "project.assemblash.stack.title": {
-            en: "What's inside", pt: "O que está por dentro", lu: "Wat dran ass", de: "Was drinsteckt", fr: "Ce qu’il y a dedans"
-        },
-        "project.assemblash.stack.core.title": {
-            en: "Document model - assemblash-core", pt: "Modelo do documento - assemblash-core", lu: "Dokumentmodell - assemblash-core", de: "Dokumentmodell - assemblash-core", fr: "Modèle de document - assemblash-core"
-        },
-        "project.assemblash.stack.core.layers": {
-            en: "<strong>Layer tree</strong>: canvas dimensions and background, plus text, raster image, SVG, shape (rectangle, ellipse, line and free-form path, with dash patterns and arrow or circle markers) and nested group layers with position, size, rotation, scale, opacity, visibility and ordering.", pt: "<strong>Árvore de layers</strong>: dimensões e fundo da tela, além de layers de texto, imagem raster, SVG, forma (retângulo, elipse, linha e caminho livre, com tracejado e marcadores de seta ou círculo) e grupos aninhados com posição, tamanho, rotação, escala, opacidade, visibilidade e ordenação.", lu: "<strong>Layer-Bam</strong>: Canvas-Dimensiounen an Hannergrond, dobäi Layers fir Text, Rasterbild, SVG, Formen (Rechteck, Ellips, Linn a fräie Pfad, mat Strichmuster a Feil- oder Krees-Markéierungen) a verschachtelt Gruppen mat Positioun, Gréisst, Rotatioun, Skala, Opazitéit, Siichtbarkeet a Reiefolleg.", de: "<strong>Ebenenbaum</strong>: Canvas-Maße und Hintergrund sowie Ebenen für Text, Rasterbild, SVG, Formen (Rechteck, Ellipse, Linie und freier Pfad, mit Strichmuster und Pfeil- oder Kreismarkierungen) und verschachtelte Gruppen mit Position, Größe, Rotation, Skalierung, Deckkraft, Sichtbarkeit und Reihenfolge.", fr: "<strong>Arbre de calques</strong> : dimensions et fond du canevas, plus des calques texte, image matricielle, SVG, forme (rectangle, ellipse, ligne et tracé libre, avec motif de pointillés et marqueurs en flèche ou en cercle) et groupes imbriqués avec position, taille, rotation, échelle, opacité, visibilité et ordre."
-        },
-        "project.assemblash.stack.core.paint": {
-            en: "<strong>Paint and type</strong>: solid colours or linear and radial gradients on backgrounds, text, fills and strokes, canvas background images, and styled text runs with exact font faces, paragraph spacing and justified alignment.", pt: "<strong>Cor e texto</strong>: cores sólidas ou gradientes lineares e radiais em fundos, texto, preenchimentos e contornos, imagens de fundo na tela e trechos de texto estilizados com faces de fonte exatas, espaçamento entre parágrafos e alinhamento justificado.", lu: "<strong>Faarf an Text</strong>: fest Faarwen oder linear a radial Faarfverleef op Hannergrënn, Text, Fëllungen a Konturen, Hannergrondbiller um Canvas, a formatéiert Textofschnëtter mat exakte Schrëftschnëtter, Ofstand tëscht Paragraphen a Blocksaz.", de: "<strong>Farbe und Schrift</strong>: Vollfarben oder lineare und radiale Farbverläufe auf Hintergründen, Text, Füllungen und Konturen, Hintergrundbilder auf dem Canvas sowie formatierte Textabschnitte mit exakten Schriftschnitten, Absatzabstand und Blocksatz.", fr: "<strong>Couleur et texte</strong> : couleurs unies ou dégradés linéaires et radiaux sur les fonds, le texte, les remplissages et les contours, images d’arrière-plan du canevas, et segments de texte stylés avec des styles de police exacts, un espacement entre paragraphes et un alignement justifié."
-        },
-        "project.assemblash.stack.core.identity": {
-            en: "<strong>Stable identity</strong>: every layer keeps a stable ID plus metadata, locking, duplication, grouping and ungrouping, so a script can address the same element across sessions.", pt: "<strong>Identidade estável</strong>: cada layer mantém um ID estável, além de metadados, bloqueio, duplicação, agrupamento e desagrupamento, para que um script possa referir-se ao mesmo elemento em sessões diferentes.", lu: "<strong>Stabil Identitéit</strong>: all Layer behält eng stabil ID, dobäi Metadaten, Spären, Duplizéieren, Gruppéieren an Ofgruppéieren, sou datt e Script dat selwecht Element iwwer méi Sessioune kann uspriechen.", de: "<strong>Stabile Identität</strong>: Jede Ebene behält eine stabile ID sowie Metadaten, Sperren, Duplizieren, Gruppieren und Aufheben von Gruppen, damit ein Skript dasselbe Element über Sitzungen hinweg ansprechen kann.", fr: "<strong>Identité stable</strong> : chaque calque conserve un identifiant stable, plus métadonnées, verrouillage, duplication, groupement et dégroupement, afin qu’un script puisse désigner le même élément d’une session à l’autre."
-        },
-        "project.assemblash.stack.core.layout": {
-            en: "<strong>Layout queries</strong>: alignment, centering, distribution, snapping, bounds and overlap queries answer the same way from the CLI, the HTTP API and MCP.", pt: "<strong>Consultas de layout</strong>: alinhamento, centragem, distribuição, snapping, limites e sobreposições respondem da mesma forma a partir da CLI, da API HTTP e do MCP.", lu: "<strong>Layout-Ufroen</strong>: Ausriichtung, Zentréierung, Verdeelung, Snapping, Grenzen an Iwwerlappunge äntweren iwwer CLI, HTTP-API a MCP identesch.", de: "<strong>Layout-Abfragen</strong>: Ausrichtung, Zentrierung, Verteilung, Einrasten, Begrenzungen und Überlappungen antworten über CLI, HTTP-API und MCP identisch.", fr: "<strong>Requêtes de mise en page</strong> : alignement, centrage, distribution, magnétisme, limites et chevauchements répondent de la même façon depuis la CLI, l’API HTTP et MCP."
-        },
-        "project.assemblash.stack.core.reuse": {
-            en: "<strong>Reuse primitives</strong>: named presets, authorable templates, named slots and deterministic variant batches turn one composition into a repeatable set.", pt: "<strong>Primitivas de reutilização</strong>: presets nomeados, templates que podem ser criados de raiz, slots nomeados e lotes de variantes deterministas transformam uma composição num conjunto repetível.", lu: "<strong>Widderverwendungs-Primitiven</strong>: benannte Presets, Templates déi ee selwer ka schreiwen, benannte Slots an deterministesch Varianten-Batches maachen aus enger Kompositioun e widderhuelbare Set.", de: "<strong>Wiederverwendungs-Primitive</strong>: benannte Presets, selbst erstellbare Vorlagen, benannte Slots und deterministische Varianten-Batches machen aus einer Komposition einen wiederholbaren Satz.", fr: "<strong>Primitives de réutilisation</strong> : presets nommés, modèles que l’on peut créer soi-même, emplacements nommés et lots de variantes déterministes transforment une composition en série reproductible."
-        },
-        "project.assemblash.stack.core.files": {
-            en: "<strong>Ordinary files</strong>: a project is <code>document.json</code>, <code>assets/</code> and <code>history/</code>. JSON persistence preserves unknown fields, and the contracts are published as schemas.", pt: "<strong>Ficheiros normais</strong>: um projeto é <code>document.json</code>, <code>assets/</code> e <code>history/</code>. A persistência JSON preserva campos desconhecidos e os contratos são publicados como schemas.", lu: "<strong>Normal Fichieren</strong>: e Projet ass <code>document.json</code>, <code>assets/</code> an <code>history/</code>. D'JSON-Persistenz behält onbekannt Felder bäi, an d'Kontrakter si als Schemae publizéiert.", de: "<strong>Ganz normale Dateien</strong>: Ein Projekt besteht aus <code>document.json</code>, <code>assets/</code> und <code>history/</code>. Die JSON-Persistenz bewahrt unbekannte Felder, und die Verträge sind als Schemas veröffentlicht.", fr: "<strong>Des fichiers ordinaires</strong> : un projet, c’est <code>document.json</code>, <code>assets/</code> et <code>history/</code>. La persistance JSON conserve les champs inconnus et les contrats sont publiés sous forme de schémas."
-        },
-        "project.assemblash.stack.ops.title": {
-            en: "Operation layer and history", pt: "Camada de operações e histórico", lu: "Operatiounsschicht an Historique", de: "Operationsschicht und Verlauf", fr: "Couche d’opérations et historique"
-        },
-        "project.assemblash.stack.ops.transaction": {
-            en: "<strong>One transactional path</strong>: every mutation goes through the same operation layer, and a refused operation leaves the document byte-for-byte unchanged.", pt: "<strong>Um único caminho transacional</strong>: todas as alterações passam pela mesma camada de operações e uma operação recusada deixa o documento inalterado byte a byte.", lu: "<strong>Ee transaktionale Wee</strong>: all Ännerung geet duerch déi selwecht Operatiounsschicht, an eng refuséiert Operatioun léisst d'Dokument Byte fir Byte onverännert.", de: "<strong>Ein transaktionaler Pfad</strong>: Jede Änderung läuft über dieselbe Operationsschicht, und eine abgelehnte Operation lässt das Dokument Byte für Byte unverändert.", fr: "<strong>Un seul chemin transactionnel</strong> : toute modification passe par la même couche d’opérations, et une opération refusée laisse le document inchangé, octet pour octet."
-        },
-        "project.assemblash.stack.ops.journal": {
-            en: "<strong>Attributed journal</strong>: successful operations are recorded with their actor and transaction ID, and can be undone or redone across restarts.", pt: "<strong>Registo com autoria</strong>: as operações bem-sucedidas são registadas com o respetivo autor e ID de transação, e podem ser desfeitas ou refeitas mesmo depois de reiniciar.", lu: "<strong>Journal mat Auteur</strong>: erfollegräich Operatioune ginn mat hirem Auteur an hirer Transaktiouns-ID festgehalen a kënnen och no engem Neistart réckgängeg gemaach oder widderholl ginn.", de: "<strong>Journal mit Urheber</strong>: Erfolgreiche Operationen werden mit Urheber und Transaktions-ID festgehalten und lassen sich auch nach einem Neustart rückgängig machen oder wiederholen.", fr: "<strong>Journal attribué</strong> : les opérations réussies sont enregistrées avec leur auteur et leur identifiant de transaction, et peuvent être annulées ou rétablies même après redémarrage."
-        },
-        "project.assemblash.stack.ops.version": {
-            en: "<strong>Conflict and preview control</strong>: expected-version checks stop a stale client overwriting newer work, and a dry run shows what a mutation would do without committing it.", pt: "<strong>Controlo de conflitos e pré-visualização</strong>: as verificações de versão esperada impedem que um cliente desatualizado sobrescreva trabalho mais recente, e um dry run mostra o que uma alteração faria sem a confirmar.", lu: "<strong>Konflikt- a Virschau-Kontroll</strong>: Kontrolle vun der erwaarter Versioun verhënneren, datt en ale Client méi nei Aarbecht iwwerschreift, an en Dry Run weist, wat eng Ännerung géif maachen, ouni se ze committéieren.", de: "<strong>Konflikt- und Vorschaukontrolle</strong>: Prüfungen der erwarteten Version verhindern, dass ein veralteter Client neuere Arbeit überschreibt, und ein Dry Run zeigt, was eine Änderung tun würde, ohne sie zu übernehmen.", fr: "<strong>Contrôle des conflits et aperçu</strong> : la vérification de la version attendue empêche un client obsolète d’écraser un travail plus récent, et un dry run montre ce qu’une modification ferait sans la valider."
-        },
-        "project.assemblash.stack.ops.protection": {
-            en: "<strong>Enforced protection</strong>: <code>locked</code>, <code>protected</code> and <code>readOnly</code> layers are enforced in the engine rather than hidden behind UI controls, and unknown top-level properties are refused instead of silently discarded.", pt: "<strong>Proteção aplicada no motor</strong>: os layers <code>locked</code>, <code>protected</code> e <code>readOnly</code> são impostos pelo motor e não apenas escondidos na interface, e propriedades de topo desconhecidas são recusadas em vez de descartadas em silêncio.", lu: "<strong>Schutz am Motor</strong>: <code>locked</code>-, <code>protected</code>- an <code>readOnly</code>-Layers gi vum Motor duerchgesat an net just an der Uewerfläch verstoppt, an onbekannt Top-Level-Eegeschafte gi refuséiert amplaz roueg verworf ze ginn.", de: "<strong>Durchgesetzter Schutz</strong>: <code>locked</code>-, <code>protected</code>- und <code>readOnly</code>-Ebenen werden von der Engine durchgesetzt statt nur in der Oberfläche versteckt, und unbekannte Eigenschaften auf oberster Ebene werden abgelehnt statt stillschweigend verworfen.", fr: "<strong>Protection appliquée par le moteur</strong> : les calques <code>locked</code>, <code>protected</code> et <code>readOnly</code> sont imposés par le moteur et non simplement masqués dans l’interface, et les propriétés inconnues de premier niveau sont refusées au lieu d’être ignorées en silence."
-        },
-        "project.assemblash.stack.ops.boundary": {
-            en: "<strong>Filesystem boundary</strong>: project and asset paths stay inside the configured boundary, and imported SVGs are sanitized before they enter the asset store.", pt: "<strong>Fronteira no sistema de ficheiros</strong>: os caminhos de projetos e assets ficam dentro da fronteira configurada, e os SVG importados são sanitizados antes de entrarem no repositório de assets.", lu: "<strong>Dateisystem-Grenz</strong>: Projet- an Asset-Weeër bleiwen an der konfiguréierter Grenz, an importéiert SVGe gi gebotzt, ier se an de Asset-Store kommen.", de: "<strong>Dateisystem-Grenze</strong>: Projekt- und Asset-Pfade bleiben innerhalb der konfigurierten Grenze, und importierte SVGs werden bereinigt, bevor sie in den Asset-Store gelangen.", fr: "<strong>Périmètre du système de fichiers</strong> : les chemins des projets et des ressources restent dans le périmètre configuré, et les SVG importés sont assainis avant d’entrer dans le magasin de ressources."
-        },
-        "project.assemblash.stack.interfaces.title": {
-            en: "Five interfaces, one engine", pt: "Cinco interfaces, um motor", lu: "Fënnef Interfaces, ee Motor", de: "Fünf Schnittstellen, eine Engine", fr: "Cinq interfaces, un seul moteur"
-        },
-        "project.assemblash.stack.interfaces.reference": {
-            en: "<strong>The editor has no privileges</strong>: it is a reference client. Its edits, CLI commands, HTTP requests and MCP tool calls all compile to the same operations, so no interface can do something the others cannot review or undo.", pt: "<strong>O editor não tem privilégios</strong>: é um cliente de referência. As suas edições, os comandos da CLI, os pedidos HTTP e as chamadas de ferramentas MCP compilam todos para as mesmas operações, por isso nenhuma interface consegue fazer algo que as outras não possam inspecionar ou desfazer.", lu: "<strong>Den Editor huet keng Sonderrechter</strong>: hien ass e Referenz-Client. Seng Ännerungen, CLI-Kommandoen, HTTP-Ufroen an MCP-Tool-Oprufer ginn all zu de selwechten Operatiounen, sou datt keng Interface eppes ka maachen, wat déi aner net kéinte nokucken oder réckgängeg maachen.", de: "<strong>Der Editor hat keine Sonderrechte</strong>: Er ist ein Referenzclient. Seine Änderungen, CLI-Befehle, HTTP-Anfragen und MCP-Tool-Aufrufe werden alle zu denselben Operationen, sodass keine Schnittstelle etwas tun kann, was die anderen nicht prüfen oder rückgängig machen könnten.", fr: "<strong>L’éditeur n’a aucun privilège</strong> : c’est un client de référence. Ses modifications, les commandes CLI, les requêtes HTTP et les appels d’outils MCP se traduisent tous par les mêmes opérations, si bien qu’aucune interface ne peut faire ce que les autres ne pourraient ni inspecter ni annuler."
-        },
-        "project.assemblash.stack.interfaces.serve": {
-            en: "<strong>Local HTTP server</strong>: <code>assemblash serve</code> listens on <code>127.0.0.1</code> and needs no configuration. A non-loopback bind refuses to start without an access token, and a loopback server without one refuses requests carrying another site's Host or Origin.", pt: "<strong>Servidor HTTP local</strong>: o <code>assemblash serve</code> escuta em <code>127.0.0.1</code> e não precisa de configuração. Um bind fora do loopback recusa-se a arrancar sem um token de acesso, e um servidor em loopback sem token recusa pedidos com o Host ou a Origin de outro site.", lu: "<strong>Lokale HTTP-Server</strong>: <code>assemblash serve</code> lauschtert op <code>127.0.0.1</code> a brauch keng Konfiguratioun. E Bind ausserhalb vum Loopback refuséiert ze starten ouni Access-Token, an e Loopback-Server ouni Token refuséiert Ufroe mam Host oder der Origin vun enger anerer Säit.", de: "<strong>Lokaler HTTP-Server</strong>: <code>assemblash serve</code> lauscht auf <code>127.0.0.1</code> und braucht keine Konfiguration. Ein Bind außerhalb von Loopback startet ohne Zugriffstoken nicht, und ein Loopback-Server ohne Token lehnt Anfragen mit dem Host oder Origin einer fremden Seite ab.", fr: "<strong>Serveur HTTP local</strong> : <code>assemblash serve</code> écoute sur <code>127.0.0.1</code> et ne demande aucune configuration. Une écoute hors loopback refuse de démarrer sans jeton d’accès, et un serveur en loopback sans jeton refuse les requêtes portant le Host ou l’Origin d’un autre site."
-        },
-        "project.assemblash.stack.interfaces.mcp": {
-            en: "<strong>MCP inside the editor</strong>: since 1.9.0 the running editor serves MCP at <code>/mcp</code>, so a person and an agent edit the same open project in one history, and the editor shows the agent's changes without a reload. 53 tools cover reading documents, layers, validation, history and rendered previews, and mutations that carry dry run, version checks, protection checks and undo transaction IDs.", pt: "<strong>MCP dentro do editor</strong>: desde a 1.9.0 o editor em execução serve MCP em <code>/mcp</code>, por isso uma pessoa e um agente editam o mesmo projeto aberto num só histórico, e o editor mostra as alterações do agente sem recarregar. 53 ferramentas cobrem a leitura de documentos, layers, validação, histórico e pré-visualizações renderizadas, e alterações com dry run, verificação de versão, verificação de proteções e IDs de transação para desfazer.", lu: "<strong>MCP am Editor</strong>: zanter 1.9.0 servéiert de lafenden Editor MCP op <code>/mcp</code>, sou datt e Mënsch an en Agent dee selwechten oppene Projet an engem eenzegen Historique beaarbechten, an den Editor weist d'Ännerunge vum Agent ouni nei ze lueden. 53 Tools decken d'Liese vun Dokumenter, Layers, Validatioun, Historique a gerenderte Virschauen of, an Ännerunge mat Dry Run, Versiounskontroll, Schutzkontroll an Transaktiouns-IDe fir réckgängeg ze maachen.", de: "<strong>MCP im Editor</strong>: Seit 1.9.0 stellt der laufende Editor MCP unter <code>/mcp</code> bereit, sodass ein Mensch und ein Agent dasselbe geöffnete Projekt in einem einzigen Verlauf bearbeiten, und der Editor zeigt die Änderungen des Agenten ohne Neuladen. 53 Werkzeuge decken das Lesen von Dokumenten, Ebenen, Validierung, Verlauf und gerenderten Vorschauen ab sowie Änderungen mit Dry Run, Versionsprüfung, Schutzprüfung und Transaktions-IDs zum Rückgängigmachen.", fr: "<strong>MCP dans l’éditeur</strong> : depuis la 1.9.0, l’éditeur en cours d’exécution sert MCP sur <code>/mcp</code>, donc une personne et un agent modifient le même projet ouvert dans un seul historique, et l’éditeur affiche les modifications de l’agent sans rechargement. 53 outils couvrent la lecture des documents, des calques, de la validation, de l’historique et des aperçus rendus, ainsi que les modifications avec dry run, vérification de version, vérification des protections et identifiants de transaction pour annuler."
-        },
-        "project.assemblash.stack.interfaces.binary": {
-            en: "<strong>One self-contained executable</strong>: the built TypeScript interface is embedded in the Rust binary, so there is no Node.js runtime to install. The official <code>scratch</code> container image is about 9 MB.", pt: "<strong>Um executável autossuficiente</strong>: a interface TypeScript compilada está embutida no binário Rust, por isso não há runtime Node.js para instalar. A imagem de contentor <code>scratch</code> oficial tem cerca de 9 MB.", lu: "<strong>Een eegestännegen Executable</strong>: déi gebaute TypeScript-Interface ass am Rust-Binary agebonnen, sou datt kee Node.js-Runtime muss installéiert ginn. Dat offiziellt <code>scratch</code>-Container-Image ass ronn 9 MB grouss.", de: "<strong>Eine eigenständige ausführbare Datei</strong>: Die gebaute TypeScript-Oberfläche steckt in der Rust-Binärdatei, es ist also keine Node.js-Laufzeit zu installieren. Das offizielle <code>scratch</code>-Container-Image ist rund 9 MB groß.", fr: "<strong>Un exécutable autonome</strong> : l’interface TypeScript compilée est intégrée au binaire Rust, il n’y a donc aucun runtime Node.js à installer. L’image de conteneur <code>scratch</code> officielle pèse environ 9 Mo."
-        },
-        "project.assemblash.stack.render.title": {
-            en: "Deterministic renderer and font store", pt: "Renderizador determinista e repositório de fontes", lu: "Deterministesche Renderer a Schrëft-Store", de: "Deterministischer Renderer und Schriftspeicher", fr: "Moteur de rendu déterministe et magasin de polices"
-        },
-        "project.assemblash.stack.render.pipeline": {
-            en: "<strong>Document to SVG as a pure function</strong>, rasterized with <code>resvg</code> and <code>tiny-skia</code>: PNG export, compatible SVG export and configurable output dimensions.", pt: "<strong>Documento para SVG como função pura</strong>, rasterizado com <code>resvg</code> e <code>tiny-skia</code>: exportação PNG, exportação SVG compatível e dimensões de saída configuráveis.", lu: "<strong>Dokument op SVG als reng Funktioun</strong>, rasteriséiert mat <code>resvg</code> an <code>tiny-skia</code>: PNG-Export, kompatiblen SVG-Export a konfiguréierbar Ausgabegréissten.", de: "<strong>Dokument zu SVG als reine Funktion</strong>, rasterisiert mit <code>resvg</code> und <code>tiny-skia</code>: PNG-Export, kompatibler SVG-Export und konfigurierbare Ausgabemaße.", fr: "<strong>Du document au SVG comme fonction pure</strong>, rastérisé avec <code>resvg</code> et <code>tiny-skia</code> : export PNG, export SVG compatible et dimensions de sortie configurables."
-        },
-        "project.assemblash.stack.render.blend": {
-            en: "<strong>Fourteen blend modes out of sixteen</strong>: <code>color-dodge</code> and <code>color-burn</code> rasterize fine but are not bit-identical on every target, so they return a typed error instead of being drawn.", pt: "<strong>Catorze modos de mistura dos dezasseis</strong>: <code>color-dodge</code> e <code>color-burn</code> rasterizam bem, mas não são bit a bit idênticos em todos os alvos, por isso devolvem um erro tipado em vez de serem desenhados.", lu: "<strong>Véierzeng vu siechzéng Blend-Modi</strong>: <code>color-dodge</code> an <code>color-burn</code> rasteriséiere richteg, si awer net Bit fir Bit identesch op all Zilplattform, dofir ginn se e typiséierte Feeler zréck amplaz gezeechent ze ginn.", de: "<strong>Vierzehn von sechzehn Mischmodi</strong>: <code>color-dodge</code> und <code>color-burn</code> rastern korrekt, sind aber nicht auf jeder Zielplattform bitgleich, deshalb geben sie einen typisierten Fehler zurück, statt gezeichnet zu werden.", fr: "<strong>Quatorze modes de fusion sur seize</strong> : <code>color-dodge</code> et <code>color-burn</code> se rastérisent correctement mais ne sont pas identiques bit à bit sur toutes les cibles ; ils renvoient donc une erreur typée au lieu d’être dessinés."
-        },
-        "project.assemblash.stack.render.effects": {
-            en: "<strong>Non-destructive effect stack</strong>: brightness, contrast, saturation, blur, seeded grain, drop shadow, hue rotation and invert are stored on the layer, not baked into the pixels.", pt: "<strong>Pilha de efeitos não destrutiva</strong>: brilho, contraste, saturação, desfoque, grão com semente, sombra projetada, rotação de matiz e inversão ficam guardados no layer e não fundidos nos pixels.", lu: "<strong>Net-destruktiven Effet-Stack</strong>: Hellegkeet, Kontrast, Saturatioun, Blur, Korn mat Seed, Drop Shadow, Faarftoun-Rotatioun an Invertéieren ginn um Layer gespäichert an net an d'Pixele gebrannt.", de: "<strong>Nicht-destruktiver Effektstapel</strong>: Helligkeit, Kontrast, Sättigung, Weichzeichnen, Korn mit festem Seed, Schlagschatten, Farbtondrehung und Invertieren liegen auf der Ebene und sind nicht in die Pixel eingebrannt.", fr: "<strong>Pile d’effets non destructive</strong> : luminosité, contraste, saturation, flou, grain à graine fixe, ombre portée, rotation de teinte et inversion sont stockés sur le calque, pas fusionnés dans les pixels."
-        },
-        "project.assemblash.stack.render.fonts": {
-            en: "<strong>Fonts are never substituted</strong>: they load only from files you provide or install into the font store, and their bytes are hashed and pinned, which is what keeps the same document producing bit-identical PNGs on all six targets.", pt: "<strong>As fontes nunca são substituídas</strong>: só são carregadas a partir de ficheiros que forneces ou instalas no repositório de fontes, e os seus bytes são hashados e fixados - é isso que faz o mesmo documento produzir PNG bit a bit idênticos nos seis alvos.", lu: "<strong>Schrëfte gi ni ersat</strong>: si ginn nëmme vu Fichiere gelueden, déi s du selwer ubidds oder an de Schrëft-Store installéiers, an hir Bytes gi gehasht a fixéiert - dat ass wat dofir suergt, datt dat selwecht Dokument op all sechs Zilplattforme Bit fir Bit identesch PNGe produzéiert.", de: "<strong>Schriften werden nie ersetzt</strong>: Sie werden nur aus Dateien geladen, die du bereitstellst oder in den Schriftspeicher installierst, und ihre Bytes werden gehasht und fixiert - genau das sorgt dafür, dass dasselbe Dokument auf allen sechs Zielplattformen bitgleiche PNGs erzeugt.", fr: "<strong>Les polices ne sont jamais substituées</strong> : elles ne sont chargées qu’à partir de fichiers que vous fournissez ou installez dans le magasin de polices, et leurs octets sont hachés et épinglés - c’est ce qui fait qu’un même document produit des PNG identiques bit à bit sur les six cibles."
-        },
-        "project.assemblash.stack.render.warnings": {
-            en: "<strong>Advisory export warnings</strong>: <code>wordBrokenMidWord</code>, <code>textOverflowsBox</code>, <code>textCoveredByLayer</code> and, on the HTTP and MCP paths, <code>lockReclaimed</code> each carry a code and a message, plus a layer ID where one applies. They change no pixel and no exit status. They just tell you what the export could not do well, or that a stale lock was cleared first. Text in an imported SVG that names no loaded font is no longer a warning: since 1.5.0 the render refuses it with a typed error.", pt: "<strong>Avisos de exportação informativos</strong>: <code>wordBrokenMidWord</code>, <code>textOverflowsBox</code>, <code>textCoveredByLayer</code> e, nos caminhos HTTP e MCP, <code>lockReclaimed</code> trazem cada um um código e uma mensagem, e o ID do layer quando se aplica. Não alteram nenhum pixel nem o código de saída. Só te dizem o que a exportação não conseguiu fazer bem, ou que um bloqueio obsoleto foi libertado antes. Texto num SVG importado que não indica nenhuma fonte carregada já não é um aviso: desde a 1.5.0 a renderização recusa-o com um erro tipado.", lu: "<strong>Hiweisend Export-Warnungen</strong>: <code>wordBrokenMidWord</code>, <code>textOverflowsBox</code>, <code>textCoveredByLayer</code> an, iwwer HTTP a MCP, <code>lockReclaimed</code> hunn all e Code an eng Message, plus eng Layer-ID wou et passt. Si änneren kee Pixel a kee Exit-Status. Si soen der just, wat den Export net gutt konnt maachen, oder datt virdrun e veralte Lock fräigemaach gouf. Text an engem importéierte SVG, deen keng geluede Schrëft nennt, ass keng Warnung méi: zanter 1.5.0 refuséiert de Render en mat engem typiséierte Feeler.", de: "<strong>Hinweisende Export-Warnungen</strong>: <code>wordBrokenMidWord</code>, <code>textOverflowsBox</code>, <code>textCoveredByLayer</code> und, über HTTP und MCP, <code>lockReclaimed</code> tragen jeweils einen Code und eine Meldung, dazu eine Ebenen-ID, wo sie zutrifft. Sie ändern kein Pixel und keinen Exit-Status. Sie sagen dir nur, was der Export nicht gut hinbekommen hat oder dass vorher eine verwaiste Sperre aufgehoben wurde. Text in einem importierten SVG, der keine geladene Schrift nennt, ist keine Warnung mehr: Seit 1.5.0 lehnt das Rendern ihn mit einem typisierten Fehler ab.", fr: "<strong>Avertissements d’export informatifs</strong> : <code>wordBrokenMidWord</code>, <code>textOverflowsBox</code>, <code>textCoveredByLayer</code> et, via HTTP et MCP, <code>lockReclaimed</code> portent chacun un code et un message, plus un identifiant de calque le cas échéant. Ils ne changent ni un pixel ni le code de sortie. Ils vous disent juste ce que l’export n’a pas pu bien faire, ou qu’un verrou périmé a d’abord été libéré. Un texte dans un SVG importé qui ne nomme aucune police chargée n’est plus un avertissement : depuis la 1.5.0, le rendu le refuse avec une erreur typée."
-        },
-        "project.assemblash.stack.release.title": {
-            en: "Release, CI and stability", pt: "Lançamentos, CI e estabilidade", lu: "Release, CI a Stabilitéit", de: "Release, CI und Stabilität", fr: "Publication, CI et stabilité"
-        },
-        "project.assemblash.stack.release.targets": {
-            en: "<strong>Six targets in every release</strong>: Windows, Linux and macOS on both x86_64 and ARM64, with a bare executable per Windows target and a <code>.deb</code> per Linux target beside the archives.", pt: "<strong>Seis alvos em cada lançamento</strong>: Windows, Linux e macOS em x86_64 e ARM64, com um executável avulso por alvo Windows e um <code>.deb</code> por alvo Linux, além dos arquivos.", lu: "<strong>Sechs Zilplattformen an all Release</strong>: Windows, Linux a macOS op x86_64 an ARM64, mat engem eenzelen Executable pro Windows-Ziil an engem <code>.deb</code> pro Linux-Ziil nieft den Archiven.", de: "<strong>Sechs Zielplattformen in jedem Release</strong>: Windows, Linux und macOS auf x86_64 und ARM64, mit einer blanken ausführbaren Datei je Windows-Ziel und einem <code>.deb</code> je Linux-Ziel neben den Archiven.", fr: "<strong>Six cibles à chaque publication</strong> : Windows, Linux et macOS en x86_64 et ARM64, avec un exécutable nu par cible Windows et un <code>.deb</code> par cible Linux, en plus des archives."
-        },
-        "project.assemblash.stack.release.validation": {
-            en: "<strong>Release validation drives the real binary</strong>: the same smoke test exercises CLI, HTTP and MCP on all six targets before release, then again against checksum-verified archives downloaded after publication.", pt: "<strong>A validação de lançamento usa o binário real</strong>: o mesmo smoke test exercita CLI, HTTP e MCP nos seis alvos antes do lançamento e depois novamente sobre os arquivos descarregados e verificados por checksum.", lu: "<strong>D'Release-Validatioun benotzt de richtege Binary</strong>: dee selwechte Smoke-Test dréit CLI, HTTP a MCP op all sechs Zilplattformen duerch - virun der Verëffentlechung an duerno nach eng Kéier op den erofgeluedenen, mat Checksummen iwwerpréiften Archiven.", de: "<strong>Die Release-Validierung fährt die echte Binärdatei</strong>: Derselbe Smoke-Test übt CLI, HTTP und MCP auf allen sechs Zielen aus - vor der Veröffentlichung und danach noch einmal an den heruntergeladenen, per Prüfsumme verifizierten Archiven.", fr: "<strong>La validation de version pilote le vrai binaire</strong> : le même test de fumée exerce la CLI, HTTP et MCP sur les six cibles avant publication, puis de nouveau sur les archives téléchargées et vérifiées par somme de contrôle."
-        },
-        "project.assemblash.stack.release.update": {
-            en: "<strong>Self-update with checksums</strong>: <code>assemblash upgrade</code> downloads the new release, verifies it against the published <code>SHA256SUMS</code> and swaps the binary, keeping the old one until the next start. The update check is optional, sends no identifiers and runs at most once a day.", pt: "<strong>Atualização automática com checksums</strong>: o <code>assemblash upgrade</code> descarrega a nova versão, verifica-a contra o <code>SHA256SUMS</code> publicado e troca o binário, guardando o antigo até ao próximo arranque. A verificação de atualizações é opcional, não envia identificadores e corre no máximo uma vez por dia.", lu: "<strong>Self-Update mat Checksummen</strong>: <code>assemblash upgrade</code> luet déi nei Versioun erof, préift se géint déi publizéiert <code>SHA256SUMS</code> a wiesselt de Binary aus; deen ale bleift bis zum nächste Start. D'Sich no Updates ass optional, schéckt keng Identifiantë mat a leeft héchstens eemol am Dag.", de: "<strong>Selbst-Update mit Prüfsummen</strong>: <code>assemblash upgrade</code> lädt die neue Version herunter, prüft sie gegen die veröffentlichten <code>SHA256SUMS</code> und tauscht die Binärdatei aus; die alte bleibt bis zum nächsten Start erhalten. Die Update-Prüfung ist optional, sendet keine Kennungen und läuft höchstens einmal am Tag.", fr: "<strong>Mise à jour automatique avec sommes de contrôle</strong> : <code>assemblash upgrade</code> télécharge la nouvelle version, la vérifie avec les <code>SHA256SUMS</code> publiées et remplace le binaire, en gardant l’ancien jusqu’au prochain démarrage. La vérification des mises à jour est facultative, n’envoie aucun identifiant et s’exécute au plus une fois par jour."
-        },
-        "project.assemblash.stack.release.promises": {
-            en: "<strong>Two promises for 1.x</strong>: a document written by 1.0 stays readable by every 1.x release, and a client written against the 1.0 operation API keeps working. Breaking either requires a major release with a documented migration.", pt: "<strong>Duas promessas para a 1.x</strong>: um documento escrito pela 1.0 continua legível em qualquer versão 1.x, e um cliente escrito contra a API de operações da 1.0 continua a funcionar. Quebrar qualquer uma delas exige uma versão major com migração documentada.", lu: "<strong>Zwee Verspriechen fir 1.x</strong>: en Dokument, dat vun 1.0 geschriwwe gouf, bleift a jidder 1.x-Release liesbar, an e Client, dee géint d'Operatiouns-API vun 1.0 geschriwwe gouf, funktionéiert weider. Fir eent vun deenen zwee ze briechen, brauch et e Major-Release mat dokumentéierter Migratioun.", de: "<strong>Zwei Zusagen für 1.x</strong>: Ein von 1.0 geschriebenes Dokument bleibt in jedem 1.x-Release lesbar, und ein gegen die Operations-API von 1.0 geschriebener Client funktioniert weiter. Eine davon zu brechen erfordert ein Major-Release mit dokumentierter Migration.", fr: "<strong>Deux promesses pour la 1.x</strong> : un document écrit par la 1.0 reste lisible par toutes les versions 1.x, et un client écrit contre l’API d’opérations de la 1.0 continue de fonctionner. Rompre l’une des deux exige une version majeure avec une migration documentée."
-        },
-        "project.assemblash.stack.release.limits": {
-            en: "<strong>Limits stated in the README</strong>: no AI provider adapter ships, the editor is a reference client rather than a full design application, and built-in authentication is one shared token - accounts, roles, OIDC and TLS belong in a reverse proxy in front of it.", pt: "<strong>Limites declarados no README</strong>: não é distribuído nenhum adaptador de fornecedor de IA, o editor é um cliente de referência e não uma aplicação de design completa, e a autenticação incorporada é um único token partilhado - contas, papéis, OIDC e TLS pertencem a um reverse proxy à frente.", lu: "<strong>Limitten, déi am README stinn</strong>: et gëtt keen Adapter fir en AI-Provider matgeliwwert, den Editor ass e Referenz-Client a keng komplett Design-Applikatioun, an déi agebaute Authentifikatioun ass een eenzegen gedeelten Token - Konten, Rollen, OIDC an TLS gehéieren an e Reverse Proxy dervir.", de: "<strong>Im README genannte Grenzen</strong>: es wird kein Adapter für einen KI-Anbieter mitgeliefert, der Editor ist ein Referenz-Client und keine vollständige Design-Anwendung, und die eingebaute Authentifizierung ist ein einziges geteiltes Token - Konten, Rollen, OIDC und TLS gehören in einen vorgelagerten Reverse Proxy.", fr: "<strong>Limites annoncées dans le README</strong> : aucun adaptateur de fournisseur d’IA n’est livré, l’éditeur est un client de référence et non une application de design complète, et l’authentification intégrée se résume à un jeton partagé - comptes, rôles, OIDC et TLS relèvent d’un reverse proxy placé devant."
-        },
-
-        // ── Technical figure ───────────────────────────────────────────
-        "project.assemblash.figure.interfaces.caption": {
-            en: "The five interfaces, drawn as an Assemblash document and exported by the deterministic renderer, the same path as any other export.", pt: "As cinco interfaces, desenhadas como um documento Assemblash e exportadas pelo renderizador determinista, o mesmo caminho de qualquer outra exportação.", lu: "Déi fënnef Interfaces, als Assemblash-Dokument gezeechent a vum deterministesche Renderer exportéiert, de selwechte Wee wéi bei all anerem Export.", de: "Die fünf Schnittstellen, als Assemblash-Dokument gezeichnet und vom deterministischen Renderer exportiert, derselbe Weg wie bei jedem anderen Export.", fr: "Les cinq interfaces, dessinées comme un document Assemblash et exportées par le moteur de rendu déterministe, le même chemin que n’importe quel autre export."
-        },
-        "project.assemblash.figure.interfaces.open": {
-            en: "Open the Assemblash interfaces graphic", pt: "Abrir o gráfico das interfaces do Assemblash", lu: "D'Grafik vun den Assemblash-Interfaces opmaachen", de: "Die Grafik der Assemblash-Schnittstellen öffnen", fr: "Ouvrir le visuel des interfaces d’Assemblash"
-        },
-
-        // ── Overview: why I built it ───────────────────────────────────
-        "project.assemblash.why.title": {
-            en: "Why I built it", pt: "Porque o criei", lu: "Firwat ech et gebaut hunn", de: "Warum ich es gebaut habe", fr: "Pourquoi je l’ai créé"
-        },
-        "project.assemblash.why.step1": {
-            en: "Visual tools kept pushing me to one of two extremes: a <strong>powerful editor that is hard to automate reliably</strong>, or a generation pipeline that hands back a flat image nobody can comfortably refine. I wanted something between the two and could not find it.", pt: "As ferramentas visuais empurravam-me sempre para um de dois extremos: um <strong>editor poderoso mas difícil de automatizar de forma fiável</strong>, ou um pipeline de geração que devolve uma imagem achatada que ninguém consegue refinar à vontade. Eu queria algo entre os dois e não encontrava.", lu: "Visuell Tools hunn mech ëmmer erëm an ee vun zwee Extremer gedréckt: en <strong>staarken Editor, deen awer schwéier zouverlässeg ze automatiséieren ass</strong>, oder eng Generatiouns-Pipeline, déi eng flaach Grafik zréckgëtt, déi kee bequem ka verfeineren. Ech wollt eppes tëscht deenen zwee an hunn et net fonnt.", de: "Visuelle Werkzeuge drängten mich immer in eines von zwei Extremen: einen <strong>starken Editor, der sich kaum zuverlässig automatisieren lässt</strong>, oder eine Generierungs-Pipeline, die ein flaches Bild zurückgibt, das niemand bequem verfeinern kann. Ich wollte etwas dazwischen und habe es nicht gefunden.", fr: "Les outils visuels me poussaient toujours vers l’un de deux extrêmes : un <strong>éditeur puissant mais difficile à automatiser de façon fiable</strong>, ou un pipeline de génération qui rend une image aplatie que personne ne peut affiner confortablement. Je voulais quelque chose entre les deux et je ne l’ai pas trouvé."
-        },
-        "project.assemblash.why.step2": {
-            en: "So I made the design itself <strong>a structured file</strong>: layers, groups, assets, templates and named slots that survive being handed from one machine to another, and from an agent back to me.", pt: "Por isso fiz do próprio design <strong>um ficheiro estruturado</strong>: layers, grupos, assets, templates e slots nomeados que sobrevivem à passagem de uma máquina para outra e de um agente de volta para mim.", lu: "Dofir hunn ech den Design selwer zu <strong>engem strukturéierte Fichier</strong> gemaach: Layers, Gruppen, Assets, Templates a benannte Slots, déi et iwwerliewen, vun enger Maschinn op déi aner an vun engem Agent zréck op mech gereecht ze ginn.", de: "Also habe ich das Design selbst zu <strong>einer strukturierten Datei</strong> gemacht: Ebenen, Gruppen, Assets, Vorlagen und benannte Slots, die es überstehen, von einer Maschine zur nächsten und von einem Agenten zurück zu mir gereicht zu werden.", fr: "J’ai donc fait du visuel lui-même <strong>un fichier structuré</strong> : des calques, des groupes, des ressources, des modèles et des emplacements nommés qui survivent au passage d’une machine à l’autre, et d’un agent jusqu’à moi."
-        },
-        "project.assemblash.why.step3": {
-            en: "That meant building the <strong>engine first and every interface as an adapter over it</strong>. An agent's work goes through the same checks as my own clicks and lands in the same history, so I can review it and undo it instead of having to trust it.", pt: "Isso significou construir <strong>primeiro o motor e cada interface como um adaptador por cima dele</strong>. O trabalho de um agente passa pelas mesmas verificações que os meus cliques e fica no mesmo histórico, por isso posso revê-lo e desfazê-lo em vez de ter de confiar nele.", lu: "Dat huet bedeit, fir als éischt <strong>de Motor ze bauen an all Interface als Adapter dodriwwer</strong>. D'Aarbecht vun engem Agent geet duerch déi selwecht Kontrollen wéi meng eege Klicken a landt am selwechten Historique, sou datt ech se nokucke a réckgängeg maache kann, amplaz hir vertraue ze mussen.", de: "Das hieß: erst <strong>die Engine bauen und jede Schnittstelle als Adapter darüber</strong>. Die Arbeit eines Agenten durchläuft dieselben Prüfungen wie meine eigenen Klicks und landet im selben Verlauf, sodass ich sie nachsehen und rückgängig machen kann, statt ihr vertrauen zu müssen.", fr: "Cela voulait dire construire <strong>le moteur d’abord, et chaque interface comme un adaptateur par-dessus</strong>. Le travail d’un agent passe par les mêmes vérifications que mes propres clics et se retrouve dans le même historique, donc je peux le relire et l’annuler au lieu de devoir lui faire confiance."
-        },
-
-        // ── Overview: lessons learned ──────────────────────────────────
-        "project.assemblash.lessons.title": {
-            en: "Lessons learned", pt: "O que aprendi", lu: "Wat ech geléiert hunn", de: "Was ich gelernt habe", fr: "Ce que j’ai appris"
-        },
-        "project.assemblash.lessons.determinism.title": {
-            en: "Two blend modes I left out", pt: "Dois modos de mistura que deixei de fora", lu: "Zwee Blend-Modi, déi ech ausgelooss hunn", de: "Zwei Mischmodi, die ich weggelassen habe", fr: "Deux modes de fusion que j’ai laissés de côté"
-        },
-        "project.assemblash.lessons.determinism.desc": {
-            en: "Two blend modes drew correctly but not identically on every platform, so I left them out instead of shipping them. Getting the same result everywhere was worth more to me than two extra options.", pt: "Dois modos de mistura desenhavam corretamente, mas não de forma idêntica em todas as plataformas, por isso deixei-os de fora em vez de os lançar. Ter o mesmo resultado em todo o lado valia-me mais do que duas opções extra.", lu: "Zwee Blend-Modi hunn richteg gezeechent, awer net identesch op all Plattform, dofir hunn ech se ausgelooss, amplaz se auszeliwweren. Iwwerall dat selwecht Resultat ze kréien war mer méi wäert wéi zwou zousätzlech Optiounen.", de: "Zwei Mischmodi zeichneten korrekt, aber nicht auf jeder Plattform identisch, also habe ich sie weggelassen, statt sie auszuliefern. Überall dasselbe Ergebnis zu bekommen war mir mehr wert als zwei zusätzliche Optionen.", fr: "Deux modes de fusion se dessinaient correctement mais pas de manière identique sur toutes les plateformes, alors je les ai laissés de côté au lieu de les livrer. Obtenir le même résultat partout valait plus, pour moi, que deux options de plus."
-        },
-        "project.assemblash.lessons.validated.title": {
-            en: "Every change is checked", pt: "Cada alteração é verificada", lu: "All Ännerung gëtt kontrolléiert", de: "Jede Änderung wird geprüft", fr: "Chaque changement est vérifié"
-        },
-        "project.assemblash.lessons.validated.desc": {
-            en: "Letting an automated tool edit your work is only comfortable if every change is validated, recorded with who made it, and reversible. Then I do not have to rely on trust.", pt: "Deixar uma ferramenta automatizada mexer no teu trabalho só é confortável se cada alteração for validada, registada com o autor e reversível. Assim não tenho de contar com a confiança.", lu: "En automatiséiert Tool un denger Aarbecht schaffen ze loossen ass nëmme bequem, wann all Ännerung validéiert, mam Auteur festgehalen a réckgängeg ze maachen ass. Da muss ech mech net op Vertrauen verloossen.", de: "Ein automatisiertes Werkzeug an der eigenen Arbeit arbeiten zu lassen ist nur angenehm, wenn jede Änderung validiert, mit Urheber festgehalten und umkehrbar ist. Dann muss ich mich nicht auf Vertrauen verlassen.", fr: "Laisser un outil automatisé modifier votre travail n’est confortable que si chaque changement est validé, enregistré avec son auteur et réversible. Là, je n’ai pas besoin de compter sur la confiance."
-        },
-        "project.assemblash.lessons.fonts.title": {
-            en: "Fonts are never swapped silently", pt: "As fontes nunca são trocadas em silêncio", lu: "Schrëfte gi ni roueg ausgetosch", de: "Schriften werden nie stillschweigend getauscht", fr: "Les polices ne sont jamais remplacées en silence"
-        },
-        "project.assemblash.lessons.fonts.desc": {
-            en: "Dropping in a lookalike font is the kind of helpfulness that ruins a design later on. Assemblash only uses the font files you give it, and tells you when something does not fit.", pt: "Meter uma fonte parecida é o tipo de ajuda que estraga um design mais à frente. O Assemblash usa apenas os ficheiros de fontes que lhe dás e avisa-te quando algo não cabe.", lu: "Eng ähnlech Schrëft anzesetzen ass déi Zort Hëllefsbereetschaft, déi en Design méi spéit futti mécht. Assemblash benotzt nëmmen d'Schrëftfichieren, déi s du him gëss, a seet der, wann eppes net erapasst.", de: "Eine ähnlich aussehende Schrift einzusetzen ist die Art von Hilfsbereitschaft, die ein Design später ruiniert. Assemblash verwendet nur die Schriftdateien, die du ihm gibst, und sagt dir, wenn etwas nicht passt.", fr: "Glisser une police qui ressemble, c’est le genre de serviabilité qui ruine un visuel plus tard. Assemblash n’utilise que les fichiers de police que vous lui donnez, et vous prévient quand quelque chose ne tient pas."
-        },
-        "project.assemblash.lessons.tests.title": {
-            en: "Fixing a test suite that never failed", pt: "Corrigir uma suite de testes que nunca falhava", lu: "Eng Testsuite flécken, déi ni duerchgefall ass", de: "Eine Testsuite reparieren, die nie fehlschlug", fr: "Réparer une suite de tests qui n’échouait jamais"
-        },
-        "project.assemblash.lessons.tests.desc": {
-            en: "One release existed only to fix the test suite. Some tests were checking an old build, and a hung run reported nothing at all. It changed no feature and it was still the most useful release I shipped.", pt: "Houve uma versão que existiu apenas para corrigir a suite de testes. Alguns testes estavam a verificar um build antigo e uma execução bloqueada não reportava absolutamente nada. Não mudou nenhuma funcionalidade e mesmo assim foi a versão mais útil que lancei.", lu: "Eng Versioun huet et nëmme ginn, fir d'Testsuite ze flécken. E puer Tester hunn e ale Build gepréift, an e blockéierte Laf huet guer näischt gemellt. Si huet keng eenzeg Funktioun geännert a war trotzdem dee nëtzlechste Release, deen ech erausbruecht hunn.", de: "Ein Release existierte nur, um die Testsuite zu reparieren. Manche Tests prüften einen alten Build, und ein hängender Lauf meldete überhaupt nichts. Es änderte keine einzige Funktion und war trotzdem das nützlichste Release, das ich ausgeliefert habe.", fr: "Une version n’a existé que pour réparer la suite de tests. Certains tests vérifiaient un ancien build, et une exécution bloquée ne signalait rien du tout. Elle n’a changé aucune fonctionnalité et reste la version la plus utile que j’ai livrée."
-        }
-    };
-    Object.assign(translations, extra);
-})();
+Object.assign(translations, {
+    "project.assemblash.problem": {
+        en: "An AI agent used to give me a single image. Even a typo meant starting over. In Assemblash, text, photos and shapes stay separate. I can select a word and change it in place.",
+        pt: "Antes, o agente de IA entregava-me uma única imagem. Até um erro de escrita obrigava-me a recomeçar. No Assemblash, o texto, as fotos e as formas ficam separados. Posso selecionar uma palavra e corrigi-la diretamente.",
+        lu: "Fréier krut ech vum KI-Agent een eenzegt Bild. Bei engem Tippfeeler hunn ech missen nei ufänken. An Assemblash bleiwen Text, Fotoen a Forme getrennt. Ech kann e Wuert direkt verbesseren.",
+        de: "Früher bekam ich vom KI-Agenten ein einziges Bild. Schon bei einem Tippfehler musste ich von vorne anfangen. In Assemblash bleiben Text, Fotos und Formen getrennt. Ich kann ein Wort direkt korrigieren.",
+        fr: "Avant, l’agent IA me rendait une seule image. Une faute de frappe suffisait pour devoir tout refaire. Dans Assemblash, les textes, les photos et les formes restent séparés. Je peux corriger un mot sur place."
+    },
+    "project.assemblash.role": {
+        en: "Studio shows which agents are connected and which tool is active. When an agent edits a layer, Studio highlights it. I can select the change in Activity to find that layer on the canvas.",
+        pt: "O Studio mostra os agentes ligados e a ferramenta ativa. Quando um agente altera uma camada, o Studio destaca-a. Na atividade, posso selecionar a alteração para localizar a camada na tela.",
+        lu: "Studio weist, wéi eng Agente verbonne sinn a wéi en Tool aktiv ass. Ännert en Agent eng Schicht, hieft Studio se ervir. An der Aktivitéitslëscht kann ech op d’Ännerung klicken, fir déi Schicht ze fannen.",
+        de: "Studio zeigt die verbundenen Agenten und das aktive Werkzeug an. Ändert ein Agent eine Ebene, hebt Studio sie hervor. Über den Eintrag im Aktivitätsverlauf finde ich die Ebene auf der Zeichenfläche.",
+        fr: "Studio affiche les agents connectés et l’outil actif. Quand un agent modifie un calque, Studio le met en évidence. Je peux sélectionner la modification dans le journal d’activité pour retrouver le calque sur la toile."
+    },
+    "project.assemblash.result": {
+        en: "I can share each card as an image or arrange the cards in speaking order and export the whole programme as one PDF.",
+        pt: "Posso partilhar cada cartão como imagem ou ordenar os cartões pela sequência das apresentações e exportar o programa num único PDF.",
+        lu: "Ech kann all Kaart als Bild deelen oder d’Kaarten an der Reiefolleg vun de Virträg an een eenzege PDF exportéieren.",
+        de: "Ich kann jede Karte als Bild teilen oder die Karten nach der Reihenfolge der Vorträge sortieren und das gesamte Programm als PDF exportieren.",
+        fr: "Je peux partager chaque carte sous forme d’image ou classer les cartes par ordre de passage et exporter le programme dans un seul PDF."
+    },
+    "project.assemblash.model.title": {
+        en: "One engine behind five interfaces",
+        pt: "Um motor por trás de cinco interfaces",
+        lu: "Ee Motor hannert fënnef Interfacen",
+        de: "Eine Engine hinter fünf Schnittstellen",
+        fr: "Un moteur derrière cinq interfaces"
+    },
+    "project.assemblash.model": {
+        en: "Each layer has a stable ID. I can change a speaker’s name in Studio or use a script to update it across several cards. The same Rust engine checks every edit.",
+        pt: "Cada camada tem um ID fixo. Posso alterar o nome de um orador no Studio ou usar um script para o atualizar em vários cartões. O mesmo motor em Rust verifica cada alteração.",
+        lu: "All Schicht huet eng fest ID. Ech kann den Numm vum Spriecher am Studio änneren oder e mat engem Skript op méi Kaarte gläichzäiteg aktualiséieren. Dee selwechte Rust-Moteur préift all Ännerung.",
+        de: "Jede Ebene hat eine feste ID. Ich kann einen Namen in Studio ändern oder per Skript auf mehreren Karten aktualisieren. Dieselbe Rust-Engine prüft jede Änderung.",
+        fr: "Chaque calque garde le même identifiant. Je peux modifier le nom d’un intervenant dans Studio ou sur plusieurs cartes à la fois avec un script. Le même moteur Rust vérifie chaque modification."
+    },
+    "project.assemblash.edits.title": {
+        en: "Undoing the right change",
+        pt: "Anular a alteração certa",
+        lu: "Déi richteg Ännerung réckgängeg maachen",
+        de: "Die richtige Änderung rückgängig machen",
+        fr: "Annuler la bonne modification"
+    },
+    "project.assemblash.edits": {
+        en: "Studio receives live events from the editor, MCP agents and forwarded CLI commands. To undo an agent step, the server checks both the document version and the transaction ID. If someone edited the document afterwards, the server refuses the undo.",
+        pt: "O Studio recebe eventos em tempo real do editor, dos agentes MCP e dos comandos CLI encaminhados. Para anular uma ação do agente, o servidor verifica a versão do documento e o ID da transação. Se houve outra alteração entretanto, o servidor recusa a anulação.",
+        lu: "Studio kritt Live-Evenementer vum Editor, vu MCP-Agenten a vu weidergeleete CLI-Kommandoen. Fir e Schrëtt vum Agent réckgängeg ze maachen, préift de Server d’Dokumentversioun an d’Transaktiouns-ID. Bei enger méi rezenter Ännerung refuséiert en d’Aktioun.",
+        de: "Studio empfängt Live-Ereignisse vom Editor, von MCP-Agenten und von weitergeleiteten CLI-Befehlen. Vor dem Rückgängigmachen prüft der Server die Dokumentversion und die Transaktions-ID. Bei einer neueren Änderung lehnt er den Vorgang ab.",
+        fr: "Studio reçoit en direct les événements de l’éditeur, des agents MCP et des commandes CLI transmises. Pour annuler une action de l’agent, le serveur vérifie la version du document et l’identifiant de transaction. Il refuse l’annulation si une autre modification a eu lieu depuis."
+    },
+    "project.assemblash.export.title": {
+        en: "Export formats and identical output",
+        pt: "Formatos de exportação e resultado idêntico",
+        lu: "Exportformater an identesche Resultater",
+        de: "Exportformate und identische Ausgabe",
+        fr: "Formats d’export et rendu identique"
+    },
+    "project.assemblash.export": {
+        en: "The renderer loads fonts only from files I provide and verifies them by hash. It never swaps in a lookalike font. This keeps the PNG output identical on every release target.",
+        pt: "O motor só carrega tipos de letra dos ficheiros que forneço e verifica-os pelo hash. Nunca usa um tipo de letra parecido em substituição. Assim, o PNG fica idêntico em todas as plataformas da versão.",
+        lu: "De Renderer lued Schrëften just aus Dateien, déi ech him ginn, a préift se mam Hash. Hie setzt ni eng ähnlech Schrëft an. Esou bleift de PNG op all Plattform vun der Versioun identesch.",
+        de: "Der Renderer lädt Schriften nur aus Dateien, die ich bereitstelle, und prüft sie per Hash. Er ersetzt nie eine Schrift durch eine ähnliche. So bleibt die PNG-Ausgabe auf jeder Release-Plattform identisch.",
+        fr: "Le moteur charge les polices uniquement depuis les fichiers que je fournis et les vérifie par empreinte. Il ne remplace jamais une police par une police proche. Le PNG reste ainsi identique sur chaque plateforme de la version."
+    },
+    "project.assemblash.release.title": {
+        en: "Release 1.16.4 and how I test a release",
+        pt: "Versão 1.16.4 e como testo uma versão",
+        lu: "Versioun 1.16.4 a wéi ech eng Versioun testen",
+        de: "Version 1.16.4 und wie ich ein Release teste",
+        fr: "Version 1.16.4 et comment je teste une version"
+    },
+    "project.assemblash.release": {
+        en: "I released version 1.16.4 on 15 December 2026. Live activity uses the existing document format. The operation API, CLI flags and MCP tool names stayed compatible.",
+        pt: "Lancei a versão 1.16.4 em 15 de dezembro de 2026. A atividade em tempo real usa o formato de documento existente. A API de operações, as opções da CLI e os nomes das ferramentas MCP mantiveram a compatibilidade.",
+        lu: "Ech hunn d’Versioun 1.16.4 de 15. Dezember 2026 verëffentlecht. D’Live-Aktivitéit benotzt dat bestoend Dokumentformat. D’Operatiouns-API, d’CLI-Optiounen an d’Nimm vun den MCP-Tools si kompatibel bliwwen.",
+        de: "Am 15. Dezember 2026 habe ich Version 1.16.4 veröffentlicht. Die Live-Aktivität nutzt das bisherige Dokumentformat. Die Operations-API, CLI-Optionen und MCP-Werkzeugnamen blieben kompatibel.",
+        fr: "J’ai publié la version 1.16.4 le 15 décembre 2026. L’activité en direct utilise le format de document existant. L’API d’opérations, les options CLI et les noms des outils MCP restent compatibles."
+    },
+    "project.assemblash.image1": {
+        en: "A person and an AI agent edit separate layers. Made entirely in Assemblash.",
+        pt: "Uma pessoa e um agente de IA editam camadas distintas. Ilustração criada inteiramente no Assemblash.",
+        lu: "Eng Persoun an e KI-Agent änneren zwou verschidde Schichten. Ganz an Assemblash erstallt.",
+        de: "Ein Mensch und ein KI-Agent bearbeiten verschiedene Ebenen. Die Illustration entstand vollständig in Assemblash.",
+        fr: "Une personne et un agent IA modifient des calques distincts. Illustration réalisée entièrement dans Assemblash."
+    },
+    "project.assemblash.image2": {
+        en: "Three sample speaker cards generated in Assemblash from one template and three CSV rows.",
+        pt: "Três cartões de exemplo gerados no Assemblash a partir de um modelo e três linhas CSV.",
+        lu: "Dräi Beispillkaarte fir Virträg aus enger Schabloun an dräi CSV-Zeilen, mat Assemblash erstallt.",
+        de: "Drei Vortragskarten als Beispiel, in Assemblash aus einer Vorlage und drei CSV-Zeilen erzeugt.",
+        fr: "Trois exemples de fiches générées dans Assemblash à partir d’une maquette et de trois lignes CSV."
+    },
+    "project.assemblash.story.lead": {
+        en: "Assemblash is a design editor that runs on your computer. You and an AI agent can work on the same document, one layer at a time.",
+        pt: "O Assemblash é um editor de design que funciona no seu computador. Pode trabalhar com um agente de IA no mesmo documento, camada a camada.",
+        lu: "Assemblash ass en Designeditor, deen op Ärem Computer leeft. Dir an e KI-Agent kënnt um selwechten Dokument schaffen, Schicht fir Schicht.",
+        de: "Assemblash ist ein Designeditor, der auf deinem Rechner läuft. Du und ein KI-Agent könnt im selben Dokument einzelne Ebenen bearbeiten.",
+        fr: "Assemblash est un éditeur graphique qui fonctionne sur votre ordinateur. Vous et un agent IA pouvez modifier le même document, calque par calque."
+    },
+    "project.assemblash.story.work": {
+        en: "I built it so I could fix a headline myself, keep the rest of the design and see exactly what the agent changed.",
+        pt: "Criei o editor para poder corrigir um título, manter o resto do design e ver exatamente o que o agente alterou.",
+        lu: "Ech hunn en entwéckelt, fir en Titel selwer ze verbesseren, de Rescht vum Design ze behalen a genee ze gesinn, wat den Agent geännert huet.",
+        de: "Ich wollte eine Überschrift selbst korrigieren, das restliche Layout behalten und genau sehen, was der Agent geändert hat. Deshalb habe ich Assemblash entwickelt.",
+        fr: "Je l’ai créé pour pouvoir corriger un titre moi-même, conserver le reste de la mise en page et voir exactement ce que l’agent a modifié."
+    },
+    "project.assemblash.story.problem": {
+        en: "From a finished image to editable layers",
+        pt: "De uma imagem final a camadas editáveis",
+        lu: "Vum fäerdege Bild zu ännerbare Schichten",
+        de: "Vom fertigen Bild zu bearbeitbaren Ebenen",
+        fr: "D’une image figée à des calques modifiables"
+    },
+    "project.assemblash.story.role": {
+        en: "Watching an agent edit in Studio",
+        pt: "Acompanhar as alterações do agente no Studio",
+        lu: "Dem Agent seng Ännerungen am Studio suivéieren",
+        de: "Änderungen des Agenten in Studio verfolgen",
+        fr: "Suivre les modifications de l’agent dans Studio"
+    },
+    "project.assemblash.story.result": {
+        en: "From individual cards to a programme",
+        pt: "Dos cartões ao programa",
+        lu: "Vun eenzele Kaarten zum Programm",
+        de: "Von einzelnen Karten zum Programm",
+        fr: "Des cartes au programme"
+    },
+    "project.assemblash.studio": {
+        en: "In the Home gallery, I can search, preview and duplicate projects without losing my open tabs. The tool panels float over the canvas, so I can hide them while I check the layout.",
+        pt: "Na galeria inicial, posso pesquisar, pré-visualizar e duplicar projetos sem perder os separadores abertos. Posso ocultar os painéis flutuantes para rever o design.",
+        lu: "An der Galerie op der Startsäit kann ech Projete sichen, kucken a kopéieren. Meng Tabbe bleiwen op. Fir de Layout ze kontrolléieren, kann ech déi schwiewend Panneauen ausblenden.",
+        de: "In der Galerie auf der Startseite kann ich Projekte suchen, ansehen und duplizieren. Meine Tabs bleiben geöffnet. Für die Layoutkontrolle blende ich die schwebenden Werkzeugleisten aus.",
+        fr: "La galerie d’accueil me permet de chercher, prévisualiser et dupliquer des projets sans perdre mes onglets ouverts. Je peux masquer les panneaux flottants pour vérifier la mise en page."
+    },
+    "project.assemblash.batch.title": {
+        en: "Generating layers and variants",
+        pt: "Gerar camadas e variantes",
+        lu: "Schichten a Variante generéieren",
+        de: "Ebenen und Varianten erzeugen",
+        fr: "Générer des calques et des variantes"
+    },
+    "project.assemblash.batch": {
+        en: "The engine draws charts, tables and QR codes as SVG layers. It stores the source settings on each layer so I can regenerate it. For batch exports, CSV column names match template slots. The name column sets each output filename.",
+        pt: "O motor desenha gráficos, tabelas e códigos QR em camadas SVG. Guarda os parâmetros em cada camada para poder recriá-la. Na exportação em lote, as colunas CSV correspondem aos campos do modelo. A coluna name define o nome de cada ficheiro.",
+        lu: "De Motor zeechent Diagrammer, Tabellen a QR-Coden als SVG-Schichten. E späichert d’Astellungen an all Schicht, fir se nei ze generéieren. Beim Sammelexport passen d’CSV-Spalten op d’Felder vun der Schabloun. D’Spalt name bestëmmt de Fichiersnumm.",
+        de: "Die Engine erzeugt Diagramme, Tabellen und QR-Codes als SVG-Ebenen. Sie speichert die Einstellungen in der Ebene, damit ich sie neu erzeugen kann. Beim Stapelexport entsprechen die CSV-Spalten den Vorlagenfeldern. Die Spalte name legt den Dateinamen fest.",
+        fr: "Le moteur produit des graphiques, des tableaux et des codes QR sous forme de calques SVG. Chaque calque conserve ses paramètres pour pouvoir être régénéré. Pour les exports en série, les colonnes CSV correspondent aux champs du modèle. La colonne name donne le nom du fichier."
+    },
+    "project.assemblash.zoom.title": {
+        en: "Keeping large designs responsive",
+        pt: "Manter a fluidez em designs grandes",
+        lu: "Flësseg mat groussen Entwërf schaffen",
+        de: "Flüssiges Arbeiten mit großen Entwürfen",
+        fr: "Garder une navigation fluide sur les grands documents"
+    },
+    "project.assemblash.zoom": {
+        en: "While I zoom or pan, Studio moves the preview already on screen. When I stop, the engine renders only the visible area at full detail. It reuses the parsed document between requests.",
+        pt: "Ao ampliar ou deslocar a imagem, o Studio move a pré-visualização já visível. Quando paro, o motor processa apenas a área visível com todos os detalhes. Reutiliza o documento já analisado entre pedidos.",
+        lu: "Wann ech zoomen oder d’Bild verréckelen, benotzt Studio d’Virschau um Ecran. Soubal ech ophalen, berechent de Motor nëmmen de siichtbaren Deel am Detail. E benotzt dat ageliesent Dokument fir weider Ufroen.",
+        de: "Beim Zoomen und Verschieben bewegt Studio zunächst die vorhandene Vorschau. Danach rendert die Engine nur den sichtbaren Bereich in voller Qualität. Sie verwendet das bereits eingelesene Dokument für weitere Anfragen.",
+        fr: "Pendant le zoom ou le déplacement, Studio déplace l’aperçu déjà affiché. Quand je m’arrête, le moteur recalcule uniquement la zone visible en pleine définition. Il réutilise le document déjà analysé entre les requêtes."
+    },
+    "project.assemblash.agent": {
+        en: "An MCP agent can import an image and group several edits into one transaction. If any edit fails validation, the document stays unchanged. A successful batch creates a single undo step.",
+        pt: "Um agente MCP pode importar uma imagem e agrupar várias alterações numa transação. Se uma alteração falhar a validação, o documento fica intacto. Posso anular todo o lote de uma só vez.",
+        lu: "En MCP-Agent kann e Bild importéieren a méi Ännerungen an enger Transaktioun zesummefaassen. Wann eng Ännerung ongëlteg ass, bleift d’Dokument onverännert. Ech kann de ganze Pak an engem Schrëtt réckgängeg maachen.",
+        de: "Ein MCP-Agent kann ein Bild importieren und mehrere Änderungen in einer Transaktion bündeln. Scheitert eine Prüfung, bleibt das Dokument unverändert. Ein erfolgreiches Paket lässt sich in einem Schritt rückgängig machen.",
+        fr: "Un agent MCP peut importer une image et regrouper plusieurs modifications dans une transaction. Si une modification échoue à la validation, le document reste intact. Une seule action suffit pour annuler tout le lot."
+    },
+    "project.assemblash.copies": {
+        en: "Duplicating a project gives the copy new identifiers. Exporting a plain project folder keeps the original identifiers, which makes it easier to review changes in Git.",
+        pt: "Ao duplicar um projeto, a cópia recebe novos identificadores. Ao exportar a pasta do projeto, os identificadores originais são mantidos, o que facilita a revisão das alterações no Git.",
+        lu: "Beim Duplizéiere kritt d’Kopie nei IDen. Beim Export als Projetdossier bleiwen d’IDen erhalen. Dat mécht et méi einfach, d’Ännerungen am Git ze kontrolléieren.",
+        de: "Ein Duplikat erhält neue IDs. Beim Export als Projektordner bleiben die ursprünglichen IDs erhalten. So kann ich Änderungen in Git leichter prüfen.",
+        fr: "Une copie du projet reçoit de nouveaux identifiants. L’export sous forme de dossier conserve les identifiants d’origine, ce qui facilite la revue des modifications dans Git."
+    },
+    "project.assemblash.download": {
+        en: "Download SVG",
+        pt: "Descarregar SVG",
+        lu: "SVG eroflueden",
+        de: "SVG herunterladen",
+        fr: "Télécharger le SVG"
+    },
+    "project.assemblash.demo.title": {
+        en: "One template, three speakers",
+        pt: "Um modelo, três oradores",
+        lu: "Eng Virlag, dräi Spriecher",
+        de: "Eine Vorlage, drei Vortragende",
+        fr: "Un modèle, trois intervenants"
+    },
+    "project.assemblash.demo.pick": {
+        en: "Pick a spreadsheet row to see the card Assemblash generated from it.",
+        pt: "Escolhe uma linha da folha de cálculo para ver o cartão que o Assemblash criou.",
+        lu: "Wiel eng Zeil aus der Tabell fir déi passend Kaart am Assemblash ze gesinn.",
+        de: "Wähle eine Tabellenzeile, um die passende Karte aus Assemblash zu sehen.",
+        fr: "Choisissez une ligne du tableau pour voir la carte créée par Assemblash."
+    },
+    "project.assemblash.arch.check": {
+        en: "Check",
+        pt: "Verificar",
+        lu: "Préiwen",
+        de: "Prüfen",
+        fr: "Vérifier"
+    },
+    "project.assemblash.arch.save": {
+        en: "Save",
+        pt: "Guardar",
+        lu: "Späicheren",
+        de: "Speichern",
+        fr: "Enregistrer"
+    },
+    "project.assemblash.arch.export": {
+        en: "Export",
+        pt: "Exportar",
+        lu: "Exportéieren",
+        de: "Exportieren",
+        fr: "Exporter"
+    },
+    "project.assemblash.arch.validate": {
+        en: "I use <code>dryRun</code> to test an edit without saving it. If <code>expectedVersion</code> no longer matches the document, <code>assemblash-core</code> rejects the edit.",
+        pt: "Uso <code>dryRun</code> para testar uma alteração sem a guardar. Se <code>expectedVersion</code> já não corresponder à versão do documento, o <code>assemblash-core</code> rejeita a alteração.",
+        lu: "Mat <code>dryRun</code> testen ech eng Ännerung, ouni se ze späicheren. Wann <code>expectedVersion</code> net méi mat der Dokumentversioun iwwereneestëmmt, refuséiert <code>assemblash-core</code> d’Ännerung.",
+        de: "Mit <code>dryRun</code> teste ich eine Änderung, ohne sie zu speichern. Stimmt <code>expectedVersion</code> nicht mehr mit der Dokumentversion überein, lehnt <code>assemblash-core</code> die Änderung ab.",
+        fr: "Avec <code>dryRun</code>, je teste une modification sans l’enregistrer. Si <code>expectedVersion</code> ne correspond plus à la version du document, <code>assemblash-core</code> refuse la modification."
+    },
+    "project.assemblash.arch.persist": {
+        en: "Assemblash stores the layer tree in <code>document.json</code> and logs changes in <code>history/</code> so I can undo them after a restart.",
+        pt: "O Assemblash guarda a árvore de camadas em <code>document.json</code> e regista as alterações em <code>history/</code> para que eu possa desfazê-las mesmo depois de reiniciar.",
+        lu: "Assemblash späichert d’Struktur vun de Schichten an <code>document.json</code> a protokolléiert d’Ännerungen an <code>history/</code>. Esou kann ech se och no engem Neistart réckgängeg maachen.",
+        de: "Assemblash speichert die Ebenenstruktur in <code>document.json</code> und protokolliert Änderungen in <code>history/</code>. So kann ich sie auch nach einem Neustart rückgängig machen.",
+        fr: "Assemblash enregistre l’arborescence des calques dans <code>document.json</code> et consigne les modifications dans <code>history/</code> pour que je puisse les annuler même après un redémarrage."
+    },
+    "project.assemblash.arch.pixels": {
+        en: "For a PNG export, <code>resvg</code> and <code>tiny-skia</code> convert the SVG into pixels.",
+        pt: "Na exportação para PNG, <code>resvg</code> e <code>tiny-skia</code> convertem o SVG em píxeis.",
+        lu: "Beim PNG-Export maachen <code>resvg</code> an <code>tiny-skia</code> aus der SVG-Grafik Pixel.",
+        de: "Beim PNG-Export wandeln <code>resvg</code> und <code>tiny-skia</code> die SVG-Grafik in Pixel um.",
+        fr: "Pour l’export PNG, <code>resvg</code> et <code>tiny-skia</code> convertissent le SVG en pixels."
+    },
+    "project.assemblash.iface.name": {
+        en: "Interface",
+        pt: "Interface",
+        lu: "Interface",
+        de: "Schnittstelle",
+        fr: "Interface"
+    },
+    "project.assemblash.iface.use": {
+        en: "Use",
+        pt: "Utilização",
+        lu: "Gebrauch",
+        de: "Einsatz",
+        fr: "Usage"
+    },
+    "project.assemblash.iface.studio": {
+        en: "Browser editor. Its TypeScript interface ships inside the Rust executable.",
+        pt: "Editor no navegador. A interface em TypeScript vem dentro do executável Rust.",
+        lu: "Editor am Browser. Seng TypeScript-Uewerfläch ass am Rust-Programm dran.",
+        de: "Editor im Browser. Die TypeScript-Oberfläche steckt in der ausführbaren Rust-Datei.",
+        fr: "Éditeur dans le navigateur. Son interface TypeScript est intégrée à l’exécutable Rust."
+    },
+    "project.assemblash.iface.cli": {
+        en: "Commands and shell scripts",
+        pt: "Comandos e scripts",
+        lu: "Befeeler a Shell-Scripten",
+        de: "Befehle und Shell-Skripte",
+        fr: "Commandes et scripts shell"
+    },
+    "project.assemblash.iface.http": {
+        en: "Local server on 127.0.0.1. A bind to any other address needs an access token.",
+        pt: "Servidor local em 127.0.0.1. Qualquer outro endereço exige um token de acesso.",
+        lu: "Lokale Server op 127.0.0.1. All aner Adress brauch en Zougrëffstoken.",
+        de: "Lokaler Server auf 127.0.0.1. Jede andere Adresse braucht ein Zugriffstoken.",
+        fr: "Serveur local sur 127.0.0.1. Toute autre adresse exige un jeton d’accès."
+    },
+    "project.assemblash.iface.rust": {
+        en: "Embeds the engine in another program",
+        pt: "Integra o motor noutro programa",
+        lu: "Baut de Motor an en anert Programm an",
+        de: "Bettet die Engine in ein anderes Programm ein",
+        fr: "Intègre le moteur dans un autre programme"
+    },
+    "project.assemblash.iface.mcp": {
+        en: "AI agents",
+        pt: "Agentes de IA",
+        lu: "KI-Agenten",
+        de: "KI-Agenten",
+        fr: "Agents d’IA"
+    },
+    "project.assemblash.out.use": {
+        en: "Use",
+        pt: "Utilização",
+        lu: "Gebrauch",
+        de: "Einsatz",
+        fr: "Usage"
+    },
+    "project.assemblash.out.output": {
+        en: "Output",
+        pt: "Resultado",
+        lu: "Resultat",
+        de: "Ausgabe",
+        fr: "Sortie"
+    },
+    "project.assemblash.out.screen": {
+        en: "Screen",
+        pt: "Ecrã",
+        lu: "Ecran",
+        de: "Bildschirm",
+        fr: "Écran"
+    },
+    "project.assemblash.out.screenFormats": {
+        en: "PNG, SVG, JPEG, lossless WebP",
+        pt: "PNG, SVG, JPEG, WebP sem perdas",
+        lu: "PNG, SVG, JPEG, WebP ouni Verloscht",
+        de: "PNG, SVG, JPEG, verlustfreies WebP",
+        fr: "PNG, SVG, JPEG, WebP sans perte"
+    },
+    "project.assemblash.out.print": {
+        en: "Print",
+        pt: "Impressão",
+        lu: "Drock",
+        de: "Druck",
+        fr: "Impression"
+    },
+    "project.assemblash.out.printFormat": {
+        en: "PDF with margins, bleed and crop marks",
+        pt: "PDF com margens, sangria e marcas de corte",
+        lu: "PDF mat Ränner, Beschnëtt a Schnëttmarken",
+        de: "PDF mit Rändern, Beschnitt und Schnittmarken",
+        fr: "PDF avec marges, fond perdu et traits de coupe"
+    },
+    "project.assemblash.out.programme": {
+        en: "Programme",
+        pt: "Programa",
+        lu: "Programm",
+        de: "Programm",
+        fr: "Programme"
+    },
+    "project.assemblash.out.programmeFormat": {
+        en: "An ordered page set in one PDF",
+        pt: "Páginas ordenadas num único PDF",
+        lu: "Säiten an der Rei an engem PDF",
+        de: "Geordnete Seiten in einer PDF-Datei",
+        fr: "Des pages ordonnées dans un seul PDF"
+    },
+    "project.assemblash.blend.title": {
+        en: "Why two blend modes are missing",
+        pt: "Porque faltam dois modos de mistura",
+        lu: "Firwat zwee Mëschmodi feelen",
+        de: "Warum zwei Mischmodi fehlen",
+        fr: "Pourquoi deux modes de fusion manquent"
+    },
+    "project.assemblash.blend": {
+        en: "<code>color-dodge</code> and <code>color-burn</code> drew correctly, but not identically on every platform. The engine returns a typed error for them instead of drawing them. Identical output mattered more to me than two extra options.",
+        pt: "<code>color-dodge</code> e <code>color-burn</code> eram desenhados corretamente, mas não de forma idêntica em todas as plataformas. O motor devolve um erro tipado em vez de os desenhar. Um resultado idêntico era mais importante para mim do que duas opções extra.",
+        lu: "<code>color-dodge</code> a <code>color-burn</code> goufe richteg gezeechent, awer net op all Plattform identesch. De Motor gëtt fir si e typiséierte Feeler zeréck, amplaz se ze zeechnen. Identesch Resultater ware mir méi wichteg wéi zwou Optiounen extra.",
+        de: "<code>color-dodge</code> und <code>color-burn</code> wurden korrekt gezeichnet, aber nicht auf jeder Plattform identisch. Die Engine gibt dafür einen typisierten Fehler zurück, statt sie zu zeichnen. Identische Ausgabe war mir wichtiger als zwei zusätzliche Optionen.",
+        fr: "<code>color-dodge</code> et <code>color-burn</code> s’affichaient correctement, mais pas de façon identique sur chaque plateforme. Le moteur renvoie une erreur typée au lieu de les dessiner. Un rendu identique comptait plus pour moi que deux options de plus."
+    },
+    "project.assemblash.release.smoke": {
+        en: "Each release ships for Windows, Linux and macOS on x86_64 and ARM64. One smoke test drives the real binary through the CLI, HTTP and MCP on all six targets. It runs again on the published archives after a checksum check.",
+        pt: "Cada versão sai para Windows, Linux e macOS em x86_64 e ARM64. Um teste rápido usa o binário real através da CLI, do HTTP e do MCP nas seis plataformas. Volta a correr nos arquivos publicados depois de verificar os checksums.",
+        lu: "All Versioun erschéngt fir Windows, Linux a macOS op x86_64 an ARM64. Ee Smoke-Test bedéngt dat richtegt Programm iwwer CLI, HTTP an MCP op alle sechs Plattformen. Hie leeft nach eng Kéier op de publizéierten Archiven, no enger Kontroll vun de Checksummen.",
+        de: "Jedes Release erscheint für Windows, Linux und macOS auf x86_64 und ARM64. Ein Smoke-Test steuert die echte Binärdatei über CLI, HTTP und MCP auf allen sechs Plattformen. Nach einer Prüfsummenkontrolle läuft er erneut mit den veröffentlichten Archiven.",
+        fr: "Chaque version sort pour Windows, Linux et macOS en x86_64 et ARM64. Un test de fumée pilote le vrai binaire via la CLI, HTTP et MCP sur les six plateformes. Il tourne de nouveau sur les archives publiées après un contrôle des sommes de contrôle."
+    },
+    "project.assemblash.tests.title": {
+        en: "A test suite that never failed",
+        pt: "Um conjunto de testes que nunca falhava",
+        lu: "Eng Testsuite, déi ni feelgeschloen ass",
+        de: "Eine Testsuite, die nie fehlschlug",
+        fr: "Une suite de tests qui n’échouait jamais"
+    },
+    "project.assemblash.tests": {
+        en: "One release only fixed the test suite. Some tests checked an old build, and a hung run reported nothing. That release changed no feature.",
+        pt: "Uma versão serviu apenas para corrigir os testes. Alguns testes verificavam uma compilação antiga, e uma execução bloqueada não reportava nada. Essa versão não alterou nenhuma função.",
+        lu: "Eng Versioun huet just d’Testsuite verbessert. E puer Tester hunn en ale Build gepréift, an e blockéierte Laf huet näischt gemellt. Dës Versioun huet keng Funktioun geännert.",
+        de: "Ein Release reparierte nur die Testsuite. Einige Tests prüften einen alten Build, und ein hängender Lauf meldete nichts. Dieses Release änderte keine Funktion.",
+        fr: "Une version a seulement corrigé la suite de tests. Certains tests vérifiaient une ancienne compilation, et une exécution bloquée ne signalait rien. Cette version n’a changé aucune fonction."
+    }
+});

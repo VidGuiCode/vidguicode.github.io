@@ -1,0 +1,57 @@
+.rds-preview { width: 100%; max-width: 29rem; justify-self: center; }
+.rds-screen {
+    border-radius: .65rem;
+    overflow: hidden;
+    background: #10233d;
+    color: white;
+    font: 600 .85rem/1.35 var(--body);
+}
+.rds-bar { display: block; padding: .5rem; text-align: center; }
+.rds-wallpaper {
+    position: relative;
+    height: clamp(11.25rem, 19vw, 13rem);
+    background: linear-gradient(135deg, #71d6ff 0 34%, #289fdd 34% 50%, #1476c5 50% 70%, #105194 70%);
+}
+#view-app .rds-screen { background: #382745; }
+#view-app .rds-wallpaper {
+    background: radial-gradient(circle at 75% 35%, #fff0bd 0 9%, transparent 9.5%),
+        linear-gradient(155deg, transparent 58%, #71395e 58.2%),
+        linear-gradient(25deg, #b4576b 44%, transparent 44.2%),
+        linear-gradient(#fb9976, #ffd597);
+}
+.rds-shortcuts { position: absolute; top: 10%; left: 6%; display: grid; gap: .75rem; }
+.rds-shortcuts i { width: 1.4rem; height: 1.4rem; background: white; border-radius: .25rem; }
+.rds-shortcuts i:nth-child(2) { background: #ffce63; height: 1rem; border-top: 4px solid #fff0b0; }
+.rds-shortcuts i:last-child { background: #153453; box-shadow: inset 0 4px #dceaff; }
+.rds-window {
+    position: absolute;
+    width: 55%;
+    top: 10%;
+    left: 28%;
+    background: #164879;
+    border-radius: .4rem;
+    overflow: hidden;
+    box-shadow: 0 .45rem 1rem #12254644;
+}
+.rds-window span { display: block; padding: .35rem .65rem; font-size: .79rem; }
+.rds-document { background: #f9fcff; display: grid; gap: .45rem; padding: .8rem 1rem; }
+.rds-document i { height: .3rem; background: #b6c8dd; }
+.rds-document i:first-child { width: 40%; background: #438ada; }
+.rds-document i:last-child { width: 70%; }
+#view-desktop .rds-window { left: 36%; top: 18%; }
+#view-desktop .rds-wallpaper::before { content: ""; position: absolute; top: 7%; left: 23%; width: 53%; height: 50%; background: #e2f1ff; border-top: 1.35rem solid #233957; border-radius: .4rem; }
+.rds-taskbar {
+    display: flex;
+    justify-content: center;
+    gap: .6rem;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: .42rem;
+    background: #122640eb;
+}
+.rds-taskbar i { width: .8rem; height: .8rem; background: #55b4ff; border-radius: .16rem; }
+.rds-taskbar i:nth-child(2) { background: #ffcd64; }
+.rds-taskbar i:last-child { background: #b2a1ff; }
+#view-app .rds-taskbar { justify-content: flex-start; background: #382745ec; }
+#view-app .rds-shortcuts i:last-child { display: none; }

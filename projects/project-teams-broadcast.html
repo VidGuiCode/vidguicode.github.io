@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Theme bootstrap: apply saved/system theme before first paint -->
+    <!-- Apply the theme before the first paint. -->
     <script>
         (function () {
             try {
@@ -15,433 +15,263 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0c">
     <title>Teams Broadcast System | VidGuiCode</title>
-    <meta name="description" content="Teams Broadcast System: a Power Platform tool that posts one message to 20+ Microsoft Teams channels in a single click, with a per-channel audit trail.">
+    <meta name="description" content="A teacher can write one announcement for more than 20 Teams channels. The app shows which channels received the message.">
     <link rel="canonical" href="https://vidguicode.github.io/projects/project-teams-broadcast">
 
-    <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://vidguicode.github.io/projects/project-teams-broadcast">
     <meta property="og:title" content="Teams Broadcast System | VidGuiCode">
-    <meta property="og:description" content="Teams Broadcast System: a Power Platform tool that posts one message to 20+ Microsoft Teams channels in a single click, with a per-channel audit trail.">
-    <meta property="og:image" content="https://vidguicode.github.io/assets/img/projects/teams-broadcast/broadcast-main.webp">
-
-    <!-- Twitter -->
+    <meta property="og:description" content="A teacher can write one announcement for more than 20 Teams channels. The app shows which channels received the message.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/teams-broadcast.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Teams Broadcast System | VidGuiCode">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://vidguicode.github.io/projects/project-teams-broadcast">
     <meta name="twitter:title" content="Teams Broadcast System | VidGuiCode">
-    <meta name="twitter:description" content="Teams Broadcast System: a Power Platform tool that posts one message to 20+ Microsoft Teams channels in a single click, with a per-channel audit trail.">
-    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/projects/teams-broadcast/broadcast-main.webp">
+    <meta name="twitter:description" content="A teacher can write one announcement for more than 20 Teams channels. The app shows which channels received the message.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/teams-broadcast.jpg">
+    <meta name="twitter:image:alt" content="Teams Broadcast System | VidGuiCode">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Icons - Load locally (version 0.555.0) -->
-    <script src="../assets/js/icons.js" defer></script>
-
-    <!-- Flags - Load locally -->
-    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
-
-    <!-- Fuse.js for fuzzy search -->
-    <script src="../assets/js/fuse.min.js"></script>
-
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
     <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
-
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <script src="../assets/js/translations/core.js"></script>
-    <script src="../assets/js/translations/project-teamsbroadcast.js"></script>
-    <script src="../assets/js/i18n.js"></script>
-    <script src="../assets/js/navbar.js"></script>
-    <script src="../assets/js/project-view.js" defer></script>
-    <script src="../assets/js/projects-data.js"></script>
-    <script src="../assets/js/certifications-data.js"></script>
-    <script src="../assets/js/search.js"></script>
-    <script src="../assets/js/certifications-techstack.js"></script>
-    <style>
-
-        /* The blueprint reads --accent-brand. This project lives entirely
-           inside Microsoft Teams, so it takes the Teams purple rather than
-           the site default blue. Scoped to <main> so the navbar and search
-           keep the site-wide palette. */
-        main {
-            --accent-brand: #5b5fc7;    /* light mode */
-        }
-        [data-theme="dark"] main {
-            --accent-brand: #7b83eb;    /* dark mode, the lighter Teams purple */
-        }
-
-        /* Typography uses centralized scale - see styles.css */
-
-        /* Project Images */
-        .project-image-container {
-            margin: 2rem 0;
-            padding: 0;
-            text-align: center;
-        }
-
-        .project-image-caption {
-            margin-top: 0.75rem;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            text-align: center;
-        }
-
-        /* Side-by-side layout for intro section */
-        .intro-with-image {
-            display: flex;
-            gap: 2rem;
-            align-items: flex-start;
-            margin-top: 1rem;
-        }
-
-        .intro-with-image .intro-text {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .intro-with-image .intro-text h2 {
-            margin-top: 0;
-        }
-
-        .intro-with-image .intro-image {
-            flex: 0 0 360px;
-            max-width: 360px;
-            margin-top: calc(48px + 1rem); /* Icon height + margin-bottom to align with h2 */
-        }
-
-        .intro-with-image .intro-image .project-image-wrapper img {
-            width: 100%;
-            object-fit: cover;
-            object-position: top center;
-        }
-
-        @media (max-width: 768px) {
-            .intro-with-image {
-                flex-direction: column;
-                margin-top: 0;
-            }
-
-            .intro-with-image .intro-image {
-                flex: 1;
-                max-width: 100%;
-                margin-top: 1.5rem;
-            }
-        }
-
-    </style>
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/teams-broadcast.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-teamsbroadcast.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/teams-broadcast.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
 </head>
-<body data-view="overview">
-    <div class="grid-background"></div>
-
-    <!-- Search Modal (generated by search.js) -->
-    <div id="search-container"></div>
-
-    <!-- Navbar (generated by navbar.js) -->
+<body class="case-page" data-title-key="projects.teamsbroadcast.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
     <div id="navbar-container"></div>
-
-    <main class="container project-case-study">
-
-        <a href="../projects" class="back-link" data-project-list-back>
-            <i data-lucide="arrow-left"></i>
-            <span data-i18n="project.allProjects">All projects</span>
-        </a>
-
-        <section class="project-hero">
-            <div class="project-title-group">
-                <div class="badge" data-i18n="project.teamsbroadcast.badge">SCHOOL PROJECT</div>
-                <h1 data-i18n="project.teamsbroadcast.hero.title">Teams Broadcast System</h1>
-                <p class="subtitle" data-i18n="project.teamsbroadcast.hero.subtitle">The tool sends one announcement to 20+ Microsoft Teams channels at once and shows which posts succeeded. I tested delivery in dedicated Teams channels.</p>
-                <p data-i18n="project.teamsbroadcast.hero.contribution">I built the Power Apps screen for selecting channels and composing messages, the Power Automate flows that list channels and send posts, and the searchable Dataverse delivery log.</p>
-                <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem;">
-                    <i data-lucide="calendar" style="width: 14px; height: 14px;"></i>
-                    <span data-i18n="project.lastUpdated">Last updated:</span> <span>26/06/2026</span>
-                </p>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="teams-broadcast">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-06-26">26 June 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><img src="../assets/img/logos/power-platform-logo.webp" width="56" height="56" alt=""></span>
+                    <h1 id="story-name" data-i18n="project.teams-broadcast.story.title">Teams Broadcast</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.teams-broadcast.story.lead">A teacher had to copy the same notice into more than 20 Teams channels.</p>
+                <p class="case-work" data-i18n="project.teams-broadcast.story.work">I built a tool that sends the notice once and shows the teacher which channels received it.</p>
             </div>
-        </section>
+            <figure class="hero-photo">
+                <a class="project-image-wrapper" href="../assets/img/projects/teams-broadcast/broadcast-main.webp" aria-labelledby="gallery-caption-1">
+                    <img src="../assets/img/projects/teams-broadcast/broadcast-main.webp" width="2060" height="1170" fetchpriority="high" alt="">
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+                <figcaption id="gallery-caption-1" data-i18n="project.teamsbroadcast.image1">Select the channels and write one message.</figcaption>
+            </figure>
+        </header>
 
-        <section class="project-glance">
-            <div class="view-switch-row">
-                <div class="view-toggle" role="group" aria-label="View mode">
-                    <button type="button" data-view-btn="overview" data-i18n="project.view.overview" aria-pressed="true">Overview</button>
-                    <button type="button" data-view-btn="technical" data-i18n="project.view.technical" aria-pressed="false">Technical</button>
-                </div>
-                <span class="view-hint plain-only" data-i18n="project.view.hint.overview">Plain-English view, built for everyone</span>
-                <span class="view-hint tech-only" data-i18n="project.view.hint.technical">Full technical detail</span>
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="notice-title">
+            <div>
+                <h2 id="notice-title" data-i18n="project.teams-broadcast.demo.title">One notice for several classes</h2>
+                <p data-i18n="project.teams-broadcast.demo.hint">Choose the channels for this simulation. Nothing goes to Teams.</p>
+                <blockquote data-i18n="project.teams-broadcast.demo.notice">Tomorrow’s workshop has moved to the library. Please bring your laptop.</blockquote>
             </div>
-
-            <div class="glance-grid">
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">20+</div>
-                    <div class="glance-label" data-i18n="project.teamsbroadcast.glance.channels.label">channels reached at once</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">1</div>
-                    <div class="glance-label" data-i18n="project.teamsbroadcast.glance.click.label">click to send everywhere</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">3</div>
-                    <div class="glance-label" data-i18n="project.teamsbroadcast.glance.services.label">Power Platform services wired together</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">100%</div>
-                    <div class="glance-label" data-i18n="project.teamsbroadcast.glance.logged.label">of sends tracked and searchable</div>
-                </div>
-            </div>
-
-            <h2 data-i18n="project.teamsbroadcast.arch.title">How a broadcast flows</h2>
-            <div class="bp bp--flow">
-                <span class="bp-kicker" data-i18n="project.teamsbroadcast.arch.strip">Broadcast pipeline</span>
-
-                <div class="bp-stages">
-                    <div class="bp-stage">
-                        <span class="bp-step">1</span>
-                        <span class="bp-card-name"><i data-lucide="user" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.teamsbroadcast.arch.user">User</span></span>
-                        <span class="bp-spec" data-i18n="project.teamsbroadcast.arch.user.spec">a teacher, student or director, on any device</span>
-                    </div>
-                    <div class="bp-stage">
-                        <span class="bp-step">2</span>
-                        <span class="bp-card-name"><i data-lucide="layout" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.teamsbroadcast.arch.apps.title">Power Apps</span></span>
-                        <span class="bp-mono">canvas app</span>
-                        <span class="bp-spec" data-i18n="project.teamsbroadcast.arch.apps.spec">select channels, compose, and a guard against double sends</span>
-                    </div>
-                    <div class="bp-stage">
-                        <span class="bp-step">3</span>
-                        <span class="bp-card-name"><i data-lucide="search" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.teamsbroadcast.arch.fetch.title">Fetch flow</span></span>
-                        <span class="bp-mono">Power Automate</span>
-                        <span class="bp-spec" data-i18n="project.teamsbroadcast.arch.fetch.spec">on app open, lists every Team and channel</span>
-                    </div>
-                    <div class="bp-stage">
-                        <span class="bp-step">4</span>
-                        <span class="bp-card-name"><i data-lucide="route" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.teamsbroadcast.arch.broadcast.title">Broadcast flow</span></span>
-                        <span class="bp-mono">apply to each</span>
-                        <span class="bp-spec" data-i18n="project.teamsbroadcast.arch.broadcast.spec">posts the message per channel</span>
-                    </div>
-                    <div class="bp-stage">
-                        <span class="bp-step">5</span>
-                        <span class="bp-card-name"><i data-lucide="message-square" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.teamsbroadcast.arch.teams.title">Microsoft Teams</span></span>
-                        <span class="bp-mono">Teams connector</span>
-                        <span class="bp-spec" data-i18n="project.teamsbroadcast.arch.teams.spec">message delivered and confirmed in over 20 channels</span>
-                    </div>
-                    <div class="bp-stage">
-                        <span class="bp-step">6</span>
-                        <span class="bp-card-name"><i data-lucide="database" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.teamsbroadcast.arch.log.title">Dataverse</span></span>
-                        <span class="bp-mono">audit table</span>
-                        <span class="bp-spec" data-i18n="project.teamsbroadcast.arch.log.spec">per-channel delivery status</span>
-                    </div>
-                </div>
-
-                <p class="bp-note" data-i18n="project.teamsbroadcast.arch.note">Each send returns success or failure per channel, so a failed post is visible instead of silently lost. During development it runs against real Teams with dedicated test channels - no school channel ever gets spammed.</p>
-            </div>
-
-            <div class="plain-only">
-                <h2 data-i18n="project.teamsbroadcast.does.title">What it does</h2>
-                <div class="does-grid">
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="square-kanban"></i></div>
-                        <h3 data-i18n="project.teamsbroadcast.does.select.title">Pick every channel at once</h3>
-                        <p data-i18n="project.teamsbroadcast.does.select.desc">Tick all the channels you want in one list instead of opening 20 conversations one by one.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="route"></i></div>
-                        <h3 data-i18n="project.teamsbroadcast.does.once.title">Write once, send everywhere</h3>
-                        <p data-i18n="project.teamsbroadcast.does.once.desc">Type your subject and message a single time, then broadcast it to every selected channel with one click.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="activity"></i></div>
-                        <h3 data-i18n="project.teamsbroadcast.does.realtime.title">Watch it land live</h3>
-                        <p data-i18n="project.teamsbroadcast.does.realtime.desc">A clear status shows each message going out and confirms exactly which channels received it.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="archive"></i></div>
-                        <h3 data-i18n="project.teamsbroadcast.does.history.title">Keep a searchable history</h3>
-                        <p data-i18n="project.teamsbroadcast.does.history.desc">Every broadcast is logged with who sent what, when, and where - searchable any time you need proof.</p>
-                    </div>
+            <div class="broadcast-demo">
+                <fieldset>
+                    <legend data-i18n="project.teams-broadcast.demo.channels">Class channels</legend>
+                    <label>
+                        <input type="checkbox" value="7A" checked>
+                        <span>7A</span>
+                        <strong hidden data-i18n="project.teams-broadcast.demo.sent">Posted</strong>
+                        <span hidden data-i18n="project.teams-broadcast.demo.skip">Skipped</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" value="7B" checked>
+                        <span>7B</span>
+                        <strong hidden data-i18n="project.teams-broadcast.demo.fail">Failed</strong>
+                        <span hidden data-i18n="project.teams-broadcast.demo.skip">Skipped</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" value="7C" checked>
+                        <span>7C</span>
+                        <strong hidden data-i18n="project.teams-broadcast.demo.sent">Posted</strong>
+                        <span hidden data-i18n="project.teams-broadcast.demo.skip">Skipped</span>
+                    </label>
+                </fieldset>
+                <button type="button" class="case-action" id="run-broadcast" hidden>
+                    <span data-i18n="project.teams-broadcast.demo.run">Simulate delivery</span>
+                    <span hidden data-i18n="project.teams-broadcast.demo.reset">Try again</span>
+                </button>
+                <div role="status" aria-atomic="true">
+                    <p hidden data-i18n="project.teams-broadcast.demo.empty">Select at least one channel.</p>
+                    <p hidden data-i18n="project.teams-broadcast.demo.note">The post to 7B failed. The other selected channels still received the notice.</p>
+                    <p hidden data-i18n="project.teams-broadcast.demo.only">The post to 7B failed. The sender can see the failure in the delivery history.</p>
+                    <p hidden data-i18n="project.teams-broadcast.demo.ok">Every selected channel received the notice.</p>
                 </div>
             </div>
         </section>
-
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="release-title">
+            <div>
+                <h2 id="release-title" data-i18n="project.teams-broadcast.path.title">How a broadcast works</h2>
+                <div class="space-picker" role="group" aria-labelledby="release-title">
+                    <button type="button" aria-controls="path-list" aria-pressed="true" data-i18n="project.teams-broadcast.path.list">Find channels</button>
+                    <button type="button" aria-controls="path-send" aria-pressed="false" data-i18n="project.teams-broadcast.path.send">Post the notice</button>
+                    <button type="button" aria-controls="path-log" aria-pressed="false" data-i18n="project.teams-broadcast.path.log">Check delivery</button>
+                </div>
+            </div>
+            <div aria-live="polite">
+                <div class="trace-path" id="path-list">
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/compose.png" width="200" height="200" alt="">Power Apps</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/search.png" width="200" height="200" alt="">Power Automate</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/channels.png" width="200" height="200" alt="">Teams</li>
+                    </ol>
+                    <p data-i18n="project.teams-broadcast.path.listText">When the teacher opens the app, a Power Automate flow lists the Teams channels they can access.</p>
+                </div>
+                <div class="trace-path" id="path-send" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/compose.png" width="200" height="200" alt="">Power Fx</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/branch.png" width="200" height="200" alt="">Apply to each</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/voice.png" width="200" height="200" alt="">Teams</li>
+                    </ol>
+                    <p data-i18n="project.teams-broadcast.path.sendText">Power Fx checks the form. A second flow runs the Teams connector once for each selected channel.</p>
+                </div>
+                <div class="trace-path" id="path-log" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/sent.png" width="200" height="200" alt="">Teams</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/database.png" width="200" height="200" alt="">Dataverse</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/search.png" width="200" height="200" alt="">Power Apps</li>
+                    </ol>
+                    <p data-i18n="project.teams-broadcast.path.logText">The connector returns a result for each post. I linked each result to the original notice in Dataverse so the teacher can find failed posts.</p>
+                </div>
+            </div>
+        </section>
         <div class="project-meta-grid">
-            <!-- Main Content -->
-            <article>
-                <div class="card">
-                    <i data-lucide="radio" class="accent-icon" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
-                    <h2 data-i18n="project.teamsbroadcast.problem.title">The Problem</h2>
-                    <p data-i18n="project.teamsbroadcast.problem.body">Sending the same message to 20+ Teams channels manually is tedious. You have to open each one, copy-paste, and hope you didn't forget any. There's no way to track what was sent where.</p>
-                    <p data-i18n="project.teamsbroadcast.problem.solution">I flipped that around: select all channels at once, write the message once, and send it everywhere with one click, while keeping a complete log of each destination.</p>
-
-                    <div class="project-image-container">
-                        <a class="project-image-wrapper" href="../assets/img/projects/teams-broadcast/broadcast-main.webp">
-                            <img src="../assets/img/projects/teams-broadcast/broadcast-main.webp" alt="Teams Broadcast main interface" class="project-image" loading="lazy" style="max-width: 100%; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border-color);">
-                        </a>
-                        <p class="project-image-caption" data-i18n="project.teamsbroadcast.imagecaption1">Main broadcast interface: channel selection, message composition, and real-time sending status. Uses real Teams with test channels to avoid spamming school channels during development.</p>
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.teams-broadcast.story.problem">An easy way to miss a class</h2>
+                    <p data-i18n="project.teamsbroadcast.problem">A teacher told me how long it took to copy an announcement into more than 20 Teams channels. It was easy to miss one.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.teams-broadcast.story.role">Write once and select the channels</h2>
+                    <p data-i18n="project.teamsbroadcast.role">I built a screen where a teacher can select channels, write the message and send it once. I also made a searchable record of each delivery attempt.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.teams-broadcast.story.result">A delivery record for each channel</h2>
+                    <p data-i18n="project.teamsbroadcast.result">I tested delivery in dedicated Teams channels. The app shows a separate result for each channel, so the sender can see which posts failed.</p>
+                    <div class="case-gallery">
                     </div>
-
-                    <div class="tech-only">
-                        <h2 data-i18n="project.teamsbroadcast.stack.title">Under the hood</h2>
-                        <p data-i18n="project.teamsbroadcast.stack.intro">Three Power Platform services, cleanly split into UI, logic, and data layers - plus the native Teams connector for delivery.</p>
-
-                        <div class="stack-diagram">
-                            <!-- Power Apps -->
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="layout"></i><h3 data-i18n="project.teamsbroadcast.stack.apps.title">Power Apps - Canvas frontend</h3></div>
-                                <div class="stack-chips"><span>Canvas App</span><span>Power Fx</span><span>Collections</span><span>State machine</span><span>Validation</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.teamsbroadcast.stack.apps.ui" data-i18n-html="true"><strong>Single-screen UX</strong>: channel multi-select, a subject line, and a rich message body live on one canvas, with input validation before anything can be sent.</li>
-                                    <li data-i18n="project.teamsbroadcast.stack.apps.state" data-i18n-html="true"><strong>Explicit state machine</strong>: idle → sending → success/error drives every button and indicator, so the UI always reflects what the backend is actually doing.</li>
-                                    <li data-i18n="project.teamsbroadcast.stack.apps.guard" data-i18n-html="true"><strong>Duplicate-send guard</strong>: the send button locks while a broadcast is in flight, preventing the classic double-click that would post everything twice.</li>
-                                </ul>
-                            </div>
-                            <!-- Power Automate -->
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="zap"></i><h3 data-i18n="project.teamsbroadcast.stack.automate.title">Power Automate - Two cloud flows</h3></div>
-                                <div class="stack-chips"><span>Cloud Flows</span><span>Teams connector</span><span>Apply to each</span><span>Respond to app</span><span>Error handling</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.teamsbroadcast.stack.automate.fetch" data-i18n-html="true"><strong>Fetch flow</strong>: on app open (or "Refresh channels") it pulls every Team and channel the user can access and hands the list back to Power Apps.</li>
-                                    <li data-i18n="project.teamsbroadcast.stack.automate.send" data-i18n-html="true"><strong>Broadcast flow</strong>: an <em>apply to each</em> loop posts the message to every selected channel through the native Teams connector.</li>
-                                    <li data-i18n="project.teamsbroadcast.stack.automate.results" data-i18n-html="true"><strong>Per-channel results</strong>: each post returns success or failure individually, so a single failed channel never blocks the rest of the broadcast.</li>
-                                </ul>
-                            </div>
-                            <!-- Dataverse -->
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="database"></i><h3 data-i18n="project.teamsbroadcast.stack.data.title">Dataverse - Audit store</h3></div>
-                                <div class="stack-chips"><span>Dataverse</span><span>Tables</span><span>Timestamps</span><span>Search</span><span>Relationships</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.teamsbroadcast.stack.data.store" data-i18n-html="true"><strong>Every broadcast recorded</strong>: subject, body, sender, timestamp, target channels, and the per-channel delivery status are written on each send.</li>
-                                    <li data-i18n="project.teamsbroadcast.stack.data.search" data-i18n-html="true"><strong>Searchable history</strong>: the log screen lets you search and filter past broadcasts, turning "did it actually go out?" into a one-second lookup.</li>
-                                </ul>
-                            </div>
-                            <!-- Teams -->
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="message-square"></i><h3 data-i18n="project.teamsbroadcast.stack.teams.title">Microsoft Teams - Delivery</h3></div>
-                                <div class="stack-chips"><span>Teams connector</span><span>Microsoft 365</span><span>Channel posts</span><span>Native API</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.teamsbroadcast.stack.teams.connector" data-i18n-html="true"><strong>Native connector, no custom code</strong>: messages are posted through Microsoft's own Teams connector, so delivery and permissions follow the tenant's existing rules.</li>
-                                    <li data-i18n="project.teamsbroadcast.stack.teams.confirm" data-i18n-html="true"><strong>Confirmed delivery</strong>: the connector's response feeds straight back into the status indicator and the Dataverse audit trail.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div><!-- /.tech-only -->
-
-                    <div class="tech-only">
-                        <h2 data-i18n="project.teamsbroadcast.why.title">Why I built it</h2>
-                        <div class="journey">
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">01</span></div>
-                            <div class="journey-body"><p data-i18n="project.teamsbroadcast.why.body1" data-i18n-html="true">A teacher mentioned how much of a chore it was to send the same announcement to 20+ Teams channels by hand - open each one, copy, paste, repeat, and still wonder if one got missed. It was a <strong>real, boring problem</strong> begging for automation.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">02</span></div>
-                            <div class="journey-body"><p data-i18n="project.teamsbroadcast.why.body2" data-i18n-html="true">I chose Power Platform on purpose: it's the low-code stack the school and many organizations already run on. The challenge was to treat it like real engineering - <strong>separate UI, logic, and data layers</strong>, proper state management, and an audit trail from day one.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">03</span></div>
-                            <div class="journey-body"><p data-i18n="project.teamsbroadcast.why.body3" data-i18n-html="true">The result is a tool teachers, students, project leads, and directors can all use to push consistent messaging across many channels - and a graded project that proves <strong>low-code can still be built like a product</strong>.</p></div>
-                        </div>
-                        </div>
-                    </div><!-- /.tech-only -->
-
-                    <div class="project-image-container">
-                        <a class="project-image-wrapper" href="../assets/img/projects/teams-broadcast/broadcast-logs.webp">
-                            <img src="../assets/img/projects/teams-broadcast/broadcast-logs.webp" alt="Broadcast logs interface" class="project-image" loading="lazy" style="max-width: 100%; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border-color);">
-                        </a>
-                        <p class="project-image-caption" data-i18n="project.teamsbroadcast.imagecaption2">Broadcast logs: complete history with search, filters, and per-channel delivery status</p>
-                    </div>
-
-                    <h2 data-i18n="project.teamsbroadcast.lessons.title">Lessons learned</h2>
-                    <div class="does-grid">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="award"></i></div>
-                            <h3 data-i18n="project.teamsbroadcast.lessons.lowcode.title">Low-code ≠ low-quality</h3>
-                            <p data-i18n="project.teamsbroadcast.lessons.lowcode.desc">With real design patterns - layered architecture and clean state - low-code tools can absolutely be production-grade.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="git-branch"></i></div>
-                            <h3 data-i18n="project.teamsbroadcast.lessons.state.title">State management is everything</h3>
-                            <p data-i18n="project.teamsbroadcast.lessons.state.desc">For async sends, a clear idle/sending/success/error model is what keeps the UI honest and prevents double posts.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="cloud-cog"></i></div>
-                            <h3 data-i18n="project.teamsbroadcast.lessons.limits.title">Work around the platform</h3>
-                            <p data-i18n="project.teamsbroadcast.lessons.limits.desc">Premium features and quirky conventions forced creative workarounds without letting the UX suffer for it.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="monitor"></i></div>
-                            <h3 data-i18n="project.teamsbroadcast.lessons.feedback.title">Feedback beats guessing</h3>
-                            <p data-i18n="project.teamsbroadcast.lessons.feedback.desc">Users need clear status at every step. Without it they re-click, panic, and lose trust in the tool.</p>
-                        </div>
-                    </div>
-
-                    <h2 data-i18n="project.teamsbroadcast.projectinfo.title">Project Info</h2>
-                    <p data-i18n="project.teamsbroadcast.projectinfo.body" data-i18n-html="true">Solo school project presented in <strong>January 2026</strong>. Graded exercise using Power Platform to solve a real organizational problem.</p>
-
-                    <div class="asset-card" data-asset-icon="presentation" style="margin-top: 2rem;">
-                        <h3>
-                            <span data-i18n="project.teamsbroadcast.presentation.title">Presentation</span>
-                        </h3>
-                        <p data-i18n="project.teamsbroadcast.presentation.desc">View the project presentation slides used during the graded demonstration.</p>
-                        <a href="../assets/docs/projects/teams-broadcast/teams-broadcast-presentation.pdf" target="_blank" rel="noopener noreferrer">
-                            <span data-i18n="project.teamsbroadcast.presentation.button">Download Presentation (PDF)</span>
-                        </a>
-                    </div>
-                </div>
+                </section>
+                <section id="state" data-reading="technical">
+                    <h2 data-i18n="project.teamsbroadcast.state.title">What happens if you click twice?</h2>
+                    <p data-i18n="project.teamsbroadcast.state">I used Power Fx to set every button and indicator from one state value. A second click cannot start the same broadcast while Power Apps waits for a response.</p>
+                    <ol>
+                        <li data-i18n="project.teamsbroadcast.state.idle" data-i18n-html><code>idle</code>: the form checks the input. The message field is required.</li>
+                        <li data-i18n="project.teamsbroadcast.state.sending" data-i18n-html><code>sending</code>: the send button is locked.</li>
+                        <li data-i18n="project.teamsbroadcast.state.done" data-i18n-html><code>success</code> or <code>error</code>: the status shows the result for each channel.</li>
+                    </ol>
+                </section>
+                <section id="flows" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/teams-broadcast/channels.png" width="200" height="200" alt=""><span id="flows-title" data-i18n="project.teamsbroadcast.flows.title">Handle each channel separately</span></h2>
+                    <p data-i18n="project.teamsbroadcast.flows">I split the logic into two Power Automate cloud flows.</p>
+                    <table aria-labelledby="flows-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.teamsbroadcast.flow.name">Flow</th>
+                                <th scope="col" data-i18n="project.teamsbroadcast.flow.start">Starts when</th>
+                                <th scope="col" data-i18n="project.teamsbroadcast.flow.output">Output</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.teamsbroadcast.flow.list">Channel list</th>
+                                <td data-i18n="project.teamsbroadcast.flow.listStart">The app opens, or the user selects “Refresh Channels”</td>
+                                <td data-i18n="project.teamsbroadcast.flow.listOut">The teams and channels the user can access</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.teamsbroadcast.flow.send">Broadcast</th>
+                                <td data-i18n="project.teamsbroadcast.flow.sendStart">The user selects “Send Broadcast”</td>
+                                <td data-i18n="project.teamsbroadcast.flow.sendOut">An “Apply to each” loop posts once to each selected channel through the Teams connector. Each post returns success or failure.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.teamsbroadcast.flows.perChannel">If one post fails, the loop continues with the next channel. A successful post confirms delivery to that channel. It does not tell us who read the message.</p>
+                </section>
+                <section id="history" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/teams-broadcast/sent.png" width="200" height="200" alt=""><span id="history-title" data-i18n="project.teamsbroadcast.history.title">Find a past announcement</span></h2>
+                    <p data-i18n="project.teamsbroadcast.history">I stored each broadcast and each destination in Dataverse. Each destination links to its broadcast.</p>
+                    <table aria-labelledby="history-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.teamsbroadcast.rec.record">Record</th>
+                                <th scope="col" data-i18n="project.teamsbroadcast.rec.fields">Fields</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.teamsbroadcast.rec.broadcast">Broadcast</th>
+                                <td data-i18n="project.teamsbroadcast.rec.broadcastFields">Subject, message, sender, time</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.teamsbroadcast.rec.dest">Destination (one per channel)</th>
+                                <td data-i18n="project.teamsbroadcast.rec.destFields">Team, channel, delivery status</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.teamsbroadcast.history.search">The log screen searches by subject, sender or team and filters by date. The detail view lists each channel with its status.</p>
+                </section>
             </article>
-
-            <!-- Sidebar -->
             <aside class="project-sidebar">
-                <div class="card">
-                    <div id="category-section" data-project-id="teams-broadcast" style="display: none;">
-                        <h3 data-i18n="project.sidebar.category">Category</h3>
-                        <div class="line"></div>
-                        <div id="project-categories" class="project-certifications" style="margin-top: 0.75rem;"></div>
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Power Apps · Power Automate · Dataverse · Microsoft Teams</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="project-files">
+                    <h2 data-i18n="case.files">Project files</h2>
+                    <div class="asset-card" data-asset-icon="presentation">
+                        <h3 class="sr-only" data-i18n="case.slides">Presentation (PDF)</h3>
+                        <a href="../assets/docs/projects/teams-broadcast/teams-broadcast-presentation.pdf" download><i data-lucide="download"></i><span data-i18n="case.slides">Presentation (PDF)</span></a>
                     </div>
-
-                    <h3 data-i18n="project.sidebar.techStack">Tech Stack</h3>
-                    <div class="line"></div>
-                    <ul class="tech-stack-list">
-                        <li><i data-lucide="layout"></i> <span>Power Apps (Canvas App)</span></li>
-                        <li><i data-lucide="zap"></i> <span>Power Automate</span></li>
-                        <li><i data-lucide="database"></i> <span>Dataverse</span></li>
-                        <li><i data-lucide="message-square"></i> <span>Microsoft Teams Connector</span></li>
-                        <li><i data-lucide="cloud"></i> <span>Microsoft 365 Integration</span></li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.keyFeatures">Key Features</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.teamsbroadcast.sidebar.feature1">Multi-channel selection interface</li>
-                        <li data-i18n="project.teamsbroadcast.sidebar.feature2">Rich text message editor</li>
-                        <li data-i18n="project.teamsbroadcast.sidebar.feature3">Real-time delivery status</li>
-                        <li data-i18n="project.teamsbroadcast.sidebar.feature4">Professional state management</li>
-                        <li data-i18n="project.teamsbroadcast.sidebar.feature5">Complete broadcast history</li>
-                        <li data-i18n="project.teamsbroadcast.sidebar.feature6">Search and filter logs</li>
-                        <li data-i18n="project.teamsbroadcast.sidebar.feature7">Enterprise audit trail</li>
-                        <li data-i18n="project.teamsbroadcast.sidebar.feature8">Input validation</li>
-                        <li data-i18n="project.teamsbroadcast.sidebar.feature9">Error prevention</li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.certifications">Certifications Used</h3>
-                    <div class="line"></div>
-                    <p class="sidebar-description" style="margin-top: 0.5rem; margin-bottom: 0.75rem;" data-i18n="project.sidebar.certificationsDesc">These certifications helped enhance this project:</p>
-                    <div class="project-certifications" data-project="teams-broadcast">
-                        <div class="cert-badge-placeholder">badge-Microsoft-PowerPoint-Associate</div>
-                    </div>
-                </div>
+                </section>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
             </aside>
         </div>
-
-        <footer style="margin-top: 4rem;">
-            <p data-i18n="footer.copyright">&copy; 2026 Guilherme Videira Marques.</p>
-        </footer>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
     </main>
-
-    <script src="../assets/js/script.js"></script>
-    <script src="../assets/js/project-page-init.js" defer></script>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
 </body>
 </html>

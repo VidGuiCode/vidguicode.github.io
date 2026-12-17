@@ -1,0 +1,16 @@
+.quota-label, .quota-bars { display: flex; justify-content: space-between; gap: .35rem; }
+.quota-label { margin-top: 1.15rem; align-items: baseline; }
+.quota-label strong { white-space: nowrap; font-family: var(--mono); }
+.quota-bars { margin: .6rem 0 1.25rem; }
+.quota-bars i {
+    flex: 1;
+    height: 2rem;
+    border-radius: .25rem;
+    background: repeating-linear-gradient(130deg, transparent 0 4px, color-mix(in srgb, currentColor 20%, transparent) 4px 6px);
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.quota-bars .free { background: var(--accent); border: none; }
+.quota-demo h3 { font-size: 1.25rem; }
+@media (max-width: 760px) {
+    .trace-path li { font-size: clamp(.67rem, 2.8vw, .95rem); }
+}

@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vidguicode.github.io/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -22,67 +22,107 @@
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects/project-assemblash</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects/project-homelab</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects/project-pif</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects/project-whispflow</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects/project-cylro</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects/project-gradingdino</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-06-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects/project-rds-documentation</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-06-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects/project-teams-broadcast</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-06-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects/project-unraid-nas</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects/project-ai-hermes-agent</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects/project-minicfl-az104</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-06-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects/project-vircl-virtualization</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-06-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vidguicode.github.io/projects/project-aws-image-converter</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vidguicode.github.io/projects/project-ansible-web-infrastructure</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vidguicode.github.io/projects/project-hybrid-cloud-devops</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vidguicode.github.io/projects/project-az-where</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vidguicode.github.io/projects/project-plane-cli</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vidguicode.github.io/projects/project-solidtime-cli</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vidguicode.github.io/projects/project-dolibarr-cli</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vidguicode.github.io/projects/project-infomaniak-cli</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vidguicode.github.io/projects/project-sentinel</loc>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>

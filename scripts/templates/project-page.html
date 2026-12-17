@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>{{title}} | VidGuiCode</title>
+    <meta name="description" content="TODO: summarize the project for search and sharing.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-{{slug}}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-{{slug}}">
+    <meta property="og:title" content="{{title}} | VidGuiCode">
+    <meta property="og:description" content="TODO: summarize the project for search and sharing.">
+
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/translations/project-{{slug}}.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+</head>
+<body class="case-page" data-title-key="project.{{slug}}.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="{{slug}}">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated" hidden>
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time></time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-title">
+                <span class="case-icon" aria-hidden="true"><i data-lucide="{{icon}}"></i></span>
+                <h1 {{title-copy}}</h1>
+            </div>
+            <p class="case-lead" {{subtitle-copy}}</p>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="case.problem">The problem</h2>
+                    <p {{problem-copy}}</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="case.role">My role</h2>
+                    <p {{role-copy}}</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="case.result">The result</h2>
+                    <p {{result-copy}}</p>
+                </section>
+                <section id="implementation" data-reading="technical">
+                    <h2 {{technical.title-copy}}</h2>
+                    <p {{technical.body-copy}}</p>
+                    <!-- Place any supporting figure after the text it illustrates.
+                         Use a case-gallery with a figure.case-photo, a linked
+                         project-image-wrapper and a translated figcaption. -->
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names"><!-- Main tools when scripts are disabled. --></div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>{{downloads}}
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© {{year}} Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

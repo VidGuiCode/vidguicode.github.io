@@ -1,10 +1,6 @@
-/**
- * Core translations - loaded on EVERY page
- * Languages: English (en), Portuguese (pt), Luxembourgish (lu), German (de), French (fr)
- */
-
+// Shared interface and project summaries.
 const translations = {
-    _meta: {
+    "_meta": {
         en: {"name":"English","flag":"🇬🇧"},
         pt: {"name":"Português","flag":"🇵🇹"},
         lu: {"name":"Lëtzebuergesch","flag":"🇱🇺"},
@@ -40,47 +36,25 @@ const translations = {
         fr: "Expérience"
     },
     "nav.certs": {
-        en: "Certs",
-        pt: "Certs",
-        lu: "Certs",
-        de: "Certs",
-        fr: "Certifs"
+        en: "Certifications",
+        pt: "Certificações",
+        lu: "Zertifikater",
+        de: "Zertifikate",
+        fr: "Certifications"
     },
-    "hero.badge": {
-        en: "CO-FOUNDER · BUILDER · LUXEMBOURG",
-        pt: "COFUNDADOR · BUILDER · LUXEMBURGO",
-        lu: "CO-GRËNNER · BUILDER · LËTZEBUERG",
-        de: "MITGRÜNDER · BUILDER · LUXEMBURG",
-        fr: "COFONDATEUR · BUILDER · LUXEMBOURG"
-    },
-    "hero.subtitle": {
-        en: "I'm Gui, a Cloud Computing student and co-founder of Cylro. I build tools, work with AI agents, and run my own infrastructure in Luxembourg.",
-        pt: "Sou o Gui, estudante de Cloud Computing e cofundador da Cylro. Construo ferramentas, trabalho com agentes de IA e mantenho a minha própria infraestrutura no Luxemburgo.",
-        lu: "Ech sinn de Gui, Cloud-Computing-Student a Co-Grënner vu Cylro. Ech bauen Tools, schaffen mat KI-Agenten a bedreiwen meng eegen Infrastruktur zu Lëtzebuerg.",
-        de: "Ich bin Gui, Cloud-Computing-Student und Mitgründer von Cylro. Ich baue Tools, arbeite mit KI-Agenten und betreibe meine eigene Infrastruktur in Luxemburg.",
-        fr: "Je suis Gui, étudiant en Cloud Computing et cofondateur de Cylro. Je construis des outils, travaille avec des agents IA et gère ma propre infrastructure au Luxembourg."
-    },
-    "hero.description": {
-        en: "Independent projects around software, infrastructure, and AI agents.",
-        pt: "Projetos independentes de software, infraestrutura e agentes de IA.",
-        lu: "Onofhängeg Projeten ronderëm Software, Infrastruktur a KI-Agenten.",
-        de: "Unabhängige Projekte rund um Software, Infrastruktur und KI-Agenten.",
-        fr: "Des projets indépendants autour du logiciel, de l'infrastructure et des agents IA."
-    },
-
     "hero.cta.contact": {
-        en: "Get in Touch",
-        pt: "Entrar em Contacto",
-        lu: "Kontaktéiert mech",
+        en: "Get in touch",
+        pt: "Contactar",
+        lu: "Kontakt ophuelen",
         de: "Kontakt aufnehmen",
-        fr: "Me Contacter"
+        fr: "Me contacter"
     },
     "hero.cta.work": {
-        en: "View Work",
-        pt: "Ver Projetos",
-        lu: "Aarbecht kucken",
-        de: "Arbeiten ansehen",
-        fr: "Voir Projets"
+        en: "View projects",
+        pt: "Ver projetos",
+        lu: "Projete kucken",
+        de: "Projekte ansehen",
+        fr: "Voir les projets"
     },
     "stat.homelab": {
         en: "Homelab",
@@ -139,32 +113,25 @@ const translations = {
         fr: "Full Stack & IA"
     },
     "about.title": {
-        en: "About Me",
-        pt: "Sobre Mim",
-        lu: "Iwwer Mech",
-        de: "Über Mich",
-        fr: "À Propos de Moi"
-    },
-    "about.location": {
-        en: "I'm from <strong>Differdange, Luxembourg</strong>.",
-        pt: "Sou de <strong>Differdange, Luxemburgo</strong>.",
-        lu: "Ech kommen aus <strong>Déifferdeng, Lëtzebuerg</strong>.",
-        de: "Ich komme aus <strong>Differdingen, Luxemburg</strong>.",
-        fr: "Je viens de <strong>Differdange, au Luxembourg</strong>."
+        en: "About me",
+        pt: "Sobre mim",
+        lu: "Iwwer mech",
+        de: "Über mich",
+        fr: "À propos"
     },
     "about.p1": {
-        en: "I'm a cloud-computing enthusiast from <strong>Differdange, Luxembourg</strong>. Currently studying for my <strong>BTS Cloud Computing (2025–2027)</strong> at Lycée Guillaume Kroll, building on a solid foundation as a Computer Technician.",
-        pt: "Sou um entusiasta de cloud computing de <strong>Differdange, Luxemburgo</strong>. Atualmente frequento o curso <strong>BTS Cloud Computing (2025–2027)</strong> no Lycée Guillaume Kroll, com uma base sólida como Técnico de Informática.",
-        lu: "Ech sinn e Cloud-Computing Enthusiast aus <strong>Déifferdeng, Lëtzebuerg</strong>. Momentan studéieren ech <strong>BTS Cloud Computing (2025–2027)</strong> am Lycée Guillaume Kroll, mat enger solider Basis als Informatik Techniker.",
-        de: "Ich bin ein Cloud-Computing-Enthusiast aus <strong>Differdingen, Luxemburg</strong>. Derzeit studiere ich <strong>BTS Cloud Computing (2025–2027)</strong> am Lycée Guillaume Kroll, aufbauend auf einer soliden Grundlage als Informatiktechniker.",
-        fr: "Je suis un passionné de cloud computing de <strong>Differdange, Luxembourg</strong>. Actuellement en <strong>BTS Cloud Computing (2025–2027)</strong> au Lycée Guillaume Kroll, avec une base solide en tant que Technicien Informatique."
+        en: "I study cloud computing at Lycée Guillaume Kroll. I started with a Computer Technician diploma.",
+        pt: "Estudo computação na nuvem no Lycée Guillaume Kroll. Comecei pelo diploma de Técnico de Informática.",
+        lu: "Ech studéiere Cloud Computing am Lycée Guillaume Kroll. Virdrun hunn ech mäin Technikerdiplom an der Informatik gemaach.",
+        de: "Ich studiere Cloud Computing am Lycée Guillaume Kroll. Zuvor habe ich meinen Abschluss als Informatiktechniker gemacht.",
+        fr: "J’étudie le cloud computing au Lycée Guillaume Kroll. J’ai d’abord obtenu mon diplôme de technicien en informatique."
     },
     "about.p2": {
-        en: "I learn by building. I run my own infrastructure and co-founded <strong>Cylro</strong>, a website operations platform. The practical part is seeing how the pieces work together.",
-        pt: "Aprendo ao construir. Mantenho a minha própria infraestrutura e cofundei a <strong>Cylro</strong>, uma plataforma de operações de websites. A parte prática é ver como as peças funcionam juntas.",
-        lu: "Ech léieren duerch Bauen. Ech bedreiwe meng eegen Infrastruktur an hunn <strong>Cylro</strong>, eng Website-Operations-Plattform, matgegrënnt. De prakteschen Deel ass ze gesinn, wéi d'Stécker zesumme funktionéieren.",
-        de: "Ich lerne durch Bauen. Ich betreibe meine eigene Infrastruktur und habe <strong>Cylro</strong>, eine Website-Operations-Plattform, mitgegründet. Der praktische Teil ist zu sehen, wie die Teile zusammenarbeiten.",
-        fr: "J'apprends en construisant. Je gère ma propre infrastructure et j'ai cofondé <strong>Cylro</strong>, une plateforme d'opérations web. Le côté pratique, c'est de voir comment les éléments fonctionnent ensemble."
+        en: "I run my own servers and co-founded Cylro, where I build tools for website teams.",
+        pt: "Giro os meus próprios servidores e sou cofundador da Cylro, onde desenvolvo ferramentas para equipas que gerem sites.",
+        lu: "Ech bedreiwe meng eege Serveren an hunn Cylro matgegrënnt. Do entwéckelen ech Tools fir Webekippen.",
+        de: "Ich betreibe eigene Server und habe Cylro mitgegründet. Dort entwickle ich Werkzeuge für Website-Teams.",
+        fr: "Je gère mes propres serveurs et j’ai cofondé Cylro. J’y développe des outils pour les équipes qui gèrent des sites web."
     },
     "about.languages.label": {
         en: "Languages",
@@ -258,228 +225,53 @@ const translations = {
         fr: "Développement de Projets Tech"
     },
     "skills.title": {
-        en: "Tech Stack",
-        pt: "Pilha tecnológica",
-        lu: "Technologie-Stack",
-        de: "Tech-Stack",
-        fr: "Pile technologique"
+        en: "Skills in practice",
+        pt: "Competências na prática",
+        lu: "Kompetenzen an der Praxis",
+        de: "Kenntnisse in der Praxis",
+        fr: "Compétences en pratique"
     },
     "skills.infrastructure.title": {
-        en: "Infrastructure & Cloud",
-        pt: "Infraestrutura & Cloud",
-        lu: "Infrastruktur & Cloud",
-        de: "Infrastruktur & Cloud",
-        fr: "Infrastructure & Cloud"
+        en: "Cloud and infrastructure",
+        pt: "Cloud e infraestrutura",
+        lu: "Cloud an Infrastruktur",
+        de: "Cloud und Infrastruktur",
+        fr: "Cloud et infrastructure"
     },
     "skills.ai.title": {
-        en: "AI & Agents",
-        pt: "IA & Agentes",
-        lu: "AI & Agenten",
-        de: "KI & Agenten",
-        fr: "IA & Agents"
-    },
-    "skills.chip.infra.containers": {
-        en: "Containers & Kubernetes",
-        pt: "Contentores & Kubernetes",
-        lu: "Container & Kubernetes",
-        de: "Container & Kubernetes",
-        fr: "Conteneurs & Kubernetes"
-    },
-    "skills.chip.infra.cloud": {
-        en: "Public cloud",
-        pt: "Cloud pública",
-        lu: "Ëffentlech Cloud",
-        de: "Public Cloud",
-        fr: "Cloud public"
-    },
-    "skills.chip.infra.virtualization": {
-        en: "Virtualization",
-        pt: "Virtualização",
-        lu: "Virtualiséierung",
-        de: "Virtualisierung",
-        fr: "Virtualisation"
-    },
-    "skills.chip.infra.linux": {
-        en: "Linux servers",
-        pt: "Servidores Linux",
-        lu: "Linux-Serveren",
-        de: "Linux-Server",
-        fr: "Serveurs Linux"
-    },
-    "skills.chip.net.fundamentals": {
-        en: "Networking fundamentals",
-        pt: "Fundamentos de redes",
-        lu: "Netzwierk-Grondlagen",
-        de: "Netzwerkgrundlagen",
-        fr: "Fondamentaux réseau"
-    },
-    "skills.chip.net.vpn": {
-        en: "VPNs",
-        pt: "VPNs",
-        lu: "VPNen",
-        de: "VPNs",
-        fr: "VPN"
-    },
-    "skills.chip.net.dns": {
-        en: "DNS",
-        pt: "DNS",
-        lu: "DNS",
-        de: "DNS",
-        fr: "DNS"
-    },
-    "skills.chip.net.proxy": {
-        en: "Reverse proxies & TLS",
-        pt: "Reverse proxies & TLS",
-        lu: "Reverse Proxyen & TLS",
-        de: "Reverse Proxys & TLS",
-        fr: "Reverse proxies & TLS"
-    },
-    "skills.chip.dev.frontend": {
-        en: "Frontend frameworks",
-        pt: "Frameworks frontend",
-        lu: "Frontend-Frameworks",
-        de: "Frontend-Frameworks",
-        fr: "Frameworks frontend"
-    },
-    "skills.chip.dev.backend": {
-        en: "Backend & APIs",
-        pt: "Backend & APIs",
-        lu: "Backend & APIen",
-        de: "Backend & APIs",
-        fr: "Backend & API"
-    },
-    "skills.chip.dev.databases": {
-        en: "Databases",
-        pt: "Bases de dados",
-        lu: "Datebanken",
-        de: "Datenbanken",
-        fr: "Bases de données"
-    },
-    "skills.chip.dev.systems": {
-        en: "Systems programming",
-        pt: "Programação de sistemas",
-        lu: "Systemprogramméierung",
-        de: "Systemprogrammierung",
-        fr: "Programmation système"
-    },
-    "skills.chip.dev.languages": {
-        en: "TypeScript & Python",
-        pt: "TypeScript & Python",
-        lu: "TypeScript & Python",
-        de: "TypeScript & Python",
-        fr: "TypeScript & Python"
-    },
-    "skills.chip.ai.agents": {
-        en: "AI agents & MCP",
-        pt: "Agentes IA & MCP",
-        lu: "AI-Agenten & MCP",
-        de: "KI-Agenten & MCP",
-        fr: "Agents IA & MCP"
-    },
-    "skills.chip.ai.llms": {
-        en: "Frontier & open LLMs",
-        pt: "LLMs de ponta & abertos",
-        lu: "Frontier- & oppe LLMen",
-        de: "Frontier- & offene LLMs",
-        fr: "LLM de pointe & ouverts"
-    },
-    "skills.chip.ai.small": {
-        en: "Small language models",
-        pt: "Modelos pequenos",
-        lu: "Kleng Sproochmodeller",
-        de: "Kleine Sprachmodelle",
-        fr: "Petits modèles de langage"
-    },
-    "skills.chip.ai.media": {
-        en: "Image & video generation",
-        pt: "Geração de imagem & vídeo",
-        lu: "Bild- & Videogeneréierung",
-        de: "Bild- & Videogenerierung",
-        fr: "Génération d'images & vidéo"
-    },
-    "skills.chip.ai.speech": {
-        en: "Speech recognition",
-        pt: "Voz para texto",
-        lu: "Spriecherkennung",
-        de: "Spracherkennung",
-        fr: "Reconnaissance vocale"
-    },
-    "skills.chip.ai.tooling": {
-        en: "Agent tooling",
-        pt: "Ferramentas de agentes",
-        lu: "Tools fir Agenten",
-        de: "Agenten-Tooling",
-        fr: "Outils pour agents"
+        en: "AI and automation",
+        pt: "IA e automatização",
+        lu: "KI an Automatisatioun",
+        de: "KI und Automatisierung",
+        fr: "IA et automatisation"
     },
     "skills.network.title": {
-        en: "Network Engineering",
-        pt: "Engenharia de Redes",
-        lu: "Netzwierk Ingenieurie",
-        de: "Netzwerktechnik",
-        fr: "Ingénierie Réseau"
+        en: "Networks",
+        pt: "Redes",
+        lu: "Netzwierker",
+        de: "Netzwerke",
+        fr: "Réseaux"
     },
     "skills.development.title": {
-        en: "Full-Stack Development",
-        pt: "Desenvolvimento Full-Stack",
-        lu: "Full-Stack Entwécklung",
-        de: "Full-Stack-Entwicklung",
-        fr: "Développement Full-Stack"
+        en: "Software development",
+        pt: "Desenvolvimento de software",
+        lu: "Softwareentwécklung",
+        de: "Softwareentwicklung",
+        fr: "Développement logiciel"
     },
     "skills.security.title": {
-        en: "Cybersecurity",
-        pt: "Cibersegurança",
-        lu: "Cybersécherheet",
-        de: "Cybersicherheit",
-        fr: "Cybersécurité"
-    },
-    "skills.chip.sec.threats": {
-        en: "CIA triad & threat actors",
-        pt: "Tríade CIA & agentes de ameaça",
-        lu: "CIA-Triade & Bedrohungsakteuren",
-        de: "CIA-Triade & Bedrohungsakteure",
-        fr: "Triade CIA & acteurs de menace"
-    },
-    "skills.chip.sec.offensive": {
-        en: "Web attacks: XSS & SQL injection",
-        pt: "Ataques web: XSS & injeção SQL",
-        lu: "Web-Ugrëff: XSS & SQL-Injektioun",
-        de: "Web-Angriffe: XSS & SQL-Injection",
-        fr: "Attaques web : XSS & injection SQL"
-    },
-    "skills.chip.sec.labs": {
-        en: "Kali Linux & TryHackMe labs",
-        pt: "Labs de Kali Linux & TryHackMe",
-        lu: "Kali Linux & TryHackMe Labs",
-        de: "Kali Linux & TryHackMe Labs",
-        fr: "Labs Kali Linux & TryHackMe"
-    },
-    "skills.chip.sec.crypto": {
-        en: "Applied cryptography",
-        pt: "Criptografia aplicada",
-        lu: "Ugewandt Kryptografie",
-        de: "Angewandte Kryptografie",
-        fr: "Cryptographie appliquée"
-    },
-    "skills.chip.sec.incident": {
-        en: "Incident response",
-        pt: "Resposta a incidentes",
-        lu: "Incident Response",
-        de: "Incident Response",
-        fr: "Réponse aux incidents"
-    },
-    "skills.chip.sec.risk": {
-        en: "Risk assessment",
-        pt: "Avaliação de riscos",
-        lu: "Risikobewäertung",
-        de: "Risikobewertung",
-        fr: "Évaluation des risques"
+        en: "Security",
+        pt: "Segurança",
+        lu: "Sécherheet",
+        de: "Sicherheit",
+        fr: "Sécurité"
     },
     "projects.title": {
-        en: "Featured Projects",
-        pt: "Projetos em Destaque",
+        en: "Featured projects",
+        pt: "Projetos em destaque",
         lu: "Ausgewielte Projeten",
         de: "Ausgewählte Projekte",
-        fr: "Projets en Vedette"
+        fr: "Projets à découvrir"
     },
     "projects.homelab.title": {
         en: "Home Lab Personal Cloud",
@@ -489,53 +281,46 @@ const translations = {
         fr: "Cloud Personnel Home Lab"
     },
     "projects.homelab.desc": {
-        en: "My own platform for files, media, custom apps, and AI agents.",
-        pt: "A minha plataforma para ficheiros, multimédia, aplicações próprias e agentes de IA.",
-        lu: "Meng eege Plattform fir Fichieren, Medien, eegen Apps an AI-Agenten.",
-        de: "Meine eigene Plattform für Dateien, Medien, eigene Apps und KI-Agenten.",
-        fr: "Ma plateforme pour les fichiers, les médias, mes applications et les agents IA."
+        en: "My home servers store my files and photos. They also run apps I built to track job applications and practise vocabulary.",
+        pt: "Os meus servidores guardam ficheiros e fotos. Também executam aplicações que criei para acompanhar candidaturas a emprego e praticar vocabulário.",
+        lu: "Meng Serveren doheem späichere meng Fichieren a Fotoen. Do lafen och meng Appe fir Bewerbungen ze verfollegen a Vokabelen ze üben.",
+        de: "Meine Server zu Hause speichern meine Dateien und Fotos. Dort laufen auch meine eigenen Apps für Bewerbungen und zum Vokabellernen.",
+        fr: "Mes serveurs hébergent mes fichiers et mes photos. Ils font aussi tourner mes applications de suivi des candidatures et de révision du vocabulaire."
     },
     "projects.homelab.home.desc": {
-        en: "My own setup for files, media, custom apps, and AI agents.",
-        pt: "A minha própria configuração para ficheiros, media, apps personalizadas e agentes de IA.",
-        lu: "Mäin eegene Setup fir Dateien, Medien, personaliséiert Apps a KI-Agenten.",
-        de: "Mein eigenes Setup für Dateien, Medien, eigene Apps und KI-Agenten.",
-        fr: "Ma propre installation pour les fichiers, les médias, les apps personnalisées et les agents IA."
+        en: "I turned my media server into a private cloud for photos, files and apps.",
+        pt: "Transformei o meu servidor multimédia numa nuvem privada para fotos, ficheiros e aplicações.",
+        lu: "Aus mengem Medieserver hunn ech eng privat Cloud fir Fotoen, Fichieren an Appe gemaach.",
+        de: "Aus meinem Medienserver wurde eine private Cloud für Fotos, Dateien und Apps.",
+        fr: "J’ai transformé mon serveur multimédia en cloud privé pour mes photos, mes fichiers et mes applications."
     },
     "projects.viewCaseStudy": {
-        en: "View Case Study",
-        pt: "Ver Estudo de Caso",
-        lu: "Case Study kucken",
-        de: "Fallstudie ansehen",
-        fr: "Voir l'Étude de Cas"
+        en: "Read the case study",
+        pt: "Ler o estudo de caso",
+        lu: "Fallstudie liesen",
+        de: "Fallstudie lesen",
+        fr: "Lire l’étude de cas"
+    },
+    "case.mode": {
+        en: "Reading options",
+        pt: "Opções de leitura",
+        lu: "Liesoptiounen",
+        de: "Leseansicht",
+        fr: "Options de lecture"
     },
     "project.view.overview": {
         en: "Overview",
-        pt: "Visão geral",
-        lu: "Iwwersiicht",
+        pt: "Resumo",
+        lu: "Iwwerbléck",
         de: "Überblick",
-        fr: "Vue d'ensemble"
+        fr: "Aperçu"
     },
     "project.view.technical": {
-        en: "Technical",
-        pt: "Técnico",
-        lu: "Technesch",
-        de: "Technisch",
-        fr: "Technique"
-    },
-    "project.view.hint.overview": {
-        en: "Plain-English view, built for everyone",
-        pt: "Visão simples, feita para todos",
-        lu: "Einfach Vue fir jiddereen",
-        de: "Einfache Ansicht für alle",
-        fr: "Vue simplifiée, pensée pour tous"
-    },
-    "project.view.hint.technical": {
-        en: "Full technical detail",
-        pt: "Detalhe técnico completo",
-        lu: "Komplett technesch Detailer",
-        de: "Volle technische Details",
-        fr: "Détail technique complet"
+        en: "Technical details",
+        pt: "Detalhes técnicos",
+        lu: "Technesch Detailer",
+        de: "Technische Details",
+        fr: "Détails techniques"
     },
     "projects.plant.title": {
         en: "Smart Plant Monitoring - Final Project",
@@ -545,11 +330,11 @@ const translations = {
         fr: "Surveillance Intelligente des Plantes - Projet Final"
     },
     "projects.plant.desc": {
-        en: "My big final project for my Computer Technician diploma (September 2024 – June 2025). I built a complete IoT system with ESP8266 sensor nodes, a Raspberry Pi hub, a web dashboard to monitor everything, enterprise networking with VLANs, and automated backups. Presented the whole thing and got 59/60.",
-        pt: "O meu grande projeto final para o diploma de Técnico de Informática (setembro de 2024 – junho de 2025). Construí um sistema IoT completo com nós sensores ESP8266, um hub Raspberry Pi, um painel web para monitorizar tudo, networking empresarial com VLANs e backups automatizados. Apresentei tudo e obtive 59/60.",
-        lu: "Mäi grousse Finalprojekt fir mäi Computer Technician Diplom (September 2024 – Juni 2025). Ech hunn e komplett IoT System mat ESP8266 Sensor Noden, engem Raspberry Pi Hub, engem Web Dashboard fir alles ze iwwerwaachen, Enterprise Networking mat VLANs, an automatiséierte Backups gebaut. Hunn dat ganzt presentéiert an hunn 59/60 kritt.",
-        de: "Mein großes Abschlussprojekt für mein Computer-Techniker-Diplom (September 2024 – Juni 2025). Ich habe ein komplettes IoT-System mit ESP8266-Sensorknoten, einem Raspberry Pi Hub, einem Web-Dashboard zur Überwachung von allem, Enterprise-Networking mit VLANs und automatisierten Backups gebaut. Habe das Ganze präsentiert und 59/60 bekommen.",
-        fr: "Mon grand projet final pour mon diplôme de Technicien en informatique (septembre 2024 – juin 2025). J'ai construit un système IoT complet avec des nœuds capteurs ESP8266, un hub Raspberry Pi, un tableau de bord web pour tout surveiller, du networking d'entreprise avec VLANs, et des sauvegardes automatisées. J'ai présenté le tout et j'ai obtenu 59/60."
+        en: "Plantimeter checks the soil and waters a plant when it gets too dry. A touchscreen shows the latest readings.",
+        pt: "O Plantimeter verifica a humidade do solo e rega a planta quando a terra está demasiado seca. Um ecrã tátil mostra as últimas leituras.",
+        lu: "De Plantimeter moosst d'Fiichtegkeet vum Buedem a wässert d'Planz, wann et ze dréchen ass. En Touchscreen weist déi lescht Miessungen.",
+        de: "Plantimeter misst die Bodenfeuchte und gießt die Pflanze, wenn die Erde zu trocken ist. Ein Touchscreen zeigt die aktuellen Messwerte.",
+        fr: "Plantimeter mesure l’humidité du sol et arrose la plante quand la terre devient trop sèche. Un écran tactile affiche les dernières mesures."
     },
     "projects.cylro.title": {
         en: "Cylro",
@@ -559,18 +344,18 @@ const translations = {
         fr: "Cylro"
     },
     "projects.cylro.desc": {
-        en: "Cylro is a website operations platform in development for teams managing multiple websites, access, content, and publishing from one organised Space.",
-        pt: "O Cylro é uma plataforma de operações de websites em desenvolvimento para equipas que gerem vários websites, acessos, conteúdo e publicação num Space organizado.",
-        lu: "Cylro ass eng Website-Operations-Plattform an Entwécklung fir Teams, déi méi Websäiten, Zougang, Content a Publishing an engem organiséierte Space verwalten.",
-        de: "Cylro ist eine Website-Operations-Plattform in Entwicklung für Teams, die mehrere Websites, Zugriffe, Inhalte und Publishing in einem organisierten Space verwalten.",
-        fr: "Cylro est une plateforme d’opérations web en développement pour les équipes qui gèrent plusieurs sites, les accès, le contenu et la publication depuis un Space organisé."
+        en: "Teams build and manage websites in one workspace, reuse designs and choose who can work on each site.",
+        pt: "As equipas criam e gerem sites num só espaço, reutilizam designs e escolhem quem pode trabalhar em cada site.",
+        lu: "Ekippe bauen a geréiere Siten op enger Plaz, benotzen Designen erëm a bestëmmen, wien op wéi engem Site schaffe kann.",
+        de: "Teams erstellen und verwalten Websites an einem Ort, nutzen Designs mehrfach und legen fest, wer an welcher Website arbeitet.",
+        fr: "Les équipes créent et gèrent plusieurs sites dans un seul espace, réutilisent leurs designs et choisissent qui peut intervenir sur chaque site."
     },
     "projects.cylro.home.desc": {
-        en: "A website operations platform in development for teams managing multiple websites.",
-        pt: "Uma plataforma de operações de websites em desenvolvimento para equipas que gerem vários websites.",
-        lu: "Eng Website-Operations-Plattform an Entwécklung fir Teams, déi méi Websäiten verwalten.",
-        de: "Eine Website-Operations-Plattform in Entwicklung für Teams, die mehrere Websites verwalten.",
-        fr: "Une plateforme d’opérations web en développement pour les équipes qui gèrent plusieurs sites."
+        en: "A visual editor for teams that run several websites.",
+        pt: "Um editor visual para equipas que gerem vários sites.",
+        lu: "E visuellen Editeur fir Ekippen, déi méi Site geréieren.",
+        de: "Ein visueller Editor für Teams, die mehrere Websites betreuen.",
+        fr: "Un éditeur visuel pour les équipes qui gèrent plusieurs sites."
     },
     "projects.assemblash.title": {
         en: "Assemblash",
@@ -580,11 +365,11 @@ const translations = {
         fr: "Assemblash"
     },
     "projects.assemblash.home.desc": {
-        en: "An editable design tool where people and AI agents can work on the same design.",
-        pt: "Uma ferramenta de design editável onde pessoas e agentes de IA podem trabalhar no mesmo design.",
-        lu: "En editabelen Design-Tool, wou Mënschen a KI-Agenten um selwechten Design schaffe kënnen.",
-        de: "Ein bearbeitbares Design-Tool, an dem Menschen und KI-Agenten am selben Design arbeiten können.",
-        fr: "Un outil de design modifiable où des personnes et des agents IA peuvent travailler sur le même design."
+        en: "A design editor where you and an AI agent can edit the same layers.",
+        pt: "Um editor de design onde pode editar as mesmas camadas que um agente de IA.",
+        lu: "En Designeditor, an deem Dir an e KI-Agent déiselwecht Schichte beaarbechte kënnt.",
+        de: "Ein Designeditor, in dem du und ein KI-Agent dieselben Ebenen bearbeiten könnt.",
+        fr: "Un éditeur graphique où vous et un agent IA pouvez modifier les mêmes calques."
     },
     "projects.hermes.title": {
         en: "Hermes AI Agent",
@@ -594,11 +379,11 @@ const translations = {
         fr: "Hermes AI Agent"
     },
     "projects.hermes.desc": {
-        en: "A self-hosted AI agent running 24/7 on its own VPS - Matrix-first messaging, voice in and out, persistent memory, scheduled automation, deep research and homelab watchdogs, all in one conversation.",
-        pt: "Um agente de IA self-hosted a correr 24/7 no seu próprio VPS - mensagens Matrix-first, voz à entrada e à saída, memória persistente, automação agendada, pesquisa aprofundada e watchdogs do homelab, tudo numa só conversa.",
-        lu: "En self-hosted AI-Agent deen 24/7 op sengem eegene VPS leeft - Matrix-first Messaging, Stëmm eran an eraus, persistente Erënnerung, geplangten Automatisatioun, déif Recherche an Homelab-Watchdogs, alles an enger eenzeger Konversatioun.",
-        de: "Ein selbstgehosteter KI-Agent, der rund um die Uhr auf seinem eigenen VPS läuft - Matrix-first-Messaging, Sprache rein und raus, persistentes Gedächtnis, geplante Automatisierung, Tiefenrecherche und Homelab-Watchdogs, alles in einer Konversation.",
-        fr: "Un agent IA auto-hébergé qui tourne 24/7 sur son propre VPS - messagerie Matrix-first, voix en entrée et en sortie, mémoire persistante, automatisation planifiée, recherche approfondie et surveillances homelab, le tout dans une seule conversation."
+        en: "My assistant follows up on earlier research and sends reminders. It also alerts my phone when a home service stops working.",
+        pt: "O meu assistente retoma pesquisas anteriores e envia lembretes. Também envia um alerta para o telemóvel quando um serviço em casa falha.",
+        lu: "Mäin Assistent gräift fréier Recherchen op a schéckt Erënnerungen. E warnt mech um Handy, wann e Service doheem ausfält.",
+        de: "Mein Assistent greift frühere Recherchen auf und schickt Erinnerungen. Wenn ein Dienst zu Hause ausfällt, warnt er mich auf dem Handy.",
+        fr: "Mon assistant reprend des recherches et envoie des rappels. Il m’alerte sur mon téléphone si un service tombe en panne chez moi."
     },
     "projects.gradingdino.title": {
         en: "GradingDino",
@@ -608,11 +393,11 @@ const translations = {
         fr: "GradingDino"
     },
     "projects.gradingdino.desc": {
-        en: "A group project (October – November 2025) where we built a grade management system with Django. Teachers grade students in their own courses and add comments, students can track their progress. We delivered an MVP and I learned some valuable lessons about choosing the right framework for the job.",
-        pt: "Um projeto de grupo (outubro – novembro de 2025) onde construímos um sistema de gestão de notas com Django. Os professores avaliam os alunos nas suas próprias disciplinas e adicionam comentários, os alunos podem acompanhar o seu progresso. Entregámos um MVP e aprendi algumas lições valiosas sobre escolher o framework certo para o trabalho.",
-        lu: "E Gruppeprojet (Oktober – November 2025) wou mir e Noteverwaltungssystem mat Django gebaut hunn. D'Enseignanten benoten d'Schüler an hiren eegene Coursen a schreiwen Kommentarer derbäi, d'Schüler kënnen hire Fortschrëtt suivéieren. Mir hunn en MVP geliwwert an ech hunn e puer wäertvoll Lektiounen iwwer d'richtegt Framework fir d'Aarbecht ze wielen geléiert.",
-        de: "Ein Gruppenprojekt (Oktober – November 2025), bei dem wir ein Notenverwaltungssystem mit Django gebaut haben. Lehrer benoten Schüler in ihren eigenen Kursen und fügen Kommentare hinzu, Schüler können ihren Fortschritt verfolgen. Wir haben ein MVP geliefert und ich habe einige wertvolle Lektionen über die Wahl des richtigen Frameworks für den Job gelernt.",
-        fr: "Un projet de groupe (octobre – novembre 2025) où nous avons construit un système de gestion des notes avec Django. Les enseignants notent les étudiants dans leurs propres cours et ajoutent des commentaires, les étudiants peuvent suivre leur progression. Nous avons livré un MVP et j'ai appris de précieuses leçons sur le choix du bon framework pour le travail."
+        en: "Teachers enter grades and comments for their own courses. Students can check their progress in one place.",
+        pt: "Os professores registam notas e comentários nas suas disciplinas. Os alunos podem acompanhar o progresso num só lugar.",
+        lu: "D'Léierpersonal dréit Punkten a Bemierkunge fir seng Coursen an. D'Schüler gesinn hir Fortschrëtter op enger Plaz.",
+        de: "Lehrkräfte tragen Noten und Kommentare für ihre Kurse ein. Die Schüler sehen ihre Fortschritte auf einen Blick.",
+        fr: "Les enseignants saisissent les notes et les commentaires de leurs cours. Les élèves peuvent suivre leurs progrès au même endroit."
     },
     "projects.teamsbroadcast.title": {
         en: "Teams Broadcast System",
@@ -622,11 +407,11 @@ const translations = {
         fr: "Système de Diffusion Teams"
     },
     "projects.teamsbroadcast.desc": {
-        en: "A school project (November 2025 – January 2026) built with Power Platform after a teacher mentioned how much work it was to send messages to 20+ Teams channels manually. It gets old really fast. This tool lets you select all your channels at once, write your message once, and send it everywhere with a single click. It's designed for teachers managing hundreds of class channels and anyone else who's tired of copy-pasting announcements over and over.",
-        pt: "Um projeto escolar (novembro de 2025 – janeiro de 2026) construído com Power Platform depois de um professor mencionar quanto trabalho dava enviar mensagens para mais de 20 canais do Teams manualmente. Cansa-se muito rápido. Esta ferramenta permite selecionar todos os teus canais de uma vez, escrever a mensagem uma vez e enviá-la para todo o lado com um único clique. Foi projetada para professores que gerem centenas de canais de turmas e para qualquer pessoa cansada de copiar e colar anúncios repetidamente.",
-        lu: "En Schoulprojet (November 2025 – Januar 2026) gebaut mat Power Platform nodeems en Enseignant erwähnt huet wéivill Aarbecht et ass fir Messagen op 20+ Teams Kanäl manuell ze schécken. Et gëtt séier al. Dëst Tool léisst dech all deng Kanäl op eemol auswielen, däi Message eemol schreiwen, an et iwwerall mat engem Klick schécken. Et ass entworf fir Enseignanten déi Honnerte vu Klasskanäl verwalten an all deen aneren deen et sat ass Ukënnegungen ëmmer erëm ze kopéieren a pasten.",
-        de: "Ein Schulprojekt (November 2025 – Januar 2026), gebaut mit Power Platform, nachdem ein Lehrer erwähnte, wie viel Arbeit es war, Nachrichten manuell an 20+ Teams-Kanäle zu senden. Es wird richtig schnell alt. Dieses Tool lässt dich alle deine Kanäle auf einmal auswählen, deine Nachricht einmal schreiben und sie überall mit einem Klick senden. Es ist für Lehrer konzipiert, die Hunderte von Klassenkanälen verwalten, und jeden anderen, der es satt hat, Ankündigungen immer wieder zu kopieren und einzufügen.",
-        fr: "Un projet scolaire (novembre 2025 – janvier 2026) construit avec Power Platform après qu'un enseignant a mentionné combien de travail c'était d'envoyer des messages à 20+ canaux Teams manuellement. Ça devient vieux très vite. Cet outil te permet de sélectionner tous tes canaux en une fois, écrire ton message une fois, et l'envoyer partout en un seul clic. Il est conçu pour les enseignants gérant des centaines de canaux de classe et tous ceux qui en ont marre de copier-coller des annonces encore et encore."
+        en: "A teacher can write one announcement for more than 20 Teams channels. The app shows which channels received the message.",
+        pt: "Um professor pode escrever um único aviso para mais de 20 canais do Teams. A aplicação mostra que canais receberam a mensagem.",
+        lu: "Eng Léierpersoun schreift eng Matdeelung fir méi wéi 20 Teams-Kanäl. D'App weist, wéi eng Kanäl d'Noriicht kruten.",
+        de: "Eine Lehrkraft kann eine Nachricht an mehr als 20 Teams-Kanäle schicken. Die App zeigt, welche Kanäle sie erhalten haben.",
+        fr: "Un enseignant peut rédiger une seule annonce pour plus de 20 canaux Teams. L’application indique quels canaux ont reçu le message."
     },
     "projects.category.infrastructure": {
         en: "Infrastructure",
@@ -645,14 +430,14 @@ const translations = {
     "projects.category.webdev": {
         en: "Web Development",
         pt: "Desenvolvimento Web",
-        lu: "Web Entwécklung",
+        lu: "Webentwécklung",
         de: "Webentwicklung",
         fr: "Développement Web"
     },
     "projects.category.ai": {
         en: "AI & Automation",
         pt: "IA & Automação",
-        lu: "AI & Automatisatioun",
+        lu: "KI an Automatisatioun",
         de: "KI & Automatisierung",
         fr: "IA & Automatisation"
     },
@@ -720,11 +505,11 @@ const translations = {
         fr: "Terminé"
     },
     "projects.status.inDevelopment": {
-        en: "In Development",
-        pt: "Em Desenvolvimento",
-        lu: "An Entwécklung",
+        en: "In development",
+        pt: "Em desenvolvimento",
+        lu: "An der Entwécklung",
         de: "In Entwicklung",
-        fr: "En Développement"
+        fr: "En développement"
     },
     "projects.portfolio.title": {
         en: "Portfolio Website",
@@ -734,18 +519,18 @@ const translations = {
         fr: "Site Portfolio"
     },
     "projects.portfolio.desc": {
-        en: "My living portfolio, live since November 2025, built from scratch with vanilla HTML, CSS, and JavaScript. It combines a server-rack inspired UI with dark/light themes, multi-language i18n (EN/PT/LU/DE/FR), and global fuzzy search across projects and certifications. Content is driven by centralized data files, with responsive layouts, SEO-friendly metadata, and accessibility touches like keyboard navigation and reduced-motion support. Continuously improved as I add new projects and features.",
-        pt: "O meu portefólio “vivo”, online desde novembro de 2025, construído do zero com HTML, CSS e JavaScript vanilla. Combina uma UI inspirada em rack de servidor com temas claro/escuro, i18n multi-idioma (EN/PT/LU/DE/FR) e pesquisa global fuzzy entre projetos e certificações. O conteúdo é gerido através de ficheiros de dados centralizados, com layouts responsivos, metadata SEO-friendly e detalhes de acessibilidade como navegação por teclado e suporte a movimento reduzido. Em melhoria contínua à medida que adiciono novos projetos e funcionalidades.",
-        lu: "Mäi “liewege” Portfolio, zënter November 2025 online, vun Null opgebaut mat vanilla HTML, CSS an JavaScript. Et kombinéiert eng UI am Stil vun engem Server-Rack mat hell/däischter Themes, Multi-Sprooch i18n (EN/PT/LU/DE/FR) an eng global fuzzy Sich iwwer Projeten a Zertifizéierungen. Den Inhalt kënnt aus zentraliséierten Date-Fichieren, mat responsiven Layouten, SEO-frëndlecher Metadata an Accessibilitéits-Detailer wéi Keyboard-Navigatioun a Support fir reduzéiert Beweegung. Kontinuéierlech verbessert, wéi ech nei Projeten a Feature bäisetzen.",
-        de: "Mein „lebendes“ Portfolio, seit November 2025 online, von Grund auf mit vanilla HTML, CSS und JavaScript gebaut. Es kombiniert eine Server-Rack-inspirierte UI mit Hell-/Dunkel-Themes, mehrsprachigem i18n (EN/PT/LU/DE/FR) und einer globalen fuzzy Suche über Projekte und Zertifizierungen. Inhalte kommen aus zentralisierten Daten-Dateien, mit responsiven Layouts, SEO-freundlicher Metadata und Barrierefreiheits-Details wie Tastatur-Navigation und Unterstützung für reduzierten Motion. Wird kontinuierlich verbessert, während ich neue Projekte und Features hinzufüge.",
-        fr: "Mon portfolio « vivant », en ligne depuis novembre 2025, construit de zéro avec HTML, CSS et JavaScript vanilla. Il combine une UI inspirée d’un rack serveur avec des thèmes clair/sombre, un i18n multilingue (EN/PT/LU/DE/FR) et une recherche fuzzy globale sur les projets et les certifications. Le contenu est piloté par des fichiers de données centralisés, avec des mises en page responsive, des métadonnées SEO-friendly et des détails d’accessibilité comme la navigation au clavier et le support du mouvement réduit. Amélioré en continu au fur et à mesure que j’ajoute de nouveaux projets et fonctionnalités."
+        en: "I built this site in five languages. Visitors can search for a skill, read a short project overview or explore the technical details.",
+        pt: "Criei este site em cinco línguas. Os visitantes podem pesquisar uma competência, ler o resumo de um projeto ou consultar os detalhes técnicos.",
+        lu: "Ech hunn dëse Site a fënnef Sprooche gebaut. D'Visiteure kënnen no enger Kompetenz sichen, e Resumé liesen oder d'technesch Detailer kucken.",
+        de: "Ich erstellte diese Website in fünf Sprachen. Besucher können nach Kenntnissen suchen, ein Projekt überfliegen oder technische Details lesen.",
+        fr: "J’ai créé ce site en cinq langues. Les visiteurs peuvent chercher une compétence, lire le résumé d’un projet ou consulter les détails techniques."
     },
     "projects.viewMore": {
-        en: "View All Projects",
-        pt: "Ver Todos os Projetos",
-        lu: "All Projeten kucken",
-        de: "Alle Projekte ansehen",
-        fr: "Voir Tous les Projets"
+        en: "All projects",
+        pt: "Todos os projetos",
+        lu: "All Projeten",
+        de: "Alle Projekte",
+        fr: "Tous les projets"
     },
     "project.allProjects": {
         en: "All projects",
@@ -754,96 +539,12 @@ const translations = {
         de: "Alle Projekte",
         fr: "Tous les projets"
     },
-    "project.backToPortfolio": {
-        en: "Back to Portfolio",
-        pt: "Voltar ao portefólio",
-        lu: "Zréck op de Portfolio",
-        de: "Zurück zum Portfolio",
-        fr: "Retour au portfolio"
-    },
-    "project.sidebar.category": {
-        en: "Category",
-        pt: "Categoria",
-        lu: "Kategorie",
-        de: "Kategorie",
-        fr: "Catégorie"
-    },
-    "project.sidebar.techStack": {
-        en: "Tech Stack",
-        pt: "Pilha tecnológica",
-        lu: "Technologie-Stack",
-        de: "Tech-Stack",
-        fr: "Pile technologique"
-    },
-    "project.sidebar.keyFeatures": {
-        en: "Key Features",
-        pt: "Principais funcionalidades",
-        lu: "Haaptfunktiounen",
-        de: "Wichtige Funktionen",
-        fr: "Fonctionnalités clés"
-    },
-    "project.sidebar.tags": {
-        en: "Tags",
-        pt: "Etiquetas",
-        lu: "Tags",
-        de: "Schlagwörter",
-        fr: "Mots-clés"
-    },
-    "project.sidebar.certifications": {
-        en: "Certifications Used",
-        pt: "Certificações utilizadas",
-        lu: "Benotzt Zertifikater",
-        de: "Verwendete Zertifizierungen",
-        fr: "Certifications Utilisées"
-    },
-    "project.sidebar.certificationsDesc": {
-        en: "These certifications helped enhance this project:",
-        pt: "Estas certificações ajudaram a melhorar este projeto:",
-        lu: "Dës Zertifikater hunn dëst Projet verbessert:",
-        de: "Diese Zertifizierungen haben dieses Projekt verbessert:",
-        fr: "Ces certifications ont aidé à améliorer ce projet:"
-    },
-    "project.sidebar.training": {
-        en: "Related Training",
-        pt: "Formação relacionada",
-        lu: "Zesummenhangend Formatioun",
-        de: "Verwandte Schulungen",
-        fr: "Formations liées"
-    },
-    "project.sidebar.trainingDesc": {
-        en: "Training and workshops connected to this project:",
-        pt: "Formações e workshops ligados a este projeto:",
-        lu: "Formatiounen a Workshops mat Bezuch zu dësem Projet:",
-        de: "Schulungen und Workshops mit Bezug zu diesem Projekt:",
-        fr: "Formations et ateliers liés à ce projet:"
-    },
-    "project.lastUpdated": {
-        en: "Last updated:",
-        pt: "Última atualização:",
-        lu: "Läscht Aktualiséierung:",
-        de: "Zuletzt aktualisiert:",
-        fr: "Dernière mise à jour :"
-    },
-    "projects.present": {
-        en: "present",
-        pt: "presente",
-        lu: "aktuell",
-        de: "aktuell",
-        fr: "présent"
-    },
-    "project.sidebar.sensors": {
-        en: "Sensors & Actuators",
-        pt: "Sensores e atuadores",
-        lu: "Sensoren a Aktuatoren",
-        de: "Sensoren und Aktoren",
-        fr: "Capteurs et actionneurs"
-    },
     "experience.title": {
-        en: "Experience & Education",
-        pt: "Experiência & Formação",
-        lu: "Erfahrung & Ausbildung",
-        de: "Erfahrung & Ausbildung",
-        fr: "Expérience & Formation"
+        en: "Experience and education",
+        pt: "Experiência e formação",
+        lu: "Erfarung an Ausbildung",
+        de: "Erfahrung und Ausbildung",
+        fr: "Expérience et formation"
     },
     "experience.cylro.date": {
         en: "2025 – Present",
@@ -867,11 +568,11 @@ const translations = {
         fr: "Cylro"
     },
     "experience.cylro.desc": {
-        en: "Building Cylro's product and technical foundation: one Space for teams to organize access, content, and controlled website publishing.",
-        pt: "A construir o produto e a base técnica da Cylro: um Space para as equipas organizarem acessos, conteúdo e publicação controlada de websites.",
-        lu: "Ech bauen dem Cylro säi Produkt an seng technesch Basis: ee Space fir Teams, fir Access, Content a kontrolléiert Website-Publishing ze organiséieren.",
-        de: "Ich entwickle Cylros Produkt und technische Grundlage: ein Space, in dem Teams Zugriffe, Inhalte und kontrollierte Website-Veröffentlichung organisieren.",
-        fr: "Je construis le produit et les bases techniques de Cylro : un Space où les équipes organisent les accès, le contenu et la publication contrôlée de sites web."
+        en: "I lead engineering. I built the system that checks who can edit and publish each website.",
+        pt: "Lidero a engenharia. Criei o sistema que verifica quem pode editar e publicar cada site.",
+        lu: "Ech leeden d'Entwécklung. Ech hunn de System gebaut, dee préift, wie wéi eng Websäit änneren a publizéiere kann.",
+        de: "Ich leite die Entwicklung. Mein System prüft für jede Website, wer sie bearbeiten und veröffentlichen darf.",
+        fr: "Je dirige l’équipe technique. J’ai créé le système qui vérifie qui peut modifier et publier chaque site."
     },
     "experience.bts.date": {
         en: "2025 – Present",
@@ -895,11 +596,11 @@ const translations = {
         fr: "Lycée Guillaume Kroll"
     },
     "experience.bts.desc": {
-        en: "Higher Technical Diploma in advanced cloud infrastructure, virtualization and network administration. Two-year programme, 2025–2027.",
-        pt: "Diploma Técnico Superior em infraestruturas cloud avançadas, virtualização e administração de redes. Curso de dois anos, 2025–2027.",
-        lu: "Héich Technesch Diplom a fortgeschratter Cloud-Infrastruktur, Virtualiséierung an Netzwierkadministratioun. Zweejoerege Programm, 2025–2027.",
-        de: "Höheres Technisches Diplom in fortgeschrittener Cloud-Infrastruktur, Virtualisierung und Netzwerkadministration. Zweijähriges Programm, 2025–2027.",
-        fr: "Diplôme Technique Supérieur en infrastructure cloud avancée, virtualisation et administration réseau. Première année terminée, maintenant en deuxième et dernière année."
+        en: "I study cloud infrastructure, virtualisation and network administration in this two-year programme.",
+        pt: "Estudo infraestrutura cloud, virtualização e administração de redes neste curso de dois anos.",
+        lu: "An dëser zweejäreger Ausbildung léieren ech Cloud-Infrastruktur, Virtualiséierung an Netzwierkadministratioun.",
+        de: "In diesem zweijährigen Studiengang lerne ich, Cloud-Infrastruktur, virtuelle Systeme und Netzwerke zu verwalten.",
+        fr: "Cette formation de deux ans porte sur le cloud, la virtualisation et l’administration des réseaux."
     },
     "experience.intern.date": {
         en: "Feb–Mar '23 & Sep–Oct '24",
@@ -911,7 +612,7 @@ const translations = {
     "experience.intern.title": {
         en: "IT Intern",
         pt: "Estagiário de Informática",
-        lu: "IT Stagiaire",
+        lu: "IT-Stagiaire",
         de: "IT-Praktikant",
         fr: "Stagiaire IT"
     },
@@ -923,11 +624,11 @@ const translations = {
         fr: "PC Phone Service"
     },
     "experience.intern.desc": {
-        en: "Diagnosed hardware/software issues, deployed OS images, and provided technical support in a fast-paced environment.",
-        pt: "Diagnostiquei problemas de hardware/software, implementei imagens de SO e prestei suporte técnico num ambiente exigente e dinâmico.",
-        lu: "Hardware/Software Problemer diagnostizéiert, OS Biller deployéiert, an technesche Support an engem schnelle Ëmfeld ginn.",
-        de: "Hardware-/Software-Probleme diagnostiziert, OS-Images bereitgestellt und technischen Support in einem schnelllebigen Umfeld geleistet.",
-        fr: "Diagnostic de problèmes matériels/logiciels, déploiement d'images OS et support technique dans un environnement dynamique."
+        en: "I diagnosed hardware and software faults, installed operating systems and helped customers solve technical problems.",
+        pt: "Identifiquei falhas de hardware e software, instalei sistemas operativos e ajudei clientes a resolver problemas técnicos.",
+        lu: "Ech hu Feeler an der Hard- a Software fonnt, Betribssystemer installéiert an de Clientë bei technesche Problemer gehollef.",
+        de: "Ich fand Hard- und Softwarefehler, installierte Betriebssysteme und half Kunden bei technischen Problemen.",
+        fr: "J’ai diagnostiqué des pannes, installé des systèmes d’exploitation et aidé les clients à résoudre leurs problèmes techniques."
     },
     "experience.diploma.date": {
         en: "2021 – 2025",
@@ -939,7 +640,7 @@ const translations = {
     "experience.diploma.title": {
         en: "Computer Technician Diploma",
         pt: "Diploma de Técnico de Informática",
-        lu: "Informatik Techniker Diplom",
+        lu: "Technikerdiplom an der Informatik",
         de: "Informatiktechniker Diplom",
         fr: "Diplôme Technicien Informatique"
     },
@@ -951,11 +652,11 @@ const translations = {
         fr: "Lycée Guillaume Kroll"
     },
     "experience.diploma.honors": {
-        en: "Graduated with the distinction “Very Good”.",
+        en: "I graduated with the distinction “Very Good”.",
         pt: "Concluí o curso com a menção «Muito Bom».",
-        lu: "Ech hunn den Diplom mat der Mentioun «Très Bien» ofgeschloss.",
-        de: "Abschluss mit der Auszeichnung „Sehr gut“.",
-        fr: "Diplômé avec la mention « Très bien »."
+        lu: "Ech hunn den Diplom mat der Mentioun „Très bien“ kritt.",
+        de: "Ich schloss mit der Auszeichnung „Sehr gut“ ab.",
+        fr: "J’ai obtenu la mention « Très bien »."
     },
     "experience.diploma.capstone": {
         en: "Plantimeter capstone (59/60)",
@@ -972,39 +673,39 @@ const translations = {
         fr: "Diplômé avec mention \"Très Bien\". Note du Projet Final: 59/60."
     },
     "certifications.title": {
-        en: "Certifications & Training",
-        pt: "Certificações & Formação",
-        lu: "Zertifikatiounen & Training",
-        de: "Zertifizierungen & Schulungen",
-        fr: "Certifications & Formation"
+        en: "Certifications and training",
+        pt: "Certificações e formação",
+        lu: "Zertifikater a Formatiounen",
+        de: "Zertifikate und Schulungen",
+        fr: "Certifications et formations"
     },
     "contact.title": {
-        en: "Let's Connect",
-        pt: "Vamos Falar",
-        lu: "Loosst eis verbannen",
-        de: "Lass uns verbinden",
-        fr: "Connectons-nous"
+        en: "Contact",
+        pt: "Contacto",
+        lu: "Kontakt",
+        de: "Kontakt",
+        fr: "Contact"
     },
     "contact.description": {
-        en: "Interested in something here? Get in touch.",
-        pt: "Interessado em algo aqui? Entra em contacto.",
-        lu: "Interesséiert un eppes hei? Mell dech.",
-        de: "Interessiert dich etwas hier? Melde dich.",
-        fr: "Quelque chose ici vous intéresse ? Contactez-moi."
+        en: "Ask me about a project or tell me what you’re working on.",
+        pt: "Faça uma pergunta sobre um projeto ou conte-me no que está a trabalhar.",
+        lu: "Frot mech iwwer e Projet oder erzielt mir, u wat Dir schafft.",
+        de: "Fragen Sie mich nach einem Projekt oder erzählen Sie mir, woran Sie arbeiten.",
+        fr: "Posez-moi une question sur un projet ou parlez-moi du vôtre."
     },
     "contact.x": {
-        en: "Follow on X",
-        pt: "Seguir no X",
-        lu: "Op X suivéieren",
-        de: "Auf X folgen",
-        fr: "Suivre sur X"
+        en: "X",
+        pt: "X",
+        lu: "X",
+        de: "X",
+        fr: "X"
     },
     "contact.cv": {
         en: "Download CV",
         pt: "Descarregar CV",
         lu: "CV eroflueden",
-        de: "Lebenslauf herunterladen",
-        fr: "Télécharger CV"
+        de: "Lebenslauf",
+        fr: "Voir le CV"
     },
     "contact.cv.option.en": {
         en: "English (EN)",
@@ -1021,11 +722,11 @@ const translations = {
         fr: "Français (FR)"
     },
     "certifications.viewMore": {
-        en: "View All Certifications",
-        pt: "Ver Todas as Certificações",
-        lu: "All Zertifikater uweisen",
-        de: "Alle Zertifizierungen anzeigen",
-        fr: "Voir Toutes les Certifications"
+        en: "View all",
+        pt: "Ver tudo",
+        lu: "Alles kucken",
+        de: "Alle ansehen",
+        fr: "Tout voir"
     },
     "projects.whispflow.title": {
         en: "WhispFlow",
@@ -1035,11 +736,11 @@ const translations = {
         fr: "WhispFlow"
     },
     "projects.whispflow.desc": {
-        en: "Desktop app that records meetings, transcribes locally or through a transcription API, and generates AI summaries with cloud or local models. Local-first, with separate live captions and versioned transcripts.",
-        pt: "App desktop que grava reuniões, transcreve localmente ou através de uma API de transcrição e gera resumos IA com modelos na cloud ou locais. Local-first, com legendas ao vivo separadas e transcrições versionadas.",
-        lu: "Desktop App déi Sëtzungen ophëlt, lokal oder iwwer eng Transkriptiouns-API transkribéiert an AI Resuméen mat Cloud- oder lokale Modeller generéiert. Local-first, mat getrennten Live-Ënnertitelen a versionéierten Transkriptiounen.",
-        de: "Desktop-App, die Meetings aufnimmt, lokal oder über eine Transkriptions-API transkribiert und KI-Zusammenfassungen mit Cloud- oder lokalen Modellen generiert. Local-first, mit separaten Live-Untertiteln und versionierten Transkripten.",
-        fr: "App bureau qui enregistre les réunions, transcrit en local ou via une API de transcription, et génère des résumés IA avec des modèles cloud ou locaux. Local-first, avec des sous-titres en direct séparés et des transcriptions versionnées."
+        en: "WhispFlow turns meeting recordings into searchable text. Its summaries highlight decisions and tasks. You can keep the audio on your computer.",
+        pt: "O WhispFlow transcreve reuniões e permite pesquisar o texto. Os resumos destacam decisões e tarefas. Pode manter o áudio no computador.",
+        lu: "WhispFlow mécht aus Opname vu Reuniounen en duerchsichbaren Text. De Resumé weist Decisiounen an Aufgaben. Den Audio kann um Computer bleiwen.",
+        de: "WhispFlow macht Besprechungen als Text durchsuchbar. Die Zusammenfassung zeigt Beschlüsse und Aufgaben. Die Aufnahme kann auf Ihrem Rechner bleiben.",
+        fr: "WhispFlow transcrit les réunions et permet de chercher dans le texte. Les résumés indiquent les décisions et les tâches. L’audio peut rester sur votre ordinateur."
     },
     "projects.sentinel.title": {
         en: "Sentinel",
@@ -1049,11 +750,11 @@ const translations = {
         fr: "Sentinel"
     },
     "projects.sentinel.desc": {
-        en: "A lightweight TUI system monitor for Linux with real-time graphs, Docker and Kubernetes monitoring, security log analysis, and 5 built-in themes. Optimized for low-power devices like Raspberry Pi.",
-        pt: "Monitor de sistema TUI leve para Linux com gráficos em tempo real, monitorização Docker e Kubernetes, análise de logs de segurança e 5 temas integrados. Otimizado para dispositivos de baixa potência como Raspberry Pi.",
-        lu: "E liichte TUI System Monitor fir Linux mat Echtzäit-Graphen, Docker a Kubernetes Iwwerwaachung, Sécherheets-Log Analyse, a 5 integréierte Themen. Optimiséiert fir Low-Power Geräter wéi Raspberry Pi.",
-        de: "Ein leichtgewichtiger TUI-Systemmonitor für Linux mit Echtzeit-Graphen, Docker- und Kubernetes-Überwachung, Sicherheits-Log-Analyse und 5 integrierten Themes. Optimiert für Low-Power-Geräte wie Raspberry Pi.",
-        fr: "Moniteur système TUI léger pour Linux avec graphiques en temps réel, surveillance Docker et Kubernetes, analyse des logs de sécurité et 5 thèmes intégrés. Optimisé pour les appareils à faible consommation comme Raspberry Pi."
+        en: "Sentinel shows live Linux performance graphs and container activity in the terminal. An AI agent can read the same data as one line of JSON.",
+        pt: "O Sentinel mostra gráficos de desempenho do Linux e atividade dos contentores em tempo real no terminal. Um agente de IA pode ler os mesmos dados numa linha de JSON.",
+        lu: "Sentinel weist d'Leeschtung vu Linux an d'Aktivitéit vu Containeren am Terminal an Echtzäit. En KI-Agent kann déi selwecht Donnéeën als eng Zeil JSON liesen.",
+        de: "Sentinel zeigt Linux-Leistungsdaten und Containeraktivität in Echtzeit im Terminal. Ein KI-Agent kann dieselben Daten als eine Zeile JSON lesen.",
+        fr: "Sentinel affiche en direct les performances de Linux et l’activité des conteneurs dans le terminal. Un agent IA peut lire les mêmes données sur une ligne de JSON."
     },
     "projects.planecli.title": {
         en: "plane-cli",
@@ -1063,11 +764,11 @@ const translations = {
         fr: "plane-cli"
     },
     "projects.planecli.desc": {
-        en: "An open-source unofficial CLI for Plane.so that I built because nothing like it existed. It lets you manage workspaces, projects, issues, cycles, and modules straight from the terminal. Designed so AI agents can interact with Plane through simple shell commands - no MCP server, your API key stays in a local config file, fewer tokens wasted. I use it daily with my self-hosted Plane instance.",
-        pt: "Um CLI não oficial e open-source para o Plane.so que construí porque nada parecido existia. Permite gerir workspaces, projetos, issues, ciclos e módulos diretamente no terminal. Desenhado para que agentes de IA possam interagir com o Plane através de simples comandos shell - sem servidor MCP, a chave API fica num ficheiro de configuração local, menos tokens desperdiçados. Uso-o diariamente com a minha instância self-hosted do Plane.",
-        lu: "En Open-Source inoffiziellen CLI fir Plane.so deen ech gebaut hunn well soss näischt Ähnleches existéiert huet. Et léisst dech Workspaces, Projeten, Issues, Zyklen a Moduler direkt am Terminal verwalten. Entworf fir datt KI-Agenten mat Plane iwwer einfach Shell-Befehle kënne schaffen - keen MCP Server, den API Schlëssel bleift an enger lokaler Config-Datei, manner Token verschwendt. Ech benotzen et all Dag mat menger self-hosted Plane Instanz.",
-        de: "Ein inoffizielles Open-Source-CLI für Plane.so, das ich gebaut habe, weil nichts Vergleichbares existierte. Es ermöglicht die Verwaltung von Workspaces, Projekten, Issues, Zyklen und Modulen direkt im Terminal. Entworfen, damit KI-Agenten über einfache Shell-Befehle mit Plane interagieren können - kein MCP-Server, der API-Schlüssel bleibt in einer lokalen Konfigurationsdatei, weniger Token verschwendet. Ich benutze es täglich mit meiner selbst gehosteten Plane-Instanz.",
-        fr: "Un CLI non officiel et open source pour Plane.so que j'ai construit parce que rien de semblable n'existait. Il permet de gérer les workspaces, projets, issues, cycles et modules directement depuis le terminal. Conçu pour que les agents IA puissent interagir avec Plane via de simples commandes shell - pas de serveur MCP, la clé API reste dans un fichier de configuration local, moins de tokens gaspillés. Je l'utilise quotidiennement avec mon instance Plane auto-hébergée."
+        en: "I built this CLI mainly for AI agents. They create tasks and plan work in Plane with short commands and read the answers as JSON.",
+        pt: "Criei esta CLI sobretudo para agentes de IA. Eles criam tarefas e planeiam o trabalho no Plane com comandos curtos e leem as respostas em JSON.",
+        lu: "Ech hunn dës CLI virun allem fir KI-Agente gebaut. Si erstellen Aufgaben a plangen d'Aarbecht am Plane mat kuerze Kommandoen a liesen d'Äntwerten als JSON.",
+        de: "Ich habe diese CLI vor allem für KI-Agenten gebaut. Sie legen in Plane mit kurzen Befehlen Aufgaben an, planen die Arbeit und lesen die Antworten als JSON.",
+        fr: "J’ai créé cette CLI surtout pour des agents IA. Ils créent des tâches et planifient le travail dans Plane avec des commandes courtes et lisent les réponses en JSON."
     },
     "projects.solidtimecli.title": {
         en: "solidtime-cli",
@@ -1077,11 +778,11 @@ const translations = {
         fr: "solidtime-cli"
     },
     "projects.solidtimecli.desc": {
-        en: "An open-source unofficial CLI for Solidtime, the open-source time tracking system. Built it because I needed a fast way to manage time entries, projects, tasks, and tags from the terminal without opening a browser. Works with both self-hosted and Solidtime Cloud instances. Like my other CLIs, AI agents can use it directly through shell commands - no protocol overhead, and your API key stays in a local config file instead of passing through an MCP server.",
-        pt: "Um CLI não oficial e open-source para o Solidtime, o sistema de registo de tempo open-source. Construí-o porque precisava de uma forma rápida de gerir entradas de tempo, projetos, tarefas e tags a partir do terminal sem abrir o browser. Funciona com instâncias self-hosted e Solidtime Cloud. Como os meus outros CLIs, agentes de IA podem usá-lo diretamente através de comandos shell - sem overhead de protocolo, e a chave API fica num ficheiro de configuração local em vez de passar por um servidor MCP.",
-        lu: "En Open-Source inoffiziellen CLI fir Solidtime, den Open-Source Zäiterfassungssystem. Gebaut well ech eng séier Méiglechkeet gebraucht hunn fir Zäiteinträg, Projeten, Aufgaben an Tags am Terminal ze verwalten ouni e Browser opzemaachen. Funktionéiert mat self-hosted a Solidtime Cloud Instanzen. Wéi meng aner CLIs kënnen KI-Agenten et direkt iwwer Shell-Befehle benotzen - keen Protokoll-Overhead, an den API Schlëssel bleift an enger lokaler Config-Datei amplaz duerch en MCP Server ze goen.",
-        de: "Ein inoffizielles Open-Source-CLI für Solidtime, das Open-Source-Zeiterfassungssystem. Gebaut, weil ich eine schnelle Möglichkeit brauchte, Zeiteinträge, Projekte, Aufgaben und Tags im Terminal zu verwalten, ohne einen Browser zu öffnen. Funktioniert sowohl mit selbst gehosteten als auch mit Solidtime-Cloud-Instanzen. Wie meine anderen CLIs können KI-Agenten es direkt über Shell-Befehle nutzen - kein Protokoll-Overhead, und der API-Schlüssel bleibt in einer lokalen Konfigurationsdatei, statt über einen MCP-Server zu laufen.",
-        fr: "Un CLI non officiel et open source pour Solidtime, le système de suivi du temps open source. Construit parce que j'avais besoin d'un moyen rapide de gérer les entrées de temps, projets, tâches et tags depuis le terminal sans ouvrir un navigateur. Fonctionne avec les instances auto-hébergées et Solidtime Cloud. Comme mes autres CLIs, les agents IA peuvent l'utiliser directement via des commandes shell - pas de surcharge protocolaire, et la clé API reste dans un fichier de configuration local au lieu de passer par un serveur MCP."
+        en: "I built this CLI mainly for AI agents. An agent logs its own time in Solidtime from the terminal, separate from my hours.",
+        pt: "Criei esta CLI sobretudo para agentes de IA. Um agente regista o seu próprio tempo no Solidtime a partir do terminal, separado das minhas horas.",
+        lu: "Ech hunn dës CLI virun allem fir KI-Agente gebaut. En Agent erfaasst seng eege Zäit am Solidtime iwwer den Terminal, getrennt vu menge Stonnen.",
+        de: "Ich habe diese CLI vor allem für KI-Agenten gebaut. Ein Agent erfasst seine eigene Zeit in Solidtime über das Terminal, getrennt von meinen Stunden.",
+        fr: "J’ai créé cette CLI surtout pour des agents IA. Un agent enregistre son propre temps dans Solidtime depuis le terminal, séparé de mes heures."
     },
     "projects.dolibarrcli.title": {
         en: "dolibarr-cli",
@@ -1091,11 +792,11 @@ const translations = {
         fr: "dolibarr-cli"
     },
     "projects.dolibarrcli.desc": {
-        en: "An open-source unofficial CLI for Dolibarr ERP with broad REST API coverage from the terminal. Manage customers, invoices, bank accounts, products, and more without leaving the command line. Supports table, JSON, and CSV output formats plus dry-run for safe mutations. Same philosophy as my other CLIs - built for terminal-first workflows and AI agent compatibility.",
-        pt: "Um CLI não oficial e open-source para o Dolibarr ERP com ampla cobertura da REST API a partir do terminal. Gerir clientes, faturas, contas bancárias, produtos e mais sem sair da linha de comandos. Suporta formatos de saída em tabela, JSON e CSV, além de dry-run para mutações seguras. A mesma filosofia dos meus outros CLIs - construído para workflows terminal-first e compatibilidade com agentes de IA.",
-        lu: "En Open-Source inoffiziellen CLI fir Dolibarr ERP mat breetem REST API Coverage am Terminal. Clienten, Rechnungen, Bankkonten, Produkter a méi verwalten ouni d'Kommandozeil ze verloossen. Ënnerstëtzt Tabell-, JSON- a CSV-Ausgabeformater plus Dry-Run fir sécher Mutatiounen. Selwecht Philosophie wéi meng aner CLIs - gebaut fir Terminal-éischt Workflows an KI-Agent Kompatibilitéit.",
-        de: "Ein inoffizielles Open-Source-CLI für Dolibarr ERP mit breiter REST-API-Abdeckung im Terminal. Kunden, Rechnungen, Bankkonten, Produkte und mehr verwalten, ohne die Kommandozeile zu verlassen. Unterstützt Tabellen-, JSON- und CSV-Ausgabeformate sowie Dry-Run für sichere Mutationen. Dieselbe Philosophie wie meine anderen CLIs - gebaut für Terminal-first-Workflows und KI-Agent-Kompatibilität.",
-        fr: "Un CLI non officiel et open source pour Dolibarr ERP avec une large couverture de l'API REST depuis le terminal. Gérer clients, factures, comptes bancaires, produits et plus sans quitter la ligne de commande. Prend en charge les formats de sortie tableau, JSON et CSV, plus le dry-run pour des mutations sûres. Même philosophie que mes autres CLIs - construit pour des workflows terminal-first et la compatibilité avec les agents IA."
+        en: "I built this CLI mainly for AI agents. They manage customers and invoices in Dolibarr, while previews and a read-only mode control what they may change.",
+        pt: "Criei esta CLI sobretudo para agentes de IA. Eles gerem clientes e faturas no Dolibarr, e as pré-visualizações e um modo só de leitura controlam o que podem alterar.",
+        lu: "Ech hunn dës CLI virun allem fir KI-Agente gebaut. Si geréiere Clienten a Rechnungen am Dolibarr. Virschauen an e Lies-Modus bestëmmen, wat si ännere däerfen.",
+        de: "Ich habe diese CLI vor allem für KI-Agenten gebaut. Sie verwalten Kunden und Rechnungen in Dolibarr. Vorschauen und ein Nur-Lese-Modus legen fest, was sie ändern dürfen.",
+        fr: "J’ai créé cette CLI surtout pour des agents IA. Ils gèrent les clients et les factures dans Dolibarr. Des aperçus et un mode lecture seule limitent ce qu’ils peuvent modifier."
     },
     "projects.infomaniakcli.title": {
         en: "infomaniak-cli",
@@ -1105,11 +806,11 @@ const translations = {
         fr: "infomaniak-cli"
     },
     "projects.infomaniakcli.desc": {
-        en: "An open-source unofficial CLI for Infomaniak that lets you manage your kSuite accounts, kDrive, mail, contacts, calendar, and kChat from any terminal. Built in Python with token-based auth (no browser session), it speaks IMAP, CardDAV/CalDAV, and the Infomaniak REST API, with JSON, table, and human-readable output. Same philosophy as my other CLIs - terminal-first and built so AI agents can use it directly through shell commands, no MCP server or protocol required.",
-        pt: "Um CLI não oficial e open-source para o Infomaniak que permite gerir as suas contas kSuite, kDrive, mail, contactos, calendário e kChat a partir de qualquer terminal. Construído em Python com autenticação por token (sem sessão de browser), fala IMAP, CardDAV/CalDAV e a REST API da Infomaniak, com saída em JSON, tabela e texto legível. A mesma filosofia dos meus outros CLIs - terminal-first e construído para que agentes de IA o possam usar diretamente através de comandos shell, sem servidor MCP nem protocolo.",
-        lu: "En Open-Source inoffiziellen CLI fir Infomaniak deen dech deng kSuite Konten, kDrive, Mail, Kontakter, Kalenner a kChat aus all Terminal verwalten léisst. Gebaut a Python mat Token-baséierter Authentifikatioun (keng Browser-Sessioun), schwätzt et IMAP, CardDAV/CalDAV an d'Infomaniak REST API, mat JSON-, Tabell- a liesbarer Textausgab. Selwecht Philosophie wéi meng aner CLIs - Terminal-éischt a gebaut fir datt KI-Agenten et direkt iwwer Shell-Befehle kënne benotzen, keen MCP Server oder Protokoll néideg.",
-        de: "Ein inoffizielles Open-Source-CLI für Infomaniak, mit dem du deine kSuite-Konten, kDrive, Mail, Kontakte, Kalender und kChat von jedem Terminal aus verwalten kannst. In Python mit Token-basierter Authentifizierung (keine Browser-Sitzung) gebaut, spricht es IMAP, CardDAV/CalDAV und die Infomaniak-REST-API, mit JSON-, Tabellen- und lesbarer Textausgabe. Dieselbe Philosophie wie meine anderen CLIs - Terminal-first und so gebaut, dass KI-Agenten es direkt über Shell-Befehle nutzen können, kein MCP-Server oder Protokoll erforderlich.",
-        fr: "Un CLI non officiel et open source pour Infomaniak qui permet de gérer vos comptes kSuite, kDrive, mail, contacts, calendrier et kChat depuis n'importe quel terminal. Construit en Python avec une authentification par token (pas de session navigateur), il parle IMAP, CardDAV/CalDAV et l'API REST d'Infomaniak, avec une sortie JSON, tableau et texte lisible. Même philosophie que mes autres CLIs - terminal-first et conçu pour que les agents IA puissent l'utiliser directement via des commandes shell, sans serveur MCP ni protocole."
+        en: "I built this CLI mainly for AI agents. With one command, they read my Infomaniak mail, files and calendars as JSON.",
+        pt: "Criei esta CLI sobretudo para agentes de IA. Com um só comando, leem o meu correio, os ficheiros e os calendários do Infomaniak em JSON.",
+        lu: "Ech hunn dës CLI virun allem fir KI-Agente gebaut. Mat engem eenzege Kommando liesen si meng E-Mailen, Fichieren a Kalenneren vun Infomaniak als JSON.",
+        de: "Ich habe diese CLI vor allem für KI-Agenten gebaut. Mit einem Befehl lesen sie meine E-Mails, Dateien und Kalender bei Infomaniak als JSON.",
+        fr: "J’ai créé cette CLI surtout pour des agents IA. Avec une seule commande, ils lisent mes courriels, mes fichiers et mes calendriers Infomaniak en JSON."
     },
     "projects.azwhere.title": {
         en: "az-where",
@@ -1119,11 +820,39 @@ const translations = {
         fr: "az-where"
     },
     "projects.azwhere.desc": {
-        en: "A read-only command-line tool for Azure that checks where VM sizes can deploy using Azure Policy, SKU availability, subscription restrictions, and live quota. It checks supported resources in Terraform and Bicep files before deployment and also offers resource availability checks, VM pricing estimates, and output for scripts.",
-        pt: "Uma ferramenta de linha de comandos de leitura para Azure que verifica onde é possível implementar VMs, tendo em conta as políticas, a disponibilidade dos SKUs, as restrições da subscrição e as quotas atuais. Verifica recursos suportados em ficheiros Terraform e Bicep antes da implementação e inclui consultas de disponibilidade, estimativas de preços de VMs e formatos de saída para scripts.",
-        lu: "En Azure-Kommandozeilentool mat Lieszougrëff, dat iwwerpréift, wou VM-Gréissten agesat kënne ginn. Et berécksiichtegt Azure Policy, d’Disponibilitéit vun de SKUen, d’Restriktioune vum Abonnement an déi aktuell Quoten. Et préift ënnerstëtzt Ressourcen an Terraform- a Bicep-Dateie virum Deployment a bitt och Disponibilitéitskontrollen, VM-Präisschätzungen an Ausgabe fir Scripten.",
-        de: "Ein schreibgeschütztes Kommandozeilentool für Azure, das anhand von Azure Policy, SKU-Verfügbarkeit, Abonnementbeschränkungen und aktuellen Kontingenten prüft, wo sich VM-Größen bereitstellen lassen. Es prüft unterstützte Ressourcen in Terraform- und Bicep-Dateien vor der Bereitstellung und bietet außerdem Verfügbarkeitsprüfungen, VM-Kostenschätzungen und Ausgabeformate für Skripte.",
-        fr: "Un outil en ligne de commande en lecture seule pour Azure. Il vérifie où déployer différentes tailles de VM selon Azure Policy, la disponibilité des SKU, les restrictions de l’abonnement et les quotas actuels. Il contrôle les ressources prises en charge dans les fichiers Terraform et Bicep avant le déploiement et propose aussi des vérifications de disponibilité, des estimations de prix et des formats de sortie pour les scripts."
+        en: "Before I create an Azure server, I check which regions allow it and what it could cost. I can also check Terraform and Bicep files.",
+        pt: "Antes de criar um servidor no Azure, verifico que regiões o permitem e quanto pode custar. Também posso verificar ficheiros Terraform e Bicep.",
+        lu: "Ier ech en Azure-Server uleeën, préiwen ech, a wéi enge Regiounen dat geet a wat et kaschte kéint. Ech kann och Terraform- a Bicep-Fichiere préiwen.",
+        de: "Vor dem Anlegen eines Azure-Servers prüfe ich die verfügbaren Regionen und die voraussichtlichen Kosten. Ich kann auch Terraform- und Bicep-Dateien prüfen.",
+        fr: "Avant de créer un serveur Azure, je vérifie quelles régions l’autorisent et combien il pourrait coûter. Je peux aussi vérifier les fichiers Terraform et Bicep."
+    },
+    "projects.ansible-web-infrastructure.title": {
+        en: "Ansible Web Infrastructure",
+        pt: "Infraestrutura web com Ansible",
+        lu: "Webinfrastruktur mat Ansible",
+        de: "Web-Infrastruktur mit Ansible",
+        fr: "Infrastructure web avec Ansible"
+    },
+    "projects.ansible-web-infrastructure.desc": {
+        en: "I used Ansible to build a load-balanced website on four servers. One playbook builds it, and a second one removes it.",
+        pt: "Usei o Ansible para criar um site com balanceamento de carga em quatro servidores. Um playbook cria-o e outro remove-o.",
+        lu: "Ech hu mat Ansible eng Websäit mat Load Balancing op véier Server opgebaut. Ee Playbook baut se op, en anert läscht se erëm.",
+        de: "Mit Ansible habe ich eine Website mit Lastverteilung auf vier Servern aufgebaut. Ein Playbook baut sie auf, ein zweites entfernt sie.",
+        fr: "J’ai utilisé Ansible pour créer un site web avec répartition de charge sur quatre serveurs. Un playbook le crée, un autre le supprime."
+    },
+    "projects.hybrid-cloud-devops.title": {
+        en: "Hybrid Cloud DevOps",
+        pt: "Hybrid Cloud DevOps",
+        lu: "Hybrid Cloud DevOps",
+        de: "Hybrid Cloud DevOps",
+        fr: "Hybrid Cloud DevOps"
+    },
+    "projects.hybrid-cloud-devops.desc": {
+        en: "I used Kubernetes to update the service behind Mission Control. The dashboard kept showing live readings as each copy changed version.",
+        pt: "Usei o Kubernetes para atualizar o serviço do Mission Control. O painel continuou a mostrar novas leituras enquanto cada cópia mudava de versão.",
+        lu: "Ech hu mat Kubernetes den Dateservice vu Mission Control aktualiséiert. Den Tableau huet beim Wiessel vun all Kopie weider nei Wäerter gewisen.",
+        de: "Ich habe den Datendienst von Mission Control mit Kubernetes aktualisiert. Während des Versionswechsels zeigte das Dashboard weiter aktuelle Messwerte an.",
+        fr: "J’ai mis à jour le service de données de Mission Control avec Kubernetes. Le tableau de bord a continué à afficher les mesures pendant le déploiement."
     },
     "projects.aws-image-converter.title": {
         en: "AWS Image Converter",
@@ -1133,11 +862,11 @@ const translations = {
         fr: "Convertisseur d’images sur AWS"
     },
     "projects.aws-image-converter.desc": {
-        en: "An AWS Academy team project that converts and resizes images for web publishing. A Flask portal on EC2 accepts uploads, private S3 storage triggers Lambda, and the portal shows a before-and-after preview with a temporary download link.",
-        pt: "Um projeto de equipa da AWS Academy que converte e redimensiona imagens para publicação na web. Um portal Flask em EC2 recebe os ficheiros, o armazenamento privado em S3 aciona o Lambda e o portal mostra uma comparação antes e depois com um link temporário para descarregar.",
-        lu: "En Teamprojet vun der AWS Academy, dee Biller fir d’Publikatioun um Web konvertéiert a verklengert. E Flask-Portal op EC2 hëlt d’Fichieren entgéint, de private S3-Späicher start Lambda, an de Portal weist de Virun-an-Duerno-Verglach mat engem temporären Downloadlink.",
-        de: "Ein Teamprojekt der AWS Academy, das Bilder für Webpublikationen konvertiert und verkleinert. Ein Flask-Portal auf EC2 nimmt Uploads an, ein privater S3-Bucket löst Lambda aus und das Portal zeigt einen Vorher-nachher-Vergleich mit einem temporären Downloadlink.",
-        fr: "Un projet d’équipe AWS Academy qui convertit et redimensionne des images pour la publication web. Un portail Flask sur EC2 reçoit les fichiers, le stockage privé sur S3 déclenche Lambda et le portail affiche un aperçu avant/après avec un lien de téléchargement temporaire."
+        en: "Our team built a tool to prepare images for the web. In one test, we cut the file size by 91.6%.",
+        pt: "A nossa equipa criou uma ferramenta para preparar imagens para a web. Num teste, reduzimos o tamanho do ficheiro em 91,6%.",
+        lu: "Mir hunn en Tool gebaut, dat Biller fir de Web virbereet. An engem Test hu mir de Fichier ëm 91,6 % verkleinert.",
+        de: "Unser Team entwickelte ein Werkzeug für Webbilder. In einem Test verringerten wir die Dateigröße um 91,6 %.",
+        fr: "Notre équipe a conçu un outil pour préparer des images pour le web. Lors d’un essai, nous avons réduit la taille du fichier de 91,6 %."
     },
     "projects.minicfl-az104.title": {
         en: "MiniCFL - Azure AZ-104 Demonstration",
@@ -1147,46 +876,25 @@ const translations = {
         fr: "MiniCFL - Démonstration Azure AZ-104"
     },
     "projects.minicfl-az104.desc": {
-        en: "A three-person group project: an Azure AZ-104 administrator demonstration built around a CFL train simulator running Petange → Luxembourg. The train is just the scenario - the real deliverable is a full Azure environment: Entra ID + RBAC, a management-group hierarchy with Policy, tags and budgets, a containerised web app from ACR on App Service, a private PostgreSQL database VM, an Azure Function timer, a VNet with NSGs, and Azure Monitor - across dev and prod in two regions.",
-        pt: "Um projeto de grupo de três pessoas: uma demonstração de administrador Azure AZ-104 construída à volta de um simulador do comboio CFL no trajeto Petange → Luxemburgo. O comboio é apenas o cenário - a verdadeira entrega é um ambiente Azure completo: Entra ID + RBAC, uma hierarquia de grupos de gestão com Policy, tags e orçamentos, uma aplicação web em contentor a partir do ACR no App Service, uma VM de base de dados PostgreSQL privada, um timer com Azure Function, uma VNet com NSGs e o Azure Monitor - em dev e prod em duas regiões.",
-        lu: "E Grupp-Projet vun dräi Persounen: eng Azure AZ-104 Administrateur-Demonstratioun ronderëm ee CFL-Zuchsimulator op der Streck Petange → Lëtzebuerg. Den Zuch ass nëmmen de Szenario - déi richteg Liwwerung ass eng komplett Azure-Ëmgéigend: Entra ID + RBAC, eng Management-Group-Hierarchie mat Policy, Tags a Budgeten, eng containeriséiert Web-App aus dem ACR um App Service, eng privat PostgreSQL-Datebank-VM, en Azure-Function-Timer, eng VNet mat NSGen an den Azure Monitor - iwwer Dev a Prod an zwou Regiounen.",
-        de: "Ein Gruppenprojekt von drei Personen: eine Azure-AZ-104-Administrator-Demonstration rund um einen Simulator des CFL-Zuges auf der Strecke Petange → Luxemburg. Der Zug ist nur das Szenario - die eigentliche Leistung ist eine vollständige Azure-Umgebung: Entra ID + RBAC, eine Management-Group-Hierarchie mit Policy, Tags und Budgets, eine containerisierte Web-App aus der ACR im App Service, eine private PostgreSQL-Datenbank-VM, ein Azure-Function-Timer, ein VNet mit NSGs und Azure Monitor - über Dev und Prod in zwei Regionen.",
-        fr: "Un projet de groupe de trois personnes : une démonstration d'administrateur Azure AZ-104 construite autour d'un simulateur du train CFL sur la ligne Petange → Luxembourg. Le train n'est que le scénario - le vrai livrable est un environnement Azure complet : Entra ID + RBAC, une hiérarchie de groupes d'administration avec Policy, étiquettes et budgets, une application web conteneurisée depuis l'ACR sur App Service, une VM de base de données PostgreSQL privée, un minuteur Azure Function, un VNet avec NSGs et Azure Monitor - en dev et prod sur deux régions."
-    },
-    "projects.modal.relatedProjects": {
-        en: "Related Projects",
-        pt: "Projetos relacionados",
-        lu: "Verbonne Projeten",
-        de: "Verwandte Projekte",
-        fr: "Projets liés"
+        en: "Our team simulated a train from Pétange to Luxembourg. The tracker shows its position, the next station and any delay.",
+        pt: "A nossa equipa simulou um comboio de Pétange para o Luxemburgo. A página mostra a posição, a próxima estação e eventuais atrasos.",
+        lu: "Mir hunn en Zuch vu Péiteng an d'Stad simuléiert. D'Säit weist d'Positioun, déi nächst Gare an eng eventuell Verspéidung.",
+        de: "Unser Team simulierte eine Zugfahrt von Petingen nach Luxemburg. Die Anzeige zeigt Position, nächsten Halt und Verspätung.",
+        fr: "Notre équipe a simulé un trajet en train de Pétange à Luxembourg. La page affiche sa position, le prochain arrêt et le retard éventuel."
     },
     "search.placeholder": {
-        en: "Search projects, certifications, skills...",
-        pt: "Pesquisar projetos, certificações, competências...",
-        lu: "Projeten, Zertifikater, Fäegkeeten sichen...",
-        de: "Projekte, Zertifikate, Fähigkeiten suchen...",
-        fr: "Rechercher projets, certifications, compétences..."
+        en: "Search projects, skills or training",
+        pt: "Pesquisar projetos, competências ou formação",
+        lu: "Projeten, Kompetenzen oder Formatioune sichen",
+        de: "Projekte, Kenntnisse oder Kurse suchen",
+        fr: "Rechercher un projet, une compétence ou une formation"
     },
     "search.hint.keyboard": {
-        en: "to navigate * to select * to close",
-        pt: "para navegar * para selecionar * para fechar",
-        lu: "fir ze navigéieren * fir ze wielen * fir zou ze maachen",
-        de: "zum Navigieren * zum Auswählen * zum Schließen",
-        fr: "pour naviguer * pour sélectionner * pour fermer"
-    },
-    "search.hint.mobile": {
-        en: "Tap a result to open • Tap × to close",
-        pt: "Toca num resultado para abrir • Toca × para fechar",
-        lu: "Tipp e Resultat fir opzemaachen • Tipp × fir zou ze maachen",
-        de: "Tippe auf ein Ergebnis zum Öffnen • Tippe × zum Schließen",
-        fr: "Appuyez sur un résultat pour ouvrir • Appuyez × pour fermer"
-    },
-    "search.empty.initial": {
-        en: "Start typing to search...",
-        pt: "Começa a escrever para pesquisar...",
-        lu: "Fänk un ze tippen fir ze sichen...",
-        de: "Beginne zu tippen zum Suchen...",
-        fr: "Commencez à taper pour rechercher..."
+        en: "Use the arrow keys to browse. Press Enter to open or Esc to close.",
+        pt: "Use as setas para navegar. Prima Enter para abrir ou Esc para fechar.",
+        lu: "Benotzt d'Feiltaste fir ze navigéieren. Dréckt Enter fir opzemaachen oder Esc fir zouzemaachen.",
+        de: "Mit den Pfeiltasten auswählen, mit Enter öffnen und mit Esc schließen.",
+        fr: "Utilisez les flèches pour naviguer, Entrée pour ouvrir et Échap pour fermer."
     },
     "search.empty.noResults": {
         en: "No results found for",
@@ -1195,40 +903,26 @@ const translations = {
         de: "Keine Ergebnisse gefunden für",
         fr: "Aucun résultat trouvé pour"
     },
-    "search.error.notReady": {
-        en: "Search not ready. Please try again.",
-        pt: "Pesquisa não pronta. Por favor tenta novamente.",
-        lu: "Sich net prett. Probéier w.e.g. nach emol.",
-        de: "Suche nicht bereit. Bitte versuche es erneut.",
-        fr: "Recherche non prête. Veuillez réessayer."
-    },
     "search.section.quickLinks": {
-        en: "Quick Links",
-        pt: "Ligações Rápidas",
-        lu: "Séier Linken",
-        de: "Schnellzugriffe",
-        fr: "Liens Rapides"
-    },
-    "search.section.actions": {
-        en: "Actions",
-        pt: "Ações",
-        lu: "Aktiounen",
-        de: "Aktionen",
-        fr: "Actions"
+        en: "Shortcuts",
+        pt: "Atalhos",
+        lu: "Ofkierzungen",
+        de: "Schnellzugriff",
+        fr: "Raccourcis"
     },
     "search.section.recent": {
-        en: "Recent Searches",
-        pt: "Pesquisas Recentes",
-        lu: "Rezent Sichungen",
+        en: "Recent searches",
+        pt: "Pesquisas recentes",
+        lu: "Rezent Recherchen",
         de: "Letzte Suchen",
-        fr: "Recherches Récentes"
+        fr: "Recherches récentes"
     },
     "search.section.popularTech": {
-        en: "Popular Technologies",
-        pt: "Tecnologias Populares",
-        lu: "Populär Technologien",
-        de: "Beliebte Technologien",
-        fr: "Technologies Populaires"
+        en: "Technologies",
+        pt: "Tecnologias",
+        lu: "Technologien",
+        de: "Technologien",
+        fr: "Technologies"
     },
     "search.section.projects": {
         en: "Projects",
@@ -1245,95 +939,32 @@ const translations = {
         fr: "Certifications"
     },
     "search.section.formations": {
-        en: "Training & Workshops",
-        pt: "Formações & Workshops",
-        lu: "Formatiounen & Workshops",
-        de: "Schulungen & Workshops",
-        fr: "Formations & Ateliers"
-    },
-    "search.action.downloadCv": {
-        en: "Download CV",
-        pt: "Descarregar CV",
-        lu: "CV eroflueden",
-        de: "Lebenslauf herunterladen",
-        fr: "Télécharger CV"
-    },
-    "search.action.downloadCv.desc": {
-        en: "Choose language (EN / FR)",
-        pt: "Escolher idioma (EN / FR)",
-        lu: "Sprooch wielen (EN / FR)",
-        de: "Sprache wählen (EN / FR)",
-        fr: "Choisir la langue (EN / FR)"
-    },
-    "search.action.goProjects": {
-        en: "Go to Projects",
-        pt: "Ir para Projetos",
-        lu: "Zu Projeten goen",
-        de: "Zu Projekten gehen",
-        fr: "Aller aux Projets"
-    },
-    "search.action.goProjects.desc": {
-        en: "Open the projects page",
-        pt: "Abrir a página de projetos",
-        lu: "Projete Säit opmaachen",
-        de: "Öffne die Projektseite",
-        fr: "Ouvrir la page des projets"
-    },
-    "search.action.goCertifications": {
-        en: "Go to Certifications",
-        pt: "Ir para Certificações",
-        lu: "Zu Zertifikater goen",
-        de: "Zu Zertifikaten gehen",
-        fr: "Aller aux Certifications"
-    },
-    "search.action.goCertifications.desc": {
-        en: "Open the certifications page",
-        pt: "Abrir a página de certificações",
-        lu: "Zertifikater Säit opmaachen",
-        de: "Öffne die Zertifikate-Seite",
-        fr: "Ouvrir la page des certifications"
+        en: "Training and events",
+        pt: "Formação e eventos",
+        lu: "Formatiounen an Evenementer",
+        de: "Schulungen und Veranstaltungen",
+        fr: "Formations et événements"
     },
     "search.action.goHome": {
-        en: "Go to Home",
-        pt: "Ir para Início",
-        lu: "Zu Startsäit goen",
-        de: "Zur Startseite gehen",
-        fr: "Aller à l'Accueil"
-    },
-    "search.action.goHome.desc": {
-        en: "Open the main page",
-        pt: "Abrir a página principal",
-        lu: "Haaptsäit opmaachen",
-        de: "Öffne die Hauptseite",
-        fr: "Ouvrir la page principale"
+        en: "Home",
+        pt: "Início",
+        lu: "Startsäit",
+        de: "Startseite",
+        fr: "Accueil"
     },
     "search.quicklink.allProjects": {
-        en: "All Projects",
-        pt: "Todos os Projetos",
+        en: "All projects",
+        pt: "Todos os projetos",
         lu: "All Projeten",
         de: "Alle Projekte",
-        fr: "Tous les Projets"
+        fr: "Tous les projets"
     },
     "search.quicklink.allCertifications": {
-        en: "All Certifications",
-        pt: "Todas as Certificações",
-        lu: "All Zertifikater",
-        de: "Alle Zertifikate",
-        fr: "Toutes les Certifications"
-    },
-    "search.quicklink.contact": {
-        en: "Contact",
-        pt: "Contacto",
-        lu: "Kontakt",
-        de: "Kontakt",
-        fr: "Contact"
-    },
-    "search.quicklink.downloadCv": {
-        en: "Download CV",
-        pt: "Descarregar CV",
-        lu: "CV eroflueden",
-        de: "Lebenslauf herunterladen",
-        fr: "Télécharger CV"
+        en: "Certifications and training",
+        pt: "Certificações e formação",
+        lu: "Zertifikater a Formatiounen",
+        de: "Zertifikate und Schulungen",
+        fr: "Certifications et formations"
     },
     "projects.rds.title": {
         en: "Remote Desktop Services (RDS) Documentation",
@@ -1343,11 +974,11 @@ const translations = {
         fr: "Documentation Remote Desktop Services (RDS)"
     },
     "projects.rds.desc": {
-        en: "My two-person team documented and demonstrated a Windows Server 2022 Remote Desktop Services deployment. It combines AD DS, DNS, RD Web Access, and a session-based collection so students can securely access a shared desktop from external Windows 11 clients.",
-        pt: "A minha equipa de duas pessoas documentou e demonstrou uma implementação de Remote Desktop Services no Windows Server 2022. Combina AD DS, DNS, RD Web Access e uma coleção baseada em sessão para que os alunos possam aceder com segurança a um desktop partilhado a partir de clientes Windows 11 externos.",
-        lu: "Meng Zwee-Persounen-Equipe huet eng Remote Desktop Services Umsetzung op Windows Server 2022 dokumentéiert a presentéiert. Et kombinéiert AD DS, DNS, RD Web Access an eng Session-baséiert Collection, sou datt d'Schüler sécher op en deelen Desktop vun externe Windows 11 Clienten zougräife kënnen.",
-        de: "Mein Zweier-Team hat eine Remote-Desktop-Services-Bereitstellung auf Windows Server 2022 dokumentiert und demonstriert. Sie kombiniert AD DS, DNS, RD Web Access und eine sitzungsbasierte Sammlung, damit Schüler sicher auf einen gemeinsamen Desktop von externen Windows-11-Clients zugreifen können.",
-        fr: "Mon équipe de deux personnes a documenté et présenté un déploiement Remote Desktop Services sur Windows Server 2022. Il combine AD DS, DNS, RD Web Access et une collection basée sur des sessions afin que les élèves puissent accéder en toute sécurité à un bureau partagé depuis des clients Windows 11 externes."
+        en: "We showed how students can open a school desktop or a single Windows app on a personal laptop.",
+        pt: "Mostrámos como os alunos podem abrir o ambiente de trabalho da escola ou uma aplicação Windows num portátil pessoal.",
+        lu: "Mir hu gewisen, wéi Schüler de Schoulbureau oder eng eenzel Windows-App um eegene Laptop opmaache kënnen.",
+        de: "Wir zeigten, wie Schüler einen Schuldesktop oder eine einzelne Windows-App auf dem eigenen Laptop öffnen können.",
+        fr: "Nous avons montré comment ouvrir le bureau de l’école ou une application Windows sur un ordinateur portable personnel."
     },
     "projects.unraid.title": {
         en: "UnRAID Storage Server (NAS)",
@@ -1357,11 +988,11 @@ const translations = {
         fr: "Serveur de stockage UnRAID (NAS)"
     },
     "projects.unraid.desc": {
-        en: "For the Cloud Infrastructure 2 module, my two-person team took a bare Intel 2U rack server and turned it into a full NAS: hardware RAID 5 on an Areca ARC-1880 controller, a Btrfs RAID 1 mirror, SMB shares with per-user permissions, out-of-band management, and an iSCSI block-storage target tested from a Windows client.",
-        pt: "Para o módulo Cloud Infrastructure 2, a minha equipa de duas pessoas pegou num servidor rack Intel 2U vazio e transformou-o num NAS completo: RAID 5 por hardware num controlador Areca ARC-1880, um espelho Btrfs RAID 1, partilhas SMB com permissões por utilizador, gestão out-of-band e um alvo de armazenamento em bloco iSCSI testado a partir de um cliente Windows.",
-        lu: "Fir de Modul Cloud Infrastructure 2 huet meng Zwee-Persounen-Equipe e blanke Intel 2U Rackserver geholl an en an e komplette NAS verwandelt: Hardware-RAID 5 op engem Areca ARC-1880 Controller, e Btrfs-RAID-1-Spigel, SMB-Deelunge mat Rechter pro Benotzer, Out-of-Band-Verwaltung an en iSCSI-Block-Späicher-Zil, getest vun engem Windows-Client.",
-        de: "Für das Modul Cloud Infrastructure 2 nahm mein Zweier-Team einen blanken Intel-2U-Rackserver und machte daraus ein vollständiges NAS: Hardware-RAID 5 auf einem Areca-ARC-1880-Controller, ein Btrfs-RAID-1-Spiegel, SMB-Freigaben mit Rechten pro Benutzer, Out-of-Band-Verwaltung und ein iSCSI-Blockspeicher-Ziel, getestet von einem Windows-Client.",
-        fr: "Pour le module Cloud Infrastructure 2, mon équipe de deux personnes a pris un serveur rack Intel 2U nu et en a fait un NAS complet : RAID 5 matériel sur un contrôleur Areca ARC-1880, un miroir Btrfs RAID 1, des partages SMB avec permissions par utilisateur, une gestion hors bande et une cible de stockage en bloc iSCSI testée depuis un client Windows."
+        en: "We turned a bare server into shared storage. Each user gets access to specific folders. A Windows PC can also use a network disk.",
+        pt: "Transformámos um servidor vazio em armazenamento partilhado. Cada utilizador acede a pastas específicas. Um PC Windows também pode usar um disco de rede.",
+        lu: "Mir hunn e Server als gemeinsame Späicher ageriicht. All Benotzer huet Zougrëff op bestëmmten Dossieren. E Windows-PC kann och en Netzwierkdisk benotzen.",
+        de: "Wir bauten einen Server zum gemeinsamen Speicher aus. Jeder Nutzer hat Zugriff auf bestimmte Ordner. Ein Windows-PC kann auch eine Netzwerkfestplatte nutzen.",
+        fr: "Nous avons transformé un serveur nu en espace partagé. Chaque utilisateur accède à des dossiers précis. Un PC Windows peut aussi utiliser un disque réseau."
     },
     "projects.vircl-virtualization.title": {
         en: "Server Virtualization Systems",
@@ -1371,11 +1002,11 @@ const translations = {
         fr: "Systèmes de virtualisation de serveurs"
     },
     "projects.vircl-virtualization.desc": {
-        en: "For the VIRCL module of the BTS in Cloud Computing, my two-person team deployed and compared VMware ESXi/vCenter and Proxmox VE across four HP servers - 17 virtualization features on both, from VM lifecycle and shared NFS/iSCSI storage to live migration and backups. Our Clustering specialisation nested a third node inside the opposite hypervisor on each side to build real three-node quorum with vSphere HA/DRS and Proxmox HA.",
-        pt: "Para o módulo VIRCL do BTS em Cloud Computing, a minha equipa de duas pessoas implementou e comparou o VMware ESXi/vCenter e o Proxmox VE em quatro servidores HP - 17 funcionalidades de virtualização em ambos, do ciclo de vida das VMs e armazenamento partilhado NFS/iSCSI à migração em tempo real e backups. A nossa especialização em Clustering aninhou um terceiro nó dentro do hipervisor oposto de cada lado para criar um quórum real de três nós com vSphere HA/DRS e HA do Proxmox.",
-        lu: "Fir de VIRCL-Modul vum BTS Cloud Computing huet meng Zwee-Persounen-Equipe de VMware ESXi/vCenter an de Proxmox VE op véier HP-Serveren installéiert a verglach - 17 Virtualiséierungsfunktiounen op béiden, vum VM-Liewenszyklus a gedeelten NFS/iSCSI-Späicher bis Live-Migratioun a Backups. Eis Clustering-Spezialisatioun huet op all Säit en drëtten Node am géigeniwwerleienden Hypervisor nestéiert fir e richtege Quorum mat dräi Noden mat vSphere HA/DRS a Proxmox HA opzebauen.",
-        de: "Für das VIRCL-Modul des BTS Cloud Computing setzte mein Zweier-Team VMware ESXi/vCenter und Proxmox VE auf vier HP-Servern ein und verglich sie - 17 Virtualisierungsfunktionen auf beiden, vom VM-Lebenszyklus und gemeinsamem NFS/iSCSI-Speicher bis zu Live-Migration und Backups. Unsere Clustering-Spezialisierung verschachtelte auf jeder Seite einen dritten Knoten im jeweils anderen Hypervisor, um ein echtes Drei-Knoten-Quorum mit vSphere HA/DRS und Proxmox HA aufzubauen.",
-        fr: "Pour le module VIRCL du BTS en Cloud Computing, mon équipe de deux personnes a déployé et comparé VMware ESXi/vCenter et Proxmox VE sur quatre serveurs HP - 17 fonctionnalités de virtualisation sur les deux, du cycle de vie des VM et du stockage partagé NFS/iSCSI à la migration à chaud et aux sauvegardes. Notre spécialisation Clustering a imbriqué un troisième nœud dans l'hyperviseur opposé de chaque côté pour bâtir un vrai quorum à trois nœuds avec vSphere HA/DRS et HA Proxmox."
+        en: "We compared 17 features in VMware and Proxmox. On both platforms, we moved a running virtual machine between servers.",
+        pt: "Comparámos 17 funcionalidades do VMware e do Proxmox. Nas duas plataformas, movemos uma máquina virtual entre servidores enquanto funcionava.",
+        lu: "Mir hu 17 Funktioune vu VMware a Proxmox verglach. Op béide Plattforme hu mir eng lafend virtuell Maschinn op en anere Server geplënnert.",
+        de: "Wir verglichen 17 Funktionen von VMware und Proxmox. Auf beiden Plattformen verschoben wir eine laufende virtuelle Maschine auf einen anderen Server.",
+        fr: "Nous avons comparé 17 fonctions de VMware et de Proxmox. Sur chaque plateforme, nous avons déplacé une machine virtuelle en marche vers un autre serveur."
     },
     "footer.copyright": {
         en: "© {year} Guilherme Videira Marques.",
@@ -1397,5 +1028,614 @@ const translations = {
         lu: "All meng Links",
         de: "Alle meine Links",
         fr: "Tous mes liens"
+    },
+    "nav.contact": {
+        en: "Contact",
+        pt: "Contacto",
+        lu: "Kontakt",
+        de: "Kontakt",
+        fr: "Contact"
+    },
+    "nav.main": {
+        en: "Main navigation",
+        pt: "Navegação principal",
+        lu: "Haaptnavigatioun",
+        de: "Hauptnavigation",
+        fr: "Navigation principale"
+    },
+    "nav.skip": {
+        en: "Skip to content",
+        pt: "Saltar para o conteúdo",
+        lu: "Bei den Inhalt",
+        de: "Zum Inhalt",
+        fr: "Aller au contenu"
+    },
+    "nav.menu": {
+        en: "Menu",
+        pt: "Menu",
+        lu: "Menü",
+        de: "Menü",
+        fr: "Menu"
+    },
+    "nav.language": {
+        en: "Change language",
+        pt: "Mudar de idioma",
+        lu: "Sprooch wiesselen",
+        de: "Sprache wechseln",
+        fr: "Changer de langue"
+    },
+    "nav.theme": {
+        en: "Switch theme",
+        pt: "Mudar de tema",
+        lu: "Thema wiesselen",
+        de: "Darstellung wechseln",
+        fr: "Changer de thème"
+    },
+    "nav.search": {
+        en: "Search the portfolio",
+        pt: "Pesquisar no portefólio",
+        lu: "Am Portfolio sichen",
+        de: "Portfolio durchsuchen",
+        fr: "Rechercher dans le portfolio"
+    },
+    "action.close": {
+        en: "Close",
+        pt: "Fechar",
+        lu: "Zoumaachen",
+        de: "Schließen",
+        fr: "Fermer"
+    },
+    "action.clear": {
+        en: "Clear",
+        pt: "Limpar",
+        lu: "Läschen",
+        de: "Löschen",
+        fr: "Effacer"
+    },
+    "home.intro": {
+        en: "I’m Gui, a Cloud Computing student in Luxembourg. I co-founded Cylro, where I build tools that help teams edit and publish websites.",
+        pt: "Sou o Gui, estudante de Cloud Computing no Luxemburgo. Sou cofundador da Cylro, onde desenvolvo ferramentas para as equipas editarem e publicarem sites.",
+        lu: "Ech sinn de Gui a studéiere Cloud Computing zu Lëtzebuerg. Ech hunn Cylro matgegrënnt. Do bauen ech Tools, mat deenen Ekippe Websäiten änneren a publizéieren.",
+        de: "Ich bin Gui und studiere Cloud Computing in Luxemburg. Ich habe Cylro mitgegründet. Dort entwickle ich Werkzeuge, mit denen Teams Websites bearbeiten und veröffentlichen.",
+        fr: "Je m’appelle Gui et j’étudie le cloud computing au Luxembourg. J’ai cofondé Cylro, où je développe des outils pour créer et publier des sites en équipe."
+    },
+    "skills.cloud.example": {
+        en: "I deploy apps on Azure and run services on Linux with Docker and Kubernetes.",
+        pt: "Publico aplicações no Azure e executo serviços em Linux com Docker e Kubernetes.",
+        lu: "Ech installéieren Apps op Azure a bedreiwe Servicer op Linux mat Docker a Kubernetes.",
+        de: "Ich stelle Apps in Azure bereit und betreibe Dienste unter Linux mit Docker und Kubernetes.",
+        fr: "Je déploie des applications sur Azure et je gère des services Linux avec Docker et Kubernetes."
+    },
+    "skills.network.example": {
+        en: "I separate devices on a network and set up secure remote access.",
+        pt: "Separo dispositivos na rede e configuro o acesso remoto seguro.",
+        lu: "Ech trenne Geräter am Netz a riichten e séchere Fernzougrëff an.",
+        de: "Ich trenne Geräte im Netzwerk und richte sichere Fernzugriffe ein.",
+        fr: "Je sépare les appareils sur le réseau et je configure les accès à distance."
+    },
+    "skills.development.example": {
+        en: "I build web interfaces, databases and APIs with TypeScript and Python.",
+        pt: "Crio interfaces web, bases de dados e APIs com TypeScript e Python.",
+        lu: "Ech entwéckele Websäiten, Datebanken an APIe mat TypeScript a Python.",
+        de: "Ich entwickle Weboberflächen, Datenbanken und APIs mit TypeScript und Python.",
+        fr: "Je développe des interfaces web, des bases de données et des API avec TypeScript et Python."
+    },
+    "skills.ai.example": {
+        en: "I connect AI agents to tools that handle voice notes and scheduled tasks.",
+        pt: "Ligo agentes de IA a ferramentas para processar mensagens de voz e executar tarefas agendadas.",
+        lu: "Ech verbanne KI-Agente mat Tools fir Stëmmnoriichten a geplangten Aufgaben.",
+        de: "Ich verbinde KI-Agenten mit Werkzeugen für Sprachnachrichten und geplante Aufgaben.",
+        fr: "Je relie des agents IA à des outils qui traitent les messages vocaux et exécutent des tâches planifiées."
+    },
+    "skills.security.example": {
+        en: "I control access to apps, monitor services and test how to restore backups.",
+        pt: "Controlo o acesso às aplicações, monitorizo serviços e testo o restauro de cópias de segurança.",
+        lu: "Ech reegelen den Zougrëff op Apps, iwwerwaache Servicer a testen d'Restauratioun vu Backuppen.",
+        de: "Ich verwalte App-Zugriffe, überwache Dienste und teste die Wiederherstellung aus Backups.",
+        fr: "Je gère les accès aux applications, je surveille les services et je teste la restauration des sauvegardes."
+    },
+    "search.count": {
+        en: "Results ({count})",
+        pt: "Resultados ({count})",
+        lu: "Resultater ({count})",
+        de: "Ergebnisse ({count})",
+        fr: "Résultats ({count})"
+    },
+    "career.work": {
+        en: "Work experience",
+        pt: "Experiência profissional",
+        lu: "Beruffserfarung",
+        de: "Berufserfahrung",
+        fr: "Expérience professionnelle"
+    },
+    "career.education": {
+        en: "Education",
+        pt: "Formação académica",
+        lu: "Ausbildung",
+        de: "Ausbildung",
+        fr: "Études"
+    },
+    "skills.network.summary": {
+        en: "Routing, VPNs and DNS",
+        pt: "Encaminhamento, VPN e DNS",
+        lu: "Routing, VPN an DNS",
+        de: "Routing, VPN und DNS",
+        fr: "Routage, VPN et DNS"
+    },
+    "skills.ai.summary": {
+        en: "AI agents and speech recognition",
+        pt: "Agentes de IA e reconhecimento de voz",
+        lu: "KI-Agenten a Sproocherkennung",
+        de: "KI-Agenten und Spracherkennung",
+        fr: "Agents IA et reconnaissance vocale"
+    },
+    "skills.security.summary": {
+        en: "Access, monitoring and recovery",
+        pt: "Acessos, monitorização e recuperação",
+        lu: "Zougrëff, Iwwerwaachung a Restauratioun",
+        de: "Zugriff, Überwachung und Wiederherstellung",
+        fr: "Accès, surveillance et restauration"
+    },
+    "skills.intro": {
+        en: "Open a skill to see how I used it in a project.",
+        pt: "Selecione uma competência para ver como a apliquei num projeto.",
+        lu: "Wielt eng Kompetenz fir ze gesinn, wéi ech se an engem Projet agesat hunn.",
+        de: "Wählen Sie eine Fähigkeit aus, um ein Beispiel aus einem Projekt zu sehen.",
+        fr: "Sélectionnez une compétence pour voir comment je l’ai appliquée dans un projet."
+    },
+    "projects.assemblash.desc": {
+        en: "I built a local design editor where you can follow AI edits live, create variants from a spreadsheet and export a multi-page PDF.",
+        pt: "Criei um editor de design local para acompanhar alterações de IA em direto, gerar variantes a partir de uma folha de cálculo e exportar um PDF com várias páginas.",
+        lu: "Ech hunn e lokalen Designeditor gebaut, fir KI-Ännerunge live ze suivéieren, Varianten aus enger Tabell ze maachen an e PDF mat méi Säiten ze exportéieren.",
+        de: "Ich habe einen lokalen Designeditor entwickelt, in dem du KI-Änderungen live verfolgst, Varianten aus einer Tabelle erzeugst und mehrseitige PDFs exportierst.",
+        fr: "J’ai créé un éditeur graphique local pour suivre les modifications de l’IA en direct, générer des variantes à partir d’un tableau et exporter un PDF de plusieurs pages."
+    },
+    "case.problem": {
+        en: "The problem",
+        pt: "O problema",
+        lu: "De Problem",
+        de: "Das Problem",
+        fr: "Le problème"
+    },
+    "case.role": {
+        en: "My role",
+        pt: "O meu papel",
+        lu: "Meng Roll",
+        de: "Meine Rolle",
+        fr: "Mon rôle"
+    },
+    "case.result": {
+        en: "The result",
+        pt: "O resultado",
+        lu: "D'Resultat",
+        de: "Das Ergebnis",
+        fr: "Le résultat"
+    },
+    "case.lessTools": {
+        en: "Show fewer tools",
+        pt: "Mostrar menos ferramentas",
+        lu: "Manner Tools weisen",
+        de: "Weniger Werkzeuge anzeigen",
+        fr: "Afficher moins d’outils"
+    },
+    "case.toolHint": {
+        en: "Underlined tools show other projects that use them.",
+        pt: "As ferramentas sublinhadas mostram outros projetos que as utilizam.",
+        lu: "Ënnerstrachen Tools weisen aner Projeten, déi se benotzen.",
+        de: "Unterstrichene Werkzeuge führen zu weiteren Projekten, die sie nutzen.",
+        fr: "Les outils soulignés ouvrent les autres projets qui les utilisent."
+    },
+    "directory.score": {
+        en: "Exam score",
+        pt: "Nota do exame",
+        lu: "Punkten am Examen",
+        de: "Prüfungsergebnis",
+        fr: "Note d’examen"
+    },
+    "directory.proof": {
+        en: "Verify on Credly",
+        pt: "Verificar no Credly",
+        lu: "Op Credly iwwerpréiwen",
+        de: "Auf Credly prüfen",
+        fr: "Vérifier sur Credly"
+    },
+    "directory.official": {
+        en: "Official page",
+        pt: "Página oficial",
+        lu: "Offiziell Säit",
+        de: "Offizielle Seite",
+        fr: "Page officielle"
+    },
+    "directory.learned": {
+        en: "Topics covered",
+        pt: "Temas abordados",
+        lu: "Behandelt Theemen",
+        de: "Behandelte Themen",
+        fr: "Thèmes abordés"
+    },
+    "directory.related": {
+        en: "Related projects",
+        pt: "Projetos relacionados",
+        lu: "Änlech Projeten",
+        de: "Verwandte Projekte",
+        fr: "Projets associés"
+    },
+    "directory.exams": {
+        en: "Related certifications",
+        pt: "Certificações relacionadas",
+        lu: "Zertifikater zum Theema",
+        de: "Passende Zertifikate",
+        fr: "Certifications associées"
+    },
+    "directory.prep": {
+        en: "How I prepared",
+        pt: "Como me preparei",
+        lu: "Wéi ech mech preparéiert hunn",
+        de: "Meine Vorbereitung",
+        fr: "Ma préparation"
+    },
+    "case.jump": {
+        en: "Sections",
+        pt: "Secções",
+        lu: "Abschnitter",
+        de: "Abschnitte",
+        fr: "Sections"
+    },
+    "case.tools": {
+        en: "Tools and technologies",
+        pt: "Ferramentas e tecnologias",
+        lu: "Tools an Technologien",
+        de: "Werkzeuge und Technologien",
+        fr: "Outils et technologies"
+    },
+    "case.agents.title": {
+        en: "Why a CLI and not an MCP server",
+        pt: "Porquê uma CLI e não um servidor MCP",
+        lu: "Firwat eng CLI an net en MCP-Server",
+        de: "Warum eine CLI und kein MCP-Server",
+        fr: "Pourquoi une CLI et pas un serveur MCP"
+    },
+    "case.agents.intro": {
+        en: "Most coding agents already have a terminal, and a CLI needs nothing more. There is no extra server to host, start or keep up to date.",
+        pt: "A maioria dos agentes de programação já tem um terminal, e uma CLI não precisa de mais nada. Não há outro servidor para alojar, iniciar ou manter atualizado.",
+        lu: "Déi meescht Coding-Agenten hunn schonn en Terminal, an eng CLI brauch näischt méi. Et gëtt keen zousätzleche Server, deen ech hosten, starten oder aktuell halen muss.",
+        de: "Die meisten Coding-Agenten haben bereits ein Terminal, und eine CLI braucht nicht mehr. Es gibt keinen zusätzlichen Server, den ich hosten, starten oder aktuell halten muss.",
+        fr: "La plupart des agents de code ont déjà un terminal, et une CLI n’a besoin de rien d’autre. Il n’y a aucun serveur supplémentaire à héberger, démarrer ou maintenir à jour."
+    },
+    "case.agents.api": {
+        en: "<strong>Raw HTTPS API</strong>: long requests, and the agent must read the API documentation first.",
+        pt: "<strong>API HTTPS direta</strong>: pedidos longos, e o agente tem de ler primeiro a documentação da API.",
+        lu: "<strong>HTTPS-API direkt</strong>: laang Ufroen, an den Agent muss fir d’éischt d’API-Dokumentatioun liesen.",
+        de: "<strong>HTTPS-API direkt</strong>: lange Anfragen, und der Agent muss zuerst die API-Dokumentation lesen.",
+        fr: "<strong>API HTTPS directe</strong> : des requêtes longues, et l’agent doit d’abord lire la documentation de l’API."
+    },
+    "case.agents.mcp": {
+        en: "<strong>MCP server</strong>: one more service to run, secure and keep up to date.",
+        pt: "<strong>Servidor MCP</strong>: mais um serviço para executar, proteger e manter atualizado.",
+        lu: "<strong>MCP-Server</strong>: nach ee Service, deen ech lafe loossen, ofsécheren an aktuell halen muss.",
+        de: "<strong>MCP-Server</strong>: ein weiterer Dienst, den ich betreiben, absichern und aktuell halten muss.",
+        fr: "<strong>Serveur MCP</strong> : un service de plus à faire tourner, sécuriser et maintenir à jour."
+    },
+    "case.agents.cli": {
+        en: "<strong>CLI</strong>: one short command, a JSON answer and help on every command.",
+        pt: "<strong>CLI</strong>: um comando curto, uma resposta em JSON e ajuda em cada comando.",
+        lu: "<strong>CLI</strong>: ee kuerze Kommando, eng Äntwert am JSON-Format an Hëllef bei all Kommando.",
+        de: "<strong>CLI</strong>: ein kurzer Befehl, eine Antwort als JSON und Hilfe zu jedem Befehl.",
+        fr: "<strong>CLI</strong> : une commande courte, une réponse en JSON et une aide pour chaque commande."
+    },
+    "case.related": {
+        en: "Related training and certifications",
+        pt: "Formação e certificações relacionadas",
+        lu: "Formatiounen an Zertifikater zum Thema",
+        de: "Passende Schulungen und Zertifikate",
+        fr: "Formations et certifications associées"
+    },
+    "case.files": {
+        en: "Project files",
+        pt: "Ficheiros do projeto",
+        lu: "Fichiere vum Projet",
+        de: "Projektdateien",
+        fr: "Documents du projet"
+    },
+    "case.report": {
+        en: "Report (PDF)",
+        pt: "Relatório (PDF)",
+        lu: "Rapport (PDF)",
+        de: "Bericht (PDF)",
+        fr: "Rapport (PDF)"
+    },
+    "case.slides": {
+        en: "Presentation (PDF)",
+        pt: "Apresentação (PDF)",
+        lu: "Presentatioun (PDF)",
+        de: "Präsentation (PDF)",
+        fr: "Présentation (PDF)"
+    },
+    "case.available": {
+        en: "File unavailable",
+        pt: "Ficheiro indisponível",
+        lu: "Datei net verfügbar",
+        de: "Datei nicht verfügbar",
+        fr: "Fichier indisponible"
+    },
+    "case.preview": {
+        en: "Enlarge image",
+        pt: "Ampliar imagem",
+        lu: "Bild vergréisseren",
+        de: "Bild vergrößern",
+        fr: "Agrandir l’image"
+    },
+    "case.previous": {
+        en: "Previous image",
+        pt: "Imagem anterior",
+        lu: "Viregt Bild",
+        de: "Vorheriges Bild",
+        fr: "Image précédente"
+    },
+    "case.next": {
+        en: "Next image",
+        pt: "Imagem seguinte",
+        lu: "Nächst Bild",
+        de: "Nächstes Bild",
+        fr: "Image suivante"
+    },
+    "case.more": {
+        en: "Browse more projects",
+        pt: "Ver mais projetos",
+        lu: "Weider Projete kucken",
+        de: "Weitere Projekte ansehen",
+        fr: "Voir d’autres projets"
+    },
+    "case.source": {
+        en: "Source code on GitHub",
+        pt: "Código no GitHub",
+        lu: "Quellcode op GitHub",
+        de: "Quellcode auf GitHub",
+        fr: "Code source sur GitHub"
+    },
+    "case.open": {
+        en: "Open full image",
+        pt: "Abrir imagem completa",
+        lu: "Ganzt Bild opmaachen",
+        de: "Vollbild öffnen",
+        fr: "Ouvrir l’image"
+    },
+    "case.imageError": {
+        en: "The image could not load.",
+        pt: "Não foi possível carregar a imagem.",
+        lu: "D'Bild konnt net geluede ginn.",
+        de: "Das Bild konnte nicht geladen werden.",
+        fr: "Impossible de charger l’image."
+    },
+    "projects.status.released": {
+        en: "Released",
+        pt: "Publicado",
+        lu: "Verëffentlecht",
+        de: "Veröffentlicht",
+        fr: "Publié"
+    },
+    "projects.status.maintained": {
+        en: "Maintained",
+        pt: "Em manutenção",
+        lu: "Ënnerhalt",
+        de: "Wird gepflegt",
+        fr: "En maintenance"
+    },
+    "missing.title": {
+        en: "Page not found",
+        pt: "Página não encontrada",
+        lu: "Säit net fonnt",
+        de: "Seite nicht gefunden",
+        fr: "Page introuvable"
+    },
+    "missing.copy": {
+        en: "I can’t find a page at this address. You can search the site or open the project list.",
+        pt: "Não encontrei uma página neste endereço. Pode pesquisar no site ou abrir a lista de projetos.",
+        lu: "Ech fannen op dëser Adress keng Säit. Dir kënnt um Site sichen oder d’Lëscht vun de Projeten opmaachen.",
+        de: "Unter dieser Adresse finde ich keine Seite. Du kannst die Website durchsuchen oder die Projektliste öffnen.",
+        fr: "Je ne trouve pas de page à cette adresse. Vous pouvez lancer une recherche ou ouvrir la liste des projets."
+    },
+    "missing.home": {
+        en: "Back to the homepage",
+        pt: "Voltar à página inicial",
+        lu: "Zréck op d’Startsäit",
+        de: "Zur Startseite",
+        fr: "Retour à l’accueil"
+    },
+    "case.moreTools": {
+        en: "More tools",
+        pt: "Mais ferramentas",
+        lu: "Méi Tools",
+        de: "Weitere Werkzeuge",
+        fr: "Autres outils"
+    },
+    "case.showUses": {
+        en: "Find projects that use {name}",
+        pt: "Ver projetos que usam {name}",
+        lu: "Projete mat {name} fannen",
+        de: "Projekte mit {name} finden",
+        fr: "Trouver les projets qui utilisent {name}"
+    },
+    "case.stack.app": {
+        en: "Application",
+        pt: "Aplicação",
+        lu: "Applikatioun",
+        de: "Anwendung",
+        fr: "Application"
+    },
+    "case.stack.editor": {
+        en: "Editor",
+        pt: "Editor",
+        lu: "Editor",
+        de: "Editor",
+        fr: "Éditeur"
+    },
+    "case.stack.access": {
+        en: "Access",
+        pt: "Acesso",
+        lu: "Zougang",
+        de: "Zugriff",
+        fr: "Accès"
+    },
+    "case.stack.storage": {
+        en: "Storage",
+        pt: "Armazenamento",
+        lu: "Späicher",
+        de: "Speicher",
+        fr: "Stockage"
+    },
+    "case.stack.network": {
+        en: "Network",
+        pt: "Rede",
+        lu: "Netzwierk",
+        de: "Netzwerk",
+        fr: "Réseau"
+    },
+    "case.stack.data": {
+        en: "Data",
+        pt: "Dados",
+        lu: "Donnéeën",
+        de: "Daten",
+        fr: "Données"
+    },
+    "case.stack.server": {
+        en: "Servers",
+        pt: "Servidores",
+        lu: "Serveren",
+        de: "Server",
+        fr: "Serveurs"
+    },
+    "case.stack.deploy": {
+        en: "Deployment",
+        pt: "Implementação",
+        lu: "Deployment",
+        de: "Bereitstellung",
+        fr: "Déploiement"
+    },
+    "case.stack.monitor": {
+        en: "Monitoring",
+        pt: "Monitorização",
+        lu: "Iwwerwaachung",
+        de: "Überwachung",
+        fr: "Supervision"
+    },
+    "case.stack.engine": {
+        en: "Engine",
+        pt: "Motor",
+        lu: "Kär",
+        de: "Kern",
+        fr: "Moteur"
+    },
+    "case.stack.tests": {
+        en: "Tests",
+        pt: "Testes",
+        lu: "Tester",
+        de: "Tests",
+        fr: "Tests"
+    },
+    "case.stack.voice": {
+        en: "Speech",
+        pt: "Voz",
+        lu: "Sprooch",
+        de: "Sprache",
+        fr: "Voix"
+    },
+    "case.stack.hardware": {
+        en: "Hardware",
+        pt: "Hardware",
+        lu: "Hardware",
+        de: "Hardware",
+        fr: "Matériel"
+    },
+    "case.stack.automation": {
+        en: "Automation",
+        pt: "Automação",
+        lu: "Automatisatioun",
+        de: "Automatisierung",
+        fr: "Automatisation"
+    },
+    "case.stack.security": {
+        en: "Security",
+        pt: "Segurança",
+        lu: "Sécherheet",
+        de: "Sicherheit",
+        fr: "Sécurité"
+    },
+    "case.stack.backup": {
+        en: "Backups",
+        pt: "Cópias de segurança",
+        lu: "Backuppen",
+        de: "Sicherungen",
+        fr: "Sauvegardes"
+    },
+    "case.stack.chat": {
+        en: "Messaging",
+        pt: "Mensagens",
+        lu: "Messagen",
+        de: "Nachrichten",
+        fr: "Messagerie"
+    },
+    "case.stack.cloud": {
+        en: "Cloud",
+        pt: "Cloud",
+        lu: "Cloud",
+        de: "Cloud",
+        fr: "Cloud"
+    },
+    "case.stack.publish": {
+        en: "Publishing",
+        pt: "Publicação",
+        lu: "Publikatioun",
+        de: "Veröffentlichung",
+        fr: "Publication"
+    },
+    "case.stack.services": {
+        en: "Services",
+        pt: "Serviços",
+        lu: "Servicer",
+        de: "Dienste",
+        fr: "Services"
+    },
+    "case.stack.graphics": {
+        en: "Graphics",
+        pt: "Gráficos",
+        lu: "Grafiken",
+        de: "Grafiken",
+        fr: "Graphisme"
+    },
+    "case.stack.files": {
+        en: "Files",
+        pt: "Ficheiros",
+        lu: "Fichieren",
+        de: "Dateien",
+        fr: "Fichiers"
+    },
+    "case.stack.audio": {
+        en: "Recording",
+        pt: "Gravação",
+        lu: "Opnam",
+        de: "Aufnahme",
+        fr: "Enregistrement"
+    },
+    "case.stack.ai": {
+        en: "AI models",
+        pt: "Modelos de IA",
+        lu: "KI-Modeller",
+        de: "KI-Modelle",
+        fr: "Modèles d’IA"
+    },
+    "case.stack.cluster": {
+        en: "Clusters",
+        pt: "Clusters",
+        lu: "Clusteren",
+        de: "Cluster",
+        fr: "Clusters"
+    },
+    "project.lastUpdated": {
+        en: "Last updated",
+        pt: "Última atualização",
+        lu: "Fir d’lescht aktualiséiert",
+        de: "Zuletzt aktualisiert",
+        fr: "Dernière mise à jour"
     }
 };

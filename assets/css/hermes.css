@@ -1,0 +1,25 @@
+.hermes-demo #diagram { scroll-margin-top: 8rem; }
+.hermes-demo .hermes-output { min-width: 0; }
+.sample-chat { display: grid; gap: .9rem; }
+/* The agent speaks in a terminal voice. */
+[data-project-id="ai-hermes-agent"] .case-title h1 { font-family: var(--mono); font-size: clamp(1.6rem, 3.8vw, 2.85rem); }
+.sample-chat > div {
+    padding: .8rem 1rem;
+    max-width: 92%;
+    background: var(--inset);
+    border-radius: var(--inset-radius) var(--inset-radius) var(--inset-radius) 0;
+}
+.sample-chat > div:first-child {
+    justify-self: end;
+    background: var(--case-wash);
+    border-radius: var(--inset-radius) var(--inset-radius) 0 var(--inset-radius);
+}
+.sample-chat strong { display: flex; align-items: center; gap: .45rem; color: var(--accent); font: 600 .9rem/1.35 var(--mono); }
+.sample-chat img { width: 1.65rem; }
+.sample-chat p { margin-top: .25rem; color: var(--text-primary); }
+@media (max-width: 760px) {
+    .hermes-demo .space-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hermes-demo .space-picker button { text-align: center; font-size: .9rem; padding-inline: .25rem; }
+    .sample-chat > div { max-width: 96%; }
+    .hermes-demo .trace-path li { overflow-wrap: anywhere; }
+}

@@ -1,675 +1,513 @@
-/**
- * GradingDino project page translations
- * Languages: English (en), Portuguese (pt), Luxembourgish (lu), German (de), French (fr)
- *
- * Two-lens case-study layout (Overview / Technical). Tech chips in the
- * stack/architecture diagram are language-neutral and stay hardcoded in
- * the HTML; only prose, labels and titles are translated here.
- */
-
-(function() {
-    'use strict';
-    const extra = {
-        /* ---- Hero ---- */
-        "project.gradingdino.badge": {
-            en: "SCHOOL PROJECT",
-            pt: "PROJETO ESCOLAR",
-            lu: "SCHOULPROJET",
-            de: "SCHULPROJEKT",
-            fr: "PROJET SCOLAIRE"
-        },
-        "project.gradingdino.title": {
-            en: "GradingDino",
-            pt: "GradingDino",
-            lu: "GradingDino",
-            de: "GradingDino",
-            fr: "GradingDino"
-        },
-        "project.gradingdino.subtitle": {
-            en: "Our four-person team delivered a working grading app where teachers could enter grades for their courses and students could track their progress.",
-            pt: "A nossa equipa de quatro pessoas entregou uma aplicação funcional de gestão de notas. Os professores podiam registar notas nas suas disciplinas e os alunos podiam acompanhar o seu progresso.",
-            lu: "Eis Equipe vu véier Leit huet eng funktionéierend App fir d’Verwaltung vun Notte geliwwert. D’Enseignante konnten d’Notte fir hir Coursen androen, an d’Schüler konnten hire Fortschrëtt verfollegen.",
-            de: "Unser vierköpfiges Team lieferte eine funktionsfähige Anwendung zur Notenverwaltung. Lehrkräfte konnten Noten für ihre Kurse eintragen und Lernende ihren Fortschritt verfolgen.",
-            fr: "Notre équipe de quatre personnes a livré une application fonctionnelle de gestion des notes. Les enseignants pouvaient saisir les notes de leurs cours et les étudiants suivre leurs progrès."
-        },
-        "project.gradingdino.contribution": {
-            en: "I co-developed the app with one teammate, working on the Django models, views and templates, the database schema, and the Docker setup.",
-            pt: "Desenvolvi a aplicação com um colega. Trabalhei nos modelos, nas views e nos templates do Django, no esquema da base de dados e na configuração do Docker.",
-            lu: "Ech hunn d’App mat engem Teammember entwéckelt an un den Django-Modeller, Views an Templates, um Datebankschema an un der Docker-Konfiguratioun geschafft.",
-            de: "Ich entwickelte die Anwendung gemeinsam mit einem Teammitglied und arbeitete an den Django-Modellen, Views und Templates, am Datenbankschema und an der Docker-Konfiguration.",
-            fr: "J’ai codéveloppé l’application avec un coéquipier. J’ai travaillé sur les modèles, les vues et les gabarits Django, le schéma de la base de données et la configuration Docker."
-        },
-        "project.gradingdino.mvp": {
-            en: "MVP",
-            pt: "MVP",
-            lu: "MVP",
-            de: "MVP",
-            fr: "MVP"
-        },
-
-        /* ---- At-a-glance metric chips ---- */
-        "project.gradingdino.glance.team.label": {
-            en: "teammates, one codebase",
-            pt: "colegas, uma só base de código",
-            lu: "Teammemberen, eng Codebasis",
-            de: "Teammitglieder, eine Codebasis",
-            fr: "coéquipiers, une seule base de code"
-        },
-        "project.gradingdino.glance.roles.label": {
-            en: "roles: student, teacher, admin",
-            pt: "papéis: aluno, professor, admin",
-            lu: "Rollen: Schüler, Enseignant, Admin",
-            de: "Rollen: Schüler, Lehrer, Admin",
-            fr: "rôles : étudiant, enseignant, admin"
-        },
-        "project.gradingdino.glance.command.label": {
-            en: "command boots the whole stack",
-            pt: "comando arranca todo o sistema",
-            lu: "Kommando start de ganze Stack",
-            de: "Befehl startet den ganzen Stack",
-            fr: "commande lance toute la stack"
-        },
-        "project.gradingdino.glance.stories.label": {
-            en: "user stories mapped before code",
-            pt: "user stories definidas antes do código",
-            lu: "User Stories festgeluecht virum Code",
-            de: "User Stories vor dem Code definiert",
-            fr: "user stories définies avant le code"
-        },
-
-        /* ---- Architecture diagram ---- */
-        "project.gradingdino.arch.title": {
-            en: "How a request flows",
-            pt: "Como flui um pedido",
-            lu: "Wéi eng Ufro leeft",
-            de: "Wie eine Anfrage fließt",
-            fr: "Le parcours d'une requête"
-        },
-        "project.gradingdino.arch.strip": {
-            en: "Container stack",
-            pt: "Stack de contentores",
-            lu: "Container-Stack",
-            de: "Container-Stack",
-            fr: "Stack de conteneurs"
-        },
-        "project.gradingdino.arch.browser": {
-            en: "Browser",
-            pt: "Navegador",
-            lu: "Browser",
-            de: "Browser",
-            fr: "Navigateur"
-        },
-        "project.gradingdino.arch.browser.meta": {
-            en: "any device",
-            pt: "qualquer dispositivo",
-            lu: "all Apparat",
-            de: "jedes Gerät",
-            fr: "tout appareil"
-        },
-        "project.gradingdino.arch.browser.spec": {
-            en: "student · teacher · admin",
-            pt: "aluno · professor · admin",
-            lu: "Schüler · Enseignant · Admin",
-            de: "Schüler · Lehrer · Admin",
-            fr: "étudiant · enseignant · admin"
-        },
-        "project.gradingdino.arch.http": {
-            en: "HTTP form POST",
-            pt: "HTTP form POST",
-            lu: "HTTP form POST",
-            de: "HTTP form POST",
-            fr: "HTTP form POST"
-        },
-        "project.gradingdino.arch.compose": {
-            en: "docker compose · one host",
-            pt: "docker compose · um host",
-            lu: "docker compose · ee Host",
-            de: "docker compose · ein Host",
-            fr: "docker compose · un hôte"
-        },
-        "project.gradingdino.arch.web.title": {
-            en: "Web container",
-            pt: "Contentor web",
-            lu: "Web-Container",
-            de: "Web-Container",
-            fr: "Conteneur web"
-        },
-        "project.gradingdino.arch.web.meta": {
-            en: "port 8000",
-            pt: "port 8000",
-            lu: "port 8000",
-            de: "port 8000",
-            fr: "port 8000"
-        },
-        "project.gradingdino.arch.web.spec": {
-            en: "django 5.0 · python 3.11-slim · pico.css SSR",
-            pt: "django 5.0 · python 3.11-slim · pico.css SSR",
-            lu: "django 5.0 · python 3.11-slim · pico.css SSR",
-            de: "django 5.0 · python 3.11-slim · pico.css SSR",
-            fr: "django 5.0 · python 3.11-slim · pico.css SSR"
-        },
-        "project.gradingdino.arch.db.title": {
-            en: "Database container",
-            pt: "Contentor de base de dados",
-            lu: "Datebank-Container",
-            de: "Datenbank-Container",
-            fr: "Conteneur de base de données"
-        },
-        "project.gradingdino.arch.db.meta": {
-            en: "port 5432",
-            pt: "port 5432",
-            lu: "port 5432",
-            de: "port 5432",
-            fr: "port 5432"
-        },
-        "project.gradingdino.arch.db.spec": {
-            en: "postgresql 16 · named volume",
-            pt: "postgresql 16 · named volume",
-            lu: "postgresql 16 · named volume",
-            de: "postgresql 16 · named volume",
-            fr: "postgresql 16 · named volume"
-        },
-        "project.gradingdino.arch.note": {
-            en: "One <code>docker compose up</code> boots both containers. Django waits for PostgreSQL's health check, applies migrations, then seeds the admin user automatically - no manual setup.",
-            pt: "Um <code>docker compose up</code> arranca os dois contentores. O Django espera pelo health check do PostgreSQL, aplica as migrações e cria automaticamente o utilizador admin - sem configuração manual.",
-            lu: "Ee <code>docker compose up</code> start déi zwee Container. Django waart op de Health Check vu PostgreSQL, mécht d'Migratiounen an erstellt automatesch den Admin-Benotzer - keng manuell Konfiguratioun.",
-            de: "Ein <code>docker compose up</code> startet beide Container. Django wartet auf den Health-Check von PostgreSQL, wendet die Migrationen an und legt den Admin-Benutzer automatisch an - keine manuelle Einrichtung.",
-            fr: "Un seul <code>docker compose up</code> démarre les deux conteneurs. Django attend le health check de PostgreSQL, applique les migrations, puis crée automatiquement l'utilisateur admin - sans configuration manuelle."
-        },
-
-        /* ---- Overview: "What it does" cards ---- */
-        "project.gradingdino.does.title": {
-            en: "What it does",
-            pt: "O que faz",
-            lu: "Wat et mécht",
-            de: "Was es macht",
-            fr: "Ce qu'il fait"
-        },
-        "project.gradingdino.does.teacher.title": {
-            en: "Teachers grade their courses",
-            pt: "Os professores avaliam os seus cursos",
-            lu: "D'Enseignante bewäerten hir Coursen",
-            de: "Lehrer benoten ihre Kurse",
-            fr: "Les enseignants notent leurs cours"
-        },
-        "project.gradingdino.does.teacher.desc": {
-            en: "See and filter only their own courses, and enter grades with comments. Classes and enrollments are set up by the admin.",
-            pt: "Ver e filtrar apenas os seus próprios cursos e lançar notas com comentários. As turmas e as inscrições são configuradas pelo administrador.",
-            lu: "Nëmmen hir eege Coursen gesinn a filteren, an Noten mat Kommentaren aginn. Klassen an Aschreiwunge setzt den Admin op.",
-            de: "Nur die eigenen Kurse sehen und filtern und Noten mit Kommentaren eintragen. Klassen und Einschreibungen richtet der Admin ein.",
-            fr: "Voir et filtrer uniquement leurs propres cours et saisir des notes avec commentaires. Les classes et les inscriptions sont configurées par l'admin."
-        },
-        "project.gradingdino.does.student.title": {
-            en: "Students track their progress",
-            pt: "Os alunos acompanham o seu progresso",
-            lu: "D'Schüler suivéieren hire Fortschrëtt",
-            de: "Schüler verfolgen ihren Fortschritt",
-            fr: "Les étudiants suivent leur progression"
-        },
-        "project.gradingdino.does.student.desc": {
-            en: "Sign in to see grades per course with semester, school year and averages, and watch progress build over the year.",
-            pt: "Iniciar sessão para ver as notas por curso com semestre, ano letivo e médias, e acompanhar a evolução ao longo do ano.",
-            lu: "Aloggen fir d'Noten pro Cours mat Semester, Schouljoer an Duerchschnëtter ze gesinn, an de Fortschrëtt iwwer d'Joer ze verfolgen.",
-            de: "Anmelden, um Noten pro Kurs mit Semester, Schuljahr und Durchschnitten zu sehen und den Fortschritt übers Jahr zu verfolgen.",
-            fr: "Se connecter pour voir les notes par cours avec semestre, année scolaire et moyennes, et suivre la progression sur l'année."
-        },
-        "project.gradingdino.does.roles.title": {
-            en: "Everyone in their lane",
-            pt: "Cada um no seu lugar",
-            lu: "Jiddereen a senger Spuer",
-            de: "Jeder in seiner Spur",
-            fr: "Chacun à sa place"
-        },
-        "project.gradingdino.does.roles.desc": {
-            en: "Students, teachers and admins each get their own view - nobody sees more than they should.",
-            pt: "Alunos, professores e administradores têm cada um a sua vista - ninguém vê mais do que deve.",
-            lu: "Schüler, Enseignanten an Admins hu jeeweils hir eege Vue - keen gesäit méi wéi hien soll.",
-            de: "Schüler, Lehrer und Admins haben jeweils ihre eigene Ansicht - niemand sieht mehr als nötig.",
-            fr: "Étudiants, enseignants et admins ont chacun leur propre vue - personne n'en voit plus qu'il ne le doit."
-        },
-        "project.gradingdino.does.oneCommand.title": {
-            en: "Starts with one command",
-            pt: "Arranca com um só comando",
-            lu: "Start mat engem Kommando",
-            de: "Startet mit einem Befehl",
-            fr: "Démarre en une commande"
-        },
-        "project.gradingdino.does.oneCommand.desc": {
-            en: "The whole app and its database boot together - it runs the same on any machine with Docker installed.",
-            pt: "A aplicação e a sua base de dados arrancam em conjunto - funciona igual em qualquer máquina com Docker.",
-            lu: "Déi ganz App an hir Datebank starten zesummen - et leeft d'selwecht op all Maschinn mat Docker.",
-            de: "Die ganze App und ihre Datenbank starten zusammen - sie läuft auf jeder Maschine mit Docker gleich.",
-            fr: "L'application et sa base de données démarrent ensemble - ça tourne pareil sur n'importe quelle machine avec Docker."
-        },
-
-        /* ---- The Project (intro) ---- */
-        "project.gradingdino.theProject": {
-            en: "The Project",
-            pt: "O Projeto",
-            lu: "De Projet",
-            de: "Das Projekt",
-            fr: "Le Projet"
-        },
-        "project.gradingdino.intro1": {
-            en: "For my <strong>BTS Cloud Computing group project</strong>, I worked with three teammates on GradingDino, a grade management web app. We used project-management methods to turn teacher and student needs into a working MVP.",
-            pt: "No meu <strong>projeto de grupo de BTS Cloud Computing</strong>, trabalhei com três colegas no GradingDino, uma aplicação web de gestão de notas. Usámos métodos de gestão de projetos para transformar as necessidades de professores e alunos num MVP funcional.",
-            lu: "Fir mäi <strong>BTS Cloud Computing Grupp-Projet</strong> hunn ech mat dräi Teammemberen um GradingDino geschafft, enger Webapp fir Noten ze verwalten. Mir hunn Projet-Management-Methoden benotzt fir d'Besoine vun Enseignanten a Schüler an e funktionnéierende MVP ze verwandelen.",
-            de: "Für mein <strong>BTS Cloud Computing Gruppenprojekt</strong> arbeitete ich mit drei Teammitgliedern an GradingDino, einer Webanwendung zur Notenverwaltung. Wir nutzten Projektmanagement-Methoden, um die Bedürfnisse von Lehrern und Schülern in ein funktionierendes MVP zu übersetzen.",
-            fr: "Pour mon <strong>projet de groupe BTS Cloud Computing</strong>, j'ai travaillé avec trois coéquipiers sur GradingDino, une application web de gestion des notes. Nous avons utilisé des méthodes de gestion de projet pour transformer les besoins des enseignants et des étudiants en un MVP fonctionnel."
-        },
-
-        /* ---- Team structure ---- */
-        "project.gradingdino.teamTitle": {
-            en: "Team Structure & My Role",
-            pt: "Estrutura da Equipa e o Meu Papel",
-            lu: "Team Struktur & Meng Roll",
-            de: "Teamstruktur & Meine Rolle",
-            fr: "Structure de l'équipe & Mon rôle"
-        },
-        "project.gradingdino.teamIntro": {
-            en: "We worked as a team of four with clearly divided responsibilities:",
-            pt: "Trabalhámos como uma equipa de quatro com responsabilidades claramente divididas:",
-            lu: "Mir hunn als Equipe vu véier geschafft mat kloer opgedeelten Verantwortlechkeeten:",
-            de: "Wir arbeiteten als Team von vier mit klar aufgeteilten Verantwortlichkeiten:",
-            fr: "Nous avons travaillé en équipe de quatre avec des responsabilités clairement réparties :"
-        },
-        "project.gradingdino.myRole": {
-            en: "<strong>My Role (Co-Developer)</strong>: I built the application together with one teammate - Django models, views, templates, database design and Docker configuration.",
-            pt: "<strong>O Meu Papel (Co-Programador)</strong>: Construí a aplicação em conjunto com um colega - modelos Django, views, templates, design da base de dados e configuração Docker.",
-            lu: "<strong>Meng Roll (Co-Developer)</strong>: Ech hunn d'Applikatioun zesumme mat engem Teammember gebaut - Django Modeller, Views, Templates, Datebank-Design an Docker Konfiguratioun.",
-            de: "<strong>Meine Rolle (Co-Developer)</strong>: Ich habe die Anwendung zusammen mit einem Teammitglied gebaut - Django-Modelle, Views, Templates, Datenbankdesign und Docker-Konfiguration.",
-            fr: "<strong>Mon rôle (Co-développeur)</strong> : J'ai construit l'application avec un coéquipier - modèles Django, vues, templates, conception de la base de données et configuration Docker."
-        },
-        "project.gradingdino.colleagueDev": {
-            en: "<strong>Teammate (Development)</strong>: Built the application with me, from the Django code to the database schema.",
-            pt: "<strong>Colega (Desenvolvimento)</strong>: Construiu a aplicação comigo, do código Django ao esquema da base de dados.",
-            lu: "<strong>Teammember (Entwécklung)</strong>: Huet d'Applikatioun mat mir gebaut, vum Django-Code bis zum Datebank-Schema.",
-            de: "<strong>Teammitglied (Entwicklung)</strong>: Hat die Anwendung mit mir gebaut, vom Django-Code bis zum Datenbankschema.",
-            fr: "<strong>Coéquipier (Développement)</strong> : A construit l'application avec moi, du code Django au schéma de la base de données."
-        },
-        "project.gradingdino.colleaguesDocs": {
-            en: "<strong>Two Teammates (Documentation)</strong>: Handled the documentation - created personas, wrote all 12+ user stories with acceptance criteria, performed MoSCoW prioritization, and managed the MS Planner board.",
-            pt: "<strong>Dois Colegas (Documentação)</strong>: Trataram da documentação - criaram personas, escreveram todas as 12+ user stories com critérios de aceitação, realizaram a priorização MoSCoW e geriram o quadro MS Planner.",
-            lu: "<strong>Zwee Teammemberen (Dokumentatioun)</strong>: Hunn sech ëm d'Dokumentatioun gekëmmert - Personas erstallt, all 12+ User Stories mat Akzeptanzkriterien geschriwwen, MoSCoW Prioriséierung gemaach, an de MS Planner Board geréiert.",
-            de: "<strong>Zwei Teammitglieder (Dokumentation)</strong>: Übernahmen die Dokumentation - erstellten Personas, schrieben alle 12+ User Stories mit Akzeptanzkriterien, führten MoSCoW-Priorisierung durch und verwalteten das MS Planner Board.",
-            fr: "<strong>Deux coéquipiers (Documentation)</strong> : Ont pris en charge la documentation - création des personas, rédaction de toutes les 12+ user stories avec critères d'acceptation, priorisation MoSCoW et gestion du tableau MS Planner."
-        },
-
-        /* ---- Technical: layer stack ---- */
-        "project.gradingdino.stack.title": {
-            en: "Under the Hood",
-            pt: "Por Dentro",
-            lu: "Ënnert der Hood",
-            de: "Unter der Haube",
-            fr: "Sous le capot"
-        },
-        "project.gradingdino.stack.intro": {
-            en: "Five layers, two containers (web and database), all booted together by a single Compose file:",
-            pt: "Cinco camadas, dois contentores (web e base de dados), todos arrancados por um único ficheiro Compose:",
-            lu: "Fënnef Schichten, zwee Container (Web an Datebank), all duerch eng eenzeg Compose-Datei zesumme gestart:",
-            de: "Fünf Schichten, zwei Container (Web und Datenbank), alle durch eine einzige Compose-Datei gestartet:",
-            fr: "Cinq couches, deux conteneurs (web et base de données), le tout démarré par un seul fichier Compose :"
-        },
-        "project.gradingdino.stack.frontend.title": {
-            en: "Presentation",
-            pt: "Apresentação",
-            lu: "Presentatioun",
-            de: "Präsentation",
-            fr: "Présentation"
-        },
-        "project.gradingdino.stack.frontend.pico": {
-            en: "<strong>Pico.css</strong>: a single-file framework that styles semantic HTML5 automatically - no build step, no learning curve, just write HTML.",
-            pt: "<strong>Pico.css</strong>: um framework de ficheiro único que estiliza HTML5 semântico automaticamente - sem build, sem curva de aprendizagem, basta escrever HTML.",
-            lu: "<strong>Pico.css</strong>: e Single-File Framework dat semantescht HTML5 automatesch stylt - kee Build, keng Léierkurve, just HTML schreiwen.",
-            de: "<strong>Pico.css</strong>: ein Single-File-Framework, das semantisches HTML5 automatisch stylt - kein Build-Schritt, keine Lernkurve, einfach HTML schreiben.",
-            fr: "<strong>Pico.css</strong> : un framework en fichier unique qui stylise automatiquement le HTML5 sémantique - pas de build, pas de courbe d'apprentissage, il suffit d'écrire du HTML."
-        },
-        "project.gradingdino.stack.frontend.ssr": {
-            en: "<strong>Server-side rendering</strong>: Django renders every page and the browser posts back over a standard HTTP cycle, keeping all validation and CSRF protection on the server.",
-            pt: "<strong>Renderização no servidor</strong>: o Django renderiza cada página e o navegador devolve via um ciclo HTTP padrão, mantendo toda a validação e a proteção CSRF no servidor.",
-            lu: "<strong>Server-Side Rendering</strong>: Django rendert all Säit an de Browser schéckt iwwer e standard HTTP-Zyklus zréck, sou datt all Validatioun an CSRF-Schutz um Server bleiwen.",
-            de: "<strong>Server-seitiges Rendering</strong>: Django rendert jede Seite und der Browser sendet über einen Standard-HTTP-Zyklus zurück, sodass Validierung und CSRF-Schutz auf dem Server bleiben.",
-            fr: "<strong>Rendu côté serveur</strong> : Django rend chaque page et le navigateur renvoie via un cycle HTTP standard, gardant toute la validation et la protection CSRF sur le serveur."
-        },
-        "project.gradingdino.stack.backend.title": {
-            en: "Application",
-            pt: "Aplicação",
-            lu: "Applikatioun",
-            de: "Anwendung",
-            fr: "Application"
-        },
-        "project.gradingdino.stack.backend.batteries": {
-            en: "<strong>Batteries included</strong>: Django 5.0 on Python 3.11-slim shipped auth, forms, an ORM and an admin out of the box, so a small team could build features instead of plumbing.",
-            pt: "<strong>Baterias incluídas</strong>: o Django 5.0 em Python 3.11-slim trouxe autenticação, formulários, um ORM e um admin de fábrica, permitindo a uma equipa pequena construir funcionalidades em vez de canalização.",
-            lu: "<strong>Batteries included</strong>: Django 5.0 op Python 3.11-slim huet Auth, Formen, en ORM an en Admin direkt matbruecht, sou datt eng kleng Equipe Features baue konnt amplaz Infrastruktur.",
-            de: "<strong>Batteries included</strong>: Django 5.0 auf Python 3.11-slim lieferte Auth, Formulare, ein ORM und ein Admin von Haus aus, sodass ein kleines Team Features statt Infrastruktur bauen konnte.",
-            fr: "<strong>Batteries incluses</strong> : Django 5.0 sur Python 3.11-slim fournit l'authentification, les formulaires, un ORM et un admin clés en main, permettant à une petite équipe de construire des fonctionnalités plutôt que de la tuyauterie."
-        },
-        "project.gradingdino.stack.backend.admin": {
-            en: "<strong>Built-in admin</strong>: a customised Django admin manages users, subjects, classes and enrollments; the grading scales (20-point, 60-point and letter grades) come from seed data.",
-            pt: "<strong>Admin integrado</strong>: um admin do Django personalizado gere utilizadores, disciplinas, turmas e inscrições; as escalas de avaliação (20 pontos, 60 pontos e notas por letras) vêm de dados iniciais.",
-            lu: "<strong>Agebauten Admin</strong>: en ugepassten Django-Admin verwalt Benotzer, Fächer, Klassen an Aschreiwungen; d'Bewäertungsskalen (20-Punkten, 60-Punkten a Buschtaw-Noten) kommen aus Seed-Donnéeën.",
-            de: "<strong>Eingebautes Admin</strong>: ein angepasstes Django-Admin verwaltet Benutzer, Fächer, Klassen und Einschreibungen; die Notenskalen (20-Punkte, 60-Punkte und Buchstabennoten) stammen aus Seed-Daten.",
-            fr: "<strong>Admin intégré</strong> : un admin Django personnalisé gère les utilisateurs, les matières, les classes et les inscriptions ; les barèmes (20 points, 60 points et notes en lettres) proviennent des données initiales."
-        },
-        "project.gradingdino.stack.backend.orm": {
-            en: "<strong>ORM models</strong>: classes, courses, enrollments and grades are plain Python models; committed migrations are applied automatically on startup.",
-            pt: "<strong>Modelos ORM</strong>: turmas, cursos, inscrições e notas são modelos Python simples; as migrações versionadas são aplicadas automaticamente no arranque.",
-            lu: "<strong>ORM-Modeller</strong>: Klassen, Coursen, Aschreiwungen an Noten sinn einfach Python-Modeller; déi versionéiert Migratiounen ginn beim Start automatesch applizéiert.",
-            de: "<strong>ORM-Modelle</strong>: Klassen, Kurse, Einschreibungen und Noten sind einfache Python-Modelle; die eingecheckten Migrationen werden beim Start automatisch angewendet.",
-            fr: "<strong>Modèles ORM</strong> : classes, cours, inscriptions et notes sont de simples modèles Python ; les migrations versionnées sont appliquées automatiquement au démarrage."
-        },
-        "project.gradingdino.stack.db.title": {
-            en: "Data",
-            pt: "Dados",
-            lu: "Donnéeën",
-            de: "Daten",
-            fr: "Données"
-        },
-        "project.gradingdino.stack.db.postgres": {
-            en: "<strong>PostgreSQL 16</strong>: an ACID-compliant relational store that survives container restarts through a named Docker volume.",
-            pt: "<strong>PostgreSQL 16</strong>: um armazenamento relacional compatível com ACID que sobrevive a reinícios de contentor através de um volume Docker nomeado.",
-            lu: "<strong>PostgreSQL 16</strong>: e relationalen Späicher konform mat ACID deen Container-Neustarte iwwerlieft duerch e benannte Docker-Volume.",
-            de: "<strong>PostgreSQL 16</strong>: ein ACID-konformer relationaler Speicher, der Container-Neustarts dank eines benannten Docker-Volumes übersteht.",
-            fr: "<strong>PostgreSQL 16</strong> : un stockage relationnel compatible ACID qui survit aux redémarrages de conteneur grâce à un volume Docker nommé."
-        },
-        "project.gradingdino.stack.db.concurrent": {
-            en: "<strong>Concurrent writes</strong>: several teachers can grade at the same time without locking each other out - and the same engine scales to a production deployment.",
-            pt: "<strong>Escritas concorrentes</strong>: vários professores podem classificar ao mesmo tempo sem se bloquearem - e o mesmo motor escala para um deploy em produção.",
-            lu: "<strong>Konkurréiert Schreifvirgäng</strong>: méi Enseignanten kënnen zur selwechter Zäit noten ouni sech géigesäiteg ze blockéieren - an déiselwecht Engine skaléiert bis op e Produktiouns-Deployment.",
-            de: "<strong>Gleichzeitige Schreibvorgänge</strong>: mehrere Lehrer können gleichzeitig benoten, ohne sich gegenseitig zu blockieren - und dieselbe Engine skaliert bis zu einem Produktions-Deployment.",
-            fr: "<strong>Écritures concurrentes</strong> : plusieurs enseignants peuvent corriger en même temps sans se bloquer - et le même moteur passe à l'échelle d'un déploiement en production."
-        },
-        "project.gradingdino.stack.security.title": {
-            en: "Security",
-            pt: "Segurança",
-            lu: "Sécherheet",
-            de: "Sicherheit",
-            fr: "Sécurité"
-        },
-        "project.gradingdino.stack.security.argon2": {
-            en: "<strong>Argon2 hashing</strong>: winner of the Password Hashing Competition (2015), created at the <strong>University of Luxembourg</strong> - memory-hard and resistant to GPU/ASIC cracking. A proud local choice.",
-            pt: "<strong>Hashing Argon2</strong>: vencedor da Password Hashing Competition (2015), criado na <strong>Universidade do Luxemburgo</strong> - memory-hard e resistente a ataques GPU/ASIC. Um orgulho tech local.",
-            lu: "<strong>Argon2-Hashing</strong>: Gewënner vun der Password Hashing Competition (2015), entwéckelt op der <strong>Universitéit Lëtzebuerg</strong> - memory-hard a resistent géint GPU/ASIC-Cracking. Eng stolz lokal Wiel.",
-            de: "<strong>Argon2-Hashing</strong>: Gewinner der Password Hashing Competition (2015), entwickelt an der <strong>Universität Luxemburg</strong> - memory-hard und resistent gegen GPU/ASIC-Cracking. Eine stolze lokale Wahl.",
-            fr: "<strong>Hachage Argon2</strong> : gagnant de la Password Hashing Competition (2015), créé à l'<strong>Université du Luxembourg</strong> - memory-hard et résistant au cassage GPU/ASIC. Une fierté locale."
-        },
-        "project.gradingdino.stack.security.csrf": {
-            en: "<strong>Secure by default</strong>: Django ships CSRF tokens, template auto-escaping against XSS, and a parameterised ORM that blocks SQL injection.",
-            pt: "<strong>Seguro por omissão</strong>: o Django traz tokens CSRF, auto-escaping de templates contra XSS e um ORM parametrizado que bloqueia injeção de SQL.",
-            lu: "<strong>Sécher par défaut</strong>: Django bréngt CSRF-Tokens, automatescht Template-Escaping géint XSS, an e parametriséierten ORM deen SQL-Injection blockéiert.",
-            de: "<strong>Sicher von Haus aus</strong>: Django liefert CSRF-Tokens, automatisches Template-Escaping gegen XSS und ein parametrisiertes ORM, das SQL-Injection blockiert.",
-            fr: "<strong>Sécurisé par défaut</strong> : Django fournit des jetons CSRF, l'auto-échappement des templates contre le XSS et un ORM paramétré qui bloque les injections SQL."
-        },
-        "project.gradingdino.stack.security.session": {
-            en: "<strong>Session auth + roles</strong>: Django's database-backed sessions plus role checks keep students, teachers and admins to their own views.",
-            pt: "<strong>Autenticação por sessão + papéis</strong>: sessões do Django guardadas na base de dados e verificações de papel mantêm alunos, professores e administradores nas suas próprias vistas.",
-            lu: "<strong>Session-Auth + Rollen</strong>: Django-Sessiounen an der Datebank plus Rollechecken halen Schüler, Enseignanten an Admins op hiren eegene Vuen.",
-            de: "<strong>Session-Auth + Rollen</strong>: datenbankgestützte Django-Sessions plus Rollenprüfungen halten Schüler, Lehrer und Admins bei ihren eigenen Ansichten.",
-            fr: "<strong>Auth par session + rôles</strong> : des sessions Django stockées en base de données et des vérifications de rôle gardent étudiants, enseignants et admins sur leurs propres vues."
-        },
-        "project.gradingdino.stack.infra.title": {
-            en: "Orchestration",
-            pt: "Orquestração",
-            lu: "Orchestratioun",
-            de: "Orchestrierung",
-            fr: "Orchestration"
-        },
-        "project.gradingdino.stack.infra.compose": {
-            en: "<strong>One command</strong>: <code>docker compose up</code> builds and starts the web and database containers together - identical on any machine.",
-            pt: "<strong>Um comando</strong>: <code>docker compose up</code> constrói e arranca os contentores web e de base de dados em conjunto - idêntico em qualquer máquina.",
-            lu: "<strong>Ee Kommando</strong>: <code>docker compose up</code> baut a start d'Web- an Datebank-Container zesummen - identesch op all Maschinn.",
-            de: "<strong>Ein Befehl</strong>: <code>docker compose up</code> baut und startet die Web- und Datenbank-Container zusammen - identisch auf jeder Maschine.",
-            fr: "<strong>Une commande</strong> : <code>docker compose up</code> construit et démarre les conteneurs web et base de données ensemble - identique sur toute machine."
-        },
-        "project.gradingdino.stack.infra.health": {
-            en: "<strong>Health-gated startup</strong>: the app waits for PostgreSQL to pass a health check, then runs migrations and seeds the admin user before serving traffic.",
-            pt: "<strong>Arranque condicionado por health check</strong>: a app espera que o PostgreSQL passe um health check, depois corre as migrações e cria o utilizador admin antes de servir tráfego.",
-            lu: "<strong>Health-Check-gesteierte Start</strong>: d'App waart bis PostgreSQL e Health Check passéiert, leeft dann d'Migratiounen an erstellt den Admin-Benotzer ier se Traffic zerwéiert.",
-            de: "<strong>Health-Check-gesteuerter Start</strong>: die App wartet, bis PostgreSQL einen Health-Check besteht, führt dann Migrationen aus und legt den Admin-Benutzer an, bevor sie Traffic bedient.",
-            fr: "<strong>Démarrage conditionné par health check</strong> : l'app attend que PostgreSQL passe un health check, puis exécute les migrations et crée l'utilisateur admin avant de servir le trafic."
-        },
-        "project.gradingdino.stack.infra.volumes": {
-            en: "<strong>Persistent volume + live reload</strong>: database data survives restarts via one named volume, and the mounted code folder hot-reloads during development for fast iteration.",
-            pt: "<strong>Volume persistente + live reload</strong>: os dados da base de dados sobrevivem a reinícios através de um volume nomeado, e a pasta de código montada recarrega a quente durante o desenvolvimento para iterar rápido.",
-            lu: "<strong>Persistent Volume + Live Reload</strong>: d'Datebank-Donnéeën iwwerliewen Neustarte iwwer ee benannte Volume, an de gemounten Code-Dossier lued waarm nei während dem Développement fir séier ze iteréieren.",
-            de: "<strong>Persistentes Volume + Live-Reload</strong>: Datenbankdaten überstehen Neustarts dank eines benannten Volumes, und der gemountete Code-Ordner lädt während der Entwicklung für schnelle Iteration neu.",
-            fr: "<strong>Volume persistant + live reload</strong> : les données de la base survivent aux redémarrages via un volume nommé, et le dossier de code monté se recharge à chaud pendant le développement pour itérer vite."
-        },
-
-        /* ---- Why Django (journey) ---- */
-        "project.gradingdino.why.title": {
-            en: "Why Django, and what it taught us",
-            pt: "Porquê Django e o que nos ensinou",
-            lu: "Firwat Django a wat et eis bäibruecht huet",
-            de: "Warum Django und was es uns lehrte",
-            fr: "Pourquoi Django et ce que ça nous a appris"
-        },
-        "project.gradingdino.why.body1": {
-            en: "Before a line of code, we did the groundwork: personas, 12+ user stories with acceptance criteria, MoSCoW prioritisation, and an MS Planner board. <strong>Planning first</strong> gave us a clear picture of exactly what to build.",
-            pt: "Antes de uma linha de código, fizemos o trabalho de base: personas, mais de 12 user stories com critérios de aceitação, priorização MoSCoW e um quadro MS Planner. <strong>Planear primeiro</strong> deu-nos uma ideia clara do que construir.",
-            lu: "Virun enger Zeil Code hu mir d'Grondaarbecht gemaach: Personas, 12+ User Stories mat Akzeptanzkriterien, MoSCoW-Prioriséierung an e MS-Planner-Board. <strong>Éischt plangen</strong> huet eis e kloert Bild ginn vu wat genau ze bauen war.",
-            de: "Vor der ersten Codezeile machten wir die Grundlagenarbeit: Personas, 12+ User Stories mit Akzeptanzkriterien, MoSCoW-Priorisierung und ein MS-Planner-Board. <strong>Erst planen</strong> gab uns ein klares Bild davon, was genau zu bauen war.",
-            fr: "Avant la moindre ligne de code, nous avons posé les bases : personas, plus de 12 user stories avec critères d'acceptation, priorisation MoSCoW et un tableau MS Planner. <strong>Planifier d'abord</strong> nous a donné une image claire de ce qu'il fallait construire."
-        },
-        "project.gradingdino.why.body2": {
-            en: "We compared Django, Flask and FastAPI. Django won on its <strong>\"batteries included\"</strong> philosophy - a built-in admin, auth, forms and ORM meant a small team could move fast without wiring everything from scratch.",
-            pt: "Comparámos Django, Flask e FastAPI. O Django ganhou pela sua filosofia <strong>\"baterias incluídas\"</strong> - admin integrado, autenticação, formulários e ORM permitiram a uma equipa pequena avançar rápido sem ligar tudo de raiz.",
-            lu: "Mir hunn Django, Flask a FastAPI verglach. Django huet gewonnen mat senger <strong>\"batteries included\"</strong>-Philosophie - en agebauten Admin, Auth, Formen an ORM hunn enger klenger Equipe erlaabt séier virunzekommen ouni alles vun Null ze verkabelen.",
-            de: "Wir verglichen Django, Flask und FastAPI. Django gewann mit seiner <strong>\"batteries included\"</strong>-Philosophie - ein eingebautes Admin, Auth, Formulare und ORM ließen ein kleines Team schnell vorankommen, ohne alles von Grund auf zu verdrahten.",
-            fr: "Nous avons comparé Django, Flask et FastAPI. Django l'a emporté grâce à sa philosophie <strong>\"batteries incluses\"</strong> - admin intégré, authentification, formulaires et ORM ont permis à une petite équipe d'avancer vite sans tout câbler de zéro."
-        },
-        "project.gradingdino.why.body3": {
-            en: "The catch: Django wants things <strong>done its way</strong>. On a tight deadline we hadn't fully learned its conventions, so we spent time fighting the framework instead of building features. We still shipped a working MVP - and learned the \"batteries\" only pay off once you know how to use them.",
-            pt: "O senão: o Django quer as coisas <strong>à maneira dele</strong>. Com um prazo apertado, não tínhamos dominado as suas convenções, por isso perdemos tempo a lutar contra o framework em vez de construir funcionalidades. Ainda assim entregámos um MVP funcional - e aprendemos que as \"baterias\" só compensam quando se sabe usá-las.",
-            lu: "De Pemmel: Django wëll d'Saachen <strong>op seng Manéier</strong>. Mat engem enge Delai hate mir seng Konventiounen net ganz geléiert, also hu mir géint de Framework gekämpft amplaz Features ze bauen. Mir hunn awer e funktionnéierende MVP geliwwert - a geléiert datt d'\"Batterien\" sech eréischt auszuelen wann ee se ze benotze weess.",
-            de: "Der Haken: Django will Dinge <strong>auf seine Art</strong>. Bei knapper Deadline hatten wir seine Konventionen nicht ganz gelernt, also kämpften wir mit dem Framework, statt Features zu bauen. Wir lieferten trotzdem ein funktionierendes MVP - und lernten, dass die \"Batterien\" sich erst auszahlen, wenn man sie zu nutzen weiß.",
-            fr: "Le hic : Django veut faire les choses <strong>à sa manière</strong>. Avec un délai serré, nous n'avions pas tout à fait assimilé ses conventions, alors nous avons lutté contre le framework au lieu de construire des fonctionnalités. Nous avons quand même livré un MVP fonctionnel - et appris que les \"batteries\" ne paient qu'une fois qu'on sait s'en servir."
-        },
-
-        /* ---- Lessons learned (cards) ---- */
-        "project.gradingdino.lessonsTitle": {
-            en: "Lessons Learned",
-            pt: "Lições Aprendidas",
-            lu: "Geléiert Lektiounen",
-            de: "Gelernte Lektionen",
-            fr: "Leçons apprises"
-        },
-        "project.gradingdino.lesson.comm.title": {
-            en: "Communication beats speed",
-            pt: "A comunicação vence a velocidade",
-            lu: "Kommunikatioun schléit Tempo",
-            de: "Kommunikation schlägt Tempo",
-            fr: "La communication prime sur la vitesse"
-        },
-        "project.gradingdino.lesson.comm.desc": {
-            en: "Splitting work to move faster created silos. Next time, talking to each other gets the same priority as coding.",
-            pt: "Dividir o trabalho para ir mais rápido criou silos. Da próxima vez, falar uns com os outros terá a mesma prioridade que programar.",
-            lu: "D'Aarbecht opzedeelen fir méi séier ze sinn huet Siloen erstallt. Dat nächst Mol kritt d'Mateneerschwätzen déiselwecht Prioritéit wéi d'Coden.",
-            de: "Arbeit aufzuteilen, um schneller zu sein, schuf Silos. Nächstes Mal hat das Miteinanderreden dieselbe Priorität wie das Programmieren.",
-            fr: "Diviser le travail pour aller plus vite a créé des silos. La prochaine fois, se parler aura la même priorité que coder."
-        },
-        "project.gradingdino.lesson.framework.title": {
-            en: "Framework choice matters",
-            pt: "A escolha do framework importa",
-            lu: "D'Framework-Wiel zielt",
-            de: "Die Framework-Wahl zählt",
-            fr: "Le choix du framework compte"
-        },
-        "project.gradingdino.lesson.framework.desc": {
-            en: "Django was great for prototyping but felt rigid when we needed flexibility. Research up front saves pain later.",
-            pt: "O Django foi ótimo para prototipagem mas mostrou-se rígido quando precisávamos de flexibilidade. Pesquisar antes evita dores depois.",
-            lu: "Django war super fir Prototyping awer huet steif gewierkt wéi mir Flexibilitéit gebraucht hunn. Recherche am Viraus spuert Péng méi spéit.",
-            de: "Django war super zum Prototyping, wirkte aber starr, als wir Flexibilität brauchten. Vorab-Recherche erspart später Schmerzen.",
-            fr: "Django était parfait pour le prototypage mais s'est révélé rigide quand il fallait de la flexibilité. Se renseigner en amont évite des soucis plus tard."
-        },
-        "project.gradingdino.lesson.planning.title": {
-            en: "Planning isn't optional",
-            pt: "Planear não é opcional",
-            lu: "Planung ass net optional",
-            de: "Planung ist nicht optional",
-            fr: "Planifier n'est pas optionnel"
-        },
-        "project.gradingdino.lesson.planning.desc": {
-            en: "Personas and user stories felt slow at first, but they told us exactly what to build and what to skip.",
-            pt: "Personas e user stories pareceram lentas ao início, mas disseram-nos exatamente o que construir e o que deixar de fora.",
-            lu: "Personas an User Stories hu sech am Ufank lues ugefillt, awer si hunn eis genee gesot wat ze bauen a wat ze loossen.",
-            de: "Personas und User Stories fühlten sich anfangs langsam an, sagten uns aber genau, was zu bauen und was wegzulassen war.",
-            fr: "Personas et user stories ont semblé lents au début, mais nous ont dit exactement quoi construire et quoi laisser de côté."
-        },
-        "project.gradingdino.lesson.learn.title": {
-            en: "Learn the tool first",
-            pt: "Aprende a ferramenta primeiro",
-            lu: "Éischt d'Tool léieren",
-            de: "Erst das Werkzeug lernen",
-            fr: "Apprendre l'outil d'abord"
-        },
-        "project.gradingdino.lesson.learn.desc": {
-            en: "Django's batteries only help once you know them. Under deadline pressure we fought the framework instead of using it.",
-            pt: "As baterias do Django só ajudam quando as conheces. Sob pressão do prazo, lutámos contra o framework em vez de o usar.",
-            lu: "Django seng Batterien hëllefen eréischt wann een se kennt. Ënner Delai-Drock hu mir géint de Framework gekämpft amplaz en ze benotzen.",
-            de: "Djangos Batterien helfen erst, wenn man sie kennt. Unter Termindruck kämpften wir mit dem Framework, statt es zu nutzen.",
-            fr: "Les batteries de Django n'aident qu'une fois qu'on les connaît. Sous la pression du délai, nous avons lutté contre le framework au lieu de l'utiliser."
-        },
-        "project.gradingdino.lesson.mvp.title": {
-            en: "A working MVP wins",
-            pt: "Um MVP funcional vence",
-            lu: "E funktionnéierende MVP gewënnt",
-            de: "Ein funktionierendes MVP gewinnt",
-            fr: "Un MVP fonctionnel l'emporte"
-        },
-        "project.gradingdino.lesson.mvp.desc": {
-            en: "It wasn't perfect, but it ran. Shipping something functional taught us more than endless planning could.",
-            pt: "Não era perfeito, mas funcionava. Entregar algo funcional ensinou-nos mais do que um planeamento sem fim alguma vez poderia.",
-            lu: "Et war net perfekt, awer et huet gelaf. Eppes Funktionnéierendes ze liwweren huet eis méi bäibruecht wéi endlos Planung jeemools kéint.",
-            de: "Es war nicht perfekt, aber es lief. Etwas Funktionierendes auszuliefern lehrte uns mehr als endlose Planung je könnte.",
-            fr: "Ce n'était pas parfait, mais ça marchait. Livrer quelque chose de fonctionnel nous a appris plus que toute planification sans fin."
-        },
-
-        /* ---- Sidebar: tech stack ---- */
-        "project.gradingdino.sidebar.tech.django": {
-            en: "Django 5.0",
-            pt: "Django 5.0",
-            lu: "Django 5.0",
-            de: "Django 5.0",
-            fr: "Django 5.0"
-        },
-        "project.gradingdino.sidebar.tech.postgres": {
-            en: "PostgreSQL 16",
-            pt: "PostgreSQL 16",
-            lu: "PostgreSQL 16",
-            de: "PostgreSQL 16",
-            fr: "PostgreSQL 16"
-        },
-        "project.gradingdino.sidebar.tech.argon2": {
-            en: "Argon2 (Luxembourg!)",
-            pt: "Argon2 (Luxemburgo!)",
-            lu: "Argon2 (Lëtzebuerg!)",
-            de: "Argon2 (Luxemburg!)",
-            fr: "Argon2 (Luxembourg !)"
-        },
-        "project.gradingdino.sidebar.tech.docker": {
-            en: "Docker & Compose",
-            pt: "Docker & Compose",
-            lu: "Docker & Compose",
-            de: "Docker & Compose",
-            fr: "Docker & Compose"
-        },
-        "project.gradingdino.sidebar.tech.github": {
-            en: "GitHub",
-            pt: "GitHub",
-            lu: "GitHub",
-            de: "GitHub",
-            fr: "GitHub"
-        },
-        "project.gradingdino.sidebar.tech.pico": {
-            en: "Pico.css",
-            pt: "Pico.css",
-            lu: "Pico.css",
-            de: "Pico.css",
-            fr: "Pico.css"
-        },
-        "project.gradingdino.sidebar.tech.ssr": {
-            en: "Server-Side Rendering",
-            pt: "Renderização no Servidor",
-            lu: "Server-Side Rendering",
-            de: "Server-Side Rendering",
-            fr: "Rendu côté serveur"
-        },
-        "project.gradingdino.sidebar.tech.python": {
-            en: "Python 3.11",
-            pt: "Python 3.11",
-            lu: "Python 3.11",
-            de: "Python 3.11",
-            fr: "Python 3.11"
-        },
-
-        /* ---- Sidebar: project management ---- */
-        "project.gradingdino.sidebar.projectManagement": {
-            en: "Project Management",
-            pt: "Gestão de Projeto",
-            lu: "Projet Management",
-            de: "Projektmanagement",
-            fr: "Gestion de projet"
-        },
-        "project.gradingdino.sidebar.pm.planner": {
-            en: "MS Planner Board",
-            pt: "Quadro MS Planner",
-            lu: "MS Planner Board",
-            de: "MS Planner Board",
-            fr: "Tableau MS Planner"
-        },
-        "project.gradingdino.sidebar.pm.stories": {
-            en: "User Stories (12+)",
-            pt: "User Stories (12+)",
-            lu: "User Stories (12+)",
-            de: "User Stories (12+)",
-            fr: "User Stories (12+)"
-        },
-        "project.gradingdino.sidebar.pm.moscow": {
-            en: "MoSCoW Prioritization",
-            pt: "Priorização MoSCoW",
-            lu: "MoSCoW Prioritization",
-            de: "MoSCoW-Priorisierung",
-            fr: "Priorisation MoSCoW"
-        },
-        "project.gradingdino.sidebar.pm.personas": {
-            en: "Personas",
-            pt: "Personas",
-            lu: "Personas",
-            de: "Personas",
-            fr: "Personas"
-        },
-        "project.gradingdino.sidebar.pm.er": {
-            en: "ER Diagrams",
-            pt: "Diagramas ER",
-            lu: "ER Diagrammer",
-            de: "ER-Diagramme",
-            fr: "Diagrammes ER"
-        },
-
-        /* ---- Sidebar: key features ---- */
-        "project.gradingdino.sidebar.features.rbac": {
-            en: "Role-Based Access",
-            pt: "Acesso baseado em papéis",
-            lu: "Role-Based Access",
-            de: "Rollenbasierter Zugriff",
-            fr: "Accès basé sur les rôles"
-        },
-        "project.gradingdino.sidebar.features.history": {
-            en: "Grade History by Year",
-            pt: "Histórico de notas por ano",
-            lu: "Notenhistorie pro Joer",
-            de: "Noten-Historie nach Jahr",
-            fr: "Historique des notes par année"
-        },
-        "project.gradingdino.sidebar.features.scales": {
-            en: "Multiple Grading Scales",
-            pt: "Várias escalas de avaliação",
-            lu: "Multiple Grading Scales",
-            de: "Mehrere Notenskalen",
-            fr: "Plusieurs barèmes de notation"
-        }
-    };
-    Object.assign(translations, extra);
-})();
+Object.assign(translations, {
+    "project.gradingdino.problem": {
+        en: "A teacher might mark a test out of 20 and a project out of 60. Another might use letters. Students needed to see which scale went with each result.",
+        pt: "Um professor pode avaliar um teste em 20 pontos e um projeto em 60. Outro pode usar letras. Os alunos precisavam de saber qual era a escala de cada nota.",
+        lu: "En Enseignant ka fir en Test 20 Punkten a fir e Projet 60 Punkte ginn. En anere benotzt Buschtawen. D’Schüler hu misse gesinn, wéi eng Skala bei all Nott gëllt.",
+        de: "Eine Lehrkraft vergibt für einen Test 20 Punkte und für ein Projekt 60. Eine andere verwendet Buchstaben. Die Schüler mussten erkennen können, welche Skala für welche Note gilt.",
+        fr: "Un enseignant peut noter un contrôle sur 20 et un projet sur 60. Un autre peut utiliser des lettres. Les élèves devaient pouvoir identifier le barème de chaque note."
+    },
+    "project.gradingdino.role": {
+        en: "Another developer and I built the app and designed its database. Our two other teammates documented user needs, set priorities and tracked the work.",
+        pt: "Desenvolvi a aplicação e desenhei a base de dados com um colega. Os outros dois membros da equipa documentaram as necessidades dos utilizadores, definiram prioridades e acompanharam o trabalho.",
+        lu: "Ech hunn d’App an d’Datebank mat engem aneren Entwéckler opgebaut. Déi aner zwee aus der Ekipp hunn d’Besoine festgehalen, d’Prioritéite gesat an d’Aarbecht suivéiert.",
+        de: "Ein anderer Entwickler und ich haben die App und ihre Datenbank entwickelt. Die beiden anderen Teammitglieder dokumentierten die Anforderungen, setzten Prioritäten und verfolgten den Fortschritt.",
+        fr: "Un autre développeur et moi avons créé l’application et conçu sa base de données. Les deux autres membres de l’équipe ont documenté les besoins, fixé les priorités et suivi le travail."
+    },
+    "project.gradingdino.result": {
+        en: "We delivered a working first version. Teachers could record marks for their courses. Each student could sign in to see their own results and comments.",
+        pt: "Entregámos uma primeira versão funcional. Os professores podiam registar notas das suas disciplinas. Cada aluno podia iniciar sessão para consultar os próprios resultados e comentários.",
+        lu: "Mir hunn eng éischt Versioun geliwwert, déi funktionéiert huet. D’Léierkräfte konnten Notte fir hir Coursen androen. D’Schüler konnten sech umellen an hir eege Resultater a Kommentaren nokucken.",
+        de: "Wir lieferten eine funktionsfähige erste Version. Lehrkräfte konnten Noten für ihre Kurse eintragen. Die Lernenden konnten sich anmelden und ihre eigenen Ergebnisse und Kommentare lesen.",
+        fr: "Nous avons livré une première version fonctionnelle. Les enseignants pouvaient saisir les notes de leurs cours. Chaque élève pouvait se connecter pour voir ses résultats et ses commentaires."
+    },
+    "project.gradingdino.model.title": {
+        en: "Link a mark to a course",
+        pt: "Associar uma nota a uma disciplina",
+        lu: "Eng Nott mat engem Cours verbannen",
+        de: "Eine Note einem Kurs zuordnen",
+        fr: "Associer une note à un cours"
+    },
+    "project.gradingdino.model": {
+        en: "We wrote Django models for classes, courses, enrolments and grades. Seed data loads the three grading scales: out of 20, out of 60 and letters. Administrators manage the records in Django admin.",
+        pt: "Escrevemos modelos Django para turmas, disciplinas, inscrições e notas. Os dados iniciais carregam as três escalas: em 20, em 60 e por letras. Os administradores gerem os registos no Django admin.",
+        lu: "Mir hunn Django-Modeller fir Klassen, Coursen, Aschreiwungen an Notte geschriwwen. Initial Donnéeë lueden déi dräi Skalen: op 20, op 60 a mat Buschtawen. D’Administrateure verwalten d’Donnéeën am Django admin.",
+        de: "Wir schrieben Django-Modelle für Klassen, Kurse, Einschreibungen und Noten. Startdaten laden die drei Notenskalen: von 20, von 60 und Buchstaben. Administratoren verwalten die Datensätze im Django admin.",
+        fr: "Nous avons écrit des modèles Django pour les classes, les cours, les inscriptions et les notes. Des données initiales chargent les trois barèmes : sur 20, sur 60 et en lettres. Les administrateurs gèrent les enregistrements dans Django admin."
+    },
+    "project.gradingdino.access.title": {
+        en: "Check who can see each page",
+        pt: "Verificar o acesso a cada página",
+        lu: "Den Zougrëff op all Säit iwwerpréiwen",
+        de: "Zugriff auf jede Seite prüfen",
+        fr: "Vérifier l’accès à chaque page"
+    },
+    "project.gradingdino.access": {
+        en: "Django identifies the user from the session and checks the role on the server. The results query filters on the signed-in student before Django renders the HTML.",
+        pt: "O Django identifica o utilizador pela sessão e verifica a função no servidor. A consulta dos resultados filtra pelo aluno com sessão iniciada antes de o Django gerar o HTML.",
+        lu: "Django erkennt de Benotzer iwwer d’Sessioun a kontrolléiert d’Roll um Server. D’Ufro fir d’Resultater filtert no dem ugemellte Schüler, ier Django den HTML generéiert.",
+        de: "Django erkennt den Benutzer anhand der Sitzung und prüft die Rolle auf dem Server. Die Abfrage der Ergebnisse filtert nach dem angemeldeten Schüler, bevor Django das HTML rendert.",
+        fr: "Django identifie l’utilisateur à partir de la session et vérifie son rôle sur le serveur. La requête des résultats filtre sur l’élève connecté avant que Django génère le HTML."
+    },
+    "project.gradingdino.startup.title": {
+        en: "Why the app waits for the database",
+        pt: "Porque espera a aplicação pela base de dados",
+        lu: "Firwat d’App op d’Datebank waart",
+        de: "Warum die App auf die Datenbank wartet",
+        fr: "Pourquoi l’application attend la base de données"
+    },
+    "project.gradingdino.startup": {
+        en: "Django runs its migrations against PostgreSQL. The web container therefore waits for the database health check.",
+        pt: "O Django executa as migrações no PostgreSQL. Por isso, o contentor web espera pela verificação de saúde da base de dados.",
+        lu: "Django leeft seng Migratiounen op der PostgreSQL. Dofir waart de Web-Container op den Health Check vun der Datebank.",
+        de: "Django führt seine Migrationen auf PostgreSQL aus. Deshalb wartet der Web-Container auf den Health Check der Datenbank.",
+        fr: "Django exécute ses migrations sur PostgreSQL. Le conteneur web attend donc le contrôle de santé de la base de données."
+    },
+    "project.gradingdino.arch.web.title": {
+        en: "Web container",
+        pt: "Contentor web",
+        lu: "Web-Container",
+        de: "Web-Container",
+        fr: "Conteneur web"
+    },
+    "project.gradingdino.arch.web.meta": {
+        en: "port 8000",
+        pt: "port 8000",
+        lu: "port 8000",
+        de: "port 8000",
+        fr: "port 8000"
+    },
+    "project.gradingdino.arch.db.title": {
+        en: "Database container",
+        pt: "Contentor de base de dados",
+        lu: "Datebank-Container",
+        de: "Datenbank-Container",
+        fr: "Conteneur de base de données"
+    },
+    "project.gradingdino.arch.db.meta": {
+        en: "port 5432",
+        pt: "port 5432",
+        lu: "port 5432",
+        de: "port 5432",
+        fr: "port 5432"
+    },
+    "project.gradingdino.story.lead": {
+        en: "GradingDino lets students see their grades and teachers’ comments in one place.",
+        pt: "O GradingDino reúne as notas dos alunos e os comentários dos professores num só lugar.",
+        lu: "Mat GradingDino gesinn d’Schüler hir Notten an d’Kommentarer vun de Léierkräften op enger Plaz.",
+        de: "Mit GradingDino sehen Schüler ihre Noten und die Kommentare ihrer Lehrkräfte an einem Ort.",
+        fr: "GradingDino regroupe les notes des élèves et les commentaires de leurs enseignants."
+    },
+    "project.gradingdino.story.work": {
+        en: "Another developer and I built the app and its database. Each student can see only their own results.",
+        pt: "Desenvolvi a aplicação e a base de dados com outro programador. Cada aluno só vê os seus resultados.",
+        lu: "Ech hunn d’App an d’Datebank mat engem aneren Entwéckler gebaut. All Schüler gesäit nëmme seng eege Resultater.",
+        de: "Ein weiterer Entwickler und ich haben die App und die Datenbank erstellt. Jeder sieht nur die eigenen Ergebnisse.",
+        fr: "J’ai développé l’application et sa base de données avec un autre développeur. Chaque élève ne voit que ses propres résultats."
+    },
+    "project.gradingdino.story.problem": {
+        en: "Marks out of 20, marks out of 60 and letters",
+        pt: "Notas em 20, em 60 e por letras",
+        lu: "Punkten op 20, Punkten op 60 a Buschtawen",
+        de: "20 Punkte, 60 Punkte oder Buchstaben",
+        fr: "Des notes sur 20, sur 60 et en lettres"
+    },
+    "project.gradingdino.story.role": {
+        en: "How we split the work",
+        pt: "Como dividimos o trabalho",
+        lu: "Wéi mir d’Aarbecht opgedeelt hunn",
+        de: "So haben wir die Arbeit aufgeteilt",
+        fr: "Comment nous avons réparti le travail"
+    },
+    "project.gradingdino.story.result": {
+        en: "One private view per student",
+        pt: "Uma vista privada por aluno",
+        lu: "Eng privat Vue pro Schüler",
+        de: "Eine persönliche Ansicht pro Schüler",
+        fr: "Une vue privée par élève"
+    },
+    "project.gradingdino.demo.title": {
+        en: "One student, three grading scales",
+        pt: "Um aluno, três escalas de avaliação",
+        lu: "Ee Schüler, dräi Bewäertungsskalen",
+        de: "Ein Schüler, drei Notenskalen",
+        fr: "Un élève, trois barèmes"
+    },
+    "project.gradingdino.demo.hint": {
+        en: "Choose a course to see a sample grade and the teacher’s feedback.",
+        pt: "Escolhe uma disciplina para veres um exemplo de nota e o comentário do professor.",
+        lu: "Wiel e Cours fir eng Beispillnott an de Kommentar vum Enseignant ze gesinn.",
+        de: "Wähle ein Fach, um eine Beispielnote und den Kommentar der Lehrkraft zu sehen.",
+        fr: "Choisissez une matière pour voir un exemple de note et le commentaire de l’enseignant."
+    },
+    "project.gradingdino.demo.math": {
+        en: "Mathematics",
+        pt: "Matemática",
+        lu: "Mathematik",
+        de: "Mathematik",
+        fr: "Mathématiques"
+    },
+    "project.gradingdino.demo.coding": {
+        en: "Programming",
+        pt: "Programação",
+        lu: "Programméieren",
+        de: "Programmierung",
+        fr: "Programmation"
+    },
+    "project.gradingdino.demo.art": {
+        en: "Art",
+        pt: "Artes",
+        lu: "Konscht",
+        de: "Kunst",
+        fr: "Arts plastiques"
+    },
+    "project.gradingdino.demo.mathTask": {
+        en: "Geometry test",
+        pt: "Teste de geometria",
+        lu: "Geometristest",
+        de: "Geometrietest",
+        fr: "Contrôle de géométrie"
+    },
+    "project.gradingdino.demo.codingTask": {
+        en: "Timetable app",
+        pt: "Aplicação de horários",
+        lu: "Stonneplang-App",
+        de: "Stundenplan-App",
+        fr: "Application d’emploi du temps"
+    },
+    "project.gradingdino.demo.artTask": {
+        en: "Exhibition poster",
+        pt: "Cartaz da exposição",
+        lu: "Affiche fir d’Ausstellung",
+        de: "Ausstellungsplakat",
+        fr: "Affiche de l’exposition"
+    },
+    "project.gradingdino.demo.mathNote": {
+        en: "You found the right area. Show how you split the shape into two triangles.",
+        pt: "Calculaste bem a área. Mostra como dividiste a figura em dois triângulos.",
+        lu: "Du hues d’Fläch richteg berechent. Weis, wéi s du d’Figur an zwee Dräiecker opgedeelt hues.",
+        de: "Du hast die Fläche richtig berechnet. Zeige, wie du die Figur in zwei Dreiecke geteilt hast.",
+        fr: "Tu as trouvé la bonne aire. Montre comment tu as découpé la figure en deux triangles."
+    },
+    "project.gradingdino.demo.codingNote": {
+        en: "The timetable is easy to read. Add a message for days with no classes.",
+        pt: "O horário é fácil de ler. Acrescenta uma mensagem para os dias sem aulas.",
+        lu: "De Stonneplang ass gutt liesbar. Setz e Message fir Deeg ouni Coursen dobäi.",
+        de: "Der Stundenplan ist gut lesbar. Ergänze einen Hinweis für Tage ohne Unterricht.",
+        fr: "L’emploi du temps est facile à lire. Ajoute un message pour les jours sans cours."
+    },
+    "project.gradingdino.demo.artNote": {
+        en: "The title stands out from across the room. You used the same colours to draw attention to the date.",
+        pt: "O título destaca-se mesmo do outro lado da sala. Usaste as mesmas cores para chamar a atenção para a data.",
+        lu: "Den Titel fält och vun där anerer Säit vum Sall op. Mat deene selwechte Faarwen hues du den Datum ervirgehuewen.",
+        de: "Der Titel fällt schon von der anderen Seite des Raums auf. Mit denselben Farben hast du das Datum hervorgehoben.",
+        fr: "Le titre se voit depuis l’autre bout de la salle. Tu as repris les mêmes couleurs pour attirer le regard sur la date."
+    },
+    "project.gradingdino.demo.feedback": {
+        en: "Teacher’s comment",
+        pt: "Comentário do professor",
+        lu: "Kommentar vum Enseignant",
+        de: "Kommentar der Lehrkraft",
+        fr: "Commentaire de l’enseignant"
+    },
+    "project.gradingdino.path.title": {
+        en: "How a grade reaches a student",
+        pt: "Como a nota chega ao aluno",
+        lu: "Wéi eng Nott beim Schüler ukënnt",
+        de: "So kommt die Note beim Schüler an",
+        fr: "Comment une note arrive à l’élève"
+    },
+    "project.gradingdino.path.save": {
+        en: "Record a grade",
+        pt: "Registar uma nota",
+        lu: "Eng Nott androen",
+        de: "Note eintragen",
+        fr: "Saisir une note"
+    },
+    "project.gradingdino.path.view": {
+        en: "Show my results",
+        pt: "Mostrar os meus resultados",
+        lu: "Meng Resultater weisen",
+        de: "Meine Ergebnisse anzeigen",
+        fr: "Afficher mes résultats"
+    },
+    "project.gradingdino.path.start": {
+        en: "Restart the app",
+        pt: "Reiniciar a aplicação",
+        lu: "D’App nei starten",
+        de: "App neu starten",
+        fr: "Redémarrer l’application"
+    },
+    "project.gradingdino.path.saveText": {
+        en: "A teacher submits the form. Django checks the teacher’s role and validates the data before saving the grade for that student and course.",
+        pt: "O professor envia o formulário. O Django verifica a função do professor e valida os dados antes de guardar a nota do aluno nessa disciplina.",
+        lu: "Den Enseignant schéckt de Formulaire of. Django iwwerpréift seng Roll an d’Donnéeën, éier et d’Nott fir dee Schüler an dee Cours späichert.",
+        de: "Eine Lehrkraft sendet das Formular ab. Django prüft die Rolle und die Eingaben, bevor es die Note dem Schüler und dem Kurs zuordnet.",
+        fr: "L’enseignant envoie le formulaire. Django vérifie son rôle et les données avant d’enregistrer la note pour cet élève et ce cours."
+    },
+    "project.gradingdino.path.viewText": {
+        en: "Django identifies the student from the session. It retrieves only that student’s grades and comments and renders the page on the server.",
+        pt: "O Django identifica o aluno através da sessão. Obtém apenas as notas e os comentários desse aluno e gera a página no servidor.",
+        lu: "Django erkennt de Schüler un der Sessioun. Et liest just seng Notten a Kommentarer a baut d’Säit um Server op.",
+        de: "Django erkennt den Schüler anhand der Sitzung. Es lädt nur seine Noten und Kommentare und erstellt die Seite auf dem Server.",
+        fr: "Django identifie l’élève grâce à sa session. Il récupère uniquement ses notes et ses commentaires et génère la page sur le serveur."
+    },
+    "project.gradingdino.path.startText": {
+        en: "Docker Compose starts PostgreSQL. Once the database passes its health check, Django runs the migrations. The grades stay in a named volume.",
+        pt: "O Docker Compose inicia o PostgreSQL. Quando a base de dados passa na verificação de estado, o Django executa as migrações. As notas ficam num volume com nome.",
+        lu: "Docker Compose start PostgreSQL. Soubal d’Datebank den Test besteet, féiert Django d’Migratiounen aus. D’Notte bleiwen an engem Volume mat engem Numm.",
+        de: "Docker Compose startet PostgreSQL. Sobald die Datenbank den Healthcheck besteht, führt Django die Migrationen aus. Die Noten bleiben in einem benannten Volume erhalten.",
+        fr: "Docker Compose démarre PostgreSQL. Une fois le contrôle de santé de la base réussi, Django applique les migrations. Les notes restent dans un volume nommé."
+    },
+    "project.gradingdino.role.role": {
+        en: "Role",
+        pt: "Função",
+        lu: "Roll",
+        de: "Rolle",
+        fr: "Rôle"
+    },
+    "project.gradingdino.role.can": {
+        en: "Can do",
+        pt: "Pode fazer",
+        lu: "Däerf",
+        de: "Darf",
+        fr: "Peut"
+    },
+    "project.gradingdino.role.where": {
+        en: "Where",
+        pt: "Onde",
+        lu: "Wou",
+        de: "Wo",
+        fr: "Où"
+    },
+    "project.gradingdino.role.student": {
+        en: "Student",
+        pt: "Aluno",
+        lu: "Schüler",
+        de: "Schüler",
+        fr: "Élève"
+    },
+    "project.gradingdino.role.studentCan": {
+        en: "Read own grades and comments per course, with semester, school year and averages",
+        pt: "Ler as próprias notas e comentários por disciplina, com semestre, ano letivo e médias",
+        lu: "Déi eege Notten a Kommentarer pro Cours liesen, mat Semester, Schouljoer an Duerchschnëtter",
+        de: "Eigene Noten und Kommentare je Kurs lesen, mit Semester, Schuljahr und Durchschnitten",
+        fr: "Lire ses propres notes et commentaires par cours, avec semestre, année scolaire et moyennes"
+    },
+    "project.gradingdino.role.studentWhere": {
+        en: "Results page",
+        pt: "Página de resultados",
+        lu: "Säit mat de Resultater",
+        de: "Ergebnisseite",
+        fr: "Page des résultats"
+    },
+    "project.gradingdino.role.teacher": {
+        en: "Teacher",
+        pt: "Professor",
+        lu: "Enseignant",
+        de: "Lehrkraft",
+        fr: "Enseignant"
+    },
+    "project.gradingdino.role.teacherCan": {
+        en: "Enter grades with comments, only for own courses",
+        pt: "Registar notas com comentários, apenas nas próprias disciplinas",
+        lu: "Notte mat Kommentarer androen, just fir déi eege Coursen",
+        de: "Noten mit Kommentaren eintragen, nur für eigene Kurse",
+        fr: "Saisir des notes avec commentaires, uniquement pour ses propres cours"
+    },
+    "project.gradingdino.role.teacherWhere": {
+        en: "Grade form",
+        pt: "Formulário de notas",
+        lu: "Formulaire fir Notten",
+        de: "Notenformular",
+        fr: "Formulaire de notes"
+    },
+    "project.gradingdino.role.admin": {
+        en: "Administrator",
+        pt: "Administrador",
+        lu: "Administrateur",
+        de: "Administrator",
+        fr: "Administrateur"
+    },
+    "project.gradingdino.role.adminCan": {
+        en: "Manage users, subjects, classes and enrolments",
+        pt: "Gerir utilizadores, disciplinas, turmas e inscrições",
+        lu: "Benotzer, Fächer, Klassen an Aschreiwunge verwalten",
+        de: "Benutzer, Fächer, Klassen und Einschreibungen verwalten",
+        fr: "Gérer les utilisateurs, les matières, les classes et les inscriptions"
+    },
+    "project.gradingdino.sec.title": {
+        en: "Security settings",
+        pt: "Definições de segurança",
+        lu: "Sécherheetsastellungen",
+        de: "Sicherheitseinstellungen",
+        fr: "Paramètres de sécurité"
+    },
+    "project.gradingdino.sec.hash": {
+        en: "Passwords: Argon2 through <code>Argon2PasswordHasher</code>",
+        pt: "Palavras-passe: Argon2 através de <code>Argon2PasswordHasher</code>",
+        lu: "Passwierder: Argon2 iwwer <code>Argon2PasswordHasher</code>",
+        de: "Passwörter: Argon2 über <code>Argon2PasswordHasher</code>",
+        fr: "Mots de passe : Argon2 via <code>Argon2PasswordHasher</code>"
+    },
+    "project.gradingdino.sec.forms": {
+        en: "Forms: CSRF tokens and server-side validation",
+        pt: "Formulários: tokens CSRF e validação no servidor",
+        lu: "Formulairen: CSRF-Tokens a Validatioun um Server",
+        de: "Formulare: CSRF-Token und Validierung auf dem Server",
+        fr: "Formulaires : jetons CSRF et validation côté serveur"
+    },
+    "project.gradingdino.sec.templates": {
+        en: "Templates: automatic escaping against XSS",
+        pt: "Templates: escape automático contra XSS",
+        lu: "Templates: automatescht Escaping géint XSS",
+        de: "Templates: automatisches Escaping gegen XSS",
+        fr: "Templates : échappement automatique contre le XSS"
+    },
+    "project.gradingdino.sec.orm": {
+        en: "Database: ORM queries with parameters against SQL injection",
+        pt: "Base de dados: consultas ORM com parâmetros contra injeção de SQL",
+        lu: "Datebank: ORM-Ufroe mat Parameteren géint SQL-Injectioun",
+        de: "Datenbank: ORM-Abfragen mit Parametern gegen SQL-Injection",
+        fr: "Base de données : requêtes ORM paramétrées contre l’injection SQL"
+    },
+    "project.gradingdino.start.up": {
+        en: "<code>docker compose up</code> builds and starts both containers.",
+        pt: "<code>docker compose up</code> cria e inicia os dois contentores.",
+        lu: "<code>docker compose up</code> baut a start béid Container.",
+        de: "<code>docker compose up</code> baut und startet beide Container.",
+        fr: "<code>docker compose up</code> construit et démarre les deux conteneurs."
+    },
+    "project.gradingdino.start.health": {
+        en: "PostgreSQL 16 passes its health check.",
+        pt: "O PostgreSQL 16 passa a verificação de saúde.",
+        lu: "PostgreSQL 16 besteet säin Health Check.",
+        de: "PostgreSQL 16 besteht seinen Health Check.",
+        fr: "PostgreSQL 16 réussit son contrôle de santé."
+    },
+    "project.gradingdino.start.migrate": {
+        en: "Django applies the committed migrations.",
+        pt: "O Django aplica as migrações guardadas no repositório.",
+        lu: "Django applizéiert d’Migratiounen aus dem Repository.",
+        de: "Django wendet die eingecheckten Migrationen an.",
+        fr: "Django applique les migrations versionnées."
+    },
+    "project.gradingdino.start.admin": {
+        en: "Django creates the admin user.",
+        pt: "O Django cria o utilizador administrador.",
+        lu: "Django leet den Admin-Benotzer un.",
+        de: "Django legt den Admin-Benutzer an.",
+        fr: "Django crée l’utilisateur administrateur."
+    },
+    "project.gradingdino.start.serve": {
+        en: "Django serves the app on port 8000.",
+        pt: "O Django serve a aplicação na porta 8000.",
+        lu: "Django stellt d’App um Port 8000 zur Verfügung.",
+        de: "Django stellt die App auf Port 8000 bereit.",
+        fr: "Django sert l’application sur le port 8000."
+    },
+    "project.gradingdino.startup.volume": {
+        en: "A named volume keeps the data across restarts. In development, the mounted code folder reloads after each change.",
+        pt: "Um volume com nome mantém os dados entre reinícios. Em desenvolvimento, a pasta de código montada recarrega após cada alteração.",
+        lu: "E benannte Volume behält d’Donnéeën iwwer en Neistart eraus. An der Entwécklung lued de montéierte Code-Dossier no all Ännerung nei.",
+        de: "Ein benanntes Volume behält die Daten über Neustarts hinweg. In der Entwicklung lädt der eingebundene Code-Ordner nach jeder Änderung neu.",
+        fr: "Un volume nommé conserve les données entre les redémarrages. En développement, le dossier de code monté se recharge après chaque modification."
+    },
+    "project.gradingdino.choice.title": {
+        en: "Why we chose this stack",
+        pt: "Porque escolhemos esta stack",
+        lu: "Firwat mir dëse Stack gewielt hunn",
+        de: "Warum wir diesen Stack wählten",
+        fr: "Pourquoi nous avons choisi cette pile"
+    },
+    "project.gradingdino.choice.layer": {
+        en: "Layer",
+        pt: "Camada",
+        lu: "Schicht",
+        de: "Schicht",
+        fr: "Couche"
+    },
+    "project.gradingdino.choice.choice": {
+        en: "Choice",
+        pt: "Escolha",
+        lu: "Wiel",
+        de: "Wahl",
+        fr: "Choix"
+    },
+    "project.gradingdino.choice.reason": {
+        en: "Reason",
+        pt: "Motivo",
+        lu: "Grond",
+        de: "Grund",
+        fr: "Raison"
+    },
+    "project.gradingdino.choice.backend": {
+        en: "Backend",
+        pt: "Backend",
+        lu: "Backend",
+        de: "Backend",
+        fr: "Backend"
+    },
+    "project.gradingdino.choice.backendReason": {
+        en: "Built-in admin, authentication, form validation and ORM",
+        pt: "Administração, autenticação, validação de formulários e ORM incluídos",
+        lu: "Admin, Authentifikatioun, Validatioun vu Formulairen an ORM sinn dobäi",
+        de: "Admin, Authentifizierung, Formularvalidierung und ORM sind eingebaut",
+        fr: "Administration, authentification, validation des formulaires et ORM intégrés"
+    },
+    "project.gradingdino.choice.db": {
+        en: "Database",
+        pt: "Base de dados",
+        lu: "Datebank",
+        de: "Datenbank",
+        fr: "Base de données"
+    },
+    "project.gradingdino.choice.dbReason": {
+        en: "No file permission issues in Docker. Several teachers can write grades at the same time.",
+        pt: "Sem problemas de permissões de ficheiros no Docker. Vários professores podem registar notas ao mesmo tempo.",
+        lu: "Keng Problemer mat Dateirechter am Docker. Méi Enseignante kënnen zur selwechter Zäit Notten androen.",
+        de: "Keine Probleme mit Dateirechten in Docker. Mehrere Lehrkräfte können gleichzeitig Noten eintragen.",
+        fr: "Pas de problème de droits sur les fichiers dans Docker. Plusieurs enseignants peuvent saisir des notes en même temps."
+    },
+    "project.gradingdino.choice.ui": {
+        en: "Interface",
+        pt: "Interface",
+        lu: "Interface",
+        de: "Oberfläche",
+        fr: "Interface"
+    },
+    "project.gradingdino.choice.uiValue": {
+        en: "Pico.css · server-side rendering",
+        pt: "Pico.css · renderização no servidor",
+        lu: "Pico.css · Rendering um Server",
+        de: "Pico.css · serverseitiges Rendering",
+        fr: "Pico.css · rendu côté serveur"
+    },
+    "project.gradingdino.choice.uiReason": {
+        en: "Styles semantic HTML without classes. All validation stays on the server.",
+        pt: "Formata HTML semântico sem classes. Toda a validação fica no servidor.",
+        lu: "Stylt semantesch HTML ouni Klassen. All Validatioun bleift um Server.",
+        de: "Gestaltet semantisches HTML ohne Klassen. Die gesamte Validierung bleibt auf dem Server.",
+        fr: "Met en forme le HTML sémantique sans classes. Toute la validation reste sur le serveur."
+    },
+    "project.gradingdino.choice.containers": {
+        en: "Containers",
+        pt: "Contentores",
+        lu: "Container",
+        de: "Container",
+        fr: "Conteneurs"
+    },
+    "project.gradingdino.choice.containersReason": {
+        en: "The project required one <code>docker compose up</code> command to start everything.",
+        pt: "O projeto exigia um único comando <code>docker compose up</code> para iniciar tudo.",
+        lu: "De Projet huet verlaangt, datt een eenzege Kommando <code>docker compose up</code> alles start.",
+        de: "Das Projekt verlangte einen einzigen Befehl <code>docker compose up</code>, der alles startet.",
+        fr: "Le projet exigeait une seule commande <code>docker compose up</code> pour tout démarrer."
+    },
+    "project.gradingdino.choice.lesson": {
+        en: "We also compared Flask and FastAPI. Django fit the requirements, but we did not know its conventions well. On a tight deadline, we spent time working against the framework instead of building features.",
+        pt: "Também comparámos o Flask e o FastAPI. O Django cumpria os requisitos, mas não conhecíamos bem as suas convenções. Com um prazo apertado, gastámos tempo a lutar contra o framework em vez de criar funcionalidades.",
+        lu: "Mir hunn och Flask a FastAPI verglach. Django huet zu den Ufuerderunge gepasst, mä mir hunn seng Konventiounen net gutt kannt. Mat engem knappen Delai hu mir Zäit verluer, well mir géint de Framework geschafft hunn amplaz Funktiounen ze bauen.",
+        de: "Wir verglichen auch Flask und FastAPI. Django passte zu den Anforderungen, aber wir kannten seine Konventionen nicht gut. Unter Zeitdruck arbeiteten wir gegen das Framework, statt Funktionen zu bauen.",
+        fr: "Nous avons aussi comparé Flask et FastAPI. Django répondait aux exigences, mais nous connaissions mal ses conventions. Avec un délai serré, nous avons perdu du temps à lutter contre le framework au lieu de créer des fonctionnalités."
+    }
+});

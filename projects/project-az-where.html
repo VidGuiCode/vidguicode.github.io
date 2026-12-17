@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>az-where | VidGuiCode</title>
+    <meta name="description" content="I built az-where to check where my Azure subscription can run a virtual machine before I try to create it.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-az-where">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-az-where">
+    <meta property="og:title" content="az-where | VidGuiCode">
+    <meta property="og:description" content="I built az-where to check where my Azure subscription can run a virtual machine before I try to create it.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/az-where.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="az-where | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="az-where | VidGuiCode">
+    <meta name="twitter:description" content="I built az-where to check where my Azure subscription can run a virtual machine before I try to create it.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/az-where.jpg">
+    <meta name="twitter:image:alt" content="az-where | VidGuiCode">
+
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/az-where.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-az-where.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+</head>
+<body class="case-page" data-title-key="project.az-where.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="az-where">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-16">16 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="map-pin"></i></span>
+                    <h1 id="story-name" data-i18n="project.az-where.title">az-where</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.az-where.lead">Azure can list a virtual machine in a region even when my subscription can’t deploy it there. I built az-where to find out why before I start a deployment.</p>
+                <p class="case-work" data-i18n="project.az-where.work">One command compares regions and explains what blocks a deployment. The checks use my Azure login and leave my resources unchanged.</p>
+                <div class="case-resources">
+                    <a class="case-source" href="https://github.com/VidGuiCode/az-where" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i><span data-i18n="case.source">Source code on GitHub</span><i data-lucide="arrow-up-right"></i></a>
+                    <a class="case-source" href="https://github.com/VidGuiCode/az-where/releases/tag/v0.6.0" target="_blank" rel="noopener noreferrer">az-where v0.6.0<i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="demo-title">
+            <div>
+                <h2 id="demo-title" data-i18n="project.az-where.demo.title">Where will this server fit?</h2>
+                <p data-i18n="project.az-where.demo.hint">Compare the same B1s virtual machine in two regions. These sample limits come from the project guide.</p>
+                <div class="space-picker" data-picker="row" role="group" aria-labelledby="demo-title">
+                    <button type="button" aria-controls="demo-amsterdam" aria-pressed="true" data-i18n="project.az-where.demo.amsterdam">Amsterdam</button>
+                    <button type="button" aria-controls="demo-paris" aria-pressed="false" data-i18n="project.az-where.demo.paris">Paris</button>
+                </div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+                <div class="quota-demo" id="demo-amsterdam">
+                    <code>azw check vm B1s --region westeurope</code>
+                    <div class="quota-label"><span data-i18n="project.az-where.demo.free">Available CPU cores</span> <strong>6 / 10</strong></div>
+                    <div class="quota-bars" aria-hidden="true"><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i></i><i></i><i></i><i></i></div>
+                    <h3 data-i18n="project.az-where.demo.yes">Enough quota</h3>
+                    <p data-i18n="project.az-where.demo.yesText">The subscription has six cores left in this region. The B1s fits within that limit.</p>
+                </div>
+                <div class="quota-demo" id="demo-paris" hidden>
+                    <code>azw check vm B1s --region francecentral</code>
+                    <div class="quota-label"><span data-i18n="project.az-where.demo.free">Available CPU cores</span> <strong>0 / 10</strong></div>
+                    <div class="quota-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <h3 data-i18n="project.az-where.demo.no">Quota full</h3>
+                    <p data-i18n="project.az-where.demo.noText">Azure offers the B1s here, but the subscription has used all ten cores. I would try another region or request more quota.</p>
+                </div>
+            </div>
+        </section>
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="path-title">
+            <div>
+                <h2 id="path-title" data-i18n="project.az-where.path.title">What does az-where check?</h2>
+                <div class="space-picker" role="group" aria-labelledby="path-title">
+                    <button type="button" aria-controls="path-vm" aria-pressed="true" data-i18n="project.az-where.path.vm">Virtual machines</button>
+                    <button type="button" aria-controls="path-storage" aria-pressed="false" data-i18n="project.az-where.path.storage">Azure Storage</button>
+                    <button type="button" aria-controls="path-pg" aria-pressed="false" data-i18n="project.az-where.path.pg">PostgreSQL</button>
+                </div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+                <div class="trace-path" id="path-vm">
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/vircl-virtualization/cube.png" width="200" height="200" alt="">B1s</li>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/roll.png" width="200" height="200" alt="">Azure</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/file.png" width="200" height="200" alt="">JSON</li>
+                    </ol>
+                    <code>azw availability vm B1s --eu -o json</code>
+                    <p data-i18n="project.az-where.path.vmText">I check the location policy, the VM sizes Azure offers and the remaining quota for that VM family. A positive result does not reserve capacity.</p>
+                </div>
+                <div class="trace-path" id="path-storage" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/unraid-nas/disks.png" width="200" height="200" alt="">StorageV2</li>
+                            <li><img src="../assets/img/projects/diagrams/unraid-nas/database.png" width="200" height="200" alt="">Standard_ZRS</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/file.png" width="200" height="200" alt="">JSON</li>
+                    </ol>
+                    <code>azw check storage --kind StorageV2 --sku Standard_ZRS --region westeurope -o json</code>
+                    <p data-i18n="project.az-where.path.storageText">I compare storage account types and replication options against the subscription’s catalogue. The tool distinguishes a restriction from a missing entry.</p>
+                </div>
+                <div class="trace-path" id="path-pg" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/minicfl-az104/database.png" width="200" height="200" alt="">PostgreSQL</li>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/roll.png" width="200" height="200" alt="">Azure</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/file.png" width="200" height="200" alt="">JSON</li>
+                    </ol>
+                    <code>azw check postgres --tier GeneralPurpose --sku Standard_D2ds_v5 --region francecentral -o json</code>
+                    <p data-i18n="project.az-where.path.pgText">In v0.6.0 I added a check for a PostgreSQL Flexible Server tier and compute size. The result lists location policy separately. It leaves quota and live capacity unchecked.</p>
+                </div>
+            </div>
+        </section>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.az-where.problem.title">Why the region matters</h2>
+                    <p data-i18n="project.az-where.problem">Azure lists many locations for each server size. My subscription can restrict those locations and limit how many processor cores I use in each one.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.az-where.role.title">A shortlist before deployment</h2>
+                    <p data-i18n="project.az-where.role">I wrote a command-line tool that checks those limits together. I can compare server sizes or ask for a region near Luxembourg.</p>
+                    <code class="az-command">azw suggest vm B1s --eu --near Luxembourg</code>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.az-where.result.title">What would it cost?</h2>
+                    <p data-i18n="project.az-where.result">I can sort the options by estimated computing cost in euros. The estimate excludes disks, network traffic, taxes, credits and discounts.</p>
+                    <code class="az-command">azw available --family B --eu --price --currency EUR --sort price</code>
+                </section>
+                <section id="engine" data-reading="technical">
+                    <h2 data-i18n="project.az-where.engine.title">Read Azure with the current login</h2>
+                    <p data-i18n="project.az-where.engine">I built the CLI in TypeScript with Node.js. It uses the active Azure CLI subscription to query Azure Resource Manager. I use JSON output in scripts.</p>
+                    <code class="az-command">azw where</code>
+                </section>
+                <section id="quota" data-reading="technical">
+                    <h2 data-i18n="project.az-where.quota.title">Why a listed VM can still fail</h2>
+                    <p data-i18n="project.az-where.quota">Two regions can offer B1s. If one has no free vCPUs left in that VM family, my subscription cannot use it there. I compare the remaining quota before choosing a region.</p>
+                    <code class="az-command">azw quota B1s --eu</code>
+                    <p data-i18n="project.az-where.quota.detail">For Storage I check the account type and replication option. For PostgreSQL Flexible Server I check the tier and SKU. Neither check reserves capacity.</p>
+                </section>
+                <section id="files" data-reading="technical">
+                    <h2 data-i18n="project.az-where.files.title">Check Terraform and Bicep files</h2>
+                    <p data-i18n="project.az-where.files">The verifier reads explicit regions and sizes from the files. If a value depends on a variable, it reports the file and line it skipped.</p>
+                    <code class="az-command">azw verify main.bicep -o json</code>
+                </section>
+                <section id="tests" data-reading="technical">
+                    <h2 data-i18n="project.az-where.tests.title">How a script reads the result</h2>
+                    <p data-i18n="project.az-where.tests">A blocked VM check makes verify exit with code 1. Skipped values alone return 0, so I also check the list of skipped lines.</p>
+                    <code class="az-command">azw verify main.tf vm.tf</code>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">TypeScript · Node.js · Azure CLI · Terraform · Bicep</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

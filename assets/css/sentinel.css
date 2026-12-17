@@ -1,0 +1,4 @@
+.cpu-chart { background: var(--inset); border-radius: var(--inset-radius); padding: 1rem; }
+.cpu-chart div { display: flex; justify-content: space-between; font-family: var(--mono); }
+.cpu-chart strong, .cpu-chart code, .cpu-chart svg { color: var(--accent); }
+.cpu-chart svg { width: 100%; height: clamp(5rem, 11vw, 8rem); margin-block: .65rem; }

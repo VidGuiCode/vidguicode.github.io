@@ -1,0 +1,23 @@
+#overview-flow blockquote {
+    margin: 1.15rem 0 0;
+    padding: .2rem 0 .2rem 1rem;
+    border-left: .2rem solid var(--accent);
+    line-height: 1.55;
+}
+.broadcast-demo { width: 100%; max-width: 27rem; justify-self: center; }
+.broadcast-demo fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.broadcast-demo legend { padding: 0; font-weight: 600; margin-bottom: .35rem; }
+.broadcast-demo label {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    border-bottom: 1px solid var(--border);
+}
+.broadcast-demo input { width: 1.1rem; height: 1.1rem; }
+.broadcast-demo strong, .broadcast-demo label span:last-child { margin-left: auto; font-size: .9rem; }
+.broadcast-demo strong { color: var(--accent); }
+.broadcast-demo strong::before { content: "✓ "; }
+.broadcast-demo input[value="7B"] ~ strong { color: var(--text-primary); }
+.broadcast-demo input[value="7B"] ~ strong::before { content: "× "; }
+.broadcast-demo label span:last-child { color: var(--text-secondary); }
+.broadcast-demo [role="status"] p { font-size: .925rem; }

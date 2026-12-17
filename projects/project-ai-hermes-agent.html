@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Theme bootstrap: apply saved/system theme before first paint -->
+    <!-- Apply the theme before the first paint. -->
     <script>
         (function () {
             try {
@@ -15,485 +15,274 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0c">
     <title>Hermes AI Agent | VidGuiCode</title>
-    <meta name="description" content="Hermes AI Agent: a self-hosted 24/7 AI agent on its own VPS with Matrix messaging, voice in and out, persistent memory, scheduled automation, and 80+ skills.">
+    <meta name="description" content="My assistant follows up on earlier research and sends reminders. It also alerts my phone when a home service stops working.">
     <link rel="canonical" href="https://vidguicode.github.io/projects/project-ai-hermes-agent">
 
-    <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://vidguicode.github.io/projects/project-ai-hermes-agent">
     <meta property="og:title" content="Hermes AI Agent | VidGuiCode">
-    <meta property="og:description" content="Hermes AI Agent: a self-hosted 24/7 AI agent on its own VPS with Matrix messaging, voice in and out, persistent memory, scheduled automation, and 80+ skills.">
-    <meta property="og:image" content="https://vidguicode.github.io/assets/img/projects/hermes/hermes.webp">
-
-    <!-- Twitter -->
+    <meta property="og:description" content="My assistant follows up on earlier research and sends reminders. It also alerts my phone when a home service stops working.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/ai-hermes-agent.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Hermes AI Agent | VidGuiCode">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://vidguicode.github.io/projects/project-ai-hermes-agent">
     <meta name="twitter:title" content="Hermes AI Agent | VidGuiCode">
-    <meta name="twitter:description" content="Hermes AI Agent: a self-hosted 24/7 AI agent on its own VPS with Matrix messaging, voice in and out, persistent memory, scheduled automation, and 80+ skills.">
-    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/projects/hermes/hermes.webp">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <script src="../assets/js/icons.js" defer></script>
-    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
-    <script src="../assets/js/fuse.min.js"></script>
+    <meta name="twitter:description" content="My assistant follows up on earlier research and sends reminders. It also alerts my phone when a home service stops working.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/ai-hermes-agent.jpg">
+    <meta name="twitter:image:alt" content="Hermes AI Agent | VidGuiCode">
 
     <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
     <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
-
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <script src="../assets/js/translations/core.js"></script>
-    <script src="../assets/js/translations/project-ai-hermes-agent.js"></script>
-    <script src="../assets/js/i18n.js"></script>
-    <script src="../assets/js/navbar.js"></script>
-    <script src="../assets/js/project-view.js" defer></script>
-    <script src="../assets/js/projects-data.js"></script>
-    <script src="../assets/js/certifications-data.js"></script>
-    <script src="../assets/js/search.js"></script>
-    <script src="../assets/js/certifications-techstack.js"></script>
-    <style>
-        /* ================================================================
-           Hermes / Nous flair - an amber-phosphor "terminal transmission"
-           identity layered on the shared two-lens base. Same sharp,
-           dark, mono server-room theme as the rest of the site; only the
-           accent shifts (amber instead of homelab green) plus a few
-           terminal motifs so Hermes reads as its own thing.
-           ================================================================ */
-        .hermes-page {
-            /* Recolours every shared accent (glance LED, arch/stack/journey
-               left-rails) from green to amber in one move. */
-            --led-green: #f0b429;
-            --h-amber: #f0b429;
-            --accent-brand: #f0b429;   /* blueprint accent */
-            --h-amber-soft: rgba(240, 180, 41, 0.30);
-        }
-
-        /* Mono eyebrow + hero logo frame */
-        .hermes-eyebrow {
-            font-family: 'SF Mono', 'Roboto Mono', monospace;
-            font-size: var(--fs-xs);
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--h-amber);
-            margin-bottom: 0.6rem;
-        }
-
-        .hermes-logo {
-            width: 84px;
-            height: 84px;
-            flex-shrink: 0;
-            object-fit: contain;
-            background: #0c0c0e;
-            padding: 7px;
-            border: 1px solid var(--border-color);
-            border-bottom: 3px solid var(--h-amber);
-            border-radius: 0;
-        }
-
-        /* Live terminal status line under the hero (shared by both lenses) */
-        .hermes-console {
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-            flex-wrap: wrap;
-            font-family: 'SF Mono', 'Roboto Mono', monospace;
-            font-size: var(--fs-xs);
-            letter-spacing: 0.02em;
-            color: var(--text-secondary);
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-left: 3px solid var(--h-amber);
-            padding: 0.6rem 0.85rem;
-            margin: 1.25rem 0 0;
-        }
-
-        .hermes-console .hc-prompt { color: var(--h-amber); }
-        .hermes-console .hc-cursor {
-            width: 0.5rem;
-            height: 1em;
-            background: var(--h-amber);
-            display: inline-block;
-            transform: translateY(2px);
-            animation: hermesBlink 1.1s steps(1) infinite;
-        }
-        @keyframes hermesBlink { 50% { opacity: 0; } }
-    </style>
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/hermes.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-ai-hermes-agent.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
 </head>
-<body class="hermes-page" data-view="overview">
-    <div class="grid-background"></div>
-
-    <div id="search-container"></div>
+<body class="case-page" data-title-key="projects.hermes.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
     <div id="navbar-container"></div>
-
-    <main class="container project-case-study">
-        <a href="../projects" class="back-link" data-project-list-back>
-            <i data-lucide="arrow-left"></i>
-            <span data-i18n="project.allProjects">All projects</span>
-        </a>
-
-        <section class="project-hero">
-            <div class="project-title-group">
-                <div class="badge" data-i18n="project.ai-hermes-agent.badge">AI AUTOMATION</div>
-                <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
-                    <a href="../assets/img/projects/hermes/hermes.webp" class="project-image-wrapper">
-                        <img src="../assets/img/projects/hermes/hermes.webp" alt="Nous Research Hermes artwork" class="hermes-logo project-image">
-                    </a>
-                    <div style="flex: 1; min-width: 220px;">
-                        <div class="hermes-eyebrow">NOUS · HERMES // SELF-HOSTED AGENT</div>
-                        <h1 style="line-height: 1; margin-bottom: 0;">
-                            <span data-i18n="project.ai-hermes-agent.hero.title">Hermes AI Agent</span>
-                        </h1>
-                    </div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="ai-hermes-agent">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-16">16 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><img src="../assets/img/projects/hermes/hermes.webp" width="56" height="56" alt=""></span>
+                    <h1 id="story-name" data-i18n="projects.hermes.title">Hermes AI Agent</h1>
                 </div>
-                <p class="subtitle" data-i18n="project.ai-hermes-agent.hero.subtitle">My self-hosted assistant keeps context across Matrix conversations. It can pick up earlier research, deliver reminders, and alert my phone when a homelab service goes down.</p>
-                <p data-i18n="project.ai-hermes-agent.hero.contribution">I deployed Nous Research's Hermes Agent on my own server. I integrated Git-backed memory, model routing, and the scheduled jobs that check my homelab and send alerts.</p>
-                <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem;">
-                    <i data-lucide="calendar" style="width: 14px; height: 14px;"></i>
-                    <span data-i18n="project.lastUpdated">Last updated:</span> <span>15/06/2026</span>
-                </p>
-                <div class="hermes-console">
-                    <span class="hc-prompt">hermes@vps:~$</span>
-                    <span data-i18n="project.ai-hermes-agent.console">online since May 2026 · memory: persistent · channel: matrix</span>
-                    <span class="hc-cursor"></span>
+                <p class="case-lead" data-i18n="project.ai-hermes-agent.story.lead">I run Hermes on my own server. It helps me pick up old research, plan my trip home and spot outages in my home lab.</p>
+                <p class="case-work" data-i18n="project.ai-hermes-agent.story.work">I connected Hermes Agent from Nous Research to the tools I run in my Home Lab. From my private chat, I can ask it to look something up or run a task for me.</p>
+                <div class="case-resources">
+                    <a class="case-source" href="project-homelab"><span data-i18n="project.ai-hermes-agent.lab.link">Explore my Home Lab</span><i data-lucide="arrow-right"></i></a>
                 </div>
             </div>
-        </section>
+            <figure class="hero-photo hero-artwork">
+                <a class="project-image-wrapper" href="../assets/img/projects/hermes/hermes.webp" aria-labelledby="gallery-caption-1">
+                    <img src="../assets/img/projects/hermes/hermes.webp" width="400" height="400" fetchpriority="high" alt="">
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+                <figcaption id="gallery-caption-1" data-i18n="project.ai-hermes-agent.image1">Hermes Agent artwork by Nous Research.</figcaption>
+            </figure>
+        </header>
 
-        <section class="project-glance">
-            <div class="view-switch-row">
-                <div class="view-toggle" role="group" aria-label="View mode">
-                    <button type="button" data-view-btn="overview" data-i18n="project.view.overview" aria-pressed="true">Overview</button>
-                    <button type="button" data-view-btn="technical" data-i18n="project.view.technical" aria-pressed="false">Technical</button>
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual hermes-demo" id="overview-flow" aria-labelledby="story-name">
+            <div>
+                <div data-reading="overview">
+                    <h2 data-i18n="project.ai-hermes-agent.demo.title">Sample conversations</h2>
+                    <p data-i18n="project.ai-hermes-agent.demo.hint">These chats are simulations. They send no messages and run no tools.</p>
                 </div>
-                <span class="view-hint plain-only" data-i18n="project.view.hint.overview">Plain-English view, built for everyone</span>
-                <span class="view-hint tech-only" data-i18n="project.view.hint.technical">Full technical detail</span>
-            </div>
-
-            <div class="glance-grid">
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">24/7</div>
-                    <div class="glance-label" data-i18n="project.ai-hermes-agent.glance.uptime.label">always on, no prompt needed</div>
+                <div id="diagram" data-reading="technical">
+                    <h2 data-i18n="project.ai-hermes-agent.arch.kicker">How Hermes handles a request</h2>
+                    <p data-i18n="project.ai-hermes-agent.demo.trace">Follow the same example through the system.</p>
                 </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">80+</div>
-                    <div class="glance-label" data-i18n="project.ai-hermes-agent.glance.skills.label">self-healing skills it reuses</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">10+</div>
-                    <div class="glance-label" data-i18n="project.ai-hermes-agent.glance.services.label">services wired into one chat</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">6</div>
-                    <div class="glance-label" data-i18n="project.ai-hermes-agent.glance.domains.label">domains it runs day to day</div>
+                <div class="space-picker" role="group" aria-labelledby="story-name">
+                    <button type="button" aria-pressed="true" aria-controls="sample-lab"><span data-i18n="project.ai-hermes-agent.lab.label">Home Lab</span></button>
+                    <button type="button" aria-pressed="false" aria-controls="sample-note"><span data-i18n="project.ai-hermes-agent.arch.research">Research</span></button>
+                    <button type="button" aria-pressed="false" aria-controls="sample-trip"><span data-i18n="project.ai-hermes-agent.arch.transport">Transport</span></button>
+                    <button type="button" aria-pressed="false" aria-controls="sample-alert"><span data-i18n="project.ai-hermes-agent.arch.infra">Server health</span></button>
                 </div>
             </div>
-
-            <h2 data-i18n="project.ai-hermes-agent.arch.title">How a message flows through Hermes</h2>
-            <div class="bp bp--hub">
-                <span class="bp-kicker" data-i18n="project.ai-hermes-agent.arch.kicker">One core, many tools</span>
-                <div class="bp-hub-grid">
-                    <div class="bp-side">
-                        <span class="bp-label" data-i18n="project.ai-hermes-agent.arch.col.in">What comes in</span>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="user" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.ai-hermes-agent.arch.you">You</span></span>
-                            <span class="bp-mono">matrix · synapse</span>
-                            <span class="bp-spec" data-i18n="project.ai-hermes-agent.arch.you.spec">one private chat that keeps its context</span>
+            <div class="hermes-output" aria-live="polite" aria-atomic="true">
+                <div id="sample-lab">
+                    <div class="sample-chat" data-reading="overview">
+                        <div>
+                            <strong><span data-i18n="project.ai-hermes-agent.arch.you">You</span></strong>
+                            <p data-i18n="project.ai-hermes-agent.lab.q">Check what’s due today and add a reminder to review the backups.</p>
                         </div>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="audio-waveform" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.ai-hermes-agent.arch.voice">Voice notes</span></span>
-                            <span class="bp-mono">groq stt → piper tts</span>
-                            <span class="bp-spec" data-i18n="project.ai-hermes-agent.arch.voice.spec">send a voice note, it answers out loud</span>
-                        </div>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="clock" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.ai-hermes-agent.arch.cron">Schedule</span></span>
-                            <span class="bp-mono">cron · chained jobs</span>
-                            <span class="bp-spec" data-i18n="project.ai-hermes-agent.arch.cron.spec">jobs that fire on their own, with no prompt</span>
+                        <div>
+                            <strong><img src="../assets/img/projects/diagrams/ai-hermes-agent/bot.png" width="200" height="200" alt="">Hermes</strong>
+                            <p data-i18n="project.ai-hermes-agent.lab.a">Your project notes are due today. I also added “Review backups” to your task list.</p>
                         </div>
                     </div>
-                    <div class="bp-core">
-                        <div class="bp-core-head"><i data-lucide="bot" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.ai-hermes-agent.arch.col.core">Hermes core, agent loop</span></div>
-                        <div class="bp-core-parts">
-                            <div class="bp-part"><strong>Memory vault</strong><span data-i18n="project.ai-hermes-agent.arch.memory">persistent context in git-backed Markdown</span></div>
-                            <div class="bp-part"><strong>Skill system</strong><span data-i18n="project.ai-hermes-agent.arch.skills">reusable procedures that repair themselves</span></div>
-                            <div class="bp-part"><strong>Model router</strong><span data-i18n="project.ai-hermes-agent.arch.router">cheap models first, frontier only when needed</span></div>
-                            <div class="bp-part"><strong>MCP</strong><span data-i18n="project.ai-hermes-agent.arch.mcp">the bridge to private services</span></div>
-                        </div>
-                    </div>
-                    <div class="bp-side">
-                        <span class="bp-label" data-i18n="project.ai-hermes-agent.arch.col.out">What goes out</span>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="search" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.ai-hermes-agent.arch.research">Research</span></span>
-                            <span class="bp-mono">web · extractors · citations</span>
-                            <span class="bp-spec" data-i18n="project.ai-hermes-agent.arch.research.spec">cited answers, not a pile of links</span>
-                        </div>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="route" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.ai-hermes-agent.arch.transport">Transport</span></span>
-                            <span class="bp-mono">mobiliteit.lu</span>
-                            <span class="bp-spec" data-i18n="project.ai-hermes-agent.arch.transport.spec">live route options for the commute home</span>
-                        </div>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="mail" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.ai-hermes-agent.arch.personal">Email &amp; calendar</span></span>
-                            <span class="bp-mono">triage · reminders · tasks</span>
-                            <span class="bp-spec" data-i18n="project.ai-hermes-agent.arch.personal.spec">inbox triage, events and reminders</span>
-                        </div>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="server-cog" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.ai-hermes-agent.arch.infra">Server health</span></span>
-                            <span class="bp-mono">homelab · crowdsec</span>
-                            <span class="bp-spec" data-i18n="project.ai-hermes-agent.arch.infra.spec">watches the homelab and flags real outages</span>
-                        </div>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="image" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.ai-hermes-agent.arch.image">Image gen</span></span>
-                            <span class="bp-mono">vision · routing</span>
-                            <span class="bp-spec" data-i18n="project.ai-hermes-agent.arch.image.spec">reads and generates images in the same chat</span>
-                        </div>
+                    <div class="trace-path" data-reading="technical">
+                        <ol>
+                            <li><img src="../assets/img/projects/diagrams/ai-hermes-agent/edge.png" width="200" height="200" alt="">MCP</li>
+                            <li><img src="../assets/img/projects/diagrams/ai-hermes-agent/journal.png" width="200" height="200" alt=""><span data-i18n="project.ai-hermes-agent.lab.read">Read tasks</span></li>
+                            <li><img src="../assets/img/projects/diagrams/ai-hermes-agent/sent.png" width="200" height="200" alt=""><span data-i18n="project.ai-hermes-agent.lab.add">Add a task</span></li>
+                        </ol>
+                        <p data-i18n="project.ai-hermes-agent.lab.path">Hermes calls two tools through my Home Lab’s MCP server. The first reads today’s tasks. The second adds the backup reminder and returns a confirmation.</p>
                     </div>
                 </div>
-                <p class="bp-note" data-i18n="project.ai-hermes-agent.arch.note">Answers stream back to the same chat - as a Matrix message, a Piper-spoken reply, or an ntfy push when it can't wait. Heavy jobs run in isolated subagents so the main conversation stays clean.</p>
-            </div>
-
-            <div class="plain-only">
-                <h2 data-i18n="project.ai-hermes-agent.does.title">What it actually does</h2>
-                <div class="does-grid">
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="message-circle"></i></div>
-                        <h3 data-i18n="project.ai-hermes-agent.does.talk.title">Talk to it like a person</h3>
-                        <p data-i18n="project.ai-hermes-agent.does.talk.desc">Type or send a voice note in a private chat. It understands the voice note and can even answer back out loud.</p>
+                <div id="sample-note" hidden>
+                    <div class="sample-chat" data-reading="overview">
+                        <div>
+                            <strong><span data-i18n="project.ai-hermes-agent.arch.you">You</span></strong>
+                            <p data-i18n="project.ai-hermes-agent.demo.noteQ">What did my notes say about that €107 bill?</p>
+                        </div>
+                        <div>
+                            <strong><img src="../assets/img/projects/diagrams/ai-hermes-agent/bot.png" width="200" height="200" alt="">Hermes</strong>
+                            <p data-i18n="project.ai-hermes-agent.demo.noteA">A loop sent the entire chat to the paid model again and again. Each request grew as the conversation got longer.</p>
+                        </div>
                     </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="brain"></i></div>
-                        <h3 data-i18n="project.ai-hermes-agent.does.memory.title">It actually remembers</h3>
-                        <p data-i18n="project.ai-hermes-agent.does.memory.desc">Hermes keeps notes in its own wiki, so it carries context across days instead of forgetting the moment you close the chat.</p>
+                    <div class="trace-path" data-reading="technical">
+                        <ol>
+                            <li><img src="../assets/img/projects/diagrams/ai-hermes-agent/voice.png" width="200" height="200" alt="">Groq</li>
+                            <li><img src="../assets/img/projects/diagrams/ai-hermes-agent/journal.png" width="200" height="200" alt="">Markdown</li>
+                            <li><img src="../assets/img/projects/diagrams/ai-hermes-agent/phones.png" width="200" height="200" alt="">Piper</li>
+                        </ol>
+                        <p data-i18n="project.ai-hermes-agent.demo.notePath">Groq turns the voice note into text. Hermes searches saved reports and source links. Piper reads the answer aloud.</p>
                     </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="clock"></i></div>
-                        <h3 data-i18n="project.ai-hermes-agent.does.schedule.title">It works on a schedule</h3>
-                        <p data-i18n="project.ai-hermes-agent.does.schedule.desc">Morning briefings, reminders and alerts arrive on their own - Hermes does the routine checks without being asked.</p>
+                </div>
+                <div id="sample-trip" hidden>
+                    <div class="sample-chat" data-reading="overview">
+                        <div>
+                            <strong><span data-i18n="project.ai-hermes-agent.arch.you">You</span></strong>
+                            <p data-i18n="project.ai-hermes-agent.demo.tripQ">Can I get home without changing buses?</p>
+                        </div>
+                        <div>
+                            <strong><img src="../assets/img/projects/diagrams/ai-hermes-agent/bot.png" width="200" height="200" alt="">Hermes</strong>
+                            <p data-i18n="project.ai-hermes-agent.demo.tripA">The next bus needs a connection. There’s a direct bus after that. I’d take the second one to avoid the transfer.</p>
+                        </div>
                     </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="sparkles"></i></div>
-                        <h3 data-i18n="project.ai-hermes-agent.does.many.title">One assistant, many jobs</h3>
-                        <p data-i18n="project.ai-hermes-agent.does.many.desc">Deep research, the next bus home, your inbox and your server's health - all handled in the same conversation.</p>
+                    <div class="trace-path" data-reading="technical">
+                        <ol>
+                            <li><img src="../assets/img/projects/diagrams/ai-hermes-agent/user.png" width="200" height="200" alt="">Matrix</li>
+                            <li><img src="../assets/img/projects/diagrams/ai-hermes-agent/bot.png" width="200" height="200" alt="">Hermes</li>
+                            <li><img src="../assets/img/projects/diagrams/ai-hermes-agent/route.png" width="200" height="200" alt="">Mobiliteit.lu</li>
+                        </ol>
+                        <p data-i18n="project.ai-hermes-agent.demo.tripPath">I ask in Matrix. Hermes looks up routes on Mobiliteit.lu and sends the options back to the same conversation.</p>
+                    </div>
+                </div>
+                <div id="sample-alert" hidden>
+                    <div class="sample-chat" data-reading="overview">
+                        <div>
+                            <strong><span data-i18n="project.ai-hermes-agent.arch.you">You</span></strong>
+                            <p data-i18n="project.ai-hermes-agent.demo.alertQ">What triggered the server alert?</p>
+                        </div>
+                        <div>
+                            <strong><img src="../assets/img/projects/diagrams/ai-hermes-agent/bot.png" width="200" height="200" alt="">Hermes</strong>
+                            <p data-i18n="project.ai-hermes-agent.demo.alertA">A container stopped. CPU use and temperature look normal. I’d check the container logs first.</p>
+                        </div>
+                    </div>
+                    <div class="trace-path" data-reading="technical">
+                        <ol>
+                            <li><img src="../assets/img/projects/diagrams/ai-hermes-agent/clock.png" width="200" height="200" alt="">cron</li>
+                            <li><img src="../assets/img/projects/diagrams/ai-hermes-agent/edge.png" width="200" height="200" alt="">Hermes</li>
+                            <li><img src="../assets/img/projects/diagrams/ai-hermes-agent/sent.png" width="200" height="200" alt="">ntfy</li>
+                        </ol>
+                        <p data-i18n="project.ai-hermes-agent.demo.alertPath">A scheduled check reads container status. Fixed rules flag the outage. The model summarises the findings and ntfy delivers the alert.</p>
                     </div>
                 </div>
             </div>
         </section>
-
         <div class="project-meta-grid">
-            <!-- Main Content -->
-            <article>
-                <div class="card">
-                    <i data-lucide="sparkles" class="accent-icon" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
-                    <div class="plain-only">
-                        <h2 data-i18n="project.ai-hermes-agent.idea.title">The idea</h2>
-                        <p data-i18n="project.ai-hermes-agent.idea.body" data-i18n-html>Hermes is my answer to the disposable AI chat: a <strong>JARVIS of my own</strong> that remembers what matters and helps with real day-to-day jobs. I built and run it end to end on my own infrastructure, so research, reminders, personal services and urgent alerts all meet in one private conversation.</p>
-                    </div>
-
-                    <div class="tech-only">
-                        <h2 data-i18n="project.ai-hermes-agent.technical.goal.title">Technical design goal</h2>
-                        <p data-i18n="project.ai-hermes-agent.technical.goal.body">The challenge was to make an agent useful beyond one chat while keeping its data, actions and running costs under my control. That led to a self-hosted, message-first design with durable memory, isolated jobs and deliberate model routing.</p>
-                        <h2 data-i18n="project.ai-hermes-agent.what.title">What runs under the hood</h2>
-                        <p data-i18n="project.ai-hermes-agent.what.body">Six layers sit between a message and an answer: the messaging interface, the agent core that holds memory and skills, the scheduler, a research pipeline, personal-ops integrations, and the infrastructure layer that keeps the whole thing alive.</p>
-
-                        <div class="stack-diagram">
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="message-square"></i><h3 data-i18n="project.ai-hermes-agent.stack.iface.title">Interface &amp; Messaging</h3></div>
-                                <div class="stack-chips"><span>Matrix</span><span>Synapse</span><span>ntfy</span><span>Groq STT</span><span>Piper TTS</span><span>Subagents</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.ai-hermes-agent.stack.iface.matrix" data-i18n-html><strong>Matrix-first control</strong>: A self-hosted Synapse server is the primary channel, holding long-term session context so the conversation never resets.</li>
-                                    <li data-i18n="project.ai-hermes-agent.stack.iface.voice" data-i18n-html><strong>Voice in and out</strong>: Groq transcribes voice notes for free; Piper TTS speaks answers back when reading is inconvenient.</li>
-                                    <li data-i18n="project.ai-hermes-agent.stack.iface.ntfy" data-i18n-html><strong>ntfy push</strong>: Time-sensitive alerts and attachments are pushed straight to my phone through a self-hosted ntfy instance.</li>
-                                    <li data-i18n="project.ai-hermes-agent.stack.iface.subagents" data-i18n-html><strong>Subagent delegation</strong>: Heavy tasks run in isolated worker sessions, keeping the main conversation's context clean.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="brain"></i><h3 data-i18n="project.ai-hermes-agent.stack.core.title">Agent Core &amp; Memory</h3></div>
-                                <div class="stack-chips"><span>Markdown vault</span><span>Git server</span><span>YAML frontmatter</span><span>80+ skills</span><span>MCP</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.ai-hermes-agent.stack.core.memory" data-i18n-html><strong>Persistent memory vault</strong>: Searchable Markdown notes with YAML frontmatter are pushed to a personal git server - durable long-term memory, not just chat history.</li>
-                                    <li data-i18n="project.ai-hermes-agent.stack.core.skills" data-i18n-html><strong>Self-healing skills</strong>: 80+ reusable procedure files that auto-patch when a step drifts, so a skill that breaks once gets fixed for good.</li>
-                                    <li data-i18n="project.ai-hermes-agent.stack.core.mcp" data-i18n-html><strong>Model Context Protocol</strong>: MCP integrations bridge the agent to external tools and private homelab services behind a clean interface.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="timer"></i><h3 data-i18n="project.ai-hermes-agent.stack.auto.title">Scheduled Automation</h3></div>
-                                <div class="stack-chips"><span>Cron</span><span>Cost routing</span><span>Chained jobs</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.ai-hermes-agent.stack.auto.cron" data-i18n-html><strong>Isolated cron sessions</strong>: Each scheduled job runs in a clean session - collect, summarize, deliver - with no tangled state machines.</li>
-                                    <li data-i18n="project.ai-hermes-agent.stack.auto.routing" data-i18n-html><strong>Cost-aware routing</strong>: Cheap models handle routine watchdog checks; frontier models are reserved strictly for deep synthesis.</li>
-                                    <li data-i18n="project.ai-hermes-agent.stack.auto.chained" data-i18n-html><strong>Chained pipelines</strong>: A notifier job consumes the structured summary of a collector job, so workflows compose without rewrites.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="search"></i><h3 data-i18n="project.ai-hermes-agent.stack.research.title">Research &amp; Knowledge</h3></div>
-                                <div class="stack-chips"><span>Query rewrite</span><span>Page fetch</span><span>Transcript extractors</span><span>Citations</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.ai-hermes-agent.stack.research.rewrite" data-i18n-html><strong>Autonomous deep research</strong>: Hermes rewrites the query, fetches pages, and synthesizes a cited answer instead of dumping links.</li>
-                                    <li data-i18n="project.ai-hermes-agent.stack.research.extract" data-i18n-html><strong>Beyond plain web</strong>: Extractors pull YouTube/TikTok transcripts and Twitter threads into the same analysis.</li>
-                                    <li data-i18n="project.ai-hermes-agent.stack.research.vault" data-i18n-html><strong>Results that last</strong>: Every report lands in the structured Markdown vault, referenceable from any later session.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="route"></i><h3 data-i18n="project.ai-hermes-agent.stack.personal.title">Personal Operations</h3></div>
-                                <div class="stack-chips"><span>Email</span><span>Calendar</span><span>Mobiliteit.lu</span><span>Tasks</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.ai-hermes-agent.stack.personal.mailcal" data-i18n-html><strong>Inbox &amp; calendar</strong>: Hermes checks email, parses events, and turns natural-language requests into reminders and tasks.</li>
-                                    <li data-i18n="project.ai-hermes-agent.stack.personal.transport" data-i18n-html><strong>Real transport, not a demo</strong>: Reverse-engineered Mobiliteit.lu endpoints return live route options for the commutes I actually take.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="shield"></i><h3 data-i18n="project.ai-hermes-agent.stack.infra.title">Infrastructure, Runtime &amp; Recovery</h3></div>
-                                <div class="stack-chips"><span>Docker</span><span>Persistent volumes</span><span>Homelab API</span><span>CrowdSec</span><span>Git revert</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.ai-hermes-agent.stack.infra.monitor" data-i18n-html><strong>Multi-node watchdog</strong>: Monitors CPU, RAM, temperature and container state, with deterministic health scoring so an LLM never invents an outage.</li>
-                                    <li data-i18n="project.ai-hermes-agent.stack.infra.security" data-i18n-html><strong>Security triage</strong>: Correlates CrowdSec logs to surface what's worth my attention from the noise.</li>
-                                    <li data-i18n="project.ai-hermes-agent.stack.infra.docker" data-i18n-html><strong>Contained &amp; recoverable</strong>: Runs in Docker with persistent volumes and least-privilege tooling; git history makes any agent action inspectable and revertible.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div><!-- /.tech-only -->
-
-                    <div class="plain-only">
-                    <h2 data-i18n="project.ai-hermes-agent.why.title">Why I built it</h2>
-                    <div class="journey">
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">01</span></div>
-                            <div class="journey-body"><p data-i18n="project.ai-hermes-agent.why.step1" data-i18n-html>Honestly, it started with curiosity and a sci-fi itch - I wanted a <strong>JARVIS of my own</strong>. Seeing a friend self-host his own agent was the nudge: the timing was right, so I rented a box and put Hermes on it to see how far I could take it.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">02</span></div>
-                            <div class="journey-body"><p data-i18n="project.ai-hermes-agent.why.step2" data-i18n-html>Hermes isn't my coding setup - I have plenty of agents for that. It fills a different gap: instead of opening a throwaway ChatGPT tab that forgets me by tomorrow, I just ask Hermes. It <strong>remembers either way</strong>, holds context across days, and can act on my own services.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">03</span></div>
-                            <div class="journey-body"><p data-i18n="project.ai-hermes-agent.why.step3" data-i18n-html>What matters most is that it's <strong>mine</strong> - not a rented product from Claude or any other provider. I own the data, the infrastructure and the skills, and I decide what it's allowed to do. The AI model is the only piece I can't self-host yet, and that doesn't change whose agent this is.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">04</span></div>
-                            <div class="journey-body"><p data-i18n="project.ai-hermes-agent.why.step4" data-i18n-html>Then one uncompacted session loop on pay-as-you-go cost me <strong>€107 in a single week</strong>. That bill taught me cost-routing and session hygiene the hard way - and turned model routing into a core discipline of the project.</p></div>
-                        </div>
-                    </div>
-                    </div>
-
-                    <div class="tech-only">
-                    <h2 data-i18n="project.ai-hermes-agent.lessons.title">What it taught me</h2>
-                    <div class="does-grid">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="brain"></i></div>
-                            <h3 data-i18n="project.ai-hermes-agent.lessons.memory.title">Memory is the moat</h3>
-                            <p data-i18n="project.ai-hermes-agent.lessons.memory.body">A chatbot without memory is a search engine with extra steps. Persistent context is what makes Hermes feel like an assistant.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="zap"></i></div>
-                            <h3 data-i18n="project.ai-hermes-agent.lessons.cost.title">Cheap beats clever</h3>
-                            <p data-i18n="project.ai-hermes-agent.lessons.cost.body">Don't spend a frontier model on "is Docker up?". Cost control beats raw model quality for everyday work.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="sparkles"></i></div>
-                            <h3 data-i18n="project.ai-hermes-agent.lessons.skills.title">Skills compound</h3>
-                            <p data-i18n="project.ai-hermes-agent.lessons.skills.body">A one-shot prompt is disposable. A skill that gets patched when it breaks gets better every time it runs.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="server"></i></div>
-                            <h3 data-i18n="project.ai-hermes-agent.lessons.hosting.title">Own the whole stack</h3>
-                            <p data-i18n="project.ai-hermes-agent.lessons.hosting.body">Self-hosting means no managed service to blame - you learn the infrastructure, networking and secrets for real.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="boxes"></i></div>
-                            <h3 data-i18n="project.ai-hermes-agent.lessons.subagents.title">Isolate heavy work</h3>
-                            <p data-i18n="project.ai-hermes-agent.lessons.subagents.body">Pushing big tasks into worker subagents keeps the main conversation focused and stops context from flooding.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="timer"></i></div>
-                            <h3 data-i18n="project.ai-hermes-agent.lessons.cron.title">Keep cron boring</h3>
-                            <p data-i18n="project.ai-hermes-agent.lessons.cron.body">Collect, summarize, deliver. The most reliable automation pipelines are the ones with no clever state machine.</p>
-                        </div>
-                    </div>
-                    </div>
-
-                    <div class="plain-only">
-                    <h2 data-i18n="project.ai-hermes-agent.next.title">What's next</h2>
-                    <div class="does-grid">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="activity"></i></div>
-                            <h3 data-i18n="project.ai-hermes-agent.next.dashboard">Tighter homelab metrics in one dashboard</h3>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="map-pin"></i></div>
-                            <h3 data-i18n="project.ai-hermes-agent.next.transport">More public-transport destinations</h3>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="sparkles"></i></div>
-                            <h3 data-i18n="project.ai-hermes-agent.next.skills">Smarter skill self-healing</h3>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="trending-up"></i></div>
-                            <h3 data-i18n="project.ai-hermes-agent.next.cost">Continuous cost-routing tuning</h3>
-                        </div>
-                    </div>
-                    </div>
-                </div>
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.ai-hermes-agent.story.problem">Picking up a conversation days later</h2>
+                    <p data-i18n="project.ai-hermes-agent.problem">I wanted to pick up a search days later without explaining it all again. I also wanted my phone to tell me when a service failed.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.ai-hermes-agent.story.role">A private chat with a notebook</h2>
+                    <p data-i18n="project.ai-hermes-agent.role">Hermes saves a report with links to the sources. Days later, I can ask a follow-up question by voice and listen to the answer on my phone.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.ai-hermes-agent.story.result">What I leave to the assistant</h2>
+                    <p data-i18n="project.ai-hermes-agent.result">Hermes sorts messages and sends reminders. For server alerts, I set the rules myself. Hermes explains what went wrong so I know where to start looking.</p>
+                </section>
+                <section id="voice" data-reading="technical">
+                    <h2 id="parts-title" data-i18n="project.ai-hermes-agent.parts.title">Which tool does each job</h2>
+                    <table aria-labelledby="parts-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.ai-hermes-agent.parts.part">Job</th>
+                                <th scope="col" data-i18n="project.ai-hermes-agent.parts.tool">Tool</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row" data-i18n="project.ai-hermes-agent.parts.chat">Chat</th><td data-i18n="project.ai-hermes-agent.parts.chatTool">Matrix on my own Synapse server</td></tr>
+                            <tr><th scope="row" data-i18n="project.ai-hermes-agent.parts.stt">Speech to text</th><td>Groq</td></tr>
+                            <tr><th scope="row" data-i18n="project.ai-hermes-agent.parts.tts">Text to speech</th><td>Piper</td></tr>
+                            <tr><th scope="row" data-i18n="project.ai-hermes-agent.parts.alerts">Urgent alerts</th><td>ntfy</td></tr>
+                            <tr><th scope="row" data-i18n="project.ai-hermes-agent.parts.lab">Home Lab tools</th><td data-i18n="project.ai-hermes-agent.parts.labTool">My MCP server</td></tr>
+                            <tr><th scope="row" data-i18n="project.ai-hermes-agent.parts.memory">Memory</th><td data-i18n="project.ai-hermes-agent.parts.memoryTool">Markdown notes in Git</td></tr>
+                            <tr><th scope="row" data-i18n="project.ai-hermes-agent.parts.checks">Scheduled checks</th><td>cron</td></tr>
+                            <tr><th scope="row" data-i18n="project.ai-hermes-agent.parts.routes">Bus routes</th><td>Mobiliteit.lu</td></tr>
+                            <tr><th scope="row" data-i18n="project.ai-hermes-agent.parts.server">Server</th><td data-i18n="project.ai-hermes-agent.parts.serverTool">Docker on a VPS</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="hermes-tools" data-reading="technical">
+                    <h2 data-i18n="project.ai-hermes-agent.tools">How Hermes calls my Home Lab tools</h2>
+                    <p data-i18n="project.ai-hermes-agent.lab.mcp">My MCP server in the Home Lab exposes tools that Hermes can call. Some tools return information. Others run an action and report the result to the chat.</p>
+                    <p data-i18n="project.ai-hermes-agent.subagents">Hermes runs heavy tasks in separate worker sessions. This keeps the context of the main chat small. Hermes can also save a procedure as a skill and refine it later.</p>
+                </section>
+                <section id="memory" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/ai-hermes-agent/journal.png" width="200" height="200" alt=""><span data-i18n="project.ai-hermes-agent.memory.title">Where Hermes keeps its memory</span></h2>
+                    <p data-i18n="project.ai-hermes-agent.memory">Hermes saves reports and source links as Markdown notes with YAML front matter. It pushes the notes to my own Git server. A later conversation searches the notes and cites the original sources.</p>
+                    <p data-i18n="project.ai-hermes-agent.memory.revert">Git keeps each revision. I can inspect or revert any change the agent made.</p>
+                </section>
+                <section id="checks" data-reading="technical">
+                    <h2 data-i18n="project.ai-hermes-agent.checks.title">How a scheduled check raises an alert</h2>
+                    <ol>
+                        <li data-i18n="project.ai-hermes-agent.checks.step1">cron starts the check in a new, separate session.</li>
+                        <li data-i18n="project.ai-hermes-agent.checks.step2">The check reads processor use, memory, temperature and container status.</li>
+                        <li data-i18n="project.ai-hermes-agent.checks.step3">Fixed rules score the results and decide if a service needs attention.</li>
+                        <li data-i18n="project.ai-hermes-agent.checks.step4">A low-cost model summarises the findings.</li>
+                        <li data-i18n="project.ai-hermes-agent.checks.step5">ntfy sends the summary to my phone.</li>
+                    </ol>
+                    <p data-i18n="project.ai-hermes-agent.checks">The rules make the decision, not the model. This way, the model cannot invent an outage. A stopped container raises an alert even when CPU use and temperature look normal.</p>
+                </section>
+                <section id="cost" data-reading="technical">
+                    <h2 data-i18n="project.ai-hermes-agent.cost.title">What a €107 bill changed</h2>
+                    <p data-i18n="project.ai-hermes-agent.cost">A session loop kept sending a growing conversation to a pay-as-you-go model. Nothing compacted the conversation. The loop cost me €107 in one week.</p>
+                    <ul>
+                        <li data-i18n="project.ai-hermes-agent.cost.fix1">Each scheduled job runs in its own clean session.</li>
+                        <li data-i18n="project.ai-hermes-agent.cost.fix2">Low-cost models handle routine checks.</li>
+                        <li data-i18n="project.ai-hermes-agent.cost.fix3">Larger models handle only deep research and synthesis.</li>
+                    </ul>
+                </section>
             </article>
-
-            <!-- Sidebar -->
             <aside class="project-sidebar">
-                <div class="card">
-                    <div id="category-section" data-project-id="ai-hermes-agent" style="display: none;">
-                        <h3 data-i18n="project.sidebar.category">Category</h3>
-                        <div class="line"></div>
-                        <div id="project-categories" class="project-certifications" style="margin-top: 0.75rem;"></div>
-                    </div>
-
-                    <h3 data-i18n="project.sidebar.techStack">Tech Stack</h3>
-                    <div class="line"></div>
-                    <ul class="tech-stack-list">
-                        <li><i data-lucide="bot"></i> <span data-i18n="project.ai-hermes-agent.sidebar.tech.agent">Hermes Agent</span></li>
-                        <li><i data-lucide="server"></i> <span data-i18n="project.ai-hermes-agent.sidebar.tech.vps">Dedicated VPS</span></li>
-                        <li><i data-lucide="message-square"></i> <span>Synapse / Matrix</span></li>
-                        <li><i data-lucide="radio"></i> <span>ntfy</span></li>
-                        <li><i data-lucide="audio-waveform"></i> <span data-i18n="project.ai-hermes-agent.sidebar.tech.voice">Groq transcription</span></li>
-                        <li><i data-lucide="message-circle"></i> <span>Piper TTS</span></li>
-                        <li><i data-lucide="mail"></i> <span data-i18n="project.ai-hermes-agent.sidebar.tech.mail">Email + calendar</span></li>
-                        <li><i data-lucide="git-branch"></i> <span data-i18n="project.ai-hermes-agent.sidebar.tech.git">Personal git server</span></li>
-                        <li><i data-lucide="book-open"></i> <span data-i18n="project.ai-hermes-agent.sidebar.tech.vault">Markdown wiki vault</span></li>
-                        <li><i data-lucide="box"></i> <span>Docker</span></li>
-                        <li><i data-lucide="network"></i> <span>Model Context Protocol (MCP)</span></li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.keyFeatures">Key Features</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.ai-hermes-agent.sidebar.feature1">Matrix-first communication</li>
-                        <li data-i18n="project.ai-hermes-agent.sidebar.feature2">Groq voice transcription</li>
-                        <li data-i18n="project.ai-hermes-agent.sidebar.feature3">Cost-aware model routing</li>
-                        <li data-i18n="project.ai-hermes-agent.sidebar.feature4">Chained scheduled automation</li>
-                        <li data-i18n="project.ai-hermes-agent.sidebar.feature5">Autonomous deep research</li>
-                        <li data-i18n="project.ai-hermes-agent.sidebar.feature6">Docker infrastructure watchdogs</li>
-                        <li data-i18n="project.ai-hermes-agent.sidebar.feature7">Self-healing markdown skills</li>
-                        <li data-i18n="project.ai-hermes-agent.sidebar.feature8">Model Context Protocol (MCP)</li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.training">Related Training</h3>
-                    <div class="line"></div>
-                    <p class="sidebar-description" style="margin-top: 0.5rem; margin-bottom: 0.75rem;" data-i18n="project.sidebar.trainingDesc">Training and workshops connected to this project:</p>
-                    <div class="project-certifications" data-project-training="ai-hermes-agent">
-                        <div class="formation-badge-placeholder">aws-reinvent-recap-2026</div>
-                    </div>
-                </div>
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Hermes Agent · Matrix · Docker · Groq · Piper</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
             </aside>
         </div>
-
-        <footer style="margin-top: 4rem;">
-            <p data-i18n="footer.copyright">&copy; 2026 Guilherme Videira Marques.</p>
-        </footer>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
     </main>
-
-    <script src="../assets/js/script.js"></script>
-    <script src="../assets/js/project-page-init.js" defer></script>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
 </body>
 </html>

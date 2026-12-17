@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Theme bootstrap: apply saved/system theme before first paint -->
+    <!-- Apply the theme before the first paint. -->
     <script>
         (function () {
             try {
@@ -15,740 +15,257 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0c">
     <title>Assemblash | VidGuiCode</title>
-    <meta name="description" content="Assemblash is an open-source, local-first visual document engine for people and AI agents.">
+    <meta name="description" content="I built a local design editor where you can follow AI edits live, create variants from a spreadsheet and export a multi-page PDF.">
     <link rel="canonical" href="https://vidguicode.github.io/projects/project-assemblash">
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://vidguicode.github.io/projects/project-assemblash">
     <meta property="og:title" content="Assemblash | VidGuiCode">
-    <meta property="og:description" content="A local-first visual document engine with editable documents for people and AI agents.">
-    <meta property="og:image" content="https://vidguicode.github.io/assets/img/projects/assemblash/assemblash-reveal.webp">
-
-    <!-- Twitter -->
+    <meta property="og:description" content="I built a local design editor where you can follow AI edits live, create variants from a spreadsheet and export a multi-page PDF.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/assemblash.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Assemblash | VidGuiCode">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://vidguicode.github.io/projects/project-assemblash">
     <meta name="twitter:title" content="Assemblash | VidGuiCode">
-    <meta name="twitter:description" content="A local-first visual document engine with editable documents for people and AI agents.">
-    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/projects/assemblash/assemblash-reveal.webp">
+    <meta name="twitter:description" content="I built a local design editor where you can follow AI edits live, create variants from a spreadsheet and export a multi-page PDF.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/assemblash.jpg">
+    <meta name="twitter:image:alt" content="Assemblash | VidGuiCode">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script src="../assets/js/icons.js" defer></script>
-    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
-    <script src="../assets/js/fuse.min.js"></script>
     <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
     <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <script src="../assets/js/translations/core.js"></script>
-    <script src="../assets/js/translations/project-assemblash.js"></script>
-    <script src="../assets/js/i18n.js"></script>
-    <script src="../assets/js/navbar.js"></script>
-    <script src="../assets/js/project-view.js" defer></script>
-    <script src="../assets/js/projects-data.js"></script>
-    <script src="../assets/js/certifications-data.js"></script>
-    <script src="../assets/js/search.js"></script>
-    <script src="../assets/js/certifications-techstack.js"></script>
-    <style>
-        .assemblash-title {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-        }
-
-        .assemblash-title img {
-            width: 58px;
-            height: 58px;
-            object-fit: contain;
-        }
-
-        .assemblash-github {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        /* Assemblash brand accent. #ef3325 is the red of the logo mark, so
-           this page's accents match the product instead of the site default
-           blue/green. Scoped to <main> on purpose: the shared navbar, search
-           overlay and focus rings keep the site-wide palette.
-           --led-amber and --rack-rail are left alone, so the architecture
-           diagram still distinguishes external and internet units. */
-        .assemblash-page main {
-            --accent-brand: #d62b1e;    /* light theme: darkened for contrast on the pale background */
-            --accent-brand-rgb: 214, 43, 30;
-            --accent-primary: var(--accent-brand);
-            --accent-secondary: var(--accent-brand);
-            --led-green: var(--accent-brand);
-        }
-
-        [data-theme="dark"] .assemblash-page main {
-            --accent-brand: #ef3325;    /* brand red, straight from assemblash-mark.svg */
-            --accent-brand-rgb: 239, 51, 37;
-        }
-
-        .assemblash-page .accent-icon,
-        .assemblash-page .tech-stack-list svg {
-            color: var(--accent-brand, var(--text-primary));
-        }
-
-        .assemblash-github i { display: block; }
-
-        .assemblash-updated {
-            margin-top: 1rem;
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .assemblash-figure-link { display: block; }
-
-        /* ── "How it fits together" ────────────────────────────────────
-           A purpose-built diagram, replacing the shared .arch-* rack
-           component. That component is a server-rack metaphor (LED strip,
-           "units", rack rails) reused on all 12 project pages; on a
-           document engine it is decoration that says nothing, and it drew
-           the section's actual claim as three columns of similar boxes.
-           The claim is that every interface funnels through one validated
-           layer, so here the funnel is literal: five entry points, a
-           narrowing, one gate, then what comes out. Scoped to
-           .assemblash-page so the other 11 pages keep the shared rack. */
-        .assemblash-page .ax-diagram {
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            padding: clamp(1rem, 3vw, 1.75rem);
-            margin-top: 1.25rem;
-        }
-
-        .assemblash-page .ax-kicker {
-            display: block;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: var(--fs-xs);
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--accent-brand);
-            margin-bottom: 1.35rem;
-        }
-
-        .assemblash-page .ax-tier-label {
-            display: block;
-            font-size: var(--fs-xs);
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            margin-bottom: 0.6rem;
-        }
-
-        /* Five entry points. */
-        .assemblash-page .ax-ins {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 0.5rem;
-        }
-
-        .assemblash-page .ax-in {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-            min-width: 0;
-            padding: 0.75rem 0.8rem;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-top: 2px solid var(--accent-brand);
-        }
-
-        .assemblash-page .ax-in-name,
-        .assemblash-page .ax-out-name {
-            display: flex;
-            align-items: center;
-            gap: 0.45rem;
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            font-size: var(--fs-small);
-            color: var(--text-primary);
-        }
-
-        /* icons.js swaps <i data-lucide> for an <svg> and carries the class
-           across, so this styles the generated svg directly. Each icon names
-           the kind of thing the card is, so the row is scannable without
-           reading it. Decorative: the label beside it carries the meaning. */
-        .assemblash-page .ax-icon,
-        .assemblash-page .ax-gate-icon {
-            width: 1rem;
-            height: 1rem;
-            flex: 0 0 1rem;
-            color: var(--accent-brand);
-        }
-
-        .assemblash-page .ax-gate-icon {
-            width: 1.15rem;
-            height: 1.15rem;
-            flex: 0 0 1.15rem;
-        }
-
-        /* Monospace marks real commands, paths and identifiers, and nothing
-           else. Prose stays in the body face, so the two never trade places. */
-        .assemblash-page .ax-mono,
-        .assemblash-page .ax-check,
-        .assemblash-page .ax-gate-name {
-            font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-        }
-
-        .assemblash-page .ax-mono {
-            font-size: 0.7rem;
-            color: var(--accent-brand);
-            overflow-wrap: anywhere;
-        }
-
-        .assemblash-page .ax-in-spec,
-        .assemblash-page .ax-out-spec {
-            font-size: 0.72rem;
-            line-height: 1.45;
-            color: var(--text-secondary);
-        }
-
-        /* The narrowing. Everything above converges into the gate below. */
-        .assemblash-page .ax-funnel {
-            position: relative;
-            height: 58px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* The tint deepens downward, so the shape reads as flow heading
-           into the gate rather than as a flat wedge. */
-        .assemblash-page .ax-funnel::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to bottom,
-                rgba(var(--accent-brand-rgb), 0.05),
-                rgba(var(--accent-brand-rgb), 0.22)
-            );
-            clip-path: polygon(0 0, 100% 0, 63% 100%, 37% 100%);
-        }
-
-        .assemblash-page .ax-funnel-label {
-            position: relative;
-            padding: 0.15rem 0.6rem;
-            background: var(--card-bg);
-            font-size: var(--fs-xs);
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
-            color: var(--accent-brand);
-        }
-
-        /* The gate. Deliberately the loudest thing in the diagram. */
-        .assemblash-page .ax-gate {
-            border: 2px solid var(--accent-brand);
-            background: rgba(var(--accent-brand-rgb), 0.07);
-        }
-
-        .assemblash-page .ax-gate-top {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.6rem 1rem;
-            padding: 0.85rem 1rem;
-        }
-
-        /* The product name reads as an identifier; its role reads as prose. */
-        .assemblash-page .ax-gate-id {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            gap: 0.2rem 0.6rem;
-            min-width: 0;
-        }
-
-        .assemblash-page .ax-gate-name {
-            font-size: var(--fs-small);
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .assemblash-page .ax-gate-role {
-            font-size: var(--fs-small);
-            color: var(--text-secondary);
-        }
-
-        .assemblash-page .ax-gate-checks {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.35rem;
-        }
-
-        .assemblash-page .ax-check {
-            padding: 0.2rem 0.5rem;
-            font-size: 0.7rem;
-            color: var(--accent-brand);
-            border: 1px solid rgba(var(--accent-brand-rgb), 0.5);
-        }
-
-        .assemblash-page .ax-gate-verdict {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            gap: 0.5rem;
-            padding: 0.6rem 1rem;
-            border-top: 1px solid rgba(var(--accent-brand-rgb), 0.3);
-        }
-
-        .assemblash-page .ax-verdict-name {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            font-size: var(--fs-small);
-            color: var(--text-primary);
-        }
-
-        .assemblash-page .ax-verdict-meta {
-            font-size: var(--fs-small);
-            color: var(--text-secondary);
-        }
-
-        .assemblash-page .ax-verdict-meta::before {
-            content: "·";
-            margin-right: 0.5rem;
-            color: var(--accent-brand);
-        }
-
-        /* One line out of the gate, into the results. */
-        .assemblash-page .ax-split {
-            position: relative;
-            height: 36px;
-        }
-
-        .assemblash-page .ax-split::before {
-            content: "";
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 9px;
-            width: 2px;
-            margin-left: -1px;
-            background: var(--accent-brand);
-        }
-
-        .assemblash-page .ax-split::after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            bottom: 2px;
-            width: 9px;
-            height: 9px;
-            margin-left: -5px;
-            border-right: 2px solid var(--accent-brand);
-            border-bottom: 2px solid var(--accent-brand);
-            transform: rotate(45deg);
-        }
-
-        .assemblash-page .ax-outs {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.5rem;
-        }
-
-        .assemblash-page .ax-out {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-            min-width: 0;
-            padding: 0.75rem 0.85rem;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-left: 3px solid var(--accent-brand);
-        }
-
-        .assemblash-page .ax-note {
-            margin-top: 1.35rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border-color);
-            font-size: var(--fs-small);
-            line-height: 1.65;
-            color: var(--text-secondary);
-        }
-
-        @media (max-width: 860px) {
-            .assemblash-page .ax-ins { grid-template-columns: repeat(2, 1fr); }
-            .assemblash-page .ax-ins .ax-in:last-child { grid-column: 1 / -1; }
-            .assemblash-page .ax-outs { grid-template-columns: 1fr; }
-            .assemblash-page .ax-funnel { height: 46px; }
-            .assemblash-page .ax-funnel::before { clip-path: polygon(0 0, 100% 0, 72% 100%, 28% 100%); }
-        }
-
-        @media (max-width: 520px) {
-            .assemblash-page .ax-ins { grid-template-columns: 1fr; }
-            .assemblash-page .ax-ins .ax-in:last-child { grid-column: auto; }
-            .assemblash-page .ax-gate-top { justify-content: flex-start; }
-        }
-
-        @media (prefers-reduced-motion: no-preference) {
-            .assemblash-page .ax-in,
-            .assemblash-page .ax-out { transition: border-color 0.2s ease; }
-            .assemblash-page .ax-in:hover,
-            .assemblash-page .ax-out:hover { border-color: var(--accent-brand); }
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/assemblash.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-assemblash.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
 </head>
-<body class="assemblash-page" data-view="overview">
-    <div class="grid-background"></div>
-    <div id="search-container"></div>
+<body class="case-page" data-title-key="projects.assemblash.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
     <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="assemblash">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-16">16 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><img src="../assets/img/projects/assemblash/assemblash-mark.svg" width="56" height="56" alt=""></span>
+                    <h1 data-i18n="projects.assemblash.title">Assemblash</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.assemblash.story.lead">Assemblash is a design editor that runs on your computer. You and an AI agent can work on the same document, one layer at a time.</p>
+                <p class="case-work" data-i18n="project.assemblash.story.work">I built it so I could fix a headline myself, keep the rest of the design and see exactly what the agent changed.</p>
+                <div class="case-resources">
+                    <a class="case-source" href="https://github.com/VidGuiCode/assemblash" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i><span data-i18n="case.source">Source code on GitHub</span><i data-lucide="arrow-up-right"></i></a>
+                    <a class="case-source" href="https://github.com/VidGuiCode/assemblash/releases/tag/v1.16.4" target="_blank" rel="noopener noreferrer">Assemblash v1.16.4<i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+            <figure class="hero-photo">
+                <a class="project-image-wrapper" href="../assets/img/projects/assemblash/studio-hero.svg" aria-labelledby="gallery-caption-1">
+                    <img src="../assets/img/projects/assemblash/studio-hero.svg" width="1600" height="1066" fetchpriority="high" alt="">
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+                <figcaption id="gallery-caption-1" data-i18n="project.assemblash.image1">A person and an AI agent edit separate layers. Made entirely in Assemblash.</figcaption>
+                <a class="art-download" href="../assets/img/projects/assemblash/studio-hero.svg" download="assemblash-quiet-orbit.svg">
+                    <i data-lucide="download" aria-hidden="true"></i>
+                    <span data-i18n="project.assemblash.download">Download SVG</span>
+                </a>
+            </figure>
+        </header>
 
-    <main class="container project-case-study">
-        <a href="../projects" class="back-link" data-project-list-back>
-            <i data-lucide="arrow-left"></i>
-            <span data-i18n="project.allProjects">All projects</span>
-        </a>
-
-        <section class="project-hero">
-            <div class="project-title-group">
-                <div class="badge" data-i18n="project.assemblash.badge">RELEASED · V1.13.0</div>
-                <h1 class="assemblash-title"><img src="../assets/img/projects/assemblash/assemblash-mark.svg" width="64" height="64" alt="Assemblash logo"> <span>Assemblash</span></h1>
-                <p class="subtitle" data-i18n="project.assemblash.subtitle">An AI agent can draft a design that you can open and edit locally. Assemblash is available as open-source software for Windows, macOS, and Linux.</p>
-                <p data-i18n="project.assemblash.contribution">I built the Rust engine that powers the editor, command line, and agent tools. They share one edit history, so I can review and undo changes made by an agent.</p>
-                <p style="margin-top: 1rem;">
-                    <a class="btn primary assemblash-github" href="https://github.com/VidGuiCode/assemblash" target="_blank" rel="noopener noreferrer">
-                        <i data-lucide="github"></i>
-                        <span data-i18n="project.assemblash.github">Open source on GitHub</span>
-                    </a>
-                </p>
-                <p class="assemblash-updated">
-                    <i data-lucide="calendar" style="width: 14px; height: 14px;"></i>
-                    <span data-i18n="project.lastUpdated">Last updated:</span> <span>24/10/2026</span>
-                </p>
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="speaker-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="speaker-title">
+            <div>
+                <h2 id="speaker-title" data-i18n="project.assemblash.demo.title">One template, three speakers</h2>
+                <p id="speaker-help" data-i18n="project.assemblash.demo.pick">Pick a spreadsheet row to see the card Assemblash generated from it.</p>
+                <div class="speaker-options" role="radiogroup" aria-labelledby="speaker-title" aria-describedby="speaker-help">
+                    <label>
+                        <input type="radio" name="speaker" value="form" checked>
+                        <strong>Noa Alves</strong>
+                        <span>FORM</span>
+                        <time>10:00</time>
+                    </label>
+                    <label>
+                        <input type="radio" name="speaker" value="type">
+                        <strong>Eli Santos</strong>
+                        <span>TYPE</span>
+                        <time>11:30</time>
+                    </label>
+                    <label>
+                        <input type="radio" name="speaker" value="motion">
+                        <strong>Mia Costa</strong>
+                        <span>MOTION</span>
+                        <time>14:00</time>
+                    </label>
+                </div>
+            </div>
+            <div class="speaker-deck">
+                <img class="card-form" src="../assets/img/projects/assemblash/form.png" width="540" height="740" alt="">
+                <img class="card-type" src="../assets/img/projects/assemblash/type.png" width="540" height="740" alt="">
+                <img class="card-motion" src="../assets/img/projects/assemblash/motion.png" width="540" height="740" alt="">
             </div>
         </section>
-
-        <section class="project-glance">
-            <div class="view-switch-row">
-                <div class="view-toggle" role="group" aria-label="View mode">
-                    <button type="button" data-view-btn="overview" data-i18n="project.view.overview" aria-pressed="true">Overview</button>
-                    <button type="button" data-view-btn="technical" data-i18n="project.view.technical" aria-pressed="false">Technical</button>
-                </div>
-                <span class="view-hint plain-only" data-i18n="project.view.hint.overview">Plain-English view, built for everyone</span>
-                <span class="view-hint tech-only" data-i18n="project.view.hint.technical">Full technical detail</span>
-            </div>
-
-            <div class="glance-grid">
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">5</div>
-                    <div class="glance-label" data-i18n="project.assemblash.glance.interfaces.label">ways to open the same document</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">6</div>
-                    <div class="glance-label" data-i18n="project.assemblash.glance.platforms.label">platforms built and tested every release</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">0</div>
-                    <div class="glance-label" data-i18n="project.assemblash.glance.cloud.label">accounts or AI providers required</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">1.13.0</div>
-                    <div class="glance-label" data-i18n="project.assemblash.glance.release.label">current release, same document schema since 1.0</div>
-                </div>
-            </div>
-
-            <h2 data-i18n="project.assemblash.arch.title">How it fits together</h2>
-            <div class="ax-diagram">
-                <span class="ax-kicker" data-i18n="project.assemblash.arch.strip">One operation layer</span>
-
-                <div class="ax-tier">
-                    <span class="ax-tier-label" data-i18n="project.assemblash.arch.tier.in">Five ways in</span>
-                    <div class="ax-ins">
-                        <div class="ax-in">
-                            <span class="ax-in-name"><i data-lucide="layout" class="ax-icon" aria-hidden="true"></i><span data-i18n="project.assemblash.arch.editor">Reference editor</span></span>
-                            <span class="ax-mono">TypeScript</span>
-                            <span class="ax-in-spec" data-i18n="project.assemblash.arch.editor.spec">in your browser, served by the binary</span>
-                        </div>
-                        <div class="ax-in">
-                            <span class="ax-in-name"><i data-lucide="terminal" class="ax-icon" aria-hidden="true"></i><span>CLI</span></span>
-                            <span class="ax-mono">assemblash</span>
-                            <span class="ax-in-spec" data-i18n="project.assemblash.arch.cli.spec">shell scripts and local workflows</span>
-                        </div>
-                        <div class="ax-in">
-                            <span class="ax-in-name"><i data-lucide="globe" class="ax-icon" aria-hidden="true"></i><span>HTTP API</span></span>
-                            <span class="ax-mono">assemblash serve</span>
-                            <span class="ax-in-spec" data-i18n="project.assemblash.arch.http.spec">a local endpoint on 127.0.0.1</span>
-                        </div>
-                        <div class="ax-in">
-                            <span class="ax-in-name"><i data-lucide="box" class="ax-icon" aria-hidden="true"></i><span>Rust API</span></span>
-                            <span class="ax-mono">assemblash-core</span>
-                            <span class="ax-in-spec" data-i18n="project.assemblash.arch.rust.spec">embed the engine in your own program</span>
-                        </div>
-                        <div class="ax-in">
-                            <span class="ax-in-name"><i data-lucide="bot" class="ax-icon" aria-hidden="true"></i><span>MCP server</span></span>
-                            <span class="ax-mono">assemblash mcp</span>
-                            <span class="ax-in-spec" data-i18n="project.assemblash.arch.mcp.spec">AI agents, over the Model Context Protocol</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="ax-funnel">
-                    <span class="ax-funnel-label" data-i18n="project.assemblash.arch.conn.in">same operations</span>
-                </div>
-
-                <div class="ax-gate">
-                    <div class="ax-gate-top">
-                        <div class="ax-gate-id">
-                            <i data-lucide="shield-check" class="ax-gate-icon" aria-hidden="true"></i><span class="ax-gate-name">assemblash-core</span>
-                            <span class="ax-gate-role" data-i18n="project.assemblash.arch.rack">validated operation layer</span>
-                        </div>
-                        <div class="ax-gate-checks">
-                            <span class="ax-check">validate</span>
-                            <span class="ax-check">dryRun</span>
-                            <span class="ax-check">expectedVersion</span>
-                        </div>
-                    </div>
-                    <div class="ax-gate-verdict">
-                        <span class="ax-verdict-name" data-i18n="project.assemblash.arch.ops">Typed operations</span>
-                        <span class="ax-verdict-meta" data-i18n="project.assemblash.arch.ops.meta">refuse or commit</span>
-                    </div>
-                </div>
-
-                <div class="ax-split" aria-hidden="true"></div>
-
-                <div class="ax-tier">
-                    <span class="ax-tier-label" data-i18n="project.assemblash.arch.tier.out">One document, one history</span>
-                    <div class="ax-outs">
-                        <div class="ax-out">
-                            <span class="ax-out-name"><i data-lucide="file-code-2" class="ax-icon" aria-hidden="true"></i><span data-i18n="project.assemblash.arch.document">Document + history</span></span>
-                            <span class="ax-mono">document.json · assets/ · history/</span>
-                            <span class="ax-out-spec" data-i18n="project.assemblash.arch.document.spec">plain files you can read, diff and back up</span>
-                        </div>
-                        <div class="ax-out">
-                            <span class="ax-out-name"><i data-lucide="clock" class="ax-icon" aria-hidden="true"></i><span data-i18n="project.assemblash.arch.journal">Journal</span></span>
-                            <span class="ax-mono">history/</span>
-                            <span class="ax-out-spec"><span data-i18n="project.assemblash.arch.journal.spec">undo and redo across restarts</span>, <span data-i18n="project.assemblash.arch.journal.meta">with its actor</span></span>
-                        </div>
-                        <div class="ax-out">
-                            <span class="ax-out-name"><i data-lucide="image" class="ax-icon" aria-hidden="true"></i><span data-i18n="project.assemblash.arch.render">Deterministic renderer</span></span>
-                            <span class="ax-mono">resvg</span>
-                            <span class="ax-out-spec" data-i18n="project.assemblash.arch.render.spec">PNG and SVG export · pinned fonts</span>
-                        </div>
-                    </div>
-                </div>
-
-                <p class="ax-note" data-i18n="project.assemblash.arch.note">Nothing goes around this gate. A click in the editor, a shell command, an HTTP request and an MCP tool call all become the same validated operation, and each one lands in the history with the name of whoever made it.</p>
-            </div>
-
-            <div class="plain-only">
-                <h2 data-i18n="project.assemblash.does.title">What it actually does</h2>
-                <div class="does-grid">
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="layers"></i></div>
-                        <h3 data-i18n="project.assemblash.does.editable.title">Files stay editable</h3>
-                        <p data-i18n="project.assemblash.does.editable.desc">Text, images, shapes and groups stay separate pieces. You can reopen the file next week and move things around instead of starting the whole design again.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="bot"></i></div>
-                        <h3 data-i18n="project.assemblash.does.agents.title">People and agents, one file</h3>
-                        <p data-i18n="project.assemblash.does.agents.desc">An AI agent can work on the same design with you at the same time, and you see its changes appear in the editor. It can also draft on another machine and hand the file over. Every change is recorded and can be undone.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="hard-drive"></i></div>
-                        <h3 data-i18n="project.assemblash.does.local.title">Runs on your own machine</h3>
-                        <p data-i18n="project.assemblash.does.local.desc">One small program you download and run. Creating, editing and exporting all work offline. No sign-up, no subscription, and nothing of yours sits on someone else's server.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="copy"></i></div>
-                        <h3 data-i18n="project.assemblash.does.repeat.title">Templates and variants</h3>
-                        <p data-i18n="project.assemblash.does.repeat.desc">Turn a finished design into a template with named slots, then fill it in again for every version you need. You get the same result on Windows, Linux or macOS.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <div class="project-meta-grid">
-            <article>
-                <div class="card">
-                    <i data-lucide="layers" class="accent-icon" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
-                    <div class="plain-only">
-                        <h2 data-i18n="project.assemblash.intro.title">What it is</h2>
-                        <p data-i18n="project.assemblash.intro.p1">Assemblash is a local-first, open-source option for Canva-style graphics, templates and repeatable visual assets. It covers less ground than Canva, on purpose. The point is that a document stays structured and editable, on your own machine.</p>
-                        <p data-i18n="project.assemblash.intro.p2">The idea started when I needed to work on a design away from home, without my laptop or GIMP in front of me. Canva was there, but it is closed source and a few of the features I wanted sat behind a paid plan. I also could not find anything where my AI agents could put together a first draft that was still editable afterwards. So I built Assemblash. An agent can work on another machine and send me a project, I fine-tune it, copy it to my laptop and export it again, without starting over from prompts or being handed a flat image.</p>
-                    </div>
-
-                    <figure style="margin: 2rem 0;">
-                        <a class="assemblash-figure-link project-image-wrapper" href="../assets/img/projects/assemblash/assemblash-reveal.webp" target="_blank" rel="noopener noreferrer" data-i18n-title="project.assemblash.figure.open" title="Open the Assemblash project graphic" aria-label="Open the Assemblash project graphic">
-                            <img class="project-image" src="../assets/img/projects/assemblash/assemblash-reveal.webp" width="1600" height="900" loading="lazy" alt="Assemblash layered mark surrounded by layer, grid, pen and sparkle icons, composed in Assemblash" style="display: block; width: 100%; height: auto; border: 1px solid var(--border-color);">
-                        </a>
-                        <figcaption style="margin-top: 0.75rem; color: var(--text-secondary);" data-i18n="project.assemblash.figure.caption">This project graphic was composed in Assemblash. I keep the editable project here as a real example.</figcaption>
-                    </figure>
-
-                    <div class="tech-only">
-                        <h2 data-i18n="project.assemblash.technical.motivation.title">The handoff problem</h2>
-                        <p data-i18n="project.assemblash.technical.motivation.p1">The hard part was never image generation, it was the handoff. My agents run on other machines, and I still want to adjust the result visually on my laptop. A flat PNG breaks that handoff, and re-prompting for small corrections is slow. Assemblash keeps the document model, assets, layers and operation history portable, so an agent-generated draft and my manual edits stay the same project.</p>
-
-                        <h2 data-i18n="project.assemblash.workflow.title">One document, several ways to work on it</h2>
-                        <p data-i18n="project.assemblash.workflow.p1">A person can inspect and refine a composition in the editor. A script, application, or AI agent can inspect layers, apply an operation, render a preview, and export through the CLI, API, or MCP.</p>
-                        <ul class="feature-list">
-                            <li data-i18n="project.assemblash.workflow.item1">Structured layers, groups, assets, templates, and reusable styles</li>
-                            <li data-i18n="project.assemblash.workflow.item2">Editable history: operations can be inspected and undone</li>
-                            <li data-i18n="project.assemblash.workflow.item3">PNG and SVG export without depending on a cloud service</li>
-                        </ul>
-
-                        <h2 data-i18n="project.assemblash.stack.title">What's inside</h2>
-                        <div class="stack-diagram">
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="box"></i><h3 data-i18n="project.assemblash.stack.core.title">Document model - assemblash-core</h3></div>
-                                <div class="stack-chips"><span>Rust</span><span>serde JSON</span><span>schemaVersion 1</span><span>stable IDs</span><span>presets</span><span>templates</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.assemblash.stack.core.layers" data-i18n-html><strong>Layer tree</strong>: canvas dimensions and background, plus text, raster image, SVG, shape (rectangle, ellipse, line and free-form path, with dash patterns and arrow or circle markers) and nested group layers with position, size, rotation, scale, opacity, visibility and ordering.</li>
-                                    <li data-i18n="project.assemblash.stack.core.paint" data-i18n-html><strong>Paint and type</strong>: solid colours or linear and radial gradients on backgrounds, text, fills and strokes, canvas background images, and styled text runs with exact font faces, paragraph spacing and justified alignment.</li>
-                                    <li data-i18n="project.assemblash.stack.core.identity" data-i18n-html><strong>Stable identity</strong>: every layer keeps a stable ID plus metadata, locking, duplication, grouping and ungrouping, so a script can address the same element across sessions.</li>
-                                    <li data-i18n="project.assemblash.stack.core.layout" data-i18n-html><strong>Layout queries</strong>: alignment, centering, distribution, snapping, bounds and overlap queries answer the same way from the CLI, the HTTP API and MCP.</li>
-                                    <li data-i18n="project.assemblash.stack.core.reuse" data-i18n-html><strong>Reuse primitives</strong>: named presets, authorable templates, named slots and deterministic variant batches turn one composition into a repeatable set.</li>
-                                    <li data-i18n="project.assemblash.stack.core.files" data-i18n-html><strong>Ordinary files</strong>: a project is <code>document.json</code>, <code>assets/</code> and <code>history/</code>. JSON persistence preserves unknown fields, and the contracts are published as schemas.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="git-branch"></i><h3 data-i18n="project.assemblash.stack.ops.title">Operation layer and history</h3></div>
-                                <div class="stack-chips"><span>typed</span><span>validated</span><span>journalled</span><span>dryRun</span><span>expectedVersion</span><span>undo/redo</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.assemblash.stack.ops.transaction" data-i18n-html><strong>One transactional path</strong>: every mutation goes through the same operation layer, and a refused operation leaves the document byte-for-byte unchanged.</li>
-                                    <li data-i18n="project.assemblash.stack.ops.journal" data-i18n-html><strong>Attributed journal</strong>: successful operations are recorded with their actor and transaction ID, and can be undone or redone across restarts.</li>
-                                    <li data-i18n="project.assemblash.stack.ops.version" data-i18n-html><strong>Conflict and preview control</strong>: expected-version checks stop a stale client overwriting newer work, and a dry run shows what a mutation would do without committing it.</li>
-                                    <li data-i18n="project.assemblash.stack.ops.protection" data-i18n-html><strong>Enforced protection</strong>: <code>locked</code>, <code>protected</code> and <code>readOnly</code> layers are enforced in the engine rather than hidden behind UI controls, and unknown top-level properties are refused instead of silently discarded.</li>
-                                    <li data-i18n="project.assemblash.stack.ops.boundary" data-i18n-html><strong>Filesystem boundary</strong>: project and asset paths stay inside the configured boundary, and imported SVGs are sanitized before they enter the asset store.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="network"></i><h3 data-i18n="project.assemblash.stack.interfaces.title">Five interfaces, one engine</h3></div>
-                                <div class="stack-chips"><span>TypeScript editor</span><span>CLI</span><span>HTTP API</span><span>Rust crates</span><span>MCP</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.assemblash.stack.interfaces.reference" data-i18n-html><strong>The editor has no privileges</strong>: it is a reference client. Its edits, CLI commands, HTTP requests and MCP tool calls all compile to the same operations, so no interface can do something the others cannot review or undo.</li>
-                                    <li data-i18n="project.assemblash.stack.interfaces.serve" data-i18n-html><strong>Local HTTP server</strong>: <code>assemblash serve</code> listens on <code>127.0.0.1</code> and needs no configuration. A non-loopback bind refuses to start without an access token, and a loopback server without one refuses requests carrying another site's Host or Origin.</li>
-                                    <li data-i18n="project.assemblash.stack.interfaces.mcp" data-i18n-html><strong>MCP inside the editor</strong>: since 1.9.0 the running editor serves MCP at <code>/mcp</code>, so a person and an agent edit the same open project in one history, and the editor shows the agent's changes without a reload. 53 tools cover reading documents, layers, validation, history and rendered previews, and mutations that carry dry run, version checks, protection checks and undo transaction IDs.</li>
-                                    <li data-i18n="project.assemblash.stack.interfaces.binary" data-i18n-html><strong>One self-contained executable</strong>: the built TypeScript interface is embedded in the Rust binary, so there is no Node.js runtime to install. The official <code>scratch</code> container image is about 9 MB.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="image"></i><h3 data-i18n="project.assemblash.stack.render.title">Deterministic renderer and font store</h3></div>
-                                <div class="stack-chips"><span>resvg</span><span>tiny-skia</span><span>PNG</span><span>SVG</span><span>14 blend modes</span><span>hash-pinned fonts</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.assemblash.stack.render.pipeline" data-i18n-html><strong>Document to SVG as a pure function</strong>, rasterized with <code>resvg</code> and <code>tiny-skia</code>: PNG export, compatible SVG export and configurable output dimensions.</li>
-                                    <li data-i18n="project.assemblash.stack.render.blend" data-i18n-html><strong>Fourteen blend modes out of sixteen</strong>: <code>color-dodge</code> and <code>color-burn</code> rasterize fine but are not bit-identical on every target, so they return a typed error instead of being drawn.</li>
-                                    <li data-i18n="project.assemblash.stack.render.effects" data-i18n-html><strong>Non-destructive effect stack</strong>: brightness, contrast, saturation, blur, seeded grain, drop shadow, hue rotation and invert are stored on the layer, not baked into the pixels.</li>
-                                    <li data-i18n="project.assemblash.stack.render.fonts" data-i18n-html><strong>Fonts are never substituted</strong>: they load only from files you provide or install into the font store, and their bytes are hashed and pinned, which is what keeps the same document producing bit-identical PNGs on all six targets.</li>
-                                    <li data-i18n="project.assemblash.stack.render.warnings" data-i18n-html><strong>Advisory export warnings</strong>: <code>wordBrokenMidWord</code>, <code>textOverflowsBox</code>, <code>textCoveredByLayer</code> and, on the HTTP and MCP paths, <code>lockReclaimed</code> each carry a code and a message, plus a layer ID where one applies. They change no pixel and no exit status. They just tell you what the export could not do well, or that a stale lock was cleared first. Text in an imported SVG that names no loaded font is no longer a warning: since 1.5.0 the render refuses it with a typed error.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="container"></i><h3 data-i18n="project.assemblash.stack.release.title">Release, CI and stability</h3></div>
-                                <div class="stack-chips"><span>GitHub Actions</span><span>6 targets</span><span>.exe</span><span>.deb</span><span>archives</span><span>Apache-2.0</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.assemblash.stack.release.targets" data-i18n-html><strong>Six targets in every release</strong>: Windows, Linux and macOS on both x86_64 and ARM64, with a bare executable per Windows target and a <code>.deb</code> per Linux target beside the archives.</li>
-                                    <li data-i18n="project.assemblash.stack.release.validation" data-i18n-html><strong>Release validation drives the real binary</strong>: the same smoke test exercises CLI, HTTP and MCP on all six targets before release, then again against checksum-verified archives downloaded after publication.</li>
-                                    <li data-i18n="project.assemblash.stack.release.update" data-i18n-html><strong>Self-update with checksums</strong>: <code>assemblash upgrade</code> downloads the new release, verifies it against the published <code>SHA256SUMS</code> and swaps the binary, keeping the old one until the next start. The update check is optional, sends no identifiers and runs at most once a day.</li>
-                                    <li data-i18n="project.assemblash.stack.release.promises" data-i18n-html><strong>Two promises for 1.x</strong>: a document written by 1.0 stays readable by every 1.x release, and a client written against the 1.0 operation API keeps working. Breaking either requires a major release with a documented migration.</li>
-                                    <li data-i18n="project.assemblash.stack.release.limits" data-i18n-html><strong>Limits stated in the README</strong>: no AI provider adapter ships, the editor is a reference client rather than a full design application, and built-in authentication is one shared token - accounts, roles, OIDC and TLS belong in a reverse proxy in front of it.</li>
-                                </ul>
-                            </div>
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.assemblash.story.problem">From a finished image to editable layers</h2>
+                    <p data-i18n="project.assemblash.problem">An AI agent used to give me a single image. Even a typo meant starting over. In Assemblash, text, photos and shapes stay separate. I can select a word and change it in place.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.assemblash.story.role">Watching an agent edit in Studio</h2>
+                    <p data-i18n="project.assemblash.role">Studio shows which agents are connected and which tool is active. When an agent edits a layer, Studio highlights it. I can select the change in Activity to find that layer on the canvas.</p>
+                    <p data-i18n="project.assemblash.studio">In the Home gallery, I can search, preview and duplicate projects without losing my open tabs. The tool panels float over the canvas, so I can hide them while I check the layout.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.assemblash.story.result">From individual cards to a programme</h2>
+                    <p data-i18n="project.assemblash.result">I can share each card as an image or arrange the cards in speaking order and export the whole programme as one PDF.</p>
+                </section>
+                <section id="model" data-reading="technical">
+                    <h2 id="iface-title" data-i18n="project.assemblash.model.title">One engine behind five interfaces</h2>
+                    <p data-i18n="project.assemblash.model">Each layer has a stable ID. I can change a speaker’s name in Studio or use a script to update it across several cards. The same Rust engine checks every edit.</p>
+                    <table aria-labelledby="iface-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.assemblash.iface.name">Interface</th>
+                                <th scope="col" data-i18n="project.assemblash.iface.use">Use</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Studio</th><td data-i18n="project.assemblash.iface.studio">Browser editor. Its TypeScript interface ships inside the Rust executable.</td></tr>
+                            <tr><th scope="row">CLI</th><td data-i18n="project.assemblash.iface.cli">Commands and shell scripts</td></tr>
+                            <tr><th scope="row">HTTP API</th><td data-i18n="project.assemblash.iface.http">Local server on 127.0.0.1. A bind to any other address needs an access token.</td></tr>
+                            <tr><th scope="row">Rust API</th><td data-i18n="project.assemblash.iface.rust">Embeds the engine in another program</td></tr>
+                            <tr><th scope="row">MCP</th><td data-i18n="project.assemblash.iface.mcp">AI agents</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="system-diagram" id="diagram">
+                        <div class="edit-flow">
+                            <ul class="edit-inputs">
+                                <li>Studio</li>
+                                <li>CLI</li>
+                                <li>HTTP<span> API</span></li>
+                                <li>Rust<span> API</span></li>
+                                <li>MCP</li>
+                            </ul>
+                            <svg class="edit-join" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+                                <path d="M0 10 C50 10 40 50 80 50 M0 30 C40 30 40 50 80 50 M0 50 H100 M0 70 C40 70 40 50 80 50 M0 90 C50 90 40 50 80 50"/>
+                            </svg>
+                            <svg class="edit-drop" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+                                <path d="M10 0 V25 Q10 52 16.67 52 V100 M30 0 V25 Q30 52 25 52 H16.67 M50 0 V25 Q50 52 45 52 H25 M70 0 V25 Q70 52 65 52 H45 M90 0 V25 Q90 52 85 52 H65"/>
+                            </svg>
+                            <ol class="edit-steps">
+                            <li>
+                                <img src="../assets/img/projects/assemblash/edit-check.png" width="240" height="240" alt="">
+                                <span data-i18n="project.assemblash.arch.check">Check</span>
+                            </li>
+                            <li>
+                                <img src="../assets/img/projects/assemblash/edit-save.png" width="240" height="240" alt="">
+                                <span data-i18n="project.assemblash.arch.save">Save</span>
+                            </li>
+                            <li>
+                                <img src="../assets/img/projects/assemblash/edit-export.png" width="240" height="240" alt="">
+                                <span data-i18n="project.assemblash.arch.export">Export</span>
+                            </li>
+                            </ol>
                         </div>
-
-                        <figure style="margin: 2rem 0;">
-                            <a class="assemblash-figure-link project-image-wrapper" href="../assets/img/projects/assemblash/assemblash-interfaces.webp" target="_blank" rel="noopener noreferrer" data-i18n-title="project.assemblash.figure.interfaces.open" title="Open the Assemblash interfaces graphic" aria-label="Open the Assemblash interfaces graphic">
-                                <img class="project-image" src="../assets/img/projects/assemblash/assemblash-interfaces.webp" width="1600" height="900" loading="lazy" alt="Assemblash card listing the editor, CLI, HTTP API, Rust API and MCP interfaces" style="display: block; width: 100%; height: auto; border: 1px solid var(--border-color);">
+                    </div>
+                    <p data-i18n="project.assemblash.arch.validate" data-i18n-html>I use <code>dryRun</code> to test an edit without saving it. If <code>expectedVersion</code> no longer matches the document, <code>assemblash-core</code> rejects the edit.</p>
+                    <p data-i18n="project.assemblash.arch.persist" data-i18n-html>Assemblash stores the layer tree in <code>document.json</code> and logs changes in <code>history/</code> so I can undo them after a restart.</p>
+                    <p data-i18n="project.assemblash.arch.pixels" data-i18n-html>For a PNG export, <code>resvg</code> and <code>tiny-skia</code> convert the SVG into pixels.</p>
+                </section>
+                <section id="edits" data-reading="technical">
+                    <h2 data-i18n="project.assemblash.edits.title">Undoing the right change</h2>
+                    <p data-i18n="project.assemblash.agent">An MCP agent can import an image and group several edits into one transaction. If any edit fails validation, the document stays unchanged. A successful batch creates a single undo step.</p>
+                    <p data-i18n="project.assemblash.edits">Studio receives live events from the editor, MCP agents and forwarded CLI commands. To undo an agent step, the server checks both the document version and the transaction ID. If someone edited the document afterwards, the server refuses the undo.</p>
+                </section>
+                <section id="canvas" data-reading="technical">
+                    <h2 data-i18n="project.assemblash.zoom.title">Keeping large designs responsive</h2>
+                    <p data-i18n="project.assemblash.zoom">While I zoom or pan, Studio moves the preview already on screen. When I stop, the engine renders only the visible area at full detail. It reuses the parsed document between requests.</p>
+                </section>
+                <section id="variants" data-reading="technical">
+                    <h2 data-i18n="project.assemblash.batch.title">Generating layers and variants</h2>
+                    <p data-i18n="project.assemblash.batch">The engine draws charts, tables and QR codes as SVG layers. It stores the source settings on each layer so I can regenerate it. For batch exports, CSV column names match template slots. The name column sets each output filename.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo">
+                            <a class="project-image-wrapper" href="../assets/img/projects/assemblash/speaker-series.webp" aria-labelledby="gallery-caption-2">
+                                <img src="../assets/img/projects/assemblash/speaker-series.webp" width="1800" height="900" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
                             </a>
-                            <figcaption style="margin-top: 0.75rem; color: var(--text-secondary);" data-i18n="project.assemblash.figure.interfaces.caption">The five interfaces, drawn as an Assemblash document and exported by the deterministic renderer, the same path as any other export.</figcaption>
+                            <figcaption id="gallery-caption-2" data-i18n="project.assemblash.image2">Three sample speaker cards generated in Assemblash from one template and three CSV rows.</figcaption>
                         </figure>
-
-                        <h2 data-i18n="project.assemblash.release.title">Public release</h2>
-                        <p data-i18n="project.assemblash.release.p1">Assemblash v1.13.0, released on 24 October 2026, is the current release. Since 1.8.0 a person and an AI agent can edit the same project at the same time in the open editor, and it has gained free-form path shapes, gradients and background images, styled text with paragraph spacing and justified alignment, hue rotation and invert effects, an optional self-updater, and an interface in English, French and German. The public repository documents the released project, its local-first approach, and its interfaces for people, applications, scripts, and AI agents.</p>
-                        <p data-i18n="project.assemblash.release.p2">It is a focused composition engine on purpose, and it does not try to replace a full professional design application. That scope is what keeps it useful for repeatable visual assets and for work that has to stay editable.</p>
                     </div>
-
-                    <div class="plain-only">
-                        <h2 data-i18n="project.assemblash.why.title">Why I built it</h2>
-                        <div class="journey">
-                            <div class="journey-step">
-                                <div class="journey-marker"><span class="journey-num">01</span></div>
-                                <div class="journey-body"><p data-i18n="project.assemblash.why.step1" data-i18n-html>Visual tools kept pushing me to one of two extremes: a <strong>powerful editor that is hard to automate reliably</strong>, or a generation pipeline that hands back a flat image nobody can comfortably refine. I wanted something between the two and could not find it.</p></div>
-                            </div>
-                            <div class="journey-step">
-                                <div class="journey-marker"><span class="journey-num">02</span></div>
-                                <div class="journey-body"><p data-i18n="project.assemblash.why.step2" data-i18n-html>So I made the design itself <strong>a structured file</strong>: layers, groups, assets, templates and named slots that survive being handed from one machine to another, and from an agent back to me.</p></div>
-                            </div>
-                            <div class="journey-step">
-                                <div class="journey-marker"><span class="journey-num">03</span></div>
-                                <div class="journey-body"><p data-i18n="project.assemblash.why.step3" data-i18n-html>That meant building the <strong>engine first and every interface as an adapter over it</strong>. An agent's work goes through the same checks as my own clicks and lands in the same history, so I can review it and undo it instead of having to trust it.</p></div>
-                            </div>
-                        </div>
-
-                        <h2 data-i18n="project.assemblash.lessons.title">Lessons learned</h2>
-                        <div class="does-grid">
-                            <div class="does-card">
-                                <div class="does-icon"><i data-lucide="target"></i></div>
-                                <h3 data-i18n="project.assemblash.lessons.determinism.title">Two blend modes I left out</h3>
-                                <p data-i18n="project.assemblash.lessons.determinism.desc">Two blend modes drew correctly but not identically on every platform, so I left them out instead of shipping them. Getting the same result everywhere was worth more to me than two extra options.</p>
-                            </div>
-                            <div class="does-card">
-                                <div class="does-icon"><i data-lucide="shield-check"></i></div>
-                                <h3 data-i18n="project.assemblash.lessons.validated.title">Every change is checked</h3>
-                                <p data-i18n="project.assemblash.lessons.validated.desc">Letting an automated tool edit your work is only comfortable if every change is validated, recorded with who made it, and reversible. Then I do not have to rely on trust.</p>
-                            </div>
-                            <div class="does-card">
-                                <div class="does-icon"><i data-lucide="palette"></i></div>
-                                <h3 data-i18n="project.assemblash.lessons.fonts.title">Fonts are never swapped silently</h3>
-                                <p data-i18n="project.assemblash.lessons.fonts.desc">Dropping in a lookalike font is the kind of helpfulness that ruins a design later on. Assemblash only uses the font files you give it, and tells you when something does not fit.</p>
-                            </div>
-                            <div class="does-card">
-                                <div class="does-icon"><i data-lucide="alert-circle"></i></div>
-                                <h3 data-i18n="project.assemblash.lessons.tests.title">Fixing a test suite that never failed</h3>
-                                <p data-i18n="project.assemblash.lessons.tests.desc">One release existed only to fix the test suite. Some tests were checking an old build, and a hung run reported nothing at all. It changed no feature and it was still the most useful release I shipped.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    <p data-i18n="project.assemblash.copies">Duplicating a project gives the copy new identifiers. Exporting a plain project folder keeps the original identifiers, which makes it easier to review changes in Git.</p>
+                </section>
+                <section id="export" data-reading="technical">
+                    <h2 id="export-title" data-i18n="project.assemblash.export.title">Export formats and identical output</h2>
+                    <table aria-labelledby="export-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.assemblash.out.use">Use</th>
+                                <th scope="col" data-i18n="project.assemblash.out.output">Output</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row" data-i18n="project.assemblash.out.screen">Screen</th><td data-i18n="project.assemblash.out.screenFormats">PNG, SVG, JPEG, lossless WebP</td></tr>
+                            <tr><th scope="row" data-i18n="project.assemblash.out.print">Print</th><td data-i18n="project.assemblash.out.printFormat">PDF with margins, bleed and crop marks</td></tr>
+                            <tr><th scope="row" data-i18n="project.assemblash.out.programme">Programme</th><td data-i18n="project.assemblash.out.programmeFormat">An ordered page set in one PDF</td></tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.assemblash.export">The renderer loads fonts only from files I provide and verifies them by hash. It never swaps in a lookalike font. This keeps the PNG output identical on every release target.</p>
+                    <h3 data-i18n="project.assemblash.blend.title">Why two blend modes are missing</h3>
+                    <p data-i18n="project.assemblash.blend" data-i18n-html><code>color-dodge</code> and <code>color-burn</code> drew correctly, but not identically on every platform. The engine returns a typed error for them instead of drawing them. Identical output mattered more to me than two extra options.</p>
+                </section>
+                <section id="release" data-reading="technical">
+                    <h2 data-i18n="project.assemblash.release.title">Release 1.16.4 and how I test a release</h2>
+                    <p data-i18n="project.assemblash.release">I released version 1.16.4 on 15 December 2026. Live activity uses the existing document format. The operation API, CLI flags and MCP tool names stayed compatible.</p>
+                    <p data-i18n="project.assemblash.release.smoke">Each release ships for Windows, Linux and macOS on x86_64 and ARM64. One smoke test drives the real binary through the CLI, HTTP and MCP on all six targets. It runs again on the published archives after a checksum check.</p>
+                    <h3 data-i18n="project.assemblash.tests.title">A test suite that never failed</h3>
+                    <p data-i18n="project.assemblash.tests">One release only fixed the test suite. Some tests checked an old build, and a hung run reported nothing. That release changed no feature.</p>
+                </section>
             </article>
-
-            <aside>
-                <div class="card project-sidebar">
-                    <div id="category-section" data-project-id="assemblash">
-                        <h3 data-i18n="project.sidebar.category">Category</h3>
-                        <div class="line"></div>
-                        <div id="project-categories" class="project-certifications" style="margin-top: 0.75rem;"></div>
-                    </div>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.techStack">Tech Stack</h3>
-                    <div class="line"></div>
-                    <ul class="tech-stack-list">
-                        <li><i data-lucide="code-2"></i> <span>Rust</span></li>
-                        <li><i data-lucide="monitor"></i> <span data-i18n="project.assemblash.tech.editor">Browser editor</span></li>
-                        <li><i data-lucide="terminal"></i> <span>CLI + HTTP API</span></li>
-                        <li><i data-lucide="bot"></i> <span>MCP server</span></li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.keyFeatures">Key Features</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.assemblash.sidebar.feature1">Local-first and open source</li>
-                        <li data-i18n="project.assemblash.sidebar.feature2">Editable visual documents</li>
-                        <li data-i18n="project.assemblash.sidebar.feature3">Human and agent workflows</li>
-                        <li data-i18n="project.assemblash.sidebar.feature4">CLI, API, and MCP access</li>
-                    </ul>
-                </div>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Rust · TypeScript · MCP · SVG · GitHub Actions</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
             </aside>
         </div>
-
-        <footer style="margin-top: 4rem;">
-            <p data-i18n="footer.copyright">&copy; 2026 Guilherme Videira Marques.</p>
-        </footer>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
     </main>
-
-    <script src="../assets/js/script.js"></script>
-    <script src="../assets/js/project-page-init.js" defer></script>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
 </body>
 </html>

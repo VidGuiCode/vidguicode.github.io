@@ -1,580 +1,394 @@
-/**
- * Teams Broadcast project page translations (two-lens case study)
- * Languages: English (en), Portuguese (pt), Luxembourgish (lu), German (de), French (fr)
- */
-
-(function() {
-    'use strict';
-    const extra = {
-        "project.teamsbroadcast.badge": {
-            en: "SCHOOL PROJECT",
-            pt: "PROJETO ESCOLAR",
-            lu: "SCHOULPROJET",
-            de: "SCHULPROJEKT",
-            fr: "PROJET SCOLAIRE"
-        },
-        "project.teamsbroadcast.hero.title": {
-            en: "Teams Broadcast System",
-            pt: "Sistema de Transmissão Teams",
-            lu: "Teams Broadcast System",
-            de: "Teams Broadcast System",
-            fr: "Système de Diffusion Teams"
-        },
-        "project.teamsbroadcast.hero.subtitle": {
-            en: "The tool sends one announcement to 20+ Microsoft Teams channels at once and shows which posts succeeded. I tested delivery in dedicated Teams channels.",
-            pt: "A ferramenta envia um anúncio para mais de 20 canais do Microsoft Teams de uma só vez e mostra em quais foi publicado com sucesso. Testei o envio em canais de teste do Teams.",
-            lu: "D’Tool schéckt eng Ukënnegung gläichzäiteg an iwwer 20 Microsoft-Teams-Kanäl a weist, a wéi enge Kanäl se publizéiert gouf. Ech hunn d’Verschécken an Testkanäl am Teams getest.",
-            de: "Das Tool sendet eine Ankündigung gleichzeitig an mehr als 20 Microsoft-Teams-Kanäle und zeigt, wo sie erfolgreich veröffentlicht wurde. Ich testete die Zustellung in eigenen Teams-Testkanälen.",
-            fr: "L’outil diffuse une annonce dans plus de 20 canaux Microsoft Teams à la fois et indique dans lesquels elle a bien été publiée. J’ai testé l’envoi dans des canaux Teams dédiés aux essais."
-        },
-        "project.teamsbroadcast.hero.contribution": {
-            en: "I built the Power Apps screen for selecting channels and composing messages, the Power Automate flows that list channels and send posts, and the searchable Dataverse delivery log.",
-            pt: "Criei o ecrã em Power Apps para selecionar canais e escrever mensagens, os fluxos no Power Automate que listam os canais e publicam as mensagens, e o histórico pesquisável de envios no Dataverse.",
-            lu: "Ech hunn d’Vue a Power Apps fir Kanäl auszewielen a Messagen ze schreiwen entwéckelt. Ech hunn och d’Power-Automate-Flows gebaut, déi d’Kanäl oplëschten a Messagë schécken, an den duerchsichbare Versandlog am Dataverse ageriicht.",
-            de: "Ich entwickelte die Power-Apps-Oberfläche für die Kanalauswahl und das Verfassen von Nachrichten, die Power-Automate-Flows zum Auflisten der Kanäle und Versenden der Beiträge sowie das durchsuchbare Zustellprotokoll in Dataverse.",
-            fr: "J’ai développé l’écran Power Apps pour sélectionner les canaux et rédiger les messages, les flux Power Automate qui listent les canaux et publient les messages, ainsi que le journal d’envoi consultable dans Dataverse."
-        },
-
-        "project.teamsbroadcast.glance.channels.label": {
-            en: "channels reached at once",
-            pt: "canais alcançados de uma vez",
-            lu: "Kanäl op eemol erreecht",
-            de: "Kanäle auf einmal erreicht",
-            fr: "canaux atteints en une fois"
-        },
-        "project.teamsbroadcast.glance.click.label": {
-            en: "click to send everywhere",
-            pt: "clique para enviar para todos",
-            lu: "Klick fir iwwerall ze schécken",
-            de: "Klick, um überall zu senden",
-            fr: "clic pour envoyer partout"
-        },
-        "project.teamsbroadcast.glance.services.label": {
-            en: "Power Platform services wired together",
-            pt: "serviços Power Platform interligados",
-            lu: "Power Platform Servicer verbonnen",
-            de: "Power Platform-Dienste verbunden",
-            fr: "services Power Platform reliés"
-        },
-        "project.teamsbroadcast.glance.logged.label": {
-            en: "of sends tracked and searchable",
-            pt: "dos envios rastreados e pesquisáveis",
-            lu: "vun de Sendunge verfollegt a sichbar",
-            de: "der Sendungen verfolgt und durchsuchbar",
-            fr: "des envois suivis et consultables"
-        },
-
-        "project.teamsbroadcast.arch.title": {
-            en: "How a broadcast flows",
-            pt: "Como flui uma transmissão",
-            lu: "Wéi e Broadcast leeft",
-            de: "Wie ein Broadcast abläuft",
-            fr: "Comment circule une diffusion"
-        },
-        "project.teamsbroadcast.arch.strip": {
-            en: "Broadcast pipeline",
-            pt: "Pipeline de transmissão",
-            lu: "Broadcast-Pipeline",
-            de: "Broadcast-Pipeline",
-            fr: "Pipeline de diffusion"
-        },
-        "project.teamsbroadcast.arch.user": {
-            en: "User",
-            pt: "Utilizador",
-            lu: "Benotzer",
-            de: "Benutzer",
-            fr: "Utilisateur"
-        },
-        "project.teamsbroadcast.arch.user.spec": {
-            en: "a teacher, student or director, on any device",
-            pt: "um professor, estudante ou diretor, em qualquer dispositivo",
-            lu: "en Enseignant, Schüler oder Direkter, op all Apparat",
-            de: "ein Lehrer, Student oder Direktor, auf jedem Gerät",
-            fr: "un enseignant, étudiant ou directeur, sur tout appareil"
-        },
-        "project.teamsbroadcast.arch.apps.title": {
-            en: "Power Apps",
-            pt: "Power Apps",
-            lu: "Power Apps",
-            de: "Power Apps",
-            fr: "Power Apps"
-        },
-        "project.teamsbroadcast.arch.apps.spec": {
-            en: "select channels, compose, and a guard against double sends",
-            pt: "selecionar canais, compor, e uma proteção contra envios duplicados",
-            lu: "Kanäl auswielen, schreiwen, an e Schutz géint duebel Sendungen",
-            de: "Kanäle wählen, verfassen, und ein Schutz gegen doppelte Sendungen",
-            fr: "choisir les canaux, composer, et une garde contre les envois en double"
-        },
-        "project.teamsbroadcast.arch.fetch.title": {
-            en: "Fetch flow",
-            pt: "Fluxo de obtenção",
-            lu: "Fetch-Flow",
-            de: "Abruf-Flow",
-            fr: "Flux de récupération"
-        },
-        "project.teamsbroadcast.arch.fetch.spec": {
-            en: "on app open, lists every Team and channel",
-            pt: "ao abrir a app, lista todas as Teams e canais",
-            lu: "beim App-Opmaachen lëscht et all Team a Kanal",
-            de: "beim App-Start listet er alle Teams und Kanäle",
-            fr: "à l'ouverture de l'app, liste chaque Team et canal"
-        },
-        "project.teamsbroadcast.arch.broadcast.title": {
-            en: "Broadcast flow",
-            pt: "Fluxo de transmissão",
-            lu: "Broadcast-Flow",
-            de: "Broadcast-Flow",
-            fr: "Flux de diffusion"
-        },
-        "project.teamsbroadcast.arch.broadcast.spec": {
-            en: "posts the message per channel",
-            pt: "publica a mensagem por canal",
-            lu: "publizéiert de Message pro Kanal",
-            de: "postet die Nachricht je Kanal",
-            fr: "publie le message par canal"
-        },
-        "project.teamsbroadcast.arch.log.title": {
-            en: "Dataverse",
-            pt: "Dataverse",
-            lu: "Dataverse",
-            de: "Dataverse",
-            fr: "Dataverse"
-        },
-        "project.teamsbroadcast.arch.log.spec": {
-            en: "per-channel delivery status",
-            pt: "estado de entrega por canal",
-            lu: "Liwwerstatus pro Kanal",
-            de: "Zustellstatus pro Kanal",
-            fr: "statut de livraison par canal"
-        },
-        "project.teamsbroadcast.arch.teams.title": {
-            en: "Microsoft Teams",
-            pt: "Microsoft Teams",
-            lu: "Microsoft Teams",
-            de: "Microsoft Teams",
-            fr: "Microsoft Teams"
-        },
-        "project.teamsbroadcast.arch.teams.spec": {
-            en: "message delivered and confirmed in over 20 channels",
-            pt: "mensagem entregue e confirmada em mais de 20 canais",
-            lu: "Message geliwwert a bestätegt a méi wéi 20 Kanäl",
-            de: "Nachricht zugestellt und bestätigt in über 20 Kanälen",
-            fr: "message livré et confirmé dans plus de 20 canaux"
-        },
-        "project.teamsbroadcast.arch.note": {
-            en: "Each send returns success or failure per channel, so a failed post is visible instead of silently lost. During development it runs against real Teams with dedicated test channels - no school channel ever gets spammed.",
-            pt: "Cada envio devolve sucesso ou falha por canal, por isso uma publicação falhada fica visível em vez de se perder em silêncio. Durante o desenvolvimento corre contra Teams reais com canais de teste dedicados - nenhum canal da escola é incomodado.",
-            lu: "All Sendung gëtt Erfolleg oder Feelschlag pro Kanal zréck, sou datt e verflüchtene Post sichtbar ass amplaz roueg verluer ze goen. Während der Entwécklung leeft et géint richteg Teams mat spezielle Test-Kanäl - kee Schoulkanal gëtt jeemools gespamt.",
-            de: "Jede Sendung gibt Erfolg oder Fehler pro Kanal zurück, sodass ein fehlgeschlagener Post sichtbar ist, statt still verloren zu gehen. Während der Entwicklung läuft es gegen echte Teams mit dedizierten Testkanälen - kein Schulkanal wird je zugespammt.",
-            fr: "Chaque envoi renvoie un succès ou un échec par canal, donc une publication ratée est visible au lieu d'être silencieusement perdue. Pendant le développement, il tourne sur de vrais Teams avec des canaux de test dédiés - aucun canal scolaire n'est jamais spammé."
-        },
-
-        "project.teamsbroadcast.does.title": {
-            en: "What it does",
-            pt: "O que faz",
-            lu: "Wat et mécht",
-            de: "Was es macht",
-            fr: "Ce qu'il fait"
-        },
-        "project.teamsbroadcast.does.select.title": {
-            en: "Pick every channel at once",
-            pt: "Escolhe todos os canais de uma vez",
-            lu: "Wiel all Kanal op eemol",
-            de: "Alle Kanäle auf einmal wählen",
-            fr: "Choisir tous les canaux d'un coup"
-        },
-        "project.teamsbroadcast.does.select.desc": {
-            en: "Tick all the channels you want in one list instead of opening 20 conversations one by one.",
-            pt: "Marca todos os canais que queres numa única lista em vez de abrir 20 conversas uma a uma.",
-            lu: "Hak all d'Kanäl déi s de wëlls an enger Lëscht of, amplaz 20 Gespréicher een no deem aneren opzemaachen.",
-            de: "Hake alle gewünschten Kanäle in einer Liste ab, statt 20 Unterhaltungen einzeln zu öffnen.",
-            fr: "Coche tous les canaux voulus dans une seule liste au lieu d'ouvrir 20 conversations une par une."
-        },
-        "project.teamsbroadcast.does.once.title": {
-            en: "Write once, send everywhere",
-            pt: "Escreve uma vez, envia para todos",
-            lu: "Eemol schreiwen, iwwerall schécken",
-            de: "Einmal schreiben, überall senden",
-            fr: "Écris une fois, envoie partout"
-        },
-        "project.teamsbroadcast.does.once.desc": {
-            en: "Type your subject and message a single time, then broadcast it to every selected channel with one click.",
-            pt: "Escreve o assunto e a mensagem uma única vez e transmite-os para cada canal selecionado com um clique.",
-            lu: "Schreif däi Betreff a Message ee eenzegt Mol, a verbreet se duerno mat engem Klick op all ausgewielten Kanal.",
-            de: "Tippe Betreff und Nachricht ein einziges Mal und sende sie dann mit einem Klick an jeden ausgewählten Kanal.",
-            fr: "Saisis l'objet et le message une seule fois, puis diffuse-les vers chaque canal sélectionné en un clic."
-        },
-        "project.teamsbroadcast.does.realtime.title": {
-            en: "Watch it land live",
-            pt: "Vê chegar em tempo real",
-            lu: "Kuck et live ukommen",
-            de: "Live ankommen sehen",
-            fr: "Vois-le arriver en direct"
-        },
-        "project.teamsbroadcast.does.realtime.desc": {
-            en: "A clear status shows each message going out and confirms exactly which channels received it.",
-            pt: "Um estado claro mostra cada mensagem a sair e confirma exatamente que canais a receberam.",
-            lu: "E kloere Status weist all Message erausgoen a bestätegt genee wéi eng Kanäl en kritt hunn.",
-            de: "Ein klarer Status zeigt jede ausgehende Nachricht und bestätigt genau, welche Kanäle sie erhalten haben.",
-            fr: "Un statut clair montre chaque message partir et confirme exactement quels canaux l'ont reçu."
-        },
-        "project.teamsbroadcast.does.history.title": {
-            en: "Keep a searchable history",
-            pt: "Mantém um histórico pesquisável",
-            lu: "Halt eng sichbar Geschicht",
-            de: "Eine durchsuchbare Historie behalten",
-            fr: "Garde un historique consultable"
-        },
-        "project.teamsbroadcast.does.history.desc": {
-            en: "Every broadcast is logged with who sent what, when, and where - searchable any time you need proof.",
-            pt: "Cada transmissão é registada com quem enviou o quê, quando e onde - pesquisável sempre que precises de prova.",
-            lu: "All Broadcast gëtt geloggt mat wien wat, wéini a wou geschéckt huet - sichbar wann s de e Beweis brauchs.",
-            de: "Jeder Broadcast wird protokolliert mit wer was, wann und wohin gesendet hat - durchsuchbar, wann immer du einen Nachweis brauchst.",
-            fr: "Chaque diffusion est journalisée avec qui a envoyé quoi, quand et où - consultable dès que tu as besoin d'une preuve."
-        },
-
-        "project.teamsbroadcast.problem.title": {
-            en: "The Problem",
-            pt: "O Problema",
-            lu: "De Problem",
-            de: "Das Problem",
-            fr: "Le Problème"
-        },
-        "project.teamsbroadcast.problem.body": {
-            en: "Sending the same message to 20+ Teams channels manually is tedious. You have to open each one, copy-paste, and hope you didn't forget any. There's no way to track what was sent where.",
-            pt: "Enviar a mesma mensagem para mais de 20 canais do Teams manualmente é tedioso. Tens de abrir cada um, copiar e colar, e esperar que não te tenhas esquecido de nenhum. Não há forma de rastrear o que foi enviado para onde.",
-            lu: "Déiselwecht Message manuell op 20+ Teams Kanäl ze schécken ass miisam. Du muss jiddereen opmaachen, kopéieren a pasten, an hoffen datt s du keen vergiess hues. Et gëtt kee Wee fir ze verfollegen wat wou geschéckt gouf.",
-            de: "Dieselbe Nachricht manuell an 20+ Teams-Kanäle zu senden ist mühsam. Du musst jeden öffnen, kopieren-einfügen und hoffen, dass du keinen vergessen hast. Es gibt keine Möglichkeit zu verfolgen, was wohin gesendet wurde.",
-            fr: "Envoyer le même message à 20+ canaux Teams manuellement est fastidieux. Il faut ouvrir chacun, copier-coller, et espérer n'en avoir oublié aucun. Il n'y a aucun moyen de suivre ce qui a été envoyé où."
-        },
-        "project.teamsbroadcast.problem.solution": {
-            en: "I flipped that around: select all channels at once, write the message once, and send it everywhere with one click, while keeping a complete log of each destination.",
-            pt: "Invertemos isso: selecionamos todos os canais de uma vez, escrevemos a mensagem uma vez e enviamo-la para todos com um clique, mantendo um registo completo de cada destino.",
-            lu: "Ech hunn dat ëmgedréit: all Kanäl op eemol auswielen, de Message eemol schreiwen an en iwwerall mat engem Klick schécken, mat engem komplette Log vun all Destinatioun.",
-            de: "Ich habe das umgedreht: alle Kanäle auf einmal auswählen, die Nachricht einmal schreiben und sie mit einem Klick überall senden, mit einem vollständigen Protokoll jedes Ziels.",
-            fr: "J'ai inversé le processus : sélectionner tous les canaux d'un coup, écrire le message une fois et l'envoyer partout en un clic, tout en gardant un journal complet de chaque destination."
-        },
-        "project.teamsbroadcast.imagecaption1": {
-            en: "Main broadcast interface: channel selection, message composition, and real-time sending status. Uses real Teams with test channels to avoid spamming school channels during development.",
-            pt: "Interface principal de transmissão: seleção de canais, composição de mensagens e estado de envio em tempo real. Usa Teams reais com canais de teste para evitar spam nos canais escolares durante o desenvolvimento.",
-            lu: "Haaptbroadcast Interface: Kanal Auswiel, Message Kompositioun, an Echtzäit Schéck-Status. Benotzt richteg Teams mat Test-Kanäl fir Spam op Schoulkanäl während der Entwécklung ze vermeiden.",
-            de: "Haupt-Broadcast-Oberfläche: Kanalauswahl, Nachrichtenkomposition und Echtzeit-Sendestatus. Verwendet echte Teams mit Testkanälen, um Spam in Schulkanälen während der Entwicklung zu vermeiden.",
-            fr: "Interface principale de diffusion : sélection des canaux, composition de messages et statut d'envoi en temps réel. Utilise de vrais Teams avec des canaux de test pour éviter le spam sur les canaux scolaires pendant le développement."
-        },
-
-        "project.teamsbroadcast.stack.title": {
-            en: "Under the hood",
-            pt: "Por dentro",
-            lu: "Ënnert der Hued",
-            de: "Unter der Haube",
-            fr: "Sous le capot"
-        },
-        "project.teamsbroadcast.stack.intro": {
-            en: "Three Power Platform services, cleanly split into UI, logic, and data layers - plus the native Teams connector for delivery.",
-            pt: "Três serviços Power Platform, claramente divididos em camadas de UI, lógica e dados - mais o conector nativo do Teams para a entrega.",
-            lu: "Dräi Power Platform Servicer, propper opgedeelt an UI-, Logik- an Date-Schichten - plus den nativen Teams-Connector fir d'Liwwerung.",
-            de: "Drei Power Platform-Dienste, sauber in UI-, Logik- und Datenschichten getrennt - plus der native Teams-Connector für die Zustellung.",
-            fr: "Trois services Power Platform, proprement répartis en couches UI, logique et données - plus le connecteur Teams natif pour la livraison."
-        },
-        "project.teamsbroadcast.stack.apps.title": {
-            en: "Power Apps - Canvas frontend",
-            pt: "Power Apps - Frontend canvas",
-            lu: "Power Apps - Canvas-Frontend",
-            de: "Power Apps - Canvas-Frontend",
-            fr: "Power Apps - Frontend canvas"
-        },
-        "project.teamsbroadcast.stack.apps.ui": {
-            en: "<strong>Single-screen UX</strong>: channel multi-select, a subject line, and a rich message body live on one canvas, with input validation before anything can be sent.",
-            pt: "<strong>UX de ecrã único</strong>: seleção múltipla de canais, uma linha de assunto e um corpo de mensagem rico vivem num único canvas, com validação de entrada antes de qualquer envio.",
-            lu: "<strong>Een-Ecran-UX</strong>: Multi-Auswiel vu Kanäl, eng Betreffzeil an e räiche Message-Kierper liewen op engem Canvas, mat Input-Validatioun ier eppes ka geschéckt ginn.",
-            de: "<strong>Einzelbildschirm-UX</strong>: Mehrfachauswahl von Kanälen, eine Betreffzeile und ein Rich-Text-Nachrichtenkörper leben auf einem Canvas, mit Eingabevalidierung, bevor etwas gesendet werden kann.",
-            fr: "<strong>UX sur un seul écran</strong> : sélection multiple de canaux, une ligne d'objet et un corps de message enrichi sur un même canvas, avec validation des entrées avant tout envoi."
-        },
-        "project.teamsbroadcast.stack.apps.state": {
-            en: "<strong>Explicit state machine</strong>: idle → sending → success/error drives every button and indicator, so the UI always reflects what the backend is actually doing.",
-            pt: "<strong>Máquina de estados explícita</strong>: inativo → a enviar → sucesso/erro comanda cada botão e indicador, por isso a UI reflete sempre o que o backend está realmente a fazer.",
-            lu: "<strong>Explizit State-Machine</strong>: idle → schécken → Erfolleg/Fehler steiert all Knäppchen an Indikator, sou datt d'UI ëmmer weist wat de Backend tatsächlech mécht.",
-            de: "<strong>Explizite State-Machine</strong>: idle → senden → Erfolg/Fehler steuert jeden Button und Indikator, sodass die UI immer widerspiegelt, was das Backend tatsächlich tut.",
-            fr: "<strong>Machine à états explicite</strong> : inactif → envoi → succès/erreur pilote chaque bouton et indicateur, donc l'UI reflète toujours ce que fait réellement le backend."
-        },
-        "project.teamsbroadcast.stack.apps.guard": {
-            en: "<strong>Duplicate-send guard</strong>: the send button locks while a broadcast is in flight, preventing the classic double-click that would post everything twice.",
-            pt: "<strong>Proteção contra envio duplicado</strong>: o botão de envio bloqueia enquanto uma transmissão está em curso, evitando o clássico duplo-clique que publicaria tudo duas vezes.",
-            lu: "<strong>Schutz géint duebel Schécken</strong>: de Schéck-Knäppchen spaart wärend e Broadcast leeft, fir den klasseschen Duebelklick ze verhënneren deen alles zweemol géif posten.",
-            de: "<strong>Schutz vor Doppelsendung</strong>: der Senden-Button sperrt, während ein Broadcast läuft, und verhindert den klassischen Doppelklick, der alles zweimal posten würde.",
-            fr: "<strong>Garde anti-doublon</strong> : le bouton d'envoi se verrouille pendant une diffusion en cours, évitant le classique double-clic qui publierait tout en double."
-        },
-        "project.teamsbroadcast.stack.automate.title": {
-            en: "Power Automate - Two cloud flows",
-            pt: "Power Automate - Dois fluxos na cloud",
-            lu: "Power Automate - Zwee Cloud-Flows",
-            de: "Power Automate - Zwei Cloud-Flows",
-            fr: "Power Automate - Deux flux cloud"
-        },
-        "project.teamsbroadcast.stack.automate.fetch": {
-            en: "<strong>Fetch flow</strong>: on app open (or \"Refresh channels\") it pulls every Team and channel the user can access and hands the list back to Power Apps.",
-            pt: "<strong>Fluxo de obtenção</strong>: ao abrir a app (ou em \"Atualizar canais\") obtém todas as Teams e canais a que o utilizador tem acesso e devolve a lista ao Power Apps.",
-            lu: "<strong>Fetch-Flow</strong>: beim App-Opmaachen (oder \"Kanäl aktualiséieren\") hëlt en all Team a Kanal op déi de Benotzer Zougrëff huet a gëtt d'Lëscht zréck un Power Apps.",
-            de: "<strong>Abruf-Flow</strong>: beim App-Start (oder \"Kanäle aktualisieren\") holt er jedes Team und jeden Kanal, auf die der Benutzer zugreifen kann, und gibt die Liste an Power Apps zurück.",
-            fr: "<strong>Flux de récupération</strong> : à l'ouverture de l'app (ou via « Actualiser les canaux ») il récupère chaque Team et canal accessible à l'utilisateur et renvoie la liste à Power Apps."
-        },
-        "project.teamsbroadcast.stack.automate.send": {
-            en: "<strong>Broadcast flow</strong>: an <em>apply to each</em> loop posts the message to every selected channel through the native Teams connector.",
-            pt: "<strong>Fluxo de transmissão</strong>: um ciclo <em>aplicar a cada</em> publica a mensagem em cada canal selecionado através do conector nativo do Teams.",
-            lu: "<strong>Broadcast-Flow</strong>: e <em>op jiddereen uwenden</em>-Loop publizéiert de Message op all ausgewielten Kanal iwwer den nativen Teams-Connector.",
-            de: "<strong>Broadcast-Flow</strong>: eine <em>auf jeden anwenden</em>-Schleife postet die Nachricht über den nativen Teams-Connector an jeden ausgewählten Kanal.",
-            fr: "<strong>Flux de diffusion</strong> : une boucle <em>appliquer à chacun</em> publie le message sur chaque canal sélectionné via le connecteur Teams natif."
-        },
-        "project.teamsbroadcast.stack.automate.results": {
-            en: "<strong>Per-channel results</strong>: each post returns success or failure individually, so a single failed channel never blocks the rest of the broadcast.",
-            pt: "<strong>Resultados por canal</strong>: cada publicação devolve sucesso ou falha individualmente, por isso um único canal falhado nunca bloqueia o resto da transmissão.",
-            lu: "<strong>Resultater pro Kanal</strong>: all Post gëtt Erfolleg oder Feelschlag eenzel zréck, sou datt ee verflüchtene Kanal ni de Rescht vum Broadcast blockéiert.",
-            de: "<strong>Ergebnisse pro Kanal</strong>: jeder Post gibt Erfolg oder Fehler einzeln zurück, sodass ein einzelner fehlgeschlagener Kanal nie den Rest des Broadcasts blockiert.",
-            fr: "<strong>Résultats par canal</strong> : chaque publication renvoie un succès ou un échec individuellement, donc un seul canal en échec ne bloque jamais le reste de la diffusion."
-        },
-        "project.teamsbroadcast.stack.data.title": {
-            en: "Dataverse - Audit store",
-            pt: "Dataverse - Repositório de auditoria",
-            lu: "Dataverse - Audit-Späicher",
-            de: "Dataverse - Audit-Speicher",
-            fr: "Dataverse - Stockage d'audit"
-        },
-        "project.teamsbroadcast.stack.data.store": {
-            en: "<strong>Every broadcast recorded</strong>: subject, body, sender, timestamp, target channels, and the per-channel delivery status are written on each send.",
-            pt: "<strong>Cada transmissão registada</strong>: assunto, corpo, remetente, carimbo de data/hora, canais de destino e o estado de entrega por canal são gravados em cada envio.",
-            lu: "<strong>All Broadcast opgeholl</strong>: Betreff, Kierper, Sender, Zäitstempel, Zilkanäl, an de Liwwerstatus pro Kanal ginn bei all Sendung geschriwwen.",
-            de: "<strong>Jeder Broadcast erfasst</strong>: Betreff, Text, Absender, Zeitstempel, Zielkanäle und der Zustellstatus pro Kanal werden bei jeder Sendung gespeichert.",
-            fr: "<strong>Chaque diffusion enregistrée</strong> : objet, corps, expéditeur, horodatage, canaux cibles et statut de livraison par canal sont écrits à chaque envoi."
-        },
-        "project.teamsbroadcast.stack.data.search": {
-            en: "<strong>Searchable history</strong>: the log screen lets you search and filter past broadcasts, turning \"did it actually go out?\" into a one-second lookup.",
-            pt: "<strong>Histórico pesquisável</strong>: o ecrã de registos permite pesquisar e filtrar transmissões passadas, transformando o \"chegou mesmo a sair?\" numa consulta de um segundo.",
-            lu: "<strong>Sichbar Geschicht</strong>: den Logg-Ecran léisst dech vergaangen Broadcasts sichen a filteren, an dréit d'\"ass et tatsächlech erausgaangen?\" an eng Eng-Sekonn-Recherche.",
-            de: "<strong>Durchsuchbare Historie</strong>: der Log-Bildschirm lässt dich vergangene Broadcasts durchsuchen und filtern und macht aus \"ist es wirklich rausgegangen?\" eine Ein-Sekunden-Abfrage.",
-            fr: "<strong>Historique consultable</strong> : l'écran de logs permet de rechercher et filtrer les diffusions passées, transformant « est-ce vraiment parti ? » en une recherche d'une seconde."
-        },
-        "project.teamsbroadcast.stack.teams.title": {
-            en: "Microsoft Teams - Delivery",
-            pt: "Microsoft Teams - Entrega",
-            lu: "Microsoft Teams - Liwwerung",
-            de: "Microsoft Teams - Zustellung",
-            fr: "Microsoft Teams - Livraison"
-        },
-        "project.teamsbroadcast.stack.teams.connector": {
-            en: "<strong>Native connector, no custom code</strong>: messages are posted through Microsoft's own Teams connector, so delivery and permissions follow the tenant's existing rules.",
-            pt: "<strong>Conector nativo, sem código personalizado</strong>: as mensagens são publicadas através do próprio conector Teams da Microsoft, por isso a entrega e as permissões seguem as regras existentes do tenant.",
-            lu: "<strong>Nativen Connector, kee personaliséierte Code</strong>: Messagen ginn iwwer de Microsoft sengem eegene Teams-Connector gepost, sou datt Liwwerung a Permissiounen de bestoende Reegele vum Tenant follegen.",
-            de: "<strong>Nativer Connector, kein eigener Code</strong>: Nachrichten werden über Microsofts eigenen Teams-Connector gepostet, sodass Zustellung und Berechtigungen den bestehenden Regeln des Tenants folgen.",
-            fr: "<strong>Connecteur natif, aucun code sur mesure</strong> : les messages sont publiés via le connecteur Teams de Microsoft, donc la livraison et les permissions suivent les règles existantes du tenant."
-        },
-        "project.teamsbroadcast.stack.teams.confirm": {
-            en: "<strong>Confirmed delivery</strong>: the connector's response feeds straight back into the status indicator and the Dataverse audit trail.",
-            pt: "<strong>Entrega confirmada</strong>: a resposta do conector alimenta diretamente o indicador de estado e a trilha de auditoria do Dataverse.",
-            lu: "<strong>Bestätegt Liwwerung</strong>: d'Äntwert vum Connector fléisst direkt zréck an den Status-Indikator an den Dataverse Audit-Trail.",
-            de: "<strong>Bestätigte Zustellung</strong>: die Antwort des Connectors fließt direkt zurück in den Statusindikator und den Dataverse-Audit-Trail.",
-            fr: "<strong>Livraison confirmée</strong> : la réponse du connecteur alimente directement l'indicateur de statut et la piste d'audit Dataverse."
-        },
-
-        "project.teamsbroadcast.why.title": {
-            en: "Why I built it",
-            pt: "Porque o construí",
-            lu: "Firwat ech et gebaut hunn",
-            de: "Warum ich es gebaut habe",
-            fr: "Pourquoi je l'ai construit"
-        },
-        "project.teamsbroadcast.why.body1": {
-            en: "A teacher mentioned how much of a chore it was to send the same announcement to 20+ Teams channels by hand - open each one, copy, paste, repeat, and still wonder if one got missed. It was a <strong>real, boring problem</strong> begging for automation.",
-            pt: "Um professor mencionou como era uma chatice enviar o mesmo anúncio para mais de 20 canais do Teams à mão - abrir cada um, copiar, colar, repetir, e ainda assim ficar na dúvida se faltou algum. Era um <strong>problema real e aborrecido</strong> a pedir automação.",
-            lu: "En Enseignant huet ernimmt wéi vill Aarbecht et war déiselwecht Ukënnegung op 20+ Teams Kanäl mat der Hand ze schécken - jiddereen opmaachen, kopéieren, pasten, widderhuelen, an sech nach froen ob ee vergiess gouf. Et war e <strong>richtegen, langweilege Problem</strong> deen no Automatisatioun gefrot huet.",
-            de: "Ein Lehrer erwähnte, was für eine Plackerei es war, dieselbe Ankündigung von Hand an 20+ Teams-Kanäle zu senden - jeden öffnen, kopieren, einfügen, wiederholen und sich trotzdem fragen, ob einer vergessen wurde. Es war ein <strong>echtes, langweiliges Problem</strong>, das nach Automatisierung schrie.",
-            fr: "Un enseignant a évoqué la corvée d'envoyer la même annonce à 20+ canaux Teams à la main - ouvrir chacun, copier, coller, recommencer, et se demander quand même si l'on en avait oublié un. C'était un <strong>vrai problème ennuyeux</strong> qui appelait l'automatisation."
-        },
-        "project.teamsbroadcast.why.body2": {
-            en: "I chose Power Platform on purpose: it's the low-code stack the school and many organizations already run on. The challenge was to treat it like real engineering - <strong>separate UI, logic, and data layers</strong>, proper state management, and an audit trail from day one.",
-            pt: "Escolhi Power Platform de propósito: é a stack low-code que a escola e muitas organizações já usam. O desafio foi tratá-la como engenharia a sério - <strong>camadas separadas de UI, lógica e dados</strong>, gestão de estado adequada e uma trilha de auditoria desde o primeiro dia.",
-            lu: "Ech hunn Power Platform mat Absicht gewielt: et ass de Low-Code-Stack op deem d'Schoul a vill Organisatiounen scho lafen. D'Erausfuerderung war et wéi richteg Ingenieurskonscht ze behandelen - <strong>getrennten UI-, Logik- an Date-Schichten</strong>, korrekt State-Management, an en Audit-Trail vum éischten Dag un.",
-            de: "Ich habe Power Platform bewusst gewählt: es ist der Low-Code-Stack, auf dem die Schule und viele Organisationen bereits laufen. Die Herausforderung war, es wie echtes Engineering zu behandeln - <strong>getrennte UI-, Logik- und Datenschichten</strong>, ordentliches State-Management und ein Audit-Trail vom ersten Tag an.",
-            fr: "J'ai choisi Power Platform à dessein : c'est la stack low-code que l'école et de nombreuses organisations utilisent déjà. Le défi était de la traiter comme de la vraie ingénierie - <strong>couches UI, logique et données séparées</strong>, une gestion d'état correcte et une piste d'audit dès le premier jour."
-        },
-        "project.teamsbroadcast.why.body3": {
-            en: "The result is a tool teachers, students, project leads, and directors can all use to push consistent messaging across many channels - and a graded project that proves <strong>low-code can still be built like a product</strong>.",
-            pt: "O resultado é uma ferramenta que professores, estudantes, líderes de projeto e diretores podem usar para enviar mensagens consistentes por muitos canais - e um projeto avaliado que prova que <strong>low-code também pode ser construído como um produto</strong>.",
-            lu: "D'Resultat ass en Tool deen Enseignanten, Schüler, Projet-Leaderen an Direkteren all benotze kënne fir konsequent Messagen iwwer vill Kanäl ze schécken - an e bewäerte Projet deen beweist datt <strong>Low-Code och wéi e Produkt gebaut ka ginn</strong>.",
-            de: "Das Ergebnis ist ein Werkzeug, das Lehrer, Studenten, Projektleiter und Direktoren alle nutzen können, um konsistente Nachrichten über viele Kanäle zu senden - und ein benotetes Projekt, das beweist, dass <strong>Low-Code trotzdem wie ein Produkt gebaut werden kann</strong>.",
-            fr: "Le résultat est un outil que les enseignants, étudiants, chefs de projet et directeurs peuvent tous utiliser pour diffuser des messages cohérents sur de nombreux canaux - et un projet noté qui prouve que <strong>le low-code peut quand même se construire comme un produit</strong>."
-        },
-        "project.teamsbroadcast.imagecaption2": {
-            en: "Broadcast logs: complete history with search, filters, and per-channel delivery status",
-            pt: "Registos de transmissão: histórico completo com pesquisa, filtros e estado de entrega por canal",
-            lu: "Broadcast Loggen: komplett Geschicht mat Sich, Filteren, a Liwwerstatus pro Kanal",
-            de: "Broadcast-Logs: vollständige Historie mit Suche, Filtern und Zustellstatus pro Kanal",
-            fr: "Logs de diffusion : historique complet avec recherche, filtres et statut de livraison par canal"
-        },
-
-        "project.teamsbroadcast.lessons.title": {
-            en: "Lessons learned",
-            pt: "Lições aprendidas",
-            lu: "Geléiert Lektioune",
-            de: "Gelernte Lektionen",
-            fr: "Leçons apprises"
-        },
-        "project.teamsbroadcast.lessons.lowcode.title": {
-            en: "Low-code ≠ low-quality",
-            pt: "Low-code ≠ baixa qualidade",
-            lu: "Low-Code ≠ schlecht Qualitéit",
-            de: "Low-Code ≠ niedrige Qualität",
-            fr: "Low-code ≠ basse qualité"
-        },
-        "project.teamsbroadcast.lessons.lowcode.desc": {
-            en: "With real design patterns - layered architecture and clean state - low-code tools can absolutely be production-grade.",
-            pt: "Com padrões de design a sério - arquitetura em camadas e estado limpo - as ferramentas low-code podem perfeitamente ter qualidade de produção.",
-            lu: "Mat richtegen Design-Patternen - geschichtener Architektur a propperem State - kënnen Low-Code-Tools absolut Produktiounsqualitéit hunn.",
-            de: "Mit echten Design-Patterns - geschichteter Architektur und sauberem State - können Low-Code-Tools absolut produktionsreif sein.",
-            fr: "Avec de vrais patterns de conception - architecture en couches et état propre - les outils low-code peuvent tout à fait être de qualité production."
-        },
-        "project.teamsbroadcast.lessons.state.title": {
-            en: "State management is everything",
-            pt: "A gestão de estado é tudo",
-            lu: "State-Management ass alles",
-            de: "State-Management ist alles",
-            fr: "La gestion d'état est essentielle"
-        },
-        "project.teamsbroadcast.lessons.state.desc": {
-            en: "For async sends, a clear idle/sending/success/error model is what keeps the UI honest and prevents double posts.",
-            pt: "Para envios assíncronos, um modelo claro de inativo/a enviar/sucesso/erro é o que mantém a UI honesta e evita publicações duplicadas.",
-            lu: "Fir async Sendungen ass e kloert idle/schécken/Erfolleg/Fehler-Modell dat wat d'UI éierlech hält an duebel Posts verhënnert.",
-            de: "Für asynchrone Sendungen sorgt ein klares idle/senden/Erfolg/Fehler-Modell dafür, dass die UI ehrlich bleibt und Doppelposts verhindert werden.",
-            fr: "Pour les envois asynchrones, un modèle clair inactif/envoi/succès/erreur est ce qui garde l'UI honnête et évite les publications en double."
-        },
-        "project.teamsbroadcast.lessons.limits.title": {
-            en: "Work around the platform",
-            pt: "Contornar a plataforma",
-            lu: "Ronderëm d'Plattform schaffen",
-            de: "Um die Plattform herum arbeiten",
-            fr: "Contourner la plateforme"
-        },
-        "project.teamsbroadcast.lessons.limits.desc": {
-            en: "Premium features and quirky conventions forced creative workarounds without letting the UX suffer for it.",
-            pt: "Funcionalidades premium e convenções peculiares obrigaram a soluções criativas sem deixar a UX sofrer com isso.",
-            lu: "Premium-Features a komesch Konventiounen hu kreativ Léisunge gefuerdert ouni datt d'UX dorënner leit.",
-            de: "Premium-Funktionen und eigenwillige Konventionen erzwangen kreative Workarounds, ohne die UX darunter leiden zu lassen.",
-            fr: "Les fonctionnalités premium et les conventions particulières ont imposé des contournements créatifs sans faire souffrir l'UX."
-        },
-        "project.teamsbroadcast.lessons.feedback.title": {
-            en: "Feedback beats guessing",
-            pt: "Feedback é melhor que adivinhar",
-            lu: "Feedback ass besser wéi roden",
-            de: "Feedback schlägt Raten",
-            fr: "Le feedback vaut mieux que deviner"
-        },
-        "project.teamsbroadcast.lessons.feedback.desc": {
-            en: "Users need clear status at every step. Without it they re-click, panic, and lose trust in the tool.",
-            pt: "Os utilizadores precisam de um estado claro em cada passo. Sem ele, voltam a clicar, entram em pânico e perdem a confiança na ferramenta.",
-            lu: "Benotzer brauche kloere Status op all Schrëtt. Ouni dat klicke se nees, geroden a Panik, a verléieren d'Vertrauen an den Tool.",
-            de: "Benutzer brauchen bei jedem Schritt einen klaren Status. Ohne ihn klicken sie erneut, geraten in Panik und verlieren das Vertrauen in das Werkzeug.",
-            fr: "Les utilisateurs ont besoin d'un statut clair à chaque étape. Sans cela, ils recliquent, paniquent et perdent confiance dans l'outil."
-        },
-
-        "project.teamsbroadcast.projectinfo.title": {
-            en: "Project Info",
-            pt: "Informações do Projeto",
-            lu: "Projet Info",
-            de: "Projektinfo",
-            fr: "Info Projet"
-        },
-        "project.teamsbroadcast.projectinfo.body": {
-            en: "Solo school project presented in <strong>January 2026</strong>. Graded exercise using Power Platform to solve a real organizational problem.",
-            pt: "Projeto escolar individual apresentado em <strong>janeiro de 2026</strong>. Exercício avaliado usando Power Platform para resolver um problema organizacional real.",
-            lu: "Solo Schoulprojet presentéiert am <strong>Januar 2026</strong>. Bewäert Übung mat Power Platform fir e richtegt organisatorescht Problem ze léisen.",
-            de: "Solo-Schulprojekt präsentiert im <strong>Januar 2026</strong>. Bewertete Übung mit Power Platform zur Lösung eines echten Organisationsproblems.",
-            fr: "Projet scolaire solo présenté en <strong>janvier 2026</strong>. Exercice noté utilisant Power Platform pour résoudre un vrai problème organisationnel."
-        },
-        "project.teamsbroadcast.presentation.title": {
-            en: "Presentation",
-            pt: "Apresentação",
-            lu: "Presentatioun",
-            de: "Präsentation",
-            fr: "Présentation"
-        },
-        "project.teamsbroadcast.presentation.desc": {
-            en: "View the project presentation slides used during the graded demonstration.",
-            pt: "Vê os slides da apresentação do projeto usados durante a demonstração avaliada.",
-            lu: "Kuck d'Projet Presentatiounssliden déi während der bewäerter Demonstratioun benotzt goufen.",
-            de: "Siehe die Projektpräsentationsfolien, die während der bewerteten Demonstration verwendet wurden.",
-            fr: "Voir les diapositives de présentation du projet utilisées lors de la démonstration notée."
-        },
-        "project.teamsbroadcast.presentation.button": {
-            en: "Download Presentation (PDF)",
-            pt: "Descarregar Apresentação (PDF)",
-            lu: "Presentatioun eroflueden (PDF)",
-            de: "Präsentation herunterladen (PDF)",
-            fr: "Télécharger la Présentation (PDF)"
-        },
-
-        "project.teamsbroadcast.sidebar.feature1": {
-            en: "Multi-channel selection interface",
-            pt: "Interface de seleção multi-canal",
-            lu: "Multi-Kanal Auswiel Interface",
-            de: "Multi-Kanal-Auswahlschnittstelle",
-            fr: "Interface de sélection multi-canaux"
-        },
-        "project.teamsbroadcast.sidebar.feature2": {
-            en: "Rich text message editor",
-            pt: "Editor de mensagens de texto rico",
-            lu: "Rich Text Message Editor",
-            de: "Rich-Text-Nachrichten-Editor",
-            fr: "Éditeur de messages texte enrichi"
-        },
-        "project.teamsbroadcast.sidebar.feature3": {
-            en: "Real-time delivery status",
-            pt: "Estado de entrega em tempo real",
-            lu: "Echtzäit Liwwerstatus",
-            de: "Echtzeit-Zustellstatus",
-            fr: "Statut de livraison en temps réel"
-        },
-        "project.teamsbroadcast.sidebar.feature4": {
-            en: "Professional state management",
-            pt: "Gestão de estado profissional",
-            lu: "Professionnell State Management",
-            de: "Professionelles State Management",
-            fr: "Gestion d'état professionnelle"
-        },
-        "project.teamsbroadcast.sidebar.feature5": {
-            en: "Complete broadcast history",
-            pt: "Histórico completo de transmissões",
-            lu: "Komplett Broadcast Geschicht",
-            de: "Vollständige Broadcast-Historie",
-            fr: "Historique complet de diffusion"
-        },
-        "project.teamsbroadcast.sidebar.feature6": {
-            en: "Search and filter logs",
-            pt: "Pesquisar e filtrar registos",
-            lu: "Loggen sichen a filteren",
-            de: "Logs suchen und filtern",
-            fr: "Rechercher et filtrer les logs"
-        },
-        "project.teamsbroadcast.sidebar.feature7": {
-            en: "Enterprise audit trail",
-            pt: "Trilha de auditoria empresarial",
-            lu: "Entreprise Audit Trail",
-            de: "Enterprise Audit-Trail",
-            fr: "Piste d'audit d'entreprise"
-        },
-        "project.teamsbroadcast.sidebar.feature8": {
-            en: "Input validation",
-            pt: "Validação de entrada",
-            lu: "Input Validatioun",
-            de: "Eingabevalidierung",
-            fr: "Validation des entrées"
-        },
-        "project.teamsbroadcast.sidebar.feature9": {
-            en: "Error prevention",
-            pt: "Prevenção de erros",
-            lu: "Fehlerverhënnerung",
-            de: "Fehlervermeidung",
-            fr: "Prévention des erreurs"
-        }
-    };
-    Object.assign(translations, extra);
-})();
+Object.assign(translations, {
+    "project.teamsbroadcast.problem": {
+        en: "A teacher told me how long it took to copy an announcement into more than 20 Teams channels. It was easy to miss one.",
+        pt: "Um professor contou-me quanto tempo demorava a copiar um aviso para mais de 20 canais do Teams. Era fácil esquecer um deles.",
+        lu: "En Enseignant huet mir erzielt, wéi laang et dauert, eng Matdeelung an iwwer 20 Teams-Kanäl ze kopéieren. Et konnt ee séier ee vergiessen.",
+        de: "Ein Lehrer erzählte mir, wie viel Zeit es kostete, eine Nachricht in über 20 Teams-Kanäle zu kopieren. Dabei konnte man leicht einen übersehen.",
+        fr: "Un enseignant m’a expliqué le temps qu’il passait à copier une annonce dans plus de 20 canaux Teams. Il était facile d’en oublier un."
+    },
+    "project.teamsbroadcast.role": {
+        en: "I built a screen where a teacher can select channels, write the message and send it once. I also made a searchable record of each delivery attempt.",
+        pt: "Criei um ecrã para o professor escolher canais, escrever a mensagem e enviá-la uma vez. Também criei um registo pesquisável das tentativas de entrega.",
+        lu: "Ech hunn eng Uewerfläch entwéckelt, wou een d’Kanäl auswielt, d’Noriicht schreift an eemol schéckt. All Versuch kann een duerno am Logbuch sichen.",
+        de: "Ich entwickelte eine Ansicht, in der Lehrkräfte die Kanäle auswählen, die Nachricht schreiben und einmal auf Senden klicken. Außerdem erstellte ich ein durchsuchbares Protokoll aller Sendeversuche.",
+        fr: "J’ai créé un écran où l’enseignant choisit les canaux, rédige le message et l’envoie en une fois. J’ai aussi créé un historique qui permet de retrouver chaque tentative d’envoi."
+    },
+    "project.teamsbroadcast.result": {
+        en: "I tested delivery in dedicated Teams channels. The app shows a separate result for each channel, so the sender can see which posts failed.",
+        pt: "Testei o envio em canais de teste do Teams. A aplicação mostra o resultado de cada canal para que o remetente saiba quais os envios que falharam.",
+        lu: "Ech hunn d’Liwwerung an eegenen Testkanäl op Teams getest. D’App weist d’Resultat fir all Kanal, esou gesäit een direkt, wou e Message gefeelt huet.",
+        de: "Ich testete den Versand in eigenen Teams-Testkanälen. Die App zeigt für jeden Kanal an, ob der Beitrag veröffentlicht wurde.",
+        fr: "J’ai vérifié l’envoi dans des canaux Teams réservés aux tests. L’application donne un résultat par canal. L’expéditeur peut ainsi repérer les envois qui ont échoué."
+    },
+    "project.teamsbroadcast.state.title": {
+        en: "What happens if you click twice?",
+        pt: "O que acontece se clicar duas vezes?",
+        lu: "Wat geschitt, wann een zweemol klickt?",
+        de: "Was passiert bei einem Doppelklick?",
+        fr: "Que se passe-t-il si on clique deux fois ?"
+    },
+    "project.teamsbroadcast.state": {
+        en: "I used Power Fx to set every button and indicator from one state value. A second click cannot start the same broadcast while Power Apps waits for a response.",
+        pt: "Usei o Power Fx para controlar todos os botões e indicadores a partir de um único valor de estado. Um segundo clique não pode iniciar o mesmo envio enquanto o Power Apps espera pela resposta.",
+        lu: "Mat Power Fx steieren ech all Knäppchen an all Indicateur iwwer ee Statuswäert. En zweete Klick kann deeselwechte Versand net starten, soulaang Power Apps op eng Äntwert waart.",
+        de: "Mit Power Fx steuere ich jede Schaltfläche und jede Anzeige über einen einzigen Statuswert. Ein zweiter Klick kann denselben Versand nicht starten, solange Power Apps auf die Antwort wartet.",
+        fr: "J’utilise Power Fx pour piloter chaque bouton et chaque indicateur à partir d’une seule valeur d’état. Un second clic ne peut pas lancer le même envoi pendant que Power Apps attend la réponse."
+    },
+    "project.teamsbroadcast.flows.title": {
+        en: "Handle each channel separately",
+        pt: "Tratar cada canal em separado",
+        lu: "All Kanal eenzel behandelen",
+        de: "Jeden Kanal einzeln verarbeiten",
+        fr: "Traiter chaque canal séparément"
+    },
+    "project.teamsbroadcast.flows": {
+        en: "I split the logic into two Power Automate cloud flows.",
+        pt: "Dividi a lógica em dois fluxos de nuvem do Power Automate.",
+        lu: "Ech hunn d’Logik op zwee Cloud-Flows an Power Automate opgedeelt.",
+        de: "Ich teilte die Logik auf zwei Cloud-Flows in Power Automate auf.",
+        fr: "J’ai réparti la logique sur deux flux cloud Power Automate."
+    },
+    "project.teamsbroadcast.history.title": {
+        en: "Find a past announcement",
+        pt: "Encontrar um aviso anterior",
+        lu: "Eng al Matdeelung erëmfannen",
+        de: "Frühere Ankündigungen finden",
+        fr: "Retrouver une annonce"
+    },
+    "project.teamsbroadcast.history": {
+        en: "I stored each broadcast and each destination in Dataverse. Each destination links to its broadcast.",
+        pt: "Guardei cada envio e cada destino no Dataverse. Cada destino está associado ao respetivo envio.",
+        lu: "Ech hunn all Versand an all Zil an Dataverse gespäichert. All Zil ass mat sengem Versand verbonnen.",
+        de: "Ich speicherte jeden Versand und jedes Ziel in Dataverse. Jedes Ziel ist mit seinem Versand verknüpft.",
+        fr: "J’ai stocké chaque diffusion et chaque destination dans Dataverse. Chaque destination est liée à sa diffusion."
+    },
+    "project.teamsbroadcast.image1": {
+        en: "Select the channels and write one message.",
+        pt: "Escolha os canais e escreva uma mensagem.",
+        lu: "D’Kanäl auswielen an eng Noriicht schreiwen.",
+        de: "Kanäle auswählen und eine Nachricht schreiben.",
+        fr: "Choisir les canaux et rédiger un seul message."
+    },
+    "project.teams-broadcast.story.title": {
+        en: "Teams Broadcast",
+        pt: "Teams Broadcast",
+        lu: "Teams Broadcast",
+        de: "Teams Broadcast",
+        fr: "Teams Broadcast"
+    },
+    "project.teams-broadcast.story.lead": {
+        en: "A teacher had to copy the same notice into more than 20 Teams channels.",
+        pt: "Um professor tinha de copiar o mesmo aviso para mais de 20 canais do Teams.",
+        lu: "Eng Léierkraaft huet missen déi selwecht Matdeelung an iwwer 20 Teams-Kanäl kopéieren.",
+        de: "Eine Lehrkraft musste dieselbe Nachricht in mehr als 20 Teams-Kanäle kopieren.",
+        fr: "Un enseignant devait copier la même annonce dans plus de 20 canaux Teams."
+    },
+    "project.teams-broadcast.story.work": {
+        en: "I built a tool that sends the notice once and shows the teacher which channels received it.",
+        pt: "Criei uma ferramenta para enviar o aviso uma vez e mostrar ao professor que canais o receberam.",
+        lu: "Ech hunn en Outil gebaut, fir d’Matdeelung eemol ze schécken an ze weisen, wéi eng Kanäl se kruten.",
+        de: "Mit meinem Werkzeug verschickt die Lehrkraft die Nachricht einmal und sieht, welche Kanäle sie erhalten haben.",
+        fr: "J’ai créé un outil pour envoyer l’annonce en une fois et vérifier quels canaux l’ont reçue."
+    },
+    "project.teams-broadcast.story.problem": {
+        en: "An easy way to miss a class",
+        pt: "Era fácil esquecer uma turma",
+        lu: "Eng Klass war séier vergiess",
+        de: "Eine Klasse ist schnell vergessen",
+        fr: "Une classe vite oubliée"
+    },
+    "project.teams-broadcast.story.role": {
+        en: "Write once and select the channels",
+        pt: "Escrever uma vez e escolher os canais",
+        lu: "Eemol schreiwen an d’Kanäl auswielen",
+        de: "Einmal schreiben und Kanäle auswählen",
+        fr: "Écrire une fois et choisir les canaux"
+    },
+    "project.teams-broadcast.story.result": {
+        en: "A delivery record for each channel",
+        pt: "Um registo de entrega por canal",
+        lu: "E Protokoll fir all Kanal",
+        de: "Ein Zustellprotokoll pro Kanal",
+        fr: "Un suivi par canal"
+    },
+    "project.teams-broadcast.demo.title": {
+        en: "One notice for several classes",
+        pt: "Um aviso para várias turmas",
+        lu: "Eng Matdeelung fir méi Klassen",
+        de: "Eine Nachricht für mehrere Klassen",
+        fr: "Une annonce pour plusieurs classes"
+    },
+    "project.teams-broadcast.demo.hint": {
+        en: "Choose the channels for this simulation. Nothing goes to Teams.",
+        pt: "Escolhe os canais para esta simulação. Nada será enviado ao Teams.",
+        lu: "Wiel d’Kanäl fir dës Simulatioun. Et gëtt näischt un Teams geschéckt.",
+        de: "Wähle die Kanäle für diese Simulation. Es wird nichts an Teams gesendet.",
+        fr: "Choisissez les canaux pour cette simulation. Aucun message ne sera envoyé à Teams."
+    },
+    "project.teams-broadcast.demo.notice": {
+        en: "Tomorrow’s workshop has moved to the library. Please bring your laptop.",
+        pt: "A oficina de amanhã passou para a biblioteca. Traz o teu portátil.",
+        lu: "Den Atelier vu muer ass elo an der Bibliothéik. Bréng däi Laptop mat.",
+        de: "Der Workshop morgen findet jetzt in der Bibliothek statt. Bringt bitte eure Laptops mit.",
+        fr: "L’atelier de demain aura lieu à la bibliothèque. Pensez à apporter votre ordinateur portable."
+    },
+    "project.teams-broadcast.demo.channels": {
+        en: "Class channels",
+        pt: "Canais das turmas",
+        lu: "Klassekanäl",
+        de: "Klassenkanäle",
+        fr: "Canaux des classes"
+    },
+    "project.teams-broadcast.demo.run": {
+        en: "Simulate delivery",
+        pt: "Simular envio",
+        lu: "Versand simuléieren",
+        de: "Versand simulieren",
+        fr: "Simuler l’envoi"
+    },
+    "project.teams-broadcast.demo.reset": {
+        en: "Try again",
+        pt: "Tentar novamente",
+        lu: "Nach eng Kéier",
+        de: "Erneut versuchen",
+        fr: "Réessayer"
+    },
+    "project.teams-broadcast.demo.sent": {
+        en: "Posted",
+        pt: "Publicado",
+        lu: "Gepost",
+        de: "Veröffentlicht",
+        fr: "Publié"
+    },
+    "project.teams-broadcast.demo.fail": {
+        en: "Failed",
+        pt: "Falhou",
+        lu: "Feeler",
+        de: "Fehlgeschlagen",
+        fr: "Échec"
+    },
+    "project.teams-broadcast.demo.skip": {
+        en: "Skipped",
+        pt: "Ignorado",
+        lu: "Iwwersprongen",
+        de: "Übersprungen",
+        fr: "Ignoré"
+    },
+    "project.teams-broadcast.demo.empty": {
+        en: "Select at least one channel.",
+        pt: "Seleciona pelo menos um canal.",
+        lu: "Wiel op d’mannst ee Kanal.",
+        de: "Wähle mindestens einen Kanal aus.",
+        fr: "Sélectionnez au moins un canal."
+    },
+    "project.teams-broadcast.demo.note": {
+        en: "The post to 7B failed. The other selected channels still received the notice.",
+        pt: "A publicação no 7B falhou. Os restantes canais selecionados receberam o aviso.",
+        lu: "De Message koum net am Kanal 7B un. Déi aner ausgewielte Kanäl kruten en awer.",
+        de: "Der Beitrag in 7B ist fehlgeschlagen. Die anderen ausgewählten Kanäle haben die Nachricht erhalten.",
+        fr: "La publication dans le canal 7B a échoué. Les autres canaux sélectionnés ont reçu l’annonce."
+    },
+    "project.teams-broadcast.demo.only": {
+        en: "The post to 7B failed. The sender can see the failure in the delivery history.",
+        pt: "A publicação no 7B falhou. O remetente pode ver a falha no histórico de envios.",
+        lu: "De Message koum net am Kanal 7B un. De Sender gesäit de Feeler am Historique.",
+        de: "Der Beitrag in 7B ist fehlgeschlagen. Der Absender sieht den Fehler im Verlauf.",
+        fr: "La publication dans le canal 7B a échoué. L’expéditeur peut voir l’échec dans l’historique."
+    },
+    "project.teams-broadcast.demo.ok": {
+        en: "Every selected channel received the notice.",
+        pt: "Todos os canais selecionados receberam o aviso.",
+        lu: "All ausgewielte Kanal krut d’Matdeelung.",
+        de: "Alle ausgewählten Kanäle haben die Nachricht erhalten.",
+        fr: "Tous les canaux sélectionnés ont reçu l’annonce."
+    },
+    "project.teams-broadcast.path.title": {
+        en: "How a broadcast works",
+        pt: "Como funciona o envio",
+        lu: "Wéi de Versand funktionéiert",
+        de: "So funktioniert der Versand",
+        fr: "Comment fonctionne la diffusion"
+    },
+    "project.teams-broadcast.path.list": {
+        en: "Find channels",
+        pt: "Procurar canais",
+        lu: "Kanäl sichen",
+        de: "Kanäle suchen",
+        fr: "Trouver les canaux"
+    },
+    "project.teams-broadcast.path.send": {
+        en: "Post the notice",
+        pt: "Publicar o aviso",
+        lu: "Matdeelung posten",
+        de: "Nachricht veröffentlichen",
+        fr: "Publier l’annonce"
+    },
+    "project.teams-broadcast.path.log": {
+        en: "Check delivery",
+        pt: "Verificar o envio",
+        lu: "Versand iwwerpréiwen",
+        de: "Zustellung prüfen",
+        fr: "Vérifier l’envoi"
+    },
+    "project.teams-broadcast.path.listText": {
+        en: "When the teacher opens the app, a Power Automate flow lists the Teams channels they can access.",
+        pt: "Quando o professor abre a aplicação, um fluxo do Power Automate lista os canais do Teams a que tem acesso.",
+        lu: "Wann den Enseignant d’App opmécht, weist e Power Automate-Flow déi Teams-Kanäl, op déi en Zougrëff huet.",
+        de: "Öffnet die Lehrkraft die App, listet ein Power-Automate-Flow alle Teams-Kanäle auf, auf die sie Zugriff hat.",
+        fr: "Quand l’enseignant ouvre l’application, un flux Power Automate liste les canaux Teams auxquels il a accès."
+    },
+    "project.teams-broadcast.path.sendText": {
+        en: "Power Fx checks the form. A second flow runs the Teams connector once for each selected channel.",
+        pt: "O Power Fx valida o formulário. Um segundo fluxo executa o conector do Teams uma vez por canal selecionado.",
+        lu: "Power Fx kontrolléiert de Formulaire. En zweete Flow rifft den Teams-Connector fir all ausgewielte Kanal eemol op.",
+        de: "Power Fx prüft das Formular. Ein zweiter Flow ruft den Teams-Connector für jeden ausgewählten Kanal einmal auf.",
+        fr: "Power Fx vérifie le formulaire. Un second flux appelle le connecteur Teams une fois par canal sélectionné."
+    },
+    "project.teams-broadcast.path.logText": {
+        en: "The connector returns a result for each post. I linked each result to the original notice in Dataverse so the teacher can find failed posts.",
+        pt: "O conector devolve o resultado de cada publicação. Associei cada resultado ao aviso original no Dataverse para o professor encontrar as falhas.",
+        lu: "De Connector liwwert e Resultat fir all Post. Ech hunn all Resultat am Dataverse mat der Matdeelung verbonnen, fir datt den Enseignant Feeler fanne kann.",
+        de: "Der Connector liefert für jeden Beitrag ein Ergebnis. Ich verknüpfte die Ergebnisse in Dataverse mit der Nachricht, damit die Lehrkraft fehlgeschlagene Beiträge findet.",
+        fr: "Le connecteur renvoie un résultat par publication. Dans Dataverse, j’ai relié chaque résultat à l’annonce pour que l’enseignant retrouve les échecs."
+    },
+    "project.teamsbroadcast.flows.perChannel": {
+        en: "If one post fails, the loop continues with the next channel. A successful post confirms delivery to that channel. It does not tell us who read the message.",
+        pt: "Se uma publicação falhar, o ciclo continua com o canal seguinte. Uma publicação bem-sucedida confirma a entrega nesse canal. Não indica quem leu a mensagem.",
+        lu: "Wann ee Post net geet, fiert d’Schleef mam nächste Kanal weider. En erfollegräiche Post bestätegt d’Liwwerung an deem Kanal. Hie seet näischt doriwwer aus, wien de Message gelies huet.",
+        de: "Wenn ein Post fehlschlägt, macht die Schleife mit dem nächsten Kanal weiter. Ein erfolgreicher Post bestätigt die Zustellung in diesem Kanal. Er sagt nichts darüber aus, wer die Nachricht gelesen hat.",
+        fr: "Si une publication échoue, la boucle passe au canal suivant. Une publication réussie confirme la livraison dans ce canal. Elle ne dit pas qui a lu le message."
+    },
+    "project.teamsbroadcast.state.idle": {
+        en: "<code>idle</code>: the form checks the input. The message field is required.",
+        pt: "<code>idle</code>: o formulário verifica os dados. O campo da mensagem é obrigatório.",
+        lu: "<code>idle</code>: de Formulaire iwwerpréift d’Agaben. D’Feld fir de Message ass obligatoresch.",
+        de: "<code>idle</code>: Das Formular prüft die Eingaben. Das Nachrichtenfeld ist ein Pflichtfeld.",
+        fr: "<code>idle</code> : le formulaire vérifie la saisie. Le champ du message est obligatoire."
+    },
+    "project.teamsbroadcast.state.sending": {
+        en: "<code>sending</code>: the send button is locked.",
+        pt: "<code>sending</code>: o botão de envio fica bloqueado.",
+        lu: "<code>sending</code>: de Knäppchen fir ze schécken ass gespaart.",
+        de: "<code>sending</code>: Die Senden-Schaltfläche ist gesperrt.",
+        fr: "<code>sending</code> : le bouton d’envoi est verrouillé."
+    },
+    "project.teamsbroadcast.state.done": {
+        en: "<code>success</code> or <code>error</code>: the status shows the result for each channel.",
+        pt: "<code>success</code> ou <code>error</code>: o estado mostra o resultado de cada canal.",
+        lu: "<code>success</code> oder <code>error</code>: de Status weist d’Resultat fir all Kanal.",
+        de: "<code>success</code> oder <code>error</code>: Der Status zeigt das Ergebnis für jeden Kanal.",
+        fr: "<code>success</code> ou <code>error</code> : le statut affiche le résultat de chaque canal."
+    },
+    "project.teamsbroadcast.flow.name": {
+        en: "Flow",
+        pt: "Fluxo",
+        lu: "Flow",
+        de: "Flow",
+        fr: "Flux"
+    },
+    "project.teamsbroadcast.flow.start": {
+        en: "Starts when",
+        pt: "Começa quando",
+        lu: "Start wann",
+        de: "Startet, wenn",
+        fr: "Démarre quand"
+    },
+    "project.teamsbroadcast.flow.output": {
+        en: "Output",
+        pt: "Resultado",
+        lu: "Resultat",
+        de: "Ergebnis",
+        fr: "Résultat"
+    },
+    "project.teamsbroadcast.flow.list": {
+        en: "Channel list",
+        pt: "Lista de canais",
+        lu: "Lëscht vun de Kanäl",
+        de: "Kanalliste",
+        fr: "Liste des canaux"
+    },
+    "project.teamsbroadcast.flow.listStart": {
+        en: "The app opens, or the user selects “Refresh Channels”",
+        pt: "A aplicação abre ou o utilizador seleciona «Refresh Channels»",
+        lu: "D’App geet op, oder de Benotzer wielt „Refresh Channels“",
+        de: "Die App öffnet sich oder der Benutzer wählt „Refresh Channels“",
+        fr: "L’application s’ouvre ou l’utilisateur sélectionne « Refresh Channels »"
+    },
+    "project.teamsbroadcast.flow.listOut": {
+        en: "The teams and channels the user can access",
+        pt: "As equipas e os canais a que o utilizador tem acesso",
+        lu: "D’Teams an d’Kanäl, op déi de Benotzer Zougang huet",
+        de: "Die Teams und Kanäle, auf die der Benutzer Zugriff hat",
+        fr: "Les équipes et les canaux auxquels l’utilisateur a accès"
+    },
+    "project.teamsbroadcast.flow.send": {
+        en: "Broadcast",
+        pt: "Envio",
+        lu: "Versand",
+        de: "Versand",
+        fr: "Diffusion"
+    },
+    "project.teamsbroadcast.flow.sendStart": {
+        en: "The user selects “Send Broadcast”",
+        pt: "O utilizador seleciona «Send Broadcast»",
+        lu: "De Benotzer wielt „Send Broadcast“",
+        de: "Der Benutzer wählt „Send Broadcast“",
+        fr: "L’utilisateur sélectionne « Send Broadcast »"
+    },
+    "project.teamsbroadcast.flow.sendOut": {
+        en: "An “Apply to each” loop posts once to each selected channel through the Teams connector. Each post returns success or failure.",
+        pt: "Um ciclo «Apply to each» publica uma vez em cada canal selecionado através do conector do Teams. Cada publicação devolve sucesso ou falha.",
+        lu: "Eng „Apply to each“-Schleef postt eemol an all gewielte Kanal iwwer de Teams-Connector. All Post gëtt Erfolleg oder Feeler zeréck.",
+        de: "Eine „Apply to each“-Schleife postet über den Teams-Connector einmal in jeden ausgewählten Kanal. Jeder Post meldet Erfolg oder Fehler.",
+        fr: "Une boucle « Apply to each » publie une fois dans chaque canal sélectionné via le connecteur Teams. Chaque publication renvoie un succès ou un échec."
+    },
+    "project.teamsbroadcast.rec.record": {
+        en: "Record",
+        pt: "Registo",
+        lu: "Eintrag",
+        de: "Datensatz",
+        fr: "Enregistrement"
+    },
+    "project.teamsbroadcast.rec.fields": {
+        en: "Fields",
+        pt: "Campos",
+        lu: "Felder",
+        de: "Felder",
+        fr: "Champs"
+    },
+    "project.teamsbroadcast.rec.broadcast": {
+        en: "Broadcast",
+        pt: "Envio",
+        lu: "Versand",
+        de: "Versand",
+        fr: "Diffusion"
+    },
+    "project.teamsbroadcast.rec.broadcastFields": {
+        en: "Subject, message, sender, time",
+        pt: "Assunto, mensagem, remetente, hora",
+        lu: "Betreff, Message, Ofsender, Auerzäit",
+        de: "Betreff, Nachricht, Absender, Zeit",
+        fr: "Objet, message, expéditeur, heure"
+    },
+    "project.teamsbroadcast.rec.dest": {
+        en: "Destination (one per channel)",
+        pt: "Destino (um por canal)",
+        lu: "Zil (eent pro Kanal)",
+        de: "Ziel (eines pro Kanal)",
+        fr: "Destination (une par canal)"
+    },
+    "project.teamsbroadcast.rec.destFields": {
+        en: "Team, channel, delivery status",
+        pt: "Equipa, canal, estado da entrega",
+        lu: "Team, Kanal, Liwwerstatus",
+        de: "Team, Kanal, Zustellstatus",
+        fr: "Équipe, canal, état de livraison"
+    },
+    "project.teamsbroadcast.history.search": {
+        en: "The log screen searches by subject, sender or team and filters by date. The detail view lists each channel with its status.",
+        pt: "O ecrã do histórico pesquisa por assunto, remetente ou equipa e filtra por data. A vista de detalhe lista cada canal com o respetivo estado.",
+        lu: "Den Historique-Écran sicht no Betreff, Ofsender oder Team a filtert no Datum. D’Detailusiicht weist all Kanal mat sengem Status.",
+        de: "Die Verlaufsansicht sucht nach Betreff, Absender oder Team und filtert nach Datum. Die Detailansicht listet jeden Kanal mit seinem Status auf.",
+        fr: "L’écran d’historique recherche par objet, expéditeur ou équipe et filtre par date. La vue détaillée liste chaque canal avec son état."
+    }
+});

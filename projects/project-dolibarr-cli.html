@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>dolibarr-cli | VidGuiCode</title>
+    <meta name="description" content="I built dolibarr-cli mainly for AI agents. An agent sends a short command and gets JSON back, while read-only mode and previews control what it may change.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-dolibarr-cli">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-dolibarr-cli">
+    <meta property="og:title" content="dolibarr-cli | VidGuiCode">
+    <meta property="og:description" content="I built dolibarr-cli mainly for AI agents. An agent sends a short command and gets JSON back, while read-only mode and previews control what it may change.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/dolibarr-cli.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="dolibarr-cli | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="dolibarr-cli | VidGuiCode">
+    <meta name="twitter:description" content="I built dolibarr-cli mainly for AI agents. An agent sends a short command and gets JSON back, while read-only mode and previews control what it may change.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/dolibarr-cli.jpg">
+    <meta name="twitter:image:alt" content="dolibarr-cli | VidGuiCode">
+
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/cli-demo.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-dolibarr-cli.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+    <script defer src="../assets/js/dolibarr-demo.js"></script>
+</head>
+<body class="case-page" data-title-key="project.dolibarr-cli.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="dolibarr-cli">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-17">17 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="receipt"></i></span>
+                    <h1 id="story-name" data-i18n="project.dolibarr-cli.title">dolibarr-cli</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.dolibarr-cli.lead">I built dolibarr-cli mainly so AI agents can work in Dolibarr. Before an agent updates a batch of invoices, I want to see exactly which records will change.</p>
+                <p class="case-work" data-i18n="project.dolibarr-cli.work">An agent sends a short command and reads JSON. Read-only mode, previews and approvals decide what it may change.</p>
+                <div class="case-resources">
+                    <a class="case-source" href="https://github.com/VidGuiCode/dolibarr-cli" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i><span data-i18n="case.source">Source code on GitHub</span><i data-lucide="arrow-up-right"></i></a>
+                    <a class="case-source" href="https://github.com/VidGuiCode/dolibarr-cli/releases/tag/v0.6.9" target="_blank" rel="noopener noreferrer">dolibarr-cli v0.6.9<i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="demo-title">
+            <div>
+                <h2 id="demo-title" data-i18n="project.dolibarr-cli.demo.title">Preview a draft invoice</h2>
+                <p data-i18n="project.dolibarr-cli.demo.hint">A customer wants more posters. Change the quantity in this example. Nothing goes to Dolibarr.</p>
+                <label class="invoice-row" for="poster-count"><span data-i18n="project.dolibarr-cli.demo.qty">Posters</span> <output for="poster-count">2</output></label>
+                <input type="range" id="poster-count" min="1" max="10" value="2">
+            </div>
+            <div class="cli-output invoice-preview">
+                <div class="invoice-row"><strong data-i18n="project.dolibarr-cli.demo.draft">Draft invoice</strong> <span>#12</span></div>
+                <div class="invoice-row"><span data-i18n="project.dolibarr-cli.demo.qty">Posters</span> <span id="line-cost">2 × €40</span></div>
+                <div class="invoice-row"><span data-i18n="project.dolibarr-cli.demo.total">Subtotal</span> <strong id="subtotal" aria-live="polite">€80</strong></div>
+                <code>dolibarr invoices update-line 12 34 <span class="cli-flag">--subprice</span> 40 <span class="cli-flag">--qty</span> <span id="line-qty">2</span> <span class="cli-flag">--dry-run</span></code>
+            </div>
+        </section>
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="path-title">
+            <div>
+                <h2 id="path-title" data-i18n="project.dolibarr-cli.path.title">Before a command runs</h2>
+                <div class="space-picker" role="group" aria-labelledby="path-title">
+                    <button type="button" aria-controls="path-explain" aria-pressed="true" data-i18n="project.dolibarr-cli.path.explain">Explain the command</button>
+                    <button type="button" aria-controls="path-preview" aria-pressed="false" data-i18n="project.dolibarr-cli.path.preview">Preview the request</button>
+                    <button type="button" aria-controls="path-block" aria-pressed="false" data-i18n="project.dolibarr-cli.path.block">Block a change</button>
+                </div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+                <div class="trace-path" id="path-explain">
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/compose.png" width="200" height="200" alt="">CLI</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/search.png" width="200" height="200" alt="">--explain</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/notes.png" width="200" height="200" alt="">JSON</li>
+                    </ol>
+                    <code>dolibarr invoices validate 12 <span class="cli-flag">--explain</span> <span class="cli-flag">--json</span></code>
+                    <p data-i18n="project.dolibarr-cli.path.explainText">The CLI explains which invoice the command targets and which checks apply. It stops before execution.</p>
+                </div>
+                <div class="trace-path" id="path-preview" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/compose.png" width="200" height="200" alt="">CLI</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/branch.png" width="200" height="200" alt="">--dry-run</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/notes.png" width="200" height="200" alt="">JSON</li>
+                    </ol>
+                    <code>dolibarr invoices update-line 12 34 <span class="cli-flag">--subprice</span> 40 <span class="cli-flag">--qty</span> 2 <span class="cli-flag">--dry-run</span></code>
+                    <p data-i18n="project.dolibarr-cli.path.previewText">The preview shows the proposed change to line 34 of invoice 12. It leaves the draft unchanged.</p>
+                </div>
+                <div class="trace-path" id="path-block" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/compose.png" width="200" height="200" alt="">CLI</li>
+                            <li><img src="../assets/img/projects/diagrams/unraid-nas/lock.png" width="200" height="200" alt="">--read-only</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/notes.png" width="200" height="200" alt="">Exit 6</li>
+                    </ol>
+                    <code>dolibarr invoices validate 12 <span class="cli-flag">--read-only</span></code>
+                    <p data-i18n="project.dolibarr-cli.path.blockText">Validating a draft changes its status. In read-only mode the CLI refuses the command and returns exit code 6.</p>
+                </div>
+            </div>
+        </section>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="agents" data-reading="overview">
+                    <h2 data-i18n="case.agents.title">Why a CLI and not an MCP server</h2>
+                    <p data-i18n="case.agents.intro">Most coding agents already have a terminal, and a CLI needs nothing more. There is no extra server to host, start or keep up to date.</p>
+                    <ul>
+                        <li data-i18n="case.agents.api" data-i18n-html><strong>Raw HTTPS API</strong>: long requests, and the agent must read the API documentation first.</li>
+                        <li data-i18n="case.agents.mcp" data-i18n-html><strong>MCP server</strong>: one more service to run, secure and keep up to date.</li>
+                        <li data-i18n="case.agents.cli" data-i18n-html><strong>CLI</strong>: one short command, a JSON answer and help on every command.</li>
+                    </ul>
+                    <p data-i18n="project.dolibarr-cli.agents">Dolibarr returns about 130 fields for each invoice. A view such as --view summary keeps only the fields the agent needs, so each answer uses fewer tokens.</p>
+                </section>
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.dolibarr-cli.problem.title">Which records will change?</h2>
+                    <p data-i18n="project.dolibarr-cli.problem">When I change several invoices at once, one wrong filter can include a customer I meant to leave out.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.dolibarr-cli.role.title">Review the selection first</h2>
+                    <p data-i18n="project.dolibarr-cli.role">I added a preview that lists each matching draft and the request the tool would send. I can narrow the date range and check again.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.dolibarr-cli.result.title">Give an agent read-only access</h2>
+                    <p data-i18n="project.dolibarr-cli.result">I can let an AI agent look up an invoice with the CLI in read-only mode. In that mode, the tool blocks changes before it asks for approval.</p>
+                    <code class="cli-command">dolibarr invoices get 12 <span class="cli-flag">--read-only</span></code>
+                </section>
+                <section id="agent-contract" data-reading="technical">
+                    <h2 data-i18n="project.dolibarr-cli.agentContract.title">Exit codes an agent can act on</h2>
+                    <p data-i18n="project.dolibarr-cli.agentContract">Results come as JSON, NDJSON, CSV or YAML. The exit code tells the agent what happened: 3 for invalid input, 5 for a batch that failed in part and 6 for a write that read-only mode blocked.</p>
+                    <code class="cli-command">dolibarr invoices list --view summary --output json</code>
+                    <p data-i18n="project.dolibarr-cli.agentContract.detail">A refusal also explains itself. For example, the CLI refuses to record the same payment twice and says why. The agent reads the reason and corrects its next command.</p>
+                </section>
+                <section id="engine" data-reading="technical">
+                    <h2 data-i18n="project.dolibarr-cli.engine.title">One set of rules for every command</h2>
+                    <p data-i18n="project.dolibarr-cli.engine">In v0.6.8 I added --explain to every command. It reads the same rules that control writes, so the explanation reflects the current settings.</p>
+                </section>
+                <section id="guards" data-reading="technical">
+                    <h2 data-i18n="project.dolibarr-cli.guards.title">Which rule stops a write?</h2>
+                    <p data-i18n="project.dolibarr-cli.guards">For example, a reporting script can list invoices in read-only mode. If it tries to validate invoice 12, the CLI checks that mode first and exits with code 6 before asking for approval.</p>
+                    <code class="cli-command">dolibarr invoices validate 12 <span class="cli-flag">--read-only</span> <span class="cli-flag">--explain</span></code>
+                    <p data-i18n="project.dolibarr-cli.guards.detail">With --explain I can see the arguments and the order of the checks without running the validation.</p>
+                </section>
+                <section id="files" data-reading="technical">
+                    <h2 data-i18n="project.dolibarr-cli.files.title">Inspect the REST request</h2>
+                    <p data-i18n="project.dolibarr-cli.files">For invoice payments and bank transfers, --dry-run shows the HTTP method, path and request body. A preview never grants approval.</p>
+                </section>
+                <section id="tests" data-reading="technical">
+                    <h2 data-i18n="project.dolibarr-cli.tests.title">Review drafts in bulk</h2>
+                    <p data-i18n="project.dolibarr-cli.tests">I can limit a batch to one month. The preview lists every matching draft so I can check the invoice references before validation.</p>
+                    <code class="cli-command">dolibarr invoices validate <span class="cli-flag">--all-draft</span> <span class="cli-flag">--from</span> 2026-03-01 <span class="cli-flag">--to</span> 2026-03-31 <span class="cli-flag">--dry-run</span></code>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">TypeScript · Node.js · Dolibarr · REST API</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

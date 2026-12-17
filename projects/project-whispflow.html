@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Theme bootstrap: apply saved/system theme before first paint -->
+    <!-- Apply the theme before the first paint. -->
     <script>
         (function () {
             try {
@@ -15,398 +15,212 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0c">
     <title>WhispFlow | VidGuiCode</title>
-    <meta name="description" content="WhispFlow: a desktop app that records meetings, transcribes them locally or through a transcription API, and generates AI summaries with decisions and action items.">
+    <meta name="description" content="WhispFlow turns meeting recordings into searchable text. Its summaries highlight decisions and tasks. You can keep the audio on your computer.">
     <link rel="canonical" href="https://vidguicode.github.io/projects/project-whispflow">
 
-    <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://vidguicode.github.io/projects/project-whispflow">
     <meta property="og:title" content="WhispFlow | VidGuiCode">
-    <meta property="og:description" content="WhispFlow: a desktop app that records meetings, transcribes them locally or through a transcription API, and generates AI summaries with decisions and action items.">
-    <meta property="og:image" content="https://vidguicode.github.io/assets/img/projects/whispflow/whispflow-transparent.webp">
-
-    <!-- Twitter -->
+    <meta property="og:description" content="WhispFlow turns meeting recordings into searchable text. Its summaries highlight decisions and tasks. You can keep the audio on your computer.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/whispflow.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="WhispFlow | VidGuiCode">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://vidguicode.github.io/projects/project-whispflow">
     <meta name="twitter:title" content="WhispFlow | VidGuiCode">
-    <meta name="twitter:description" content="WhispFlow: a desktop app that records meetings, transcribes them locally or through a transcription API, and generates AI summaries with decisions and action items.">
-    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/projects/whispflow/whispflow-transparent.webp">
+    <meta name="twitter:description" content="WhispFlow turns meeting recordings into searchable text. Its summaries highlight decisions and tasks. You can keep the audio on your computer.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/whispflow.jpg">
+    <meta name="twitter:image:alt" content="WhispFlow | VidGuiCode">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Icons - Load locally (version 0.555.0) -->
-    <script src="../assets/js/icons.js" defer></script>
-
-    <!-- Flags - Load locally -->
-    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
-
-    <!-- Fuse.js for fuzzy search -->
-    <script src="../assets/js/fuse.min.js"></script>
-
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
     <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
-
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <script src="../assets/js/translations/core.js"></script>
-    <script src="../assets/js/translations/project-whispflow.js"></script>
-    <script src="../assets/js/i18n.js"></script>
-    <script src="../assets/js/navbar.js"></script>
-    <script src="../assets/js/project-view.js" defer></script>
-    <script src="../assets/js/projects-data.js"></script>
-    <script src="../assets/js/certifications-data.js"></script>
-    <script src="../assets/js/search.js"></script>
-    <script src="../assets/js/certifications-techstack.js"></script>
-    <style>
-        /* Typography uses centralized scale - see styles.css */
-
-        /* ================================================================
-           WhispFlow - OpenAI theming
-           Recolours every shared accent (badge dot, glance LEDs, arch /
-           stack / journey left-rails, accent icons, back-link hover) from
-           the site's default green to OpenAI's signature green palette in
-           one place. Scoped to .whispflow-page so the rest of the site is
-           untouched. Works in both dark and light mode.
-           ================================================================ */
-        .whispflow-page {
-            --oai-green: #10a37f;        /* iconic OpenAI / ChatGPT green */
-            --oai-green-bright: #19c37d; /* lighter teal-green for secondary accents */
-            --oai-green-soft: rgba(16, 163, 127, 0.30);
-
-            /* Remap the shared accent tokens this page reads from */
-            --led-green: var(--oai-green);
-            --led-amber: var(--oai-green-bright);
-            --led-blue: var(--oai-green-bright);
-            --accent-primary: var(--oai-green);
-            --accent-secondary: var(--oai-green-bright);
-        }
-
-        /* Badge dot glow is a hard-coded green rgba in styles.css - retint it */
-        .whispflow-page .badge::before {
-            background-color: var(--oai-green);
-            box-shadow: 0 0 8px var(--oai-green-soft);
-        }
-
-        /* On-brand primary button: active view toggle in OpenAI green */
-        .whispflow-page .view-toggle button.active {
-            background: var(--oai-green);
-            color: #ffffff;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/whispflow.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-whispflow.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
 </head>
-<body class="whispflow-page" data-view="overview">
-    <div class="grid-background"></div>
-
-    <!-- Search Modal (generated by search.js) -->
-    <div id="search-container"></div>
-
-    <!-- Navbar (generated by navbar.js) -->
+<body class="case-page" data-title-key="projects.whispflow.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
     <div id="navbar-container"></div>
-
-    <main class="container project-case-study">
-
-        <a href="../projects" class="back-link" data-project-list-back>
-            <i data-lucide="arrow-left"></i>
-            <span data-i18n="project.allProjects">All projects</span>
-        </a>
-
-        <section class="project-hero">
-            <div class="project-title-group">
-                <div class="badge" data-i18n="project.whispflow.badge">TALENT EXHIBITION - PROMA2</div>
-                <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
-                    <img src="../assets/img/projects/whispflow/whispflow-submark-white.svg" alt="WhispFlow Icon" style="width: 80px; height: 80px; border-radius: 16px; object-fit: contain; flex-shrink: 0;">
-                    <div style="flex: 1; min-width: 200px; display: flex; align-items: center;">
-                        <h1 style="line-height: 1; margin-bottom: 0; display: flex; align-items: center;">
-                            <span data-i18n="project.whispflow.hero.title">WhispFlow</span>
-                        </h1>
-                    </div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="whispflow">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-16">16 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><img src="../assets/img/projects/whispflow/whispflow-submark-96.webp" width="56" height="56" alt=""></span>
+                    <h1 id="story-name" data-i18n="projects.whispflow.title">WhispFlow</h1>
                 </div>
-                <p class="subtitle" data-i18n="project.whispflow.hero.subtitle">WhispFlow, my PROMA2 Talent Exhibition project, turns meeting recordings into searchable transcripts and summaries with decisions and action items. It runs locally by default.</p>
-                <p data-i18n="project.whispflow.hero.contribution">I built the Electron recorder and integrated local and API-based transcription with AI summaries. I added version history so a new transcription keeps the earlier versions intact.</p>
+                <p class="case-lead" data-i18n="project.whispflow.story.lead">WhispFlow turns meeting recordings into notes you can search.</p>
+                <p class="case-work" data-i18n="project.whispflow.story.work">I built WhispFlow for the PROMA2 Talent Exhibition at Lycée Guillaume Kroll. It shows live captions during a call and can transcribe the recording on my computer.</p>
             </div>
-        </section>
+            <figure class="hero-photo">
+                <a class="project-image-wrapper" href="../assets/img/projects/whispflow/exhibition.jpg" aria-labelledby="gallery-caption-1">
+                    <img src="../assets/img/projects/whispflow/exhibition.jpg" width="1140" height="635" fetchpriority="high" alt="">
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+                <figcaption id="gallery-caption-1" data-i18n="project.whispflow.image">WhispFlow with a sample meeting about the exhibition.</figcaption>
+            </figure>
+        </header>
 
-        <section class="project-glance">
-            <div class="view-switch-row">
-                <div class="view-toggle" role="group" aria-label="View mode">
-                    <button type="button" data-view-btn="overview" data-i18n="project.view.overview" aria-pressed="true">Overview</button>
-                    <button type="button" data-view-btn="technical" data-i18n="project.view.technical" aria-pressed="false">Technical</button>
-                </div>
-                <span class="view-hint plain-only" data-i18n="project.view.hint.overview">Plain-English view, built for everyone</span>
-                <span class="view-hint tech-only" data-i18n="project.view.hint.technical">Full technical detail</span>
-            </div>
-
-            <div class="glance-grid">
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">2</div>
-                    <div class="glance-label" data-i18n="project.whispflow.glance.engines.label">ways to transcribe: local engine or an API</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">8</div>
-                    <div class="glance-label" data-i18n="project.whispflow.glance.providers.label">AI providers, from cloud to fully local</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num" data-i18n="project.whispflow.glance.separate.value">Separate</div>
-                    <div class="glance-label" data-i18n="project.whispflow.glance.separate.label">setups for live captions and full transcripts</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num" data-i18n="project.whispflow.glance.local.value">Local</div>
-                    <div class="glance-label" data-i18n="project.whispflow.glance.local.label">by default: audio leaves only if you choose an API</div>
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="demo-title">
+            <div>
+                <h2 id="demo-title" data-i18n="project.whispflow.demo.title">Planning the exhibition</h2>
+                <p data-i18n="project.whispflow.demo.hint">See how one sample meeting becomes a summary and a task list.</p>
+                <div class="space-picker" data-picker="row" role="group" aria-labelledby="demo-title">
+                    <button type="button" aria-controls="demo-transcript" aria-pressed="true" data-i18n="project.whispflow.demo.transcript">Transcript</button>
+                    <button type="button" aria-controls="demo-summary" aria-pressed="false" data-i18n="project.whispflow.demo.summary">Summary</button>
+                    <button type="button" aria-controls="demo-tasks" aria-pressed="false" data-i18n="project.whispflow.demo.tasks">Tasks</button>
                 </div>
             </div>
-
-            <h2 data-i18n="project.whispflow.arch.title">How WhispFlow works</h2>
-            <div class="bp bp--flow">
-                <span class="bp-kicker" data-i18n="project.whispflow.arch.strip">Record-to-notes pipeline</span>
-
-                <div class="bp-stages">
-                    <div class="bp-stage">
-                        <span class="bp-step">1</span>
-                        <span class="bp-card-name"><i data-lucide="audio-waveform" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.whispflow.arch.capture">Capture</span></span>
-                        <span class="bp-mono">mic · system · hybrid · file</span>
-                        <span class="bp-spec" data-i18n="project.whispflow.arch.capture.spec">record live, or import an audio file</span>
-                    </div>
-                    <div class="bp-stage">
-                        <span class="bp-step">2</span>
-                        <span class="bp-card-name"><i data-lucide="file-text" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.whispflow.arch.transcribe">Transcribe</span></span>
-                        <span class="bp-mono">local engine · API</span>
-                        <span class="bp-spec" data-i18n="project.whispflow.arch.transcribe.spec">on your machine, or through Groq, OpenAI or your own server, chosen per run</span>
-                    </div>
-                    <div class="bp-stage">
-                        <span class="bp-step">3</span>
-                        <span class="bp-card-name"><i data-lucide="brain" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.whispflow.arch.summarize">Summarize</span></span>
-                        <span class="bp-mono">8 providers · cloud or local</span>
-                        <span class="bp-spec" data-i18n="project.whispflow.arch.summarize.spec">summaries, action items and cleanup, from the transcript text only</span>
-                    </div>
-                    <div class="bp-stage">
-                        <span class="bp-step">4</span>
-                        <span class="bp-card-name"><i data-lucide="download" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.whispflow.arch.export">Export</span></span>
-                        <span class="bp-mono">PDF · DOCX · TXT</span>
-                        <span class="bp-spec" data-i18n="project.whispflow.arch.export.spec">take the transcript, summary and action items with you</span>
-                    </div>
-                </div>
-
-                <div class="bp-branch">
-                    <span class="bp-card-name"><i data-lucide="radio" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.whispflow.arch.live">Live captions</span></span>
-                    <span class="bp-mono">local or API</span>
-                    <span class="bp-spec" data-i18n="project.whispflow.arch.live.spec">set up separately from full transcripts, shown while you record</span>
-                </div>
-
-                <p class="bp-note" data-i18n="project.whispflow.arch.note">Everything runs locally by default. Audio leaves your machine only if you pick a transcription API, and AI features only ever send the transcript text, never the audio.</p>
-            </div>
-
-            <div class="plain-only">
-                <h2 data-i18n="project.whispflow.does.title">What WhispFlow does</h2>
-                <div class="does-grid">
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="audio-waveform"></i></div>
-                        <h3 data-i18n="project.whispflow.does.record.title">Records any meeting or lecture</h3>
-                        <p data-i18n="project.whispflow.does.record.desc">One click captures your microphone, the system sound, or both, and you can also import an audio file.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="file-text"></i></div>
-                        <h3 data-i18n="project.whispflow.does.transcribe.title">Turns speech into text, your way</h3>
-                        <p data-i18n="project.whispflow.does.transcribe.desc">On your own computer with no internet needed, or through a transcription service when you want more speed. You choose for each recording.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="sparkles"></i></div>
-                        <h3 data-i18n="project.whispflow.does.summary.title">Summaries with action items</h3>
-                        <p data-i18n="project.whispflow.does.summary.desc">AI pulls out the key points, decisions and to-dos so you leave with clear notes instead of a long recording.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="shield"></i></div>
-                        <h3 data-i18n="project.whispflow.does.private.title">Private by default</h3>
-                        <p data-i18n="project.whispflow.does.private.desc">Everything stays on your machine unless you pick an online service. Live captions and full transcripts are set up separately, so you decide what goes where.</p>
-                    </div>
+            <div class="meeting-notes" aria-live="polite">
+                <svg viewBox="0 0 320 40" preserveAspectRatio="none" aria-hidden="true">
+                    <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2 18v4 M7 16v8 M12 12v16 M17 14v12 M22 7v26 M27 4v32 M32 10v20 M37 15v10 M42 12v16 M47 17v6 M52 18v4 M57 18v4 M62 14v12 M67 7v26 M72 11v18 M77 2v36 M82 6v28 M87 11v18 M92 16v8 M97 14v12 M102 17v6 M107 18v4 M112 18v4 M117 16v8 M122 13v14 M127 11v18 M132 5v30 M137 8v24 M142 2v36 M147 13v14 M152 10v20 M157 15v10 M162 17v6 M167 18v4 M172 17v6 M177 12v16 M182 8v24 M187 13v14 M192 5v30 M197 2v36 M202 6v28 M207 11v18 M212 13v14 M217 17v6 M222 18v4 M227 16v8 M232 12v16 M237 14v12 M242 8v24 M247 11v18 M252 15v10 M257 17v6 M262 18v4 M267 17v6 M272 16v8 M277 13v14 M282 6v28 M287 3v34 M292 9v22 M297 12v16 M302 14v12 M307 17v6 M312 18v4 M317 18v4"/>
+                </svg>
+                <ol id="demo-transcript">
+                        <li><time datetime="PT0S">00:00</time><span data-i18n="project.whispflow.demo.line1">Should we start with the slides or show the app first?</span></li>
+                        <li><time datetime="PT5S">00:05</time><span data-i18n="project.whispflow.demo.line2">Let’s open with a live demo. People can read the slides afterwards.</span></li>
+                        <li><time datetime="PT12S">00:12</time><span data-i18n="project.whispflow.demo.line3">I’ll test the microphone before the doors open.</span></li>
+                        <li><time datetime="PT18S">00:18</time><span data-i18n="project.whispflow.demo.line4">Great. I’ll put the slides online and print a QR code for the table.</span></li>
+                </ol>
+                <p id="demo-summary" hidden data-i18n="project.whispflow.demo.decision">The team will open with a live demo. Visitors can scan a QR code at the table to read the slides afterwards.</p>
+                <div id="demo-tasks" hidden>
+                    <label><input type="checkbox"><span data-i18n="project.whispflow.demo.task1">Test the microphone before opening.</span></label>
+                    <label><input type="checkbox"><span data-i18n="project.whispflow.demo.task2">Put the slides online.</span></label>
+                    <label><input type="checkbox"><span data-i18n="project.whispflow.demo.task3">Print the QR code for the table.</span></label>
                 </div>
             </div>
         </section>
-
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="route-title">
+            <div>
+                <h2 id="route-title" data-i18n="project.whispflow.route.title">Where does the audio go?</h2>
+                <div class="space-picker" role="group" aria-labelledby="route-title">
+                    <button type="button" aria-controls="route-device" aria-pressed="true" data-i18n="project.whispflow.route.device">On this computer</button>
+                    <button type="button" aria-controls="route-online" aria-pressed="false" data-i18n="project.whispflow.route.online">Online service</button>
+                    <button type="button" aria-controls="route-retry" aria-pressed="false" data-i18n="project.whispflow.route.retry">Local retry</button>
+                </div>
+            </div>
+            <div aria-live="polite">
+                <div class="trace-path" id="route-device">
+                    <ol>
+                            <li><img width="200" height="200" alt="" src="../assets/img/projects/diagrams/whispflow/mic.png"><span data-i18n="project.whispflow.route.audio">Audio</span></li>
+                            <li><img width="200" height="200" alt="" src="../assets/img/projects/diagrams/whispflow/speech.png">Whisper</li>
+                            <li><img width="200" height="200" alt="" src="../assets/img/projects/diagrams/whispflow/notes.png"><span data-i18n="project.whispflow.route.text">Text</span></li>
+                    </ol>
+                    <p data-i18n="project.whispflow.route.localText">By default, Whisper runs on my computer. The recording stays here.</p>
+                </div>
+                <div class="trace-path" id="route-online" hidden>
+                    <ol>
+                            <li><img width="200" height="200" alt="" src="../assets/img/projects/diagrams/whispflow/mic.png"><span data-i18n="project.whispflow.route.audio">Audio</span></li>
+                            <li><img width="200" height="200" alt="" src="../assets/img/projects/diagrams/whispflow/speech.png">API</li>
+                            <li><img width="200" height="200" alt="" src="../assets/img/projects/diagrams/whispflow/notes.png"><span data-i18n="project.whispflow.route.text">Text</span></li>
+                    </ol>
+                    <p data-i18n="project.whispflow.route.onlineText">If I choose an online service, WhispFlow sends it the recording. The service returns a transcript.</p>
+                </div>
+                <div class="trace-path" id="route-retry" hidden>
+                    <ol>
+                            <li><img width="200" height="200" alt="" src="../assets/img/projects/diagrams/whispflow/file.png"><span data-i18n="project.whispflow.route.fail">API error</span></li>
+                            <li><img width="200" height="200" alt="" src="../assets/img/projects/diagrams/whispflow/speech.png">Whisper</li>
+                            <li><img width="200" height="200" alt="" src="../assets/img/projects/diagrams/whispflow/notes.png"><span data-i18n="project.whispflow.route.text">Text</span></li>
+                    </ol>
+                    <p data-i18n="project.whispflow.route.retryText">If the online service I chose fails, WhispFlow asks whether I want to transcribe the recording on my computer. I can also cancel.</p>
+                </div>
+            </div>
+        </section>
         <div class="project-meta-grid">
-            <!-- Main Content -->
-            <article>
-                <div class="card">
-                    <i data-lucide="audio-waveform" class="accent-icon" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
-
-                    <h2 data-i18n="project.whispflow.context.title">About This Project</h2>
-                    <p data-i18n="project.whispflow.context.body" data-i18n-html="true">I built WhispFlow for the <strong>Talent Exhibition</strong> (PROMA2 course) in the BTS Cloud Computing programme at Lycée Guillaume Kroll. I chose a real documentation problem, designed a working solution, and applied the cloud and AI concepts from the semester.</p>
-
-                    <h2 data-i18n="project.whispflow.problem.title">The Problem</h2>
-                    <p data-i18n="project.whispflow.problem.body">During meetings and lectures, important information often gets lost. Taking notes manually splits attention between listening and writing, and reviewing long recordings afterward is time-consuming. I wanted a simple way to leave each session with useful notes instead of another recording to search through.</p>
-
-                    <h2 data-i18n="project.whispflow.solution.title">The Solution</h2>
-                    <p data-i18n="project.whispflow.solution.body">I built WhispFlow to turn a meeting or lecture into organized notes: record once, get a transcript, then receive key points, decisions, and action items ready to share. Everything runs on the computer by default, and you choose whether transcription or summaries use an online service.</p>
-
-                    <div class="tech-only">
-                        <h2 data-i18n="project.whispflow.stack.title">Under the Hood</h2>
-                        <div class="stack-diagram">
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="monitor"></i><h3 data-i18n="project.whispflow.stack.electron.title">Desktop App</h3></div>
-                                <div class="stack-chips"><span>Electron</span><span>Node.js</span><span>MediaRecorder</span><span>HTML/CSS/JS</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.whispflow.stack.electron.body">Desktop shell with audio capture via the MediaRecorder API, session management UI, live waveform visualization, and organized file storage.</li>
-                                    <li data-i18n="project.whispflow.features.sessions">Session management with search, tags, sorting, and context menus</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="file-text"></i><h3 data-i18n="project.whispflow.stack.whisper.title">Transcription Engines</h3></div>
-                                <div class="stack-chips"><span>faster-whisper</span><span>whisper.cpp</span><span>Groq / OpenAI</span><span>self-hosted</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.whispflow.stack.whisper.body">A built-in local engine (faster-whisper or whisper.cpp, models from tiny to large) or any OpenAI-compatible transcription API: Groq, OpenAI, or a self-hosted server. Chosen per run, with a fallback to the local engine if an API fails.</li>
-                                    <li data-i18n="project.whispflow.features.transcription">Local or API transcription, chosen per run</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="brain"></i><h3 data-i18n="project.whispflow.stack.ai.title">AI Summarization</h3></div>
-                                <div class="stack-chips"><span>OpenAI-compatible</span><span>Ollama</span><span>LM Studio</span><span>cached</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.whispflow.stack.ai.body">One AI gateway for summaries in four styles, action items and transcript cleanup. Works with OpenAI, Mistral, Anthropic, Groq, Cohere, Ollama, LM Studio or any OpenAI-compatible endpoint, with model discovery. Only the transcript text is sent.</li>
-                                    <li data-i18n="project.whispflow.features.summaries">AI summaries from eight providers, cloud or local</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="hard-drive"></i><h3 data-i18n="project.whispflow.stack.storage.title">Local Storage &amp; Versioning</h3></div>
-                                <div class="stack-chips"><span>Filesystem</span><span>JSON</span><span>WebM/Opus</span><span>versioned</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.whispflow.stack.storage.body">Session folders hold the audio, versioned transcripts, and cached summaries. Everything stays on your device in an organized structure that's easy to back up and export.</li>
-                                    <li data-i18n="project.whispflow.versioning.body">Re-transcribe with a different model or language - no data is overwritten. Switch between transcript versions (v1, v2, v3...) via dropdown. Each version tracks the model, language, and timestamp. Summaries are keyed by transcript version and language (e.g. v1_en, v2_fr).</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div><!-- /.tech-only -->
-
-                    <div class="tech-only">
-                        <h2 data-i18n="project.whispflow.workflow.title">Core Workflow</h2>
-                        <div class="journey">
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">01</span></div>
-                            <div class="journey-body"><p data-i18n="project.whispflow.workflow.body1" data-i18n-html="true"><strong>Record</strong> - One-click recording or keyboard shortcut (Ctrl+R). Three modes: Microphone, System Audio, or Hybrid. Audio files can also be imported. Live waveform and timer during recording.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">02</span></div>
-                            <div class="journey-body"><p data-i18n="project.whispflow.workflow.body2" data-i18n-html="true"><strong>Transcribe</strong> - Pick the engine for each run: the local engine (faster-whisper or whisper.cpp, tiny to large models) or a transcription API such as Groq, OpenAI or a self-hosted server. Live captions have their own setting, so they can use a different engine than full transcripts.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">03</span></div>
-                            <div class="journey-body"><p data-i18n="project.whispflow.workflow.body3" data-i18n-html="true"><strong>Summarize</strong> - AI generates key points, decisions, action items and a full summary in four styles. Choose from eight providers, cloud or fully local, or add any OpenAI-compatible endpoint. Generate in any language.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">04</span></div>
-                            <div class="journey-body"><p data-i18n="project.whispflow.workflow.body4" data-i18n-html="true"><strong>Export</strong> - Export to PDF, DOCX or TXT with the transcript, summary and action items. Share with colleagues or classmates.</p></div>
-                        </div>
-                        </div>
-
-                        <h2 data-i18n="project.whispflow.learned.title">Lessons Learned</h2>
-                        <div class="does-grid">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="layers"></i></div>
-                            <h3 data-i18n="project.whispflow.lessons.hybrid.title">Hybrid architecture works</h3>
-                            <p data-i18n="project.whispflow.lessons.hybrid.desc">Local by default for privacy and offline use, with cloud engines as an option, so each user picks their own balance of speed, cost and privacy.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="cpu"></i></div>
-                            <h3 data-i18n="project.whispflow.lessons.models.title">Model selection matters</h3>
-                            <p data-i18n="project.whispflow.lessons.models.desc">Letting users choose between speed and accuracy (tiny vs. large Whisper models) solved the hardware-limitation problem elegantly.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="git-branch"></i></div>
-                            <h3 data-i18n="project.whispflow.lessons.versioning.title">Never overwrite user data</h3>
-                            <p data-i18n="project.whispflow.lessons.versioning.desc">Versioning means you can always go back. Users trust the tool more when they know nothing gets deleted.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="database"></i></div>
-                            <h3 data-i18n="project.whispflow.lessons.caching.title">Cache everything expensive</h3>
-                            <p data-i18n="project.whispflow.lessons.caching.desc">Caching AI summaries by transcript version and language prevents needless API calls and keeps costs under control.</p>
-                        </div>
-                        </div>
-
-                        <h2 data-i18n="project.whispflow.phases.title">Project Phases</h2>
-                        <p data-i18n="project.whispflow.phases.body1" data-i18n-html="true"><strong>Phase 1 (Done) - Local-First:</strong> Desktop recording, local transcription, AI summaries, versioning, session management and export.</p>
-                        <p data-i18n="project.whispflow.phases.body2" data-i18n-html="true"><strong>Phase 2 (In progress) - Open Engines:</strong> Transcription APIs (Groq, OpenAI, self-hosted), separate live captions, a local fallback when an API fails, and one provider list shared by transcription and AI are working. Cloud storage, sync, accounts and collaboration are still planned.</p>
-                    </div><!-- /.tech-only -->
-                </div>
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.whispflow.story.problem">Finding the decision later</h2>
+                    <p data-i18n="project.whispflow.problem">When I take notes during a meeting, I miss parts of the conversation. When I only record it, I have to find the moment someone made a decision.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.whispflow.story.role">From a call to a searchable transcript</h2>
+                    <p data-i18n="project.whispflow.role">I built a desktop app that records both sides of a call or opens an existing audio file. I can search the transcript for a name or a task and read the conversation around it.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.whispflow.story.result">Sharing the next steps</h2>
+                    <p data-i18n="project.whispflow.result">WhispFlow extracts decisions and tasks from the transcript. I can share the notes as a PDF, a Word document or a text file.</p>
+                </section>
+                <section id="capture" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/whispflow/mic.png" width="200" height="200" alt=""><span data-i18n="project.whispflow.capture.title">How I capture call audio</span></h2>
+                    <p data-i18n="project.whispflow.capture">MediaRecorder in Electron captures the microphone, the computer audio or both. I can also skip recording and open an existing audio file.</p>
+                    <p data-i18n="project.whispflow.captionChoice">Live captions have their own engine setting. I can use one engine for captions and another for the full transcript.</p>
+                </section>
+                <section id="local" data-reading="technical">
+                    <h2 id="engines-title" data-i18n="project.whispflow.local.title">Which engine runs where</h2>
+                    <table aria-labelledby="engines-title">
+                        <thead>
+                            <tr>
+                                <td></td>
+                                <th scope="col" data-i18n="project.whispflow.engines.transcript">Transcription</th>
+                                <th scope="col" data-i18n="project.whispflow.engines.summary">Summary and tasks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row" data-i18n="project.whispflow.engines.local">On my computer</th><td data-i18n="project.whispflow.engines.transcriptLocal">faster-whisper or whisper.cpp, tiny to large models</td><td>Ollama, LM Studio</td></tr>
+                            <tr><th scope="row" data-i18n="project.whispflow.engines.online">Online</th><td data-i18n="project.whispflow.engines.transcriptOnline">Groq, OpenAI or my own server through an OpenAI-compatible API</td><td>Mistral, Anthropic</td></tr>
+                            <tr><th scope="row" data-i18n="project.whispflow.engines.leaves">What leaves the computer</th><td data-i18n="project.whispflow.engines.transcriptLeaves">The audio recording</td><td data-i18n="project.whispflow.engines.summaryLeaves">Only the transcript text, never the audio</td></tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.whispflow.retryChoice">Both steps run locally by default. If an online transcription fails, I can cancel or let Whisper try again on my computer.</p>
+                </section>
+                <section id="summary" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/whispflow/notes.png" width="200" height="200" alt=""><span data-i18n="project.whispflow.summary.title">How transcripts and summaries are versioned</span></h2>
+                    <ul>
+                        <li data-i18n="project.whispflow.transcriptHistory">Each new transcription creates a new version (v1, v2, v3). WhispFlow never overwrites an earlier one.</li>
+                        <li data-i18n="project.whispflow.versions.meta">Each version records the model, the language and the time.</li>
+                        <li data-i18n="project.whispflow.summary" data-i18n-html>WhispFlow stores each summary under its transcript version and language, for example <code>v1_en</code> or <code>v2_fr</code>. It reuses that summary instead of calling the model again.</li>
+                        <li data-i18n="project.whispflow.versions.folder">A session folder holds the audio, all transcript versions and the cached summaries.</li>
+                    </ul>
+                    <p data-i18n="project.whispflow.summaryOutput">I can use the same transcript to extract tasks or summarise decisions. I can then export the notes as a PDF, a Word document or plain text.</p>
+                </section>
             </article>
-
-            <!-- Sidebar -->
             <aside class="project-sidebar">
-                <div class="card">
-                    <div id="category-section" data-project-id="whispflow" style="display: none;">
-                        <h3 data-i18n="project.sidebar.category">Category</h3>
-                        <div class="line"></div>
-                        <div id="project-categories" class="project-certifications" style="margin-top: 0.75rem;"></div>
-                    </div>
-
-                    <h3 data-i18n="project.sidebar.techStack">Tech Stack</h3>
-                    <div class="line"></div>
-                    <ul class="tech-stack-list">
-                        <li><i data-lucide="monitor"></i> <span>Electron (Node.js)</span></li>
-                        <li><i data-lucide="file-code-2"></i> <span>faster-whisper / whisper.cpp</span></li>
-                        <li><i data-lucide="cloud"></i> <span>Groq / OpenAI / self-hosted APIs</span></li>
-                        <li><i data-lucide="brain"></i> <span>OpenAI-compatible AI gateway</span></li>
-                        <li><i data-lucide="server"></i> <span>Ollama / LM Studio (local AI)</span></li>
-                        <li><i data-lucide="clapperboard"></i> <span>FFmpeg</span></li>
-                        <li><i data-lucide="hard-drive"></i> <span>Local Filesystem + JSON</span></li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.keyFeatures">Key Features</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.whispflow.sidebar.feature1">One-click audio recording</li>
-                        <li data-i18n="project.whispflow.sidebar.feature2">Local or API transcription</li>
-                        <li data-i18n="project.whispflow.sidebar.feature3">8 AI providers, cloud or local</li>
-                        <li data-i18n="project.whispflow.sidebar.feature9">Separate live captions</li>
-                        <li data-i18n="project.whispflow.sidebar.feature4">Versioned transcripts</li>
-                        <li data-i18n="project.whispflow.sidebar.feature5">Multi-language support</li>
-                        <li data-i18n="project.whispflow.sidebar.feature6">Session management</li>
-                        <li data-i18n="project.whispflow.sidebar.feature7">Private by default</li>
-                        <li data-i18n="project.whispflow.sidebar.feature8">Export & sharing</li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.whispflow.sidebar.usecases.title">Use Cases</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.whispflow.sidebar.usecase1">Students capturing lectures</li>
-                        <li data-i18n="project.whispflow.sidebar.usecase2">Consultants documenting meetings</li>
-                        <li data-i18n="project.whispflow.sidebar.usecase3">Team leads tracking decisions</li>
-                        <li data-i18n="project.whispflow.sidebar.usecase4">Researchers transcribing interviews</li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.tags">Tags</h3>
-                    <div class="line"></div>
-                    <div class="tags" style="margin-top: 1rem;">
-                        <span>AI</span>
-                        <span>Electron</span>
-                        <span>Node.js</span>
-                        <span>Python</span>
-                        <span>faster-whisper</span>
-                        <span>whisper.cpp</span>
-                        <span>Groq</span>
-                        <span>OpenAI</span>
-                        <span>Mistral</span>
-                        <span>Anthropic</span>
-                        <span>Ollama</span>
-                        <span>FFmpeg</span>
-                        <span>Transcription</span>
-                        <span>Speech-to-Text</span>
-                        <span>Local-First</span>
-                    </div>
-                </div>
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Electron · Python · Whisper · FFmpeg · Ollama</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
             </aside>
         </div>
-
-        <footer style="margin-top: 4rem;">
-            <p data-i18n="footer.copyright">&copy; 2026 Guilherme Videira Marques.</p>
-        </footer>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
     </main>
-
-    <script src="../assets/js/script.js"></script>
-    <script src="../assets/js/project-page-init.js" defer></script>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
 </body>
 </html>

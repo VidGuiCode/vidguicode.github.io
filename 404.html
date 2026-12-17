@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,120 +17,49 @@
             } catch (_) {}
         })();
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="/assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/flag-icons-minimal.css">
     <link rel="stylesheet" href="/assets/css/styles.css">
-    <script src="/assets/js/icons.js" defer></script>
-
-    <style>
-        .error-page {
-            min-height: 100vh;
-            display: grid;
-            place-items: center;
-            padding: 2rem;
-        }
-
-        .error-card {
-            width: min(100%, 560px);
-            text-align: center;
-        }
-
-        .error-logo {
-            width: 48px;
-            height: 48px;
-            margin-bottom: 1.5rem;
-        }
-
-        [data-theme="light"] .error-logo {
-            filter: brightness(0);
-        }
-
-        .error-code {
-            margin: 0;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(4rem, 18vw, 7rem);
-            line-height: 0.9;
-            letter-spacing: -0.08em;
-            color: var(--text-primary);
-        }
-
-        .error-title {
-            margin: 1rem 0 0;
-            font-size: clamp(1.5rem, 4vw, 2rem);
-            color: var(--text-primary);
-        }
-
-        .error-text {
-            margin: 1rem auto 0;
-            max-width: 42rem;
-            color: var(--text-secondary);
-        }
-
-        .error-actions {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-        }
-
-        .theme-button {
-            position: fixed;
-            top: 1rem;
-            right: 1rem;
-            border-radius: 999px;
-        }
-    </style>
+    <link rel="stylesheet" href="/assets/css/secondary.css">
+    <script defer src="/assets/js/fuse.min.js"></script>
+    <script defer src="/assets/js/icons.js"></script>
+    <script defer src="/assets/js/translations/core.js"></script>
+    <script defer src="/assets/js/translations/certifications.js"></script>
+    <script defer src="/assets/js/i18n.js"></script>
+    <script defer src="/assets/js/navbar.js"></script>
+    <script defer src="/assets/js/projects-data.js"></script>
+    <script defer src="/assets/js/certifications-data.js"></script>
+    <script defer src="/assets/js/search.js"></script>
+    <script defer src="/assets/js/script.js"></script>
+    <script defer src="/assets/js/credential-modal.js"></script>
 </head>
-<body>
-    <div class="grid-background" aria-hidden="true"></div>
-
-    <button id="theme-toggle" class="icon-btn theme-button" type="button" aria-label="Toggle theme">
-        <i data-lucide="sun" class="sun-icon" aria-hidden="true"></i>
-        <i data-lucide="moon" class="moon-icon" aria-hidden="true"></i>
-    </button>
-
-    <main class="error-page">
-        <section class="error-card" aria-labelledby="error-title">
-            <img class="error-logo" src="/assets/img/logos/vidguicode-favicon.svg" alt="" aria-hidden="true">
-            <p class="error-code">404</p>
-            <h1 id="error-title" class="error-title">Page not found</h1>
-            <p class="error-text">
-                This page does not exist, may have moved, or the URL may contain a typo.
-            </p>
-            <div class="error-actions">
-                <a href="/" class="btn primary">Back to Home</a>
-                <a href="/projects" class="btn secondary">View Projects</a>
-            </div>
-        </section>
+<body class="error-page" data-title-key="missing.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main class="container missing" id="main">
+        <div class="missing-path" aria-hidden="true">
+            <span>404</span>
+            <svg viewBox="0 0 170 56" width="170" height="56" fill="none" stroke="currentColor">
+                <path d="M0 12h26l16 16h33 M99 28h23l16 16h26"/>
+                <rect x="70" y="24" width="8" height="8" fill="currentColor"/>
+                <rect x="99" y="24" width="8" height="8"/>
+                <rect x="161" y="41" width="6" height="6" fill="currentColor"/>
+            </svg>
+        </div>
+        <h1 data-i18n="missing.title">Page not found</h1>
+        <p data-i18n="missing.copy">I can’t find a page at this address. You can search the site or open the project list.</p>
+        <div class="hero-actions">
+            <a class="btn primary" href="/"><i data-lucide="arrow-left"></i><span data-i18n="missing.home">Back to the homepage</span></a>
+            <a class="btn" href="/projects"><span data-i18n="hero.cta.work">View projects</span><i data-lucide="arrow-right"></i></a>
+        </div>
     </main>
-
-    <script>
-        (function () {
-            var themeToggle = document.getElementById('theme-toggle');
-            if (themeToggle) {
-                themeToggle.addEventListener('click', function () {
-                    var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-                    var nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-                    document.documentElement.setAttribute('data-theme', nextTheme);
-                    try { localStorage.setItem('theme', nextTheme); } catch (_) {}
-                });
-            }
-
-            function renderPageIcons() {
-                if (typeof renderIcons !== 'undefined') renderIcons();
-            }
-
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', renderPageIcons);
-            } else {
-                renderPageIcons();
-            }
-            window.addEventListener('load', renderPageIcons);
-        })();
-    </script>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="/links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
 </body>
 </html>

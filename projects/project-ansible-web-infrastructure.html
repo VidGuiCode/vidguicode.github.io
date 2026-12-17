@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>Ansible Web Infrastructure | VidGuiCode</title>
+    <meta name="description" content="I used Ansible to build a load-balanced website on four servers. One playbook builds it, and a second one removes it.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-ansible-web-infrastructure">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-ansible-web-infrastructure">
+    <meta property="og:title" content="Ansible Web Infrastructure | VidGuiCode">
+    <meta property="og:description" content="I used Ansible to build a load-balanced website on four servers. One playbook builds it, and a second one removes it.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/ansible-web-infrastructure.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ansible Web Infrastructure | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ansible Web Infrastructure | VidGuiCode">
+    <meta name="twitter:description" content="I used Ansible to build a load-balanced website on four servers. One playbook builds it, and a second one removes it.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/ansible-web-infrastructure.jpg">
+    <meta name="twitter:image:alt" content="Ansible Web Infrastructure | VidGuiCode">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/ansible-web.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-ansible-web-infrastructure.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/ansible-web.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+</head>
+<body class="case-page" data-title-key="project.ansible-web-infrastructure.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="ansible-web-infrastructure">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-17">17 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="network"></i></span>
+                    <h1 id="story-name" data-i18n="project.ansible-web-infrastructure.title">Ansible Web Infrastructure</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.ansible-web-infrastructure.lead">I used Ansible to build a website with a load balancer, two web servers and a database. One playbook builds all four servers. A second playbook removes everything.</p>
+                <p class="case-work" data-i18n="project.ansible-web-infrastructure.work">Devoteam set the brief for a lab in four sessions. The trainer supplied the sample app, the HAProxy template and reference versions of three roles. I wrote the rest of the load balancer role, adapted the other roles and tested everything on virtual machines that I created.</p>
+            </div>
+            <div class="hero-photo hero-scene">
+                <img class="on-dark" src="../assets/img/projects/ansible-web-infrastructure/hero-dark.webp" width="1280" height="800" fetchpriority="high" alt="">
+                <img class="on-light" src="../assets/img/projects/ansible-web-infrastructure/hero-light.webp" width="1280" height="800" fetchpriority="high" alt="">
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="failover-title">
+            <div>
+                <h2 id="failover-title" data-i18n="project.ansible-web-infrastructure.demo.title">Stop a web server</h2>
+                <p data-i18n="project.ansible-web-infrastructure.demo.intro">Visitors reach the website through the load balancer. It sends each request to one of two web servers. Stop one and watch where the requests go.</p>
+                <button type="button" class="case-action" id="toggle-web" hidden>
+                    <span data-i18n="project.ansible-web-infrastructure.demo.stop">Stop web server 1</span>
+                    <span hidden data-i18n="project.ansible-web-infrastructure.demo.start">Start web server 1</span>
+                </button>
+            </div>
+            <div class="lb-panel">
+                <div class="lb-flow">
+                    <div class="lb-node"><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/browser.png" width="200" height="200" alt=""><span data-i18n="project.ansible-web-infrastructure.demo.visitors">Visitors</span></div>
+                    <div class="lb-node"><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/balancer.png" width="200" height="200" alt=""><span data-i18n="project.ansible-web-infrastructure.demo.balancer">Load balancer</span></div>
+                    <ul class="lb-servers">
+                        <li class="lb-web" id="web-1" data-state="up">
+                            <img class="lb-on" src="../assets/img/projects/diagrams/ansible-web-infrastructure/server.png" width="200" height="200" alt="">
+                            <img class="lb-off" src="../assets/img/projects/diagrams/ansible-web-infrastructure/serverAlt.png" width="200" height="200" alt="">
+                            <div>
+                                <strong data-i18n="project.ansible-web-infrastructure.demo.web1">Web server 1</strong>
+                                <span class="lb-state" data-i18n="project.ansible-web-infrastructure.demo.state.up">In service</span>
+                                <span class="lb-count"><span data-i18n="project.ansible-web-infrastructure.demo.answered">Answered</span> <b data-answered>0</b> · <span data-i18n="project.ansible-web-infrastructure.demo.failed">Failed</span> <b data-failed>0</b></span>
+                            </div>
+                        </li>
+                        <li class="lb-web" id="web-2" data-state="up">
+                            <img class="lb-on" src="../assets/img/projects/diagrams/ansible-web-infrastructure/server.png" width="200" height="200" alt="">
+                            <img class="lb-off" src="../assets/img/projects/diagrams/ansible-web-infrastructure/serverAlt.png" width="200" height="200" alt="">
+                            <div>
+                                <strong data-i18n="project.ansible-web-infrastructure.demo.web2">Web server 2</strong>
+                                <span class="lb-state" data-i18n="project.ansible-web-infrastructure.demo.state.up">In service</span>
+                                <span class="lb-count"><span data-i18n="project.ansible-web-infrastructure.demo.answered">Answered</span> <b data-answered>0</b> · <span data-i18n="project.ansible-web-infrastructure.demo.failed">Failed</span> <b data-failed>0</b></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <p class="lb-status" role="status" aria-atomic="true" data-i18n="project.ansible-web-infrastructure.demo.say.ready">Both web servers answer requests in turn.</p>
+                <p class="lb-settings"><span data-i18n="project.ansible-web-infrastructure.demo.settings">A simulation with my settings: a health check every 5 seconds. A server leaves after 3 failed checks and returns after 2 good checks.</span> <code>check inter 5s fall 3 rise 2</code></p>
+            </div>
+        </section>
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="path-title">
+            <div>
+                <h2 id="path-title" data-i18n="project.ansible-web-infrastructure.path.title">Build, serve, remove</h2>
+                <div class="space-picker" role="group" aria-labelledby="path-title">
+                    <button type="button" aria-controls="path-build" aria-pressed="true" data-ink="main" data-i18n="project.ansible-web-infrastructure.path.build">Build with site.yml</button>
+                    <button type="button" aria-controls="path-request" aria-pressed="false" data-ink="main" data-i18n="project.ansible-web-infrastructure.path.request">Follow a request</button>
+                    <button type="button" aria-controls="path-teardown" aria-pressed="false" data-ink="alt" data-i18n="project.ansible-web-infrastructure.path.teardown">Remove with teardown.yml</button>
+                </div>
+            </div>
+            <div aria-live="polite">
+                <div class="trace-path" id="path-build">
+                    <ol>
+                        <li><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/playbook.png" width="200" height="200" alt="">common</li>
+                        <li><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/database.png" width="200" height="200" alt="">database</li>
+                        <li><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/server.png" width="200" height="200" alt="">webapp</li>
+                        <li><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/balancer.png" width="200" height="200" alt="">loadbalancer</li>
+                    </ol>
+                    <p data-i18n="project.ansible-web-infrastructure.path.buildText">site.yml sets up the base on all servers first.</p>
+                    <code>ansible-playbook site.yml</code>
+                </div>
+                <div class="trace-path" id="path-request" hidden>
+                    <ol>
+                        <li><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/browser.png" width="200" height="200" alt="">HTTP</li>
+                        <li><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/balancer.png" width="200" height="200" alt="">HAProxy</li>
+                        <li><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/server.png" width="200" height="200" alt="">Nginx · Flask</li>
+                        <li><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/database.png" width="200" height="200" alt="">PostgreSQL</li>
+                    </ol>
+                    <p data-i18n="project.ansible-web-infrastructure.path.requestText">HAProxy picks a healthy web server. Nginx passes the request to Gunicorn, and Flask saves the visit in PostgreSQL.</p>
+                    <code>:80 → :80 → 127.0.0.1:8000 → :5432</code>
+                </div>
+                <div class="trace-path" id="path-teardown" data-ink="alt" hidden>
+                    <ol>
+                        <li><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/balancer.png" width="200" height="200" alt="">loadbalancer</li>
+                        <li><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/serverAlt.png" width="200" height="200" alt="">webapp</li>
+                        <li><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/database.png" width="200" height="200" alt="">database</li>
+                        <li><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/teardown.png" width="200" height="200" alt="">common</li>
+                    </ol>
+                    <p data-i18n="project.ansible-web-infrastructure.path.teardownText">teardown.yml removes the roles in reverse order.</p>
+                    <code>ansible-playbook teardown.yml</code>
+                </div>
+            </div>
+        </section>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.ansible-web-infrastructure.problem.title">Can one command build a whole website?</h2>
+                    <p data-i18n="project.ansible-web-infrastructure.problem">A website often runs on several servers. The brief asked for one command that sets up four of them and a second command that removes everything again. Passwords had to stay encrypted, and each service had to start again after a restart.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.ansible-web-infrastructure.role.title">What I built myself</h2>
+                    <p data-i18n="project.ansible-web-infrastructure.role">I created the four virtual machines with a script and ran Ansible from my laptop. The trainer supplied a sample web app and reference versions of three of the four parts. I wrote the load balancer part from the trainer’s guide and adapted the other three to my servers.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.ansible-web-infrastructure.result.title">The site kept working with one server down</h2>
+                    <p data-i18n="project.ansible-web-infrastructure.result">I built the site, removed it, built it again and restarted every server. Requests reached both web servers. When I stopped one, the load balancer sent every request to the other one.</p>
+                </section>
+                <section id="architecture" data-reading="technical">
+                    <h2 class="illustrated-heading" id="roles-title"><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/playbook.png" width="200" height="200" alt=""><span data-i18n="project.ansible-web-infrastructure.arch.title">Four servers, one playbook</span></h2>
+                    <p data-i18n="project.ansible-web-infrastructure.arch.body">A script cloned four Ubuntu 24.04 virtual machines from a cloud-init template. Each had 2 vCPUs, 2 GB of RAM and a 10 GB disk.</p>
+                    <table aria-labelledby="roles-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.ansible-web-infrastructure.roles.role">Role</th>
+                                <th scope="col" data-i18n="project.ansible-web-infrastructure.roles.sets">What it sets up</th>
+                                <th scope="col" data-i18n="project.ansible-web-infrastructure.roles.origin">Origin</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><code>common</code></th>
+                                <td data-i18n="project.ansible-web-infrastructure.roles.common">Packages, host name, time, host list and firewall</td>
+                                <td data-i18n="project.ansible-web-infrastructure.roles.supplied">Trainer’s reference, used as supplied</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>database</code></th>
+                                <td data-i18n="project.ansible-web-infrastructure.roles.database">PostgreSQL, the app database and user, tables and access rules</td>
+                                <td data-i18n="project.ansible-web-infrastructure.roles.adapted">Trainer’s reference, adapted by me</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>webapp</code></th>
+                                <td data-i18n="project.ansible-web-infrastructure.roles.webapp">Nginx, Gunicorn and Flask, the database password file and a health check</td>
+                                <td data-i18n="project.ansible-web-infrastructure.roles.adapted">Trainer’s reference, adapted by me</td>
+                            </tr>
+                            <tr class="role-mine">
+                                <th scope="row"><code>loadbalancer</code></th>
+                                <td data-i18n="project.ansible-web-infrastructure.roles.loadbalancer">HAProxy, health checks, statistics page and firewall ports</td>
+                                <td data-i18n="project.ansible-web-infrastructure.roles.mine">Written by me from the trainer’s guide, with the supplied HAProxy template</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.ansible-web-infrastructure.arch.order" data-i18n-html><code>site.yml</code> runs the roles in this order: common, database, webapp, loadbalancer. The web servers need the database, and HAProxy needs healthy web servers.</p>
+                </section>
+                <section id="balancer" data-reading="technical">
+                    <h2 data-i18n="project.ansible-web-infrastructure.balancer.title">The load balancer role</h2>
+                    <p data-i18n="project.ansible-web-infrastructure.balancer.body" data-i18n-html>HAProxy sends requests to the two web servers in turn. A server leaves the pool after 3 failed checks and returns after 2 good checks.</p>
+                    <pre><code>backend web_servers
+    balance roundrobin
+    option httpchk GET /health
+    http-check expect status 200
+    server devo-web-nginx-01 …:80 check inter 5s fall 3 rise 2
+    server devo-web-nginx-02 …:80 check inter 5s fall 3 rise 2</code></pre>
+                </section>
+                <section id="health" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/health.png" width="200" height="200" alt=""><span data-i18n="project.ansible-web-infrastructure.health.title">How a health check reaches the database</span></h2>
+                    <ol>
+                        <li data-i18n="project.ansible-web-infrastructure.health.step1" data-i18n-html>HAProxy calls <code>/health</code> on port 80 of each web server.</li>
+                        <li data-i18n="project.ansible-web-infrastructure.health.step2" data-i18n-html>Nginx passes the request to Gunicorn on <code>127.0.0.1:8000</code>.</li>
+                        <li data-i18n="project.ansible-web-infrastructure.health.step3" data-i18n-html>The Flask app runs <code>SELECT 1</code> on PostgreSQL.</li>
+                        <li data-i18n="project.ansible-web-infrastructure.health.step4">The app answers 200, or 503 if the database does not reply.</li>
+                    </ol>
+                    <p data-i18n="project.ansible-web-infrastructure.health.body">A web server that loses its database connection also leaves the pool. The webapp role waits for the same 200 before it ends.</p>
+                </section>
+                <section id="security" data-reading="technical">
+                    <h2 class="illustrated-heading" id="firewall-title"><img src="../assets/img/projects/diagrams/ansible-web-infrastructure/vault.png" width="200" height="200" alt=""><span data-i18n="project.ansible-web-infrastructure.security.title">Passwords and firewall</span></h2>
+                    <p data-i18n="project.ansible-web-infrastructure.security.vault">Ansible Vault encrypts the database password and the statistics password. The app reads the database password from a file that only root and the app’s group can read.</p>
+                    <table aria-labelledby="firewall-title" class="firewall-matrix">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.ansible-web-infrastructure.fw.from">From</th>
+                                <th scope="col" data-i18n="project.ansible-web-infrastructure.fw.to">To</th>
+                                <th scope="col" data-i18n="project.ansible-web-infrastructure.fw.port">Port</th>
+                                <th scope="col" data-i18n="project.ansible-web-infrastructure.fw.why">Why</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.any">Any address</td>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.lb">Load balancer</td>
+                                <td><code>80</code></td>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.site">The website</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.any">Any address</td>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.lb">Load balancer</td>
+                                <td><code>8404</code></td>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.stats">Statistics page</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.lb">Load balancer</td>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.web">Web servers</td>
+                                <td><code>80</code></td>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.requests">Requests and health checks</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.web">Web servers</td>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.db">Database</td>
+                                <td><code>5432</code></td>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.data">App data, scram-sha-256 password</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.any">Any address</td>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.all">All servers</td>
+                                <td><code>22</code></td>
+                                <td data-i18n="project.ansible-web-infrastructure.fw.ssh">Ansible over SSH</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.ansible-web-infrastructure.security.firewall">UFW blocks all other incoming traffic. PostgreSQL also accepts the app user only from the web servers.</p>
+                </section>
+                <section id="repeat" data-reading="technical">
+                    <h2 data-i18n="project.ansible-web-infrastructure.repeat.title">Run it twice, nothing changes</h2>
+                    <p data-i18n="project.ansible-web-infrastructure.repeat.body">Each task describes a target state. A second run changes nothing.</p>
+                    <ul>
+                        <li data-i18n="project.ansible-web-infrastructure.repeat.validate" data-i18n-html><strong>Test before replace.</strong> Ansible tests a new HAProxy file with <code>haproxy -c</code> before it replaces the old one. A typing error cannot stop the running load balancer.</li>
+                        <li data-i18n="project.ansible-web-infrastructure.repeat.handlers" data-i18n-html><strong>Handlers.</strong> Nginx, HAProxy and PostgreSQL reload or restart only when their configuration changed.</li>
+                    </ul>
+                </section>
+                <section id="teardown" data-reading="technical">
+                    <h2 data-i18n="project.ansible-web-infrastructure.teardown.title" id="teardown-title">Remove everything</h2>
+                    <p data-i18n="project.ansible-web-infrastructure.teardown.body" data-i18n-html><code>teardown.yml</code> runs the roles in reverse order. It stops a service only if the service exists.</p>
+                    <table aria-labelledby="teardown-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.ansible-web-infrastructure.roles.role">Role</th>
+                                <th scope="col" data-i18n="project.ansible-web-infrastructure.teardown.removes">What it removes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><code>loadbalancer</code></th>
+                                <td data-i18n="project.ansible-web-infrastructure.teardown.loadbalancer">HAProxy, its package, configuration and data</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>webapp</code></th>
+                                <td data-i18n="project.ansible-web-infrastructure.teardown.webapp">App and Nginx services, packages, files, logs and the app user</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>database</code></th>
+                                <td data-i18n="project.ansible-web-infrastructure.teardown.database">PostgreSQL, packages, data, configuration, logs and the postgres user</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>common</code></th>
+                                <td data-i18n="project.ansible-web-infrastructure.teardown.common">Host list entries and firewall rules. Base packages stay.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="checks" data-reading="technical">
+                    <h2 data-i18n="project.ansible-web-infrastructure.checks.title" id="checks-title">How I tested it</h2>
+                    <table aria-labelledby="checks-title">
+                        <tbody>
+                            <tr>
+                                <th data-i18n="project.ansible-web-infrastructure.checks.build" scope="row">Build</th>
+                                <td data-i18n="project.ansible-web-infrastructure.checks.build.result" data-i18n-html><code>site.yml</code> set up all four servers on fresh virtual machines.</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="project.ansible-web-infrastructure.checks.repeat" scope="row">Second run</th>
+                                <td data-i18n="project.ansible-web-infrastructure.checks.repeat.result">A second run of each role changed nothing.</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="project.ansible-web-infrastructure.checks.teardown" scope="row">Removal</th>
+                                <td data-i18n="project.ansible-web-infrastructure.checks.teardown.result" data-i18n-html><code>teardown.yml</code> removed all four roles. <code>site.yml</code> then built the website again.</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="project.ansible-web-infrastructure.checks.reboot" scope="row">Reboot</th>
+                                <td data-i18n="project.ansible-web-infrastructure.checks.reboot.result">All services started again without help after I restarted the servers.</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="project.ansible-web-infrastructure.checks.balance" scope="row">Load balancing</th>
+                                <td data-i18n="project.ansible-web-infrastructure.checks.balance.result" data-i18n-html>The final check saw answers from both web servers in the <code>X-Served-By</code> header.</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="project.ansible-web-infrastructure.checks.failover" scope="row">Failover</th>
+                                <td data-i18n="project.ansible-web-infrastructure.checks.failover.result">With one web server stopped, all requests went to the other one.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="issues" data-reading="technical">
+                    <h2 data-i18n="project.ansible-web-infrastructure.issues.title">Problems I solved</h2>
+                    <h3 data-i18n="project.ansible-web-infrastructure.issues.config.title">Ansible ignored its settings file</h3>
+                    <p data-i18n="project.ansible-web-infrastructure.issues.config" data-i18n-html>Ansible ignores <code>ansible.cfg</code> in a folder that every user can write to. Under WSL, every Windows folder is like that. I set <code>ANSIBLE_CONFIG</code> in a shell shortcut.</p>
+                    <h3 data-i18n="project.ansible-web-infrastructure.issues.apt.title">The first run failed on new machines</h3>
+                    <p data-i18n="project.ansible-web-infrastructure.issues.apt">On first boot, Ubuntu installs updates for a few minutes and locks the package manager. Ansible then failed. I waited for the updates and ran the playbook again.</p>
+                    <h3 data-i18n="project.ansible-web-infrastructure.issues.reboot.title">One server took all traffic after a reboot</h3>
+                    <p data-i18n="project.ansible-web-infrastructure.issues.reboot">After a reboot, HAProxy sent all traffic to one web server for about 20 seconds. Each server needs 2 good health checks before it gets traffic again. This is expected behavior, not an error.</p>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Ansible · HAProxy · Nginx · PostgreSQL · Proxmox VE</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

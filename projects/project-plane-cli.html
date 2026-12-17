@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>plane-cli | VidGuiCode</title>
+    <meta name="description" content="I built plane-cli mainly for AI agents. One short command replaces a long API request and returns JSON, with no MCP server to host.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-plane-cli">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-plane-cli">
+    <meta property="og:title" content="plane-cli | VidGuiCode">
+    <meta property="og:description" content="I built plane-cli mainly for AI agents. One short command replaces a long API request and returns JSON, with no MCP server to host.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/plane-cli.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="plane-cli | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="plane-cli | VidGuiCode">
+    <meta name="twitter:description" content="I built plane-cli mainly for AI agents. One short command replaces a long API request and returns JSON, with no MCP server to host.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/plane-cli.jpg">
+    <meta name="twitter:image:alt" content="plane-cli | VidGuiCode">
+
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/cli-demo.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-plane-cli.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+</head>
+<body class="case-page" data-title-key="project.plane-cli.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="plane-cli">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-17">17 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><img src="../assets/img/logos/plane.png" width="56" height="56" alt=""></span>
+                    <h1 id="story-name" data-i18n="project.plane-cli.title">plane-cli</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.plane-cli.lead">I built plane-cli mainly for AI agents. An agent can turn a release checklist into Plane tasks with one short command and read the result as JSON.</p>
+                <p class="case-work" data-i18n="project.plane-cli.work">The CLI checks the whole list for missing labels before it creates the first task. I use the same commands in my terminal and in scripts.</p>
+                <div class="case-resources">
+                    <a class="case-source" href="https://github.com/VidGuiCode/plane-cli" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i><span data-i18n="case.source">Source code on GitHub</span><i data-lucide="arrow-up-right"></i></a>
+                    <a class="case-source" href="https://github.com/VidGuiCode/plane-cli/releases/tag/v0.6.0" target="_blank" rel="noopener noreferrer">plane-cli v0.6.0<i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="demo-title">
+            <div>
+                <h2 id="demo-title" data-i18n="project.plane-cli.demo.title">From checklist to tasks</h2>
+                <p data-i18n="project.plane-cli.demo.hint">Explore a sample release. This simulation stays in your browser.</p>
+                <div class="space-picker" role="group" aria-labelledby="demo-title">
+                    <button type="button" aria-controls="demo-file" aria-pressed="true" data-i18n="project.plane-cli.demo.file">Read the checklist</button>
+                    <button type="button" aria-controls="demo-preview" aria-pressed="false" data-i18n="project.plane-cli.demo.preview">Preview the import</button>
+                    <button type="button" aria-controls="demo-apply" aria-pressed="false" data-i18n="project.plane-cli.demo.apply">Create both tasks</button>
+                </div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+                <div class="plane-demo" id="demo-file">
+                    <div class="cli-output">
+                        <code>issues.yaml</code>
+                        <ul>
+                        <li><code>- title:</code><span data-i18n="project.plane-cli.demo.one">Review the release notes</span></li>
+                        <li><code>- title:</code><span data-i18n="project.plane-cli.demo.two">Test the installation</span></li>
+                        </ul>
+                    </div>
+                    <p data-i18n="project.plane-cli.demo.fileText">Each line gives Plane the title of one task.</p>
+                </div>
+                <div class="plane-demo" id="demo-preview" hidden>
+                    <div class="cli-output">
+                        <code>plane issue bulk-create --file issues.yaml --dry-run</code>
+                        <ul>
+                        <li><code>+</code><span data-i18n="project.plane-cli.demo.one">Review the release notes</span></li>
+                        <li><code>+</code><span data-i18n="project.plane-cli.demo.two">Test the installation</span></li>
+                        </ul>
+                    </div>
+                    <p data-i18n="project.plane-cli.demo.previewText">Both tasks are ready. The preview leaves the project unchanged.</p>
+                </div>
+                <div class="plane-demo" id="demo-apply" hidden>
+                    <div class="cli-output">
+                        <code>plane issue bulk-create --file issues.yaml --json</code>
+                        <ul>
+                        <li><code>DEMO-41</code><span data-i18n="project.plane-cli.demo.one">Review the release notes</span></li>
+                        <li><code>DEMO-42</code><span data-i18n="project.plane-cli.demo.two">Test the installation</span></li>
+                        </ul>
+                    </div>
+                    <p data-i18n="project.plane-cli.demo.applyText">Each task now has its own reference in the sample project.</p>
+                </div>
+            </div>
+        </section>
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="path-title">
+            <div>
+                <h2 id="path-title" data-i18n="project.plane-cli.path.title">How the CLI handles a batch</h2>
+                <div class="space-picker" role="group" aria-labelledby="path-title">
+                    <button type="button" aria-controls="path-check" aria-pressed="true" data-i18n="project.plane-cli.path.check">Check the inputs</button>
+                    <button type="button" aria-controls="path-plan" aria-pressed="false" data-i18n="project.plane-cli.path.plan">Preview requests</button>
+                    <button type="button" aria-controls="path-send" aria-pressed="false" data-i18n="project.plane-cli.path.send">Create issues</button>
+                </div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+                <div class="trace-path" id="path-check">
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/file.png" width="200" height="200" alt="">YAML</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/search.png" width="200" height="200" alt="">Plane</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/notes.png" width="200" height="200" alt="">JSON</li>
+                    </ol>
+                    <code>plane issue bulk-create --file issues.yaml --validate-only</code>
+                    <p data-i18n="project.plane-cli.path.checkText">The CLI checks each row against the selected project. A missing label fails validation by default.</p>
+                </div>
+                <div class="trace-path" id="path-plan" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/file.png" width="200" height="200" alt="">YAML</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/branch.png" width="200" height="200" alt="">CLI</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/notes.png" width="200" height="200" alt="">JSON</li>
+                    </ol>
+                    <code>plane issue bulk-create --file issues.yaml --dry-run</code>
+                    <p data-i18n="project.plane-cli.path.planText">A dry run resolves names and shows the planned changes in JSON. It creates no issues.</p>
+                </div>
+                <div class="trace-path" id="path-send" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/compose.png" width="200" height="200" alt="">CLI</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/database.png" width="200" height="200" alt="">Plane API</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/notes.png" width="200" height="200" alt="">JSON</li>
+                    </ol>
+                    <code>plane issue bulk-create --file issues.yaml --json</code>
+                    <p data-i18n="project.plane-cli.path.sendText">The CLI sends the requests to Plane and returns JSON for scripts. I can check the result of each row.</p>
+                </div>
+            </div>
+        </section>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="agents" data-reading="overview">
+                    <h2 data-i18n="case.agents.title">Why a CLI and not an MCP server</h2>
+                    <p data-i18n="case.agents.intro">Most coding agents already have a terminal, and a CLI needs nothing more. There is no extra server to host, start or keep up to date.</p>
+                    <ul>
+                        <li data-i18n="case.agents.api" data-i18n-html><strong>Raw HTTPS API</strong>: long requests, and the agent must read the API documentation first.</li>
+                        <li data-i18n="case.agents.mcp" data-i18n-html><strong>MCP server</strong>: one more service to run, secure and keep up to date.</li>
+                        <li data-i18n="case.agents.cli" data-i18n-html><strong>CLI</strong>: one short command, a JSON answer and help on every command.</li>
+                    </ul>
+                    <p data-i18n="project.plane-cli.agents">A short command and a compact answer use few tokens, so a smaller and cheaper model can do the work. If it makes a mistake, the CLI stops it and explains the fix before Plane changes anything.</p>
+                </section>
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.plane-cli.problem.title">Planning a release</h2>
+                    <p data-i18n="project.plane-cli.problem">A release can involve writing notes, testing an installer and updating documentation. Entering each task by hand means repeating the same steps.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.plane-cli.role.title">One file for the whole list</h2>
+                    <p data-i18n="project.plane-cli.role">In v0.6.0 I added bulk imports from JSON and YAML. I can include a separate text file for a long task description.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.plane-cli.result.title">What’s due next?</h2>
+                    <p data-i18n="project.plane-cli.result">I can list my tasks and deadlines in one command. The tool works with Plane Cloud and self-hosted installations.</p>
+                    <code class="cli-command">plane issue mine --columns id,title,due</code>
+                </section>
+                <section id="agent-contract" data-reading="technical">
+                    <h2 data-i18n="project.plane-cli.agentContract.title">What the agent sends and reads</h2>
+                    <p data-i18n="project.plane-cli.agentContract">Each command wraps a request to the Plane REST API. The agent writes one line and reads a JSON result. It does not have to build the HTTPS request or read the API documentation.</p>
+                    <code class="cli-command">plane issue bulk-create --file issues.yaml --validate-only</code>
+                    <p data-i18n="project.plane-cli.agentContract.detail">An error comes back as JSON. It names the problem, says whether a retry makes sense and suggests a fix. When the agent does not know a command, it adds --help. My API key stays in a local configuration file, so it never appears in the agent's commands.</p>
+                </section>
+                <section id="engine" data-reading="technical">
+                    <h2 data-i18n="project.plane-cli.engine.title">Give an agent the project context</h2>
+                    <p data-i18n="project.plane-cli.engine">I built the CLI with TypeScript and Node.js. An agent can query the project for valid states, labels and members before it prepares a change.</p>
+                    <code class="cli-command">plane discover issue-inputs --project DEMO</code>
+                </section>
+                <section id="preview" data-reading="technical">
+                    <h2 data-i18n="project.plane-cli.preview.title">Check a batch before import</h2>
+                    <p data-i18n="project.plane-cli.preview">I use --validate-only to check the rows in issues.yaml against the project. If a row refers to a missing label, I can correct the file before Plane creates any issues.</p>
+                    <code class="cli-command">plane issue bulk-create --file issues.yaml --validate-only</code>
+                    <p data-i18n="project.plane-cli.preview.detail">With --dry-run I can review the planned changes as JSON before I import the issues.</p>
+                </section>
+                <section id="files" data-reading="technical">
+                    <h2 data-i18n="project.plane-cli.files.title">Handle missing labels</h2>
+                    <p data-i18n="project.plane-cli.files">I can tell the importer to create missing labels or skip them. Skipping a label lets the issue go through without it.</p>
+                    <code class="cli-command">plane issue bulk-create --file issues.yaml --ignore-missing-labels --dry-run</code>
+                </section>
+                <section id="tests" data-reading="technical">
+                    <h2 data-i18n="project.plane-cli.tests.title">Check before retrying an update</h2>
+                    <p data-i18n="project.plane-cli.tests">This command previews a batch update. When I apply it, the CLI checks each API response. Plane may have saved a change even if verification fails, so I check the issue before retrying.</p>
+                    <code class="cli-command">plane issue update --from-json updates.json --dry-run</code>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">TypeScript · Node.js · Plane · REST API</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+[data-theme="light"] img[src*="whispflow-submark"] { filter: brightness(.16); }
+.meeting-notes svg {
+    display: block;
+    width: 100%;
+    height: 2rem;
+    color: var(--accent);
+    margin-bottom: .85rem;
+}
+.meeting-notes ol { padding: 0; margin: 0; }
+.meeting-notes li, .meeting-notes label {
+    display: flex;
+    align-items: baseline;
+    gap: .85rem;
+    line-height: 1.45;
+    padding-block: .35rem;
+}
+.meeting-notes time { white-space: nowrap; flex: none; font: 500 .85rem var(--mono); color: var(--accent); }
+.meeting-notes label { cursor: pointer; min-height: 44px; }
+.meeting-notes input:checked + span { text-decoration: line-through; color: var(--text-secondary); }
+
+@media (max-width: 760px) {
+    .meeting-notes { font-size: .93rem; }
+    .meeting-notes li { gap: .6rem; }
+}

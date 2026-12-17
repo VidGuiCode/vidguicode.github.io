@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Theme bootstrap: apply saved/system theme before first paint -->
+    <!-- Apply the theme before the first paint. -->
     <script>
         (function () {
             try {
@@ -15,398 +15,286 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0c">
     <title>GradingDino | VidGuiCode</title>
-    <meta name="description" content="GradingDino: a grade management system built with Django, PostgreSQL, and Docker. A four-person school project that boots from one docker compose up.">
+    <meta name="description" content="Teachers enter grades and comments for their own courses. Students can check their progress in one place.">
     <link rel="canonical" href="https://vidguicode.github.io/projects/project-gradingdino">
 
-    <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://vidguicode.github.io/projects/project-gradingdino">
     <meta property="og:title" content="GradingDino | VidGuiCode">
-    <meta property="og:description" content="GradingDino: a grade management system built with Django, PostgreSQL, and Docker. A four-person school project that boots from one docker compose up.">
-    <meta property="og:image" content="https://vidguicode.github.io/assets/img/projects/gradingdino/dino-icon.webp">
-
-    <!-- Twitter -->
+    <meta property="og:description" content="Teachers enter grades and comments for their own courses. Students can check their progress in one place.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/gradingdino.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="GradingDino | VidGuiCode">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://vidguicode.github.io/projects/project-gradingdino">
     <meta name="twitter:title" content="GradingDino | VidGuiCode">
-    <meta name="twitter:description" content="GradingDino: a grade management system built with Django, PostgreSQL, and Docker. A four-person school project that boots from one docker compose up.">
-    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/projects/gradingdino/dino-icon.webp">
+    <meta name="twitter:description" content="Teachers enter grades and comments for their own courses. Students can check their progress in one place.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/gradingdino.jpg">
+    <meta name="twitter:image:alt" content="GradingDino | VidGuiCode">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Icons - Load locally (version 0.555.0) -->
-    <script src="../assets/js/icons.js" defer></script>
-
-    <!-- Flags - Load locally -->
-    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
-
-    <!-- Fuse.js for fuzzy search -->
-    <script src="../assets/js/fuse.min.js"></script>
-
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
     <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
-
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <script src="../assets/js/translations/core.js"></script>
-    <script src="../assets/js/translations/project-gradingdino.js"></script>
-    <script src="../assets/js/i18n.js"></script>
-    <script src="../assets/js/navbar.js"></script>
-    <script src="../assets/js/project-view.js" defer></script>
-    <script src="../assets/js/projects-data.js"></script>
-    <script src="../assets/js/certifications-data.js"></script>
-    <script src="../assets/js/search.js"></script>
-    <script src="../assets/js/certifications-techstack.js"></script>
-    <style>
-        /* ================================================================
-           GradingDino - warm orange accent on the shared two-lens base.
-           Recolours every shared accent (glance LEDs, arch/stack/journey
-           rails, badge dot, accent icon, links, download button) from the
-           default green/grey to orange in one move. Same sharp, dark, mono
-           server-room theme as the rest of the site; only the hue shifts.
-           ================================================================ */
-        .gradingdino-page {
-            --gd-orange: #f97316;
-            /* Flip the green accent and define the (otherwise-unset) primary
-               accent - together these cover nearly every accent on the page. */
-            --led-green: #f97316;
-            --accent-primary: #f97316;
-        }
-
-        /* Active lens toggle: orange chip instead of the default white one */
-        .gradingdino-page .view-toggle button.active {
-            background: var(--gd-orange);
-            color: #0a0a0a;
-        }
-
-    </style>
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/gradingdino.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-gradingdino.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
 </head>
-<body class="gradingdino-page" data-view="overview">
-    <div class="grid-background"></div>
-
-    <!-- Search Modal (generated by search.js) -->
-    <div id="search-container"></div>
-
-    <!-- Navbar (generated by navbar.js) -->
+<body class="case-page" data-title-key="projects.gradingdino.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
     <div id="navbar-container"></div>
-
-    <main class="container project-case-study">
-
-        <a href="../projects" class="back-link" data-project-list-back>
-            <i data-lucide="arrow-left"></i>
-            <span data-i18n="project.allProjects">All projects</span>
-        </a>
-
-        <section class="project-hero">
-            <div class="project-title-group">
-                <div class="badge" data-i18n="project.gradingdino.badge">SCHOOL PROJECT</div>
-                <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
-                    <img src="../assets/img/projects/gradingdino/dino-icon.webp" alt="GradingDino Icon" style="width: 80px; height: 80px; border-radius: 16px; object-fit: contain; flex-shrink: 0;">
-                    <div style="flex: 1; min-width: 200px; display: flex; align-items: center;">
-                        <h1 style="line-height: 1; margin-bottom: 0; display: flex; align-items: center;">
-                            <span data-i18n="project.gradingdino.title">GradingDino</span>
-                        </h1>
-                    </div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="gradingdino">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-06-26">26 June 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><img src="../assets/img/projects/gradingdino/dino-icon.webp" width="56" height="56" alt=""></span>
+                    <h1 id="story-name" data-i18n="projects.gradingdino.title">GradingDino</h1>
                 </div>
-                <p class="subtitle" data-i18n="project.gradingdino.subtitle">Our four-person team delivered a working grading app where teachers could enter grades for their courses and students could track their progress.</p>
-                <p data-i18n="project.gradingdino.contribution">I co-developed the app with one teammate, working on the Django models, views and templates, the database schema, and the Docker setup.</p>
-                <div style="margin-top: 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
-                    <div class="badge mvp-badge" style="margin-bottom: 0;" data-i18n="project.gradingdino.mvp">MVP</div>
-                    <span style="font-size: 0.875rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem;">
-                        <i data-lucide="calendar" style="width: 14px; height: 14px;"></i>
-                        <span data-i18n="project.lastUpdated">Last updated:</span> <span>26/06/2026</span>
-                    </span>
+                <p class="case-lead" data-i18n="project.gradingdino.story.lead">GradingDino lets students see their grades and teachers’ comments in one place.</p>
+                <p class="case-work" data-i18n="project.gradingdino.story.work">Another developer and I built the app and its database. Each student can see only their own results.</p>
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="student-title">
+            <div>
+                <h2 id="student-title" data-i18n="project.gradingdino.demo.title">One student, three grading scales</h2>
+                <p data-i18n="project.gradingdino.demo.hint">Choose a course to see a sample grade and the teacher’s feedback.</p>
+                <div class="space-picker" data-picker="row" role="group" aria-labelledby="student-title">
+                    <button type="button" aria-controls="grade-math" aria-pressed="true" data-i18n="project.gradingdino.demo.math">Mathematics</button>
+                    <button type="button" aria-controls="grade-coding" aria-pressed="false" data-i18n="project.gradingdino.demo.coding">Programming</button>
+                    <button type="button" aria-controls="grade-art" aria-pressed="false" data-i18n="project.gradingdino.demo.art">Art</button>
+                </div>
+            </div>
+            <div class="grade-example" aria-live="polite" aria-atomic="true">
+                <div id="grade-math">
+                    <div class="grade-heading">
+                        <img src="../assets/img/projects/gradingdino/dino-icon.webp" alt="" width="72" height="72">
+                        <div>
+                            <h3 data-i18n="project.gradingdino.demo.mathTask">Geometry test</h3>
+                            <strong>16 / 20</strong>
+                        </div>
+                    </div>
+                    <span class="grade-caption" data-i18n="project.gradingdino.demo.feedback">Teacher’s comment</span>
+                    <p data-i18n="project.gradingdino.demo.mathNote">You found the right area. Show how you split the shape into two triangles.</p>
+                </div>
+                <div id="grade-coding" hidden>
+                    <div class="grade-heading">
+                        <img src="../assets/img/projects/gradingdino/dino-icon.webp" alt="" width="72" height="72">
+                        <div>
+                            <h3 data-i18n="project.gradingdino.demo.codingTask">Timetable app</h3>
+                            <strong>52 / 60</strong>
+                        </div>
+                    </div>
+                    <span class="grade-caption" data-i18n="project.gradingdino.demo.feedback">Teacher’s comment</span>
+                    <p data-i18n="project.gradingdino.demo.codingNote">The timetable is easy to read. Add a message for days with no classes.</p>
+                </div>
+                <div id="grade-art" hidden>
+                    <div class="grade-heading">
+                        <img src="../assets/img/projects/gradingdino/dino-icon.webp" alt="" width="72" height="72">
+                        <div>
+                            <h3 data-i18n="project.gradingdino.demo.artTask">Exhibition poster</h3>
+                            <strong>A</strong>
+                        </div>
+                    </div>
+                    <span class="grade-caption" data-i18n="project.gradingdino.demo.feedback">Teacher’s comment</span>
+                    <p data-i18n="project.gradingdino.demo.artNote">The title stands out from across the room. You used the same colours to draw attention to the date.</p>
                 </div>
             </div>
         </section>
-
-        <section class="project-glance">
-            <div class="view-switch-row">
-                <div class="view-toggle" role="group" aria-label="View mode">
-                    <button type="button" data-view-btn="overview" data-i18n="project.view.overview" aria-pressed="true">Overview</button>
-                    <button type="button" data-view-btn="technical" data-i18n="project.view.technical" aria-pressed="false">Technical</button>
-                </div>
-                <span class="view-hint plain-only" data-i18n="project.view.hint.overview">Plain-English view, built for everyone</span>
-                <span class="view-hint tech-only" data-i18n="project.view.hint.technical">Full technical detail</span>
-            </div>
-
-            <div class="glance-grid">
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">4</div>
-                    <div class="glance-label" data-i18n="project.gradingdino.glance.team.label">teammates, one codebase</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">3</div>
-                    <div class="glance-label" data-i18n="project.gradingdino.glance.roles.label">roles: student, teacher, admin</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">1</div>
-                    <div class="glance-label" data-i18n="project.gradingdino.glance.command.label">command boots the whole stack</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">12+</div>
-                    <div class="glance-label" data-i18n="project.gradingdino.glance.stories.label">user stories mapped before code</div>
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="release-title">
+            <div>
+                <h2 id="release-title" data-i18n="project.gradingdino.path.title">How a grade reaches a student</h2>
+                <div class="space-picker" role="group" aria-labelledby="release-title">
+                    <button type="button" aria-controls="path-save" aria-pressed="true" data-i18n="project.gradingdino.path.save">Record a grade</button>
+                    <button type="button" aria-controls="path-view" aria-pressed="false" data-i18n="project.gradingdino.path.view">Show my results</button>
+                    <button type="button" aria-controls="path-start" aria-pressed="false" data-i18n="project.gradingdino.path.start">Restart the app</button>
                 </div>
             </div>
-
-            <h2 data-i18n="project.gradingdino.arch.title">How a request flows</h2>
-                <div class="arch-diagram">
-                <div class="arch-strip">
-                    <span class="led led-g"></span>
-                    <span class="led led-a"></span>
-                    <span class="led led-d"></span>
-                    <span class="arch-strip-label" data-i18n="project.gradingdino.arch.strip">Container stack</span>
+            <div aria-live="polite">
+                <div class="trace-path" id="path-save">
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/gradingdino/grade.png" width="200" height="200" alt="">HTTP POST</li>
+                            <li><img src="../assets/img/projects/diagrams/gradingdino/windows.png" width="200" height="200" alt="">Django</li>
+                            <li><img src="../assets/img/projects/diagrams/gradingdino/database.png" width="200" height="200" alt="">PostgreSQL</li>
+                    </ol>
+                    <p data-i18n="project.gradingdino.path.saveText">A teacher submits the form. Django checks the teacher’s role and validates the data before saving the grade for that student and course.</p>
                 </div>
-                <div class="arch-body">
-                    <div class="arch-flow">
-                        <div class="arch-col">
-                            <div class="arch-unit is-internet">
-                                <div class="u-top">
-                                    <div class="u-name"><span class="arch-led"></span><span data-i18n="project.gradingdino.arch.browser">Browser</span></div>
-                                    <div class="u-meta" data-i18n="project.gradingdino.arch.browser.meta">any device</div>
-                                </div>
-                                <div class="u-spec" data-i18n="project.gradingdino.arch.browser.spec">student · teacher · admin</div>
-                            </div>
-                        </div>
-
-                        <div class="arch-conn"><span data-i18n="project.gradingdino.arch.http">HTTP form POST</span>&nbsp;&#8644;</div>
-
-                        <div class="arch-rack">
-                            <div class="arch-rack-label" data-i18n="project.gradingdino.arch.compose">docker compose · one host</div>
-                            <div class="arch-unit">
-                                <div class="u-top">
-                                    <div class="u-name"><span class="arch-led"></span><span data-i18n="project.gradingdino.arch.web.title">Web container</span></div>
-                                    <div class="u-meta" data-i18n="project.gradingdino.arch.web.meta">port 8000</div>
-                                </div>
-                                <div class="u-spec" data-i18n="project.gradingdino.arch.web.spec">django 5.0 · python 3.11-slim · pico.css SSR</div>
-                            </div>
-                            <div class="arch-unit is-external">
-                                <div class="u-top">
-                                    <div class="u-name"><span class="arch-led"></span><span data-i18n="project.gradingdino.arch.db.title">Database container</span></div>
-                                    <div class="u-meta" data-i18n="project.gradingdino.arch.db.meta">port 5432</div>
-                                </div>
-                                <div class="u-spec" data-i18n="project.gradingdino.arch.db.spec">postgresql 16 · named volume</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="arch-note" data-i18n="project.gradingdino.arch.note" data-i18n-html="true">One <code>docker compose up</code> boots both containers. Django waits for PostgreSQL's health check, applies migrations, then seeds the admin user automatically - no manual setup.</div>
+                <div class="trace-path" id="path-view" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/gradingdino/windows.png" width="200" height="200" alt="">Session</li>
+                            <li><img src="../assets/img/projects/diagrams/gradingdino/database.png" width="200" height="200" alt="">Django</li>
+                            <li><img src="../assets/img/projects/diagrams/gradingdino/progress.png" width="200" height="200" alt="">HTML</li>
+                    </ol>
+                    <p data-i18n="project.gradingdino.path.viewText">Django identifies the student from the session. It retrieves only that student’s grades and comments and renders the page on the server.</p>
                 </div>
-                </div>
-
-            <div class="plain-only">
-                <h2 data-i18n="project.gradingdino.does.title">What it does</h2>
-                <div class="does-grid">
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="graduation-cap"></i></div>
-                        <h3 data-i18n="project.gradingdino.does.teacher.title">Teachers grade their courses</h3>
-                        <p data-i18n="project.gradingdino.does.teacher.desc">See and filter only their own courses, and enter grades with comments. Classes and enrollments are set up by the admin.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="trending-up"></i></div>
-                        <h3 data-i18n="project.gradingdino.does.student.title">Students track their progress</h3>
-                        <p data-i18n="project.gradingdino.does.student.desc">Sign in to see grades per course with semester, school year and averages, and watch progress build over the year.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="users"></i></div>
-                        <h3 data-i18n="project.gradingdino.does.roles.title">Everyone in their lane</h3>
-                        <p data-i18n="project.gradingdino.does.roles.desc">Students, teachers and admins each get their own view - nobody sees more than they should.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="terminal"></i></div>
-                        <h3 data-i18n="project.gradingdino.does.oneCommand.title">Starts with one command</h3>
-                        <p data-i18n="project.gradingdino.does.oneCommand.desc">The whole app and its database boot together - it runs the same on any machine with Docker installed.</p>
-                    </div>
+                <div class="trace-path" id="path-start" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/gradingdino/cube.png" width="200" height="200" alt="">Compose</li>
+                            <li><img src="../assets/img/projects/diagrams/gradingdino/database.png" width="200" height="200" alt="">PostgreSQL</li>
+                            <li><img src="../assets/img/projects/diagrams/gradingdino/windows.png" width="200" height="200" alt="">Django</li>
+                    </ol>
+                    <p data-i18n="project.gradingdino.path.startText">Docker Compose starts PostgreSQL. Once the database passes its health check, Django runs the migrations. The grades stay in a named volume.</p>
                 </div>
             </div>
         </section>
-
         <div class="project-meta-grid">
-            <!-- Main Content -->
-            <article>
-                <div class="card">
-                    <i data-lucide="graduation-cap" class="accent-icon" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
-                    <h2 data-i18n="project.gradingdino.theProject">The Project</h2>
-                    <p data-i18n="project.gradingdino.intro1" data-i18n-html="true">For my <strong>BTS Cloud Computing group project</strong>, I worked with three teammates on GradingDino, a grade management web app. We used project-management methods to turn teacher and student needs into a working MVP.</p>
-
-                    <h2 data-i18n="project.gradingdino.teamTitle">Team Structure & My Role</h2>
-                    <p data-i18n="project.gradingdino.teamIntro">We worked as a team of four with clearly divided responsibilities:</p>
-                    <ul class="feature-list">
-                        <li data-i18n="project.gradingdino.myRole" data-i18n-html="true"><strong>My Role (Co-Developer)</strong>: I built the application together with one teammate - Django models, views, templates, database design and Docker configuration.</li>
-                        <li data-i18n="project.gradingdino.colleagueDev" data-i18n-html="true"><strong>Teammate (Development)</strong>: Built the application with me, from the Django code to the database schema.</li>
-                        <li data-i18n="project.gradingdino.colleaguesDocs" data-i18n-html="true"><strong>Two Teammates (Documentation)</strong>: Handled the documentation - created personas, wrote all 12+ user stories with acceptance criteria, performed MoSCoW prioritization, and managed the MS Planner board.</li>
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.gradingdino.story.problem">Marks out of 20, marks out of 60 and letters</h2>
+                    <p data-i18n="project.gradingdino.problem">A teacher might mark a test out of 20 and a project out of 60. Another might use letters. Students needed to see which scale went with each result.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.gradingdino.story.role">How we split the work</h2>
+                    <p data-i18n="project.gradingdino.role">Another developer and I built the app and designed its database. Our two other teammates documented user needs, set priorities and tracked the work.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.gradingdino.story.result">One private view per student</h2>
+                    <p data-i18n="project.gradingdino.result">We delivered a working first version. Teachers could record marks for their courses. Each student could sign in to see their own results and comments.</p>
+                </section>
+                <section id="model" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/gradingdino/course.png" width="200" height="200" alt=""><span data-i18n="project.gradingdino.model.title">Link a mark to a course</span></h2>
+                    <p data-i18n="project.gradingdino.model">We wrote Django models for classes, courses, enrolments and grades. Seed data loads the three grading scales: out of 20, out of 60 and letters. Administrators manage the records in Django admin.</p>
+                </section>
+                <section id="access" data-reading="technical">
+                    <h2 id="access-title" data-i18n="project.gradingdino.access.title">Check who can see each page</h2>
+                    <p data-i18n="project.gradingdino.access">Django identifies the user from the session and checks the role on the server. The results query filters on the signed-in student before Django renders the HTML.</p>
+                    <table aria-labelledby="access-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.gradingdino.role.role">Role</th>
+                                <th scope="col" data-i18n="project.gradingdino.role.can">Can do</th>
+                                <th scope="col" data-i18n="project.gradingdino.role.where">Where</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.gradingdino.role.student">Student</th>
+                                <td data-i18n="project.gradingdino.role.studentCan">Read own grades and comments per course, with semester, school year and averages</td>
+                                <td data-i18n="project.gradingdino.role.studentWhere">Results page</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.gradingdino.role.teacher">Teacher</th>
+                                <td data-i18n="project.gradingdino.role.teacherCan">Enter grades with comments, only for own courses</td>
+                                <td data-i18n="project.gradingdino.role.teacherWhere">Grade form</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.gradingdino.role.admin">Administrator</th>
+                                <td data-i18n="project.gradingdino.role.adminCan">Manage users, subjects, classes and enrolments</td>
+                                <td>Django admin</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h3 data-i18n="project.gradingdino.sec.title">Security settings</h3>
+                    <ul>
+                        <li data-i18n="project.gradingdino.sec.hash" data-i18n-html>Passwords: Argon2 through <code>Argon2PasswordHasher</code></li>
+                        <li data-i18n="project.gradingdino.sec.forms">Forms: CSRF tokens and server-side validation</li>
+                        <li data-i18n="project.gradingdino.sec.templates">Templates: automatic escaping against XSS</li>
+                        <li data-i18n="project.gradingdino.sec.orm">Database: ORM queries with parameters against SQL injection</li>
                     </ul>
-
-                    <div class="tech-only">
-                        <h2 data-i18n="project.gradingdino.stack.title">Under the Hood</h2>
-                        <p data-i18n="project.gradingdino.stack.intro">Five layers, two containers (web and database), all booted together by a single Compose file:</p>
-
-                        <div class="stack-diagram">
-                            <!-- Presentation -->
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="palette"></i><h3 data-i18n="project.gradingdino.stack.frontend.title">Presentation</h3></div>
-                                <div class="stack-chips"><span>Pico.css</span><span>Semantic HTML5</span><span>Server-side rendering</span><span>Django Templates</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.gradingdino.stack.frontend.pico" data-i18n-html="true"><strong>Pico.css</strong>: a single-file framework that styles semantic HTML5 automatically - no build step, no learning curve, just write HTML.</li>
-                                    <li data-i18n="project.gradingdino.stack.frontend.ssr" data-i18n-html="true"><strong>Server-side rendering</strong>: Django renders every page and the browser posts back over a standard HTTP cycle, keeping all validation and CSRF protection on the server.</li>
-                                </ul>
-                            </div>
-                            <!-- Application -->
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="code-2"></i><h3 data-i18n="project.gradingdino.stack.backend.title">Application</h3></div>
-                                <div class="stack-chips"><span>Django 5.0</span><span>Python 3.11-slim</span><span>Django ORM</span><span>Admin</span><span>Forms</span><span>Sessions</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.gradingdino.stack.backend.batteries" data-i18n-html="true"><strong>Batteries included</strong>: Django 5.0 on Python 3.11-slim shipped auth, forms, an ORM and an admin out of the box, so a small team could build features instead of plumbing.</li>
-                                    <li data-i18n="project.gradingdino.stack.backend.admin" data-i18n-html="true"><strong>Built-in admin</strong>: a customised Django admin manages users, subjects, classes and enrollments; the grading scales (20-point, 60-point and letter grades) come from seed data.</li>
-                                    <li data-i18n="project.gradingdino.stack.backend.orm" data-i18n-html="true"><strong>ORM models</strong>: classes, courses, enrollments and grades are plain Python models; committed migrations are applied automatically on startup.</li>
-                                </ul>
-                            </div>
-                            <!-- Data -->
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="database"></i><h3 data-i18n="project.gradingdino.stack.db.title">Data</h3></div>
-                                <div class="stack-chips"><span>PostgreSQL 16</span><span>ACID</span><span>Concurrent writes</span><span>Named volume</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.gradingdino.stack.db.postgres" data-i18n-html="true"><strong>PostgreSQL 16</strong>: an ACID-compliant relational store that survives container restarts through a named Docker volume.</li>
-                                    <li data-i18n="project.gradingdino.stack.db.concurrent" data-i18n-html="true"><strong>Concurrent writes</strong>: several teachers can grade at the same time without locking each other out - and the same engine scales to a production deployment.</li>
-                                </ul>
-                            </div>
-                            <!-- Security -->
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="lock"></i><h3 data-i18n="project.gradingdino.stack.security.title">Security</h3></div>
-                                <div class="stack-chips"><span>Argon2</span><span>CSRF</span><span>XSS escaping</span><span>SQLi-safe ORM</span><span>Session auth</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.gradingdino.stack.security.argon2" data-i18n-html="true"><strong>Argon2 hashing</strong>: winner of the Password Hashing Competition (2015), created at the <strong>University of Luxembourg</strong> - memory-hard and resistant to GPU/ASIC cracking. A proud local choice.</li>
-                                    <li data-i18n="project.gradingdino.stack.security.csrf" data-i18n-html="true"><strong>Secure by default</strong>: Django ships CSRF tokens, template auto-escaping against XSS, and a parameterised ORM that blocks SQL injection.</li>
-                                    <li data-i18n="project.gradingdino.stack.security.session" data-i18n-html="true"><strong>Session auth + roles</strong>: Django's database-backed sessions plus role checks keep students, teachers and admins to their own views.</li>
-                                </ul>
-                            </div>
-                            <!-- Orchestration -->
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="container"></i><h3 data-i18n="project.gradingdino.stack.infra.title">Orchestration</h3></div>
-                                <div class="stack-chips"><span>Docker</span><span>Docker Compose</span><span>Health checks</span><span>Auto-migrations</span><span>Persistent volume</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.gradingdino.stack.infra.compose" data-i18n-html="true"><strong>One command</strong>: <code>docker compose up</code> builds and starts the web and database containers together - identical on any machine.</li>
-                                    <li data-i18n="project.gradingdino.stack.infra.health" data-i18n-html="true"><strong>Health-gated startup</strong>: the app waits for PostgreSQL to pass a health check, then runs migrations and seeds the admin user before serving traffic.</li>
-                                    <li data-i18n="project.gradingdino.stack.infra.volumes" data-i18n-html="true"><strong>Persistent volume + live reload</strong>: database data survives restarts via one named volume, and the mounted code folder hot-reloads during development for fast iteration.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div><!-- /.tech-only -->
-
-                    <div class="tech-only">
-                        <h2 data-i18n="project.gradingdino.why.title">Why Django, and what it taught us</h2>
-                        <div class="journey">
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">01</span></div>
-                            <div class="journey-body"><p data-i18n="project.gradingdino.why.body1" data-i18n-html="true">Before a line of code, we did the groundwork: personas, 12+ user stories with acceptance criteria, MoSCoW prioritisation, and an MS Planner board. <strong>Planning first</strong> gave us a clear picture of exactly what to build.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">02</span></div>
-                            <div class="journey-body"><p data-i18n="project.gradingdino.why.body2" data-i18n-html="true">We compared Django, Flask and FastAPI. Django won on its <strong>"batteries included"</strong> philosophy - a built-in admin, auth, forms and ORM meant a small team could move fast without wiring everything from scratch.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">03</span></div>
-                            <div class="journey-body"><p data-i18n="project.gradingdino.why.body3" data-i18n-html="true">The catch: Django wants things <strong>done its way</strong>. On a tight deadline we hadn't fully learned its conventions, so we spent time fighting the framework instead of building features. We still shipped a working MVP - and learned the "batteries" only pay off once you know how to use them.</p></div>
-                        </div>
-                        </div>
-                    </div><!-- /.tech-only -->
-
-                    <h2 data-i18n="project.gradingdino.lessonsTitle">Lessons Learned</h2>
-                    <div class="does-grid">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="message-circle"></i></div>
-                            <h3 data-i18n="project.gradingdino.lesson.comm.title">Communication beats speed</h3>
-                            <p data-i18n="project.gradingdino.lesson.comm.desc">Splitting work to move faster created silos. Next time, talking to each other gets the same priority as coding.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="git-branch"></i></div>
-                            <h3 data-i18n="project.gradingdino.lesson.framework.title">Framework choice matters</h3>
-                            <p data-i18n="project.gradingdino.lesson.framework.desc">Django was great for prototyping but felt rigid when we needed flexibility. Research up front saves pain later.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="book-open"></i></div>
-                            <h3 data-i18n="project.gradingdino.lesson.planning.title">Planning isn't optional</h3>
-                            <p data-i18n="project.gradingdino.lesson.planning.desc">Personas and user stories felt slow at first, but they told us exactly what to build and what to skip.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="clock"></i></div>
-                            <h3 data-i18n="project.gradingdino.lesson.learn.title">Learn the tool first</h3>
-                            <p data-i18n="project.gradingdino.lesson.learn.desc">Django's batteries only help once you know them. Under deadline pressure we fought the framework instead of using it.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="sparkles"></i></div>
-                            <h3 data-i18n="project.gradingdino.lesson.mvp.title">A working MVP wins</h3>
-                            <p data-i18n="project.gradingdino.lesson.mvp.desc">It wasn't perfect, but it ran. Shipping something functional taught us more than endless planning could.</p>
-                        </div>
-                    </div>
-
-                </div>
+                </section>
+                <section id="startup" data-reading="technical">
+                    <h2 data-i18n="project.gradingdino.startup.title">Why the app waits for the database</h2>
+                    <p data-i18n="project.gradingdino.startup">Django runs its migrations against PostgreSQL. The web container therefore waits for the database health check.</p>
+                    <ol>
+                        <li data-i18n="project.gradingdino.start.up" data-i18n-html><code>docker compose up</code> builds and starts both containers.</li>
+                        <li data-i18n="project.gradingdino.start.health">PostgreSQL 16 passes its health check.</li>
+                        <li data-i18n="project.gradingdino.start.migrate">Django applies the committed migrations.</li>
+                        <li data-i18n="project.gradingdino.start.admin">Django creates the admin user.</li>
+                        <li data-i18n="project.gradingdino.start.serve">Django serves the app on port 8000.</li>
+                    </ol>
+                    <dl class="grade-stack">
+                        <div><dt><span data-i18n="project.gradingdino.arch.web.title">Web container</span></dt><dd>Django 5.0 · Python 3.11-slim · <span data-i18n="project.gradingdino.arch.web.meta">port 8000</span></dd></div>
+                        <div><dt><span data-i18n="project.gradingdino.arch.db.title">Database container</span></dt><dd>PostgreSQL 16 · <span data-i18n="project.gradingdino.arch.db.meta">port 5432</span></dd></div>
+                    </dl>
+                    <p data-i18n="project.gradingdino.startup.volume">A named volume keeps the data across restarts. In development, the mounted code folder reloads after each change.</p>
+                </section>
+                <section id="choices" data-reading="technical">
+                    <h2 id="choices-title" data-i18n="project.gradingdino.choice.title">Why we chose this stack</h2>
+                    <table aria-labelledby="choices-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.gradingdino.choice.layer">Layer</th>
+                                <th scope="col" data-i18n="project.gradingdino.choice.choice">Choice</th>
+                                <th scope="col" data-i18n="project.gradingdino.choice.reason">Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.gradingdino.choice.backend">Backend</th>
+                                <td>Django 5.0 · Python 3.11</td>
+                                <td data-i18n="project.gradingdino.choice.backendReason">Built-in admin, authentication, form validation and ORM</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.gradingdino.choice.db">Database</th>
+                                <td>PostgreSQL 16</td>
+                                <td data-i18n="project.gradingdino.choice.dbReason">No file permission issues in Docker. Several teachers can write grades at the same time.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.gradingdino.choice.ui">Interface</th>
+                                <td data-i18n="project.gradingdino.choice.uiValue">Pico.css · server-side rendering</td>
+                                <td data-i18n="project.gradingdino.choice.uiReason">Styles semantic HTML without classes. All validation stays on the server.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.gradingdino.choice.containers">Containers</th>
+                                <td>Docker Compose</td>
+                                <td data-i18n="project.gradingdino.choice.containersReason" data-i18n-html>The project required one <code>docker compose up</code> command to start everything.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.gradingdino.choice.lesson">We also compared Flask and FastAPI. Django fit the requirements, but we did not know its conventions well. On a tight deadline, we spent time working against the framework instead of building features.</p>
+                </section>
             </article>
-
-            <!-- Sidebar -->
             <aside class="project-sidebar">
-                <div class="card">
-                    <div id="category-section" data-project-id="gradingdino" style="display: none;">
-                        <h3 data-i18n="project.sidebar.category">Category</h3>
-                        <div class="line"></div>
-                        <div id="project-categories" class="project-certifications" style="margin-top: 0.75rem;"></div>
-                    </div>
-
-                    <h3 data-i18n="project.sidebar.techStack">Tech Stack</h3>
-                    <div class="line"></div>
-                    <ul class="tech-stack-list">
-                        <li><i data-lucide="code-2"></i> <span data-i18n="project.gradingdino.sidebar.tech.django">Django 5.0</span></li>
-                        <li><i data-lucide="database"></i> <span data-i18n="project.gradingdino.sidebar.tech.postgres">PostgreSQL 16</span></li>
-                        <li><i data-lucide="lock"></i> <span data-i18n="project.gradingdino.sidebar.tech.argon2">Argon2 (Luxembourg!)</span></li>
-                        <li><i data-lucide="container"></i> <span data-i18n="project.gradingdino.sidebar.tech.docker">Docker & Compose</span></li>
-                        <li><i data-lucide="git-branch"></i> <span data-i18n="project.gradingdino.sidebar.tech.github">GitHub</span></li>
-                        <li><i data-lucide="palette"></i> <span data-i18n="project.gradingdino.sidebar.tech.pico">Pico.css</span></li>
-                        <li><i data-lucide="server"></i> <span data-i18n="project.gradingdino.sidebar.tech.ssr">Server-Side Rendering</span></li>
-                        <li><i data-lucide="terminal"></i> <span data-i18n="project.gradingdino.sidebar.tech.python">Python 3.11</span></li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.gradingdino.sidebar.projectManagement">Project Management</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.gradingdino.sidebar.pm.planner">MS Planner Board</li>
-                        <li data-i18n="project.gradingdino.sidebar.pm.stories">User Stories (12+)</li>
-                        <li data-i18n="project.gradingdino.sidebar.pm.moscow">MoSCoW Prioritization</li>
-                        <li data-i18n="project.gradingdino.sidebar.pm.personas">Personas</li>
-                        <li data-i18n="project.gradingdino.sidebar.pm.er">ER Diagrams</li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.keyFeatures">Key Features</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.gradingdino.sidebar.features.rbac">Role-Based Access</li>
-                        <li data-i18n="project.gradingdino.sidebar.features.history">Grade History by Year</li>
-                        <li data-i18n="project.gradingdino.sidebar.features.scales">Multiple Grading Scales</li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.certifications">Certifications Used</h3>
-                    <div class="line"></div>
-                    <p class="sidebar-description" style="margin-top: 0.5rem; margin-bottom: 0.75rem;" data-i18n="project.sidebar.certificationsDesc">These certifications helped enhance this project:</p>
-                    <div class="project-certifications" data-project="gradingdino">
-                        <div class="cert-badge-placeholder">badge-Microsoft-PowerPoint-Associate</div>
-                        <div class="cert-badge-placeholder">badge-Microsoft-Word-Associate</div>
-                        <div class="cert-badge-placeholder">badge-Microsoft-Word-Expert</div>
-                    </div>
-                </div>
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Django · Python · PostgreSQL · Docker · Pico.css</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
             </aside>
         </div>
-
-        <footer style="margin-top: 4rem;">
-            <p data-i18n="footer.copyright">&copy; 2026 Guilherme Videira Marques.</p>
-        </footer>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
     </main>
-
-    <script src="../assets/js/script.js"></script>
-    <script src="../assets/js/project-page-init.js" defer></script>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
 </body>
 </html>

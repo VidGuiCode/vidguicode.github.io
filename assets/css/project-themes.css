@@ -1,0 +1,57 @@
+/* Each palette follows the project. Text uses a darker shade on paper
+   and a lighter one on the dark grid. Navigation stays neutral. */
+[data-project-id="ai-hermes-agent"]       { --paper-ink: #824a00; --night-ink: #ffc34f; }
+[data-project-id="assemblash"]            { --paper-ink: #b0221b; --night-ink: #ff7468; }
+[data-project-id="aws-image-converter"]  { --paper-ink: #874400; --night-ink: #ffa644; }
+[data-project-id="cylro"]                 { --paper-ink: #5431c8; --night-ink: #afa0ff; }
+[data-project-id="gradingdino"]           { --paper-ink: #a44104; --night-ink: #ff9950; }
+[data-project-id="homelab"]               { --paper-ink: #404551; --night-ink: #d3d8e2; --paper-alt: #945426; --night-alt: #edb680; }
+[data-project-id="hybrid-cloud-devops"]  { --paper-ink: #1c53a1; --night-ink: #8dbbff; --paper-alt: #12653d; --night-alt: #80dfac; }
+[data-project-id="minicfl-az104"]        { --paper-ink: #b00628; --night-ink: #ff7588; }
+[data-project-id="pif"]                   { --paper-ink: #286327; --night-ink: #a0db74; --paper-alt: #1c6384; --night-alt: #80c6e7; }
+[data-project-id="rds-documentation"]    { --paper-ink: #005eaa; --night-ink: #7bc2ff; }
+[data-project-id="teams-broadcast"]      { --paper-ink: #4445ab; --night-ink: #acafff; }
+[data-project-id="unraid-nas"]           { --paper-ink: #a44100; --night-ink: #ff9a54; --paper-alt: #b32724; --night-alt: #ff7471; }
+[data-project-id="vircl-virtualization"] { --paper-ink: #12628e; --night-ink: #79c7f5; --paper-alt: #a44a00; --night-alt: #ffa448; }
+[data-project-id="whispflow"]             { --paper-ink: #006853; --night-ink: #64d9b6; }
+[data-project-id="az-where"]              { --paper-ink: #145798; --night-ink: #82c1fa; }
+[data-project-id="plane-cli"]             { --paper-ink: #433ba4; --night-ink: #b6adff; }
+[data-project-id="solidtime-cli"]         { --paper-ink: #8d4617; --night-ink: #ffc084; }
+[data-project-id="dolibarr-cli"]          { --paper-ink: #4a508f; --night-ink: #b4bbf7; }
+[data-project-id="infomaniak-cli"]        { --paper-ink: #00647b; --night-ink: #81d8f1; }
+[data-project-id="sentinel"]              { --paper-ink: #6a3d8f; --night-ink: #d8a6ff; }
+[data-project-id="ansible-web-infrastructure"] { --paper-ink: #a11d6c; --night-ink: #ff8fcf; --paper-alt: #8a5100; --night-alt: #ffbd5c; }
+
+/* --ink-main and --ink-alt hold the two inks for the current theme.
+   --accent is the ink in use; everything derived from it follows. */
+:where(main, article, dialog)[data-project-id] {
+    --ink-main: var(--paper-ink, var(--text-primary));
+    --ink-alt: var(--paper-alt, var(--ink-main));
+}
+[data-theme="dark"] :where(main, article, dialog)[data-project-id] {
+    --ink-main: var(--night-ink, var(--text-primary));
+    --ink-alt: var(--night-alt, var(--ink-main));
+}
+:where(main, article, dialog)[data-project-id], [data-project-id] [data-ink] {
+    --accent: var(--ink-main);
+    --secondary-ink: var(--ink-alt);
+    --action: var(--accent);
+    --case-edge: color-mix(in srgb, var(--accent) 38%, var(--border));
+    --case-wash: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+/* Second ink: data-ink="alt" switches a subtree (a picker button, a demo
+   panel, a figure, a word in the title) to the project's second ink.
+   data-ink="main" switches a nested subtree back. */
+[data-project-id] [data-ink="alt"] { --accent: var(--ink-alt); }
+
+.project-updated {
+    display: flex;
+    align-items: baseline;
+    gap: .12em .36em;
+    flex-wrap: wrap;
+    font-size: .86rem;
+    color: var(--muted);
+    line-height: 1.5;
+}
+.project-updated svg { align-self: center; color: var(--accent); margin-right: .18em; }
+.project-updated time { font-variant-numeric: tabular-nums; color: var(--text-secondary); }

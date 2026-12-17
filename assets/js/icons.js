@@ -9,6 +9,11 @@
     'use strict';
 
     var ICONS = {
+        'menu': '<path d="M4 6h16M4 12h16M4 18h16"/>',
+        'grid': '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+        'list': '<path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/>',
+        'arrow-up-right': '<path d="M7 17 17 7M7 7h10v10"/>',
+        'check': '<path d="m4 12 5 5L20 6"/>',
         'activity': '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
         'alert-circle': '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
         'archive': '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
@@ -104,7 +109,7 @@
         if (!paths) return '';
         var cls = 'lucide lucide-' + name;
         if (extraClass) cls += ' ' + extraClass;
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="' + cls + '">' + paths + '</svg>';
+        return '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="' + cls + '">' + paths + '</svg>';
     };
 
     /**
@@ -123,6 +128,7 @@
 
             var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
             svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+            svg.setAttribute('aria-hidden', 'true');
             svg.setAttribute('width', '24');
             svg.setAttribute('height', '24');
             svg.setAttribute('viewBox', '0 0 24 24');

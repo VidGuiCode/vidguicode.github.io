@@ -1,108 +1,117 @@
-/**
- * Unified Navbar Component
- * Renders consistent navigation across all pages
- * Auto-detects page location and adjusts paths accordingly
- */
+// The same links work from the homepage, the directories and a case study.
+document.addEventListener('DOMContentLoaded', () => {
+    const host = document.getElementById('navbar-container');
+    if (!host) return;
+    const home = !!document.getElementById('home');
+    const school = /\/index-school(?:\.html)?$/.test(location.pathname);
+    const project = location.pathname.includes('/projects/');
+    const section = home ? '' : '/';
+    const links = school ? [
+        ['#about', 'nav.about'], ['#skills', 'nav.skills'], ['#projects', 'nav.projects'],
+        ['#certifications', 'nav.certs'], ['#experience', 'nav.experience'], ['#contact', 'nav.contact']
+    ] : [
+        [home ? '#projects' : '/projects', 'nav.projects'],
+        [section + '#skills', 'nav.skills'],
+        [section + '#experience', 'nav.experience'],
+        [home ? '#certifications' : '/certifications', 'nav.certs'],
+        [section + '#about', 'nav.about'],
+        [section + '#contact', 'nav.contact']
+    ];
+    const languages = Object.keys(siteLanguages).map(code =>
+        `<button type="button" data-lang="${code}" lang="${siteLanguages[code]}">
+            <span class="fi fi-${code === 'en' ? 'gb' : code}" aria-hidden="true"></span>
+            ${translations._meta[code].name}
+        </button>`).join('');
 
-(function() {
-    'use strict';
+    host.innerHTML = `
+        <nav class="navbar container" aria-label="Main navigation" data-i18n-aria-label="nav.main">
+            <a class="nav-brand" aria-label="VidGuiCode" href="${section}#home">
+                <img src="${project ? '../' : '/'}assets/img/logos/vidguicode-favicon.svg" width="28" height="28" alt="">
+                <span>VidGuiCode</span>
+            </a>
+            <button type="button" id="nav-toggle" class="icon-btn" aria-controls="nav-links" aria-expanded="false"
+                aria-label="Menu" data-i18n-aria-label="nav.menu">${createIcon('menu')}${createIcon('x')}</button>
+            <div class="nav-links" id="nav-links">
+                ${links.map(([href, key]) => `<a href="${href}" data-i18n="${key}">${t(key)}</a>`).join('')}
+            </div>
+            <div class="nav-controls">
+                <button type="button" id="search-toggle" class="icon-btn" aria-label="Search" aria-haspopup="dialog"
+                    data-i18n-aria-label="nav.search" data-i18n-title="nav.search" aria-keyshortcuts="Control+k Meta+k">
+                    ${createIcon('search')}<kbd>/</kbd>
+                </button>
+                <div class="lang-switcher">
+                    <button type="button" id="lang-toggle" class="icon-btn" aria-expanded="false" aria-controls="languages"
+                        data-i18n-title="nav.language">
+                        ${createIcon('globe')}<span class="current-lang">EN</span>
+                        <span class="sr-only" data-i18n="nav.language">Change language</span>
+                    </button>
+                    <div class="lang-dropdown" id="languages" hidden>${languages}</div>
+                </div>
+                <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch theme" data-i18n-aria-label="nav.theme"
+                    data-i18n-title="nav.theme">${createIcon('sun')}${createIcon('moon')}</button>
+            </div>
+        </nav>`;
 
-    function renderNavbar() {
-        const navbarContainer = document.getElementById('navbar-container');
-        if (!navbarContainer) {
-            console.warn('Navbar container not found');
-            return;
-        }
+    const menu = host.querySelector('#nav-toggle');
+    const language = host.querySelector('#lang-toggle');
+    const choices = host.querySelector('#languages');
+    const nav = host.querySelector('.nav-links');
 
-        // Detect current page path
-        const currentPath = window.location.pathname;
-        const isInSubdirectory = currentPath.includes('/projects/');
-        const pathPrefix = isInSubdirectory ? '../' : '';
-
-        // Determine if we're on index page (including school version)
-        const isSchoolPage = currentPath.endsWith('index-school.html');
-        const isIndexPage = currentPath.endsWith('index.html') || isSchoolPage || currentPath.endsWith('/') || currentPath === '';
-
-        // Build navbar HTML
-        let html = '<nav class="navbar" role="navigation" aria-label="Main navigation">';
-
-        // Brand
-        if (isIndexPage) {
-            html += '<a href="#home" class="nav-brand">';
-        } else {
-            html += '<a href="/#home" class="nav-brand">';
-        }
-        html += '<img src="' + pathPrefix + 'assets/img/logos/vidguicode-favicon.svg" alt="VidGuiCode" class="nav-brand-logo">';
-        html += '<span>VIDGUICODE</span>';
-        html += '</a>';
-
-        // Nav Links (only on index / school page)
-        html += '<div class="nav-links">';
-        if (isIndexPage) {
-            if (isSchoolPage) {
-                html += '<a href="#projects" data-i18n="nav.projects">School Projects</a>';
-                html += '<a href="#about" data-i18n="nav.about">About Me</a>';
-                html += '<a href="/" data-i18n="footer.backToMain">Back to Main Portfolio</a>';
-            } else {
-                html += '<a href="#about" data-i18n="nav.about">About</a>';
-                html += '<a href="#skills" data-i18n="nav.skills">Skills</a>';
-                html += '<a href="#projects" data-i18n="nav.projects">Projects</a>';
-                html += '<a href="#certifications" data-i18n="nav.certs">Certs</a>';
-                html += '<a href="#experience" data-i18n="nav.experience">Experience</a>';
-            }
-        }
-        html += '</div>';
-
-        // Nav Controls (section progress, search, language, theme)
-        html += '<div class="nav-controls">';
-
-        // Section progress (all pages)
-        html += '<div class="nav-progress" aria-label="Page progress">';
-        html += '<div class="nav-progress-bar"><span class="nav-progress-fill"></span></div>';
-        html += '</div>';
-
-        // Search button
-        html += '<button id="search-toggle" class="icon-btn" aria-label="Search">';
-        html += '<i data-lucide="search"></i>';
-        html += '</button>';
-
-        // Language switcher
-        html += '<div class="lang-switcher">';
-        html += '<button id="lang-toggle" class="icon-btn" aria-label="Change language">';
-        html += '<i data-lucide="globe"></i>';
-        html += '<span class="current-lang">EN</span>';
-        html += '</button>';
-        html += '<div class="lang-dropdown">';
-        html += '<button data-lang="en"><span class="fi fi-gb" aria-hidden="true"></span>English</button>';
-        html += '<button data-lang="pt"><span class="fi fi-pt" aria-hidden="true"></span>Português</button>';
-        html += '<button data-lang="lu"><span class="fi fi-lu" aria-hidden="true"></span>Lëtzebuergesch</button>';
-        html += '<button data-lang="de"><span class="fi fi-de" aria-hidden="true"></span>Deutsch</button>';
-        html += '<button data-lang="fr"><span class="fi fi-fr" aria-hidden="true"></span>Français</button>';
-        html += '</div>';
-        html += '</div>';
-
-        // Theme toggle
-        html += '<button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">';
-        html += '<i data-lucide="sun" class="sun-icon"></i>';
-        html += '<i data-lucide="moon" class="moon-icon"></i>';
-        html += '</button>';
-
-        html += '</div>'; // Close nav-controls
-        html += '</nav>';
-
-        // Insert navbar
-        navbarContainer.innerHTML = html;
-
-        // Re-initialize Lucide icons
-        if (typeof renderIcons !== 'undefined') {
-            renderIcons();
-        }
+    function close() {
+        menu.setAttribute('aria-expanded', 'false');
+        language.setAttribute('aria-expanded', 'false');
+        choices.hidden = true;
     }
 
-    // Render on DOM ready
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', renderNavbar);
-    } else {
-        renderNavbar();
+    for (const toggle of [menu, language]) {
+        toggle.addEventListener('click', () => {
+            const opening = toggle.getAttribute('aria-expanded') === 'false';
+            close();
+            if (!opening) return;
+            toggle.focus({ preventScroll: true });
+            toggle.setAttribute('aria-expanded', 'true');
+            if (toggle === language) choices.hidden = false;
+        });
     }
-})();
+
+    // Some browsers omit links from the default Tab sequence. Let keyboard
+    // users reach all the links in the expanded mobile navigation.
+    host.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const toggle = host.querySelector('[aria-expanded="true"]');
+        if (!toggle) return;
+        const list = toggle === menu ? nav : choices;
+        const entries = [toggle, ...list.children];
+        const index = entries.indexOf(event.target);
+        if (index < 0) return;
+        const direction = event.key === 'Tab' ? (event.shiftKey ? -1 : 1)
+            : event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
+        if (direction && entries[index + direction]) {
+            event.preventDefault();
+            entries[index + direction].focus();
+        }
+    });
+
+    document.addEventListener('click', event => {
+        if (!menu.contains(event.target) && !language.contains(event.target)) close();
+    });
+    document.addEventListener('focusin', event => {
+        const target = event.target;
+        if (!choices.hidden && !target.closest('.lang-switcher')) close();
+        if (menu.getAttribute('aria-expanded') === 'true' && target !== menu && !nav.contains(target)) close();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        const open = host.querySelector('[aria-expanded="true"]');
+        if (open) {
+            close();
+            open.focus();
+        }
+    });
+    if (!home) {
+        const current = project ? '/projects' : location.pathname.replace(/\.html$/, '');
+        for (const link of nav.children) {
+            if (link.getAttribute('href') === current) link.setAttribute('aria-current', project ? 'location' : 'page');
+        }
+    }
+});

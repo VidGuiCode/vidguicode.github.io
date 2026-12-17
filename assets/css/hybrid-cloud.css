@@ -1,0 +1,37 @@
+.mission-stat, .service-copies {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+.mission-stat { font-size: .925rem; color: var(--text-secondary); }
+.mission-stat strong { font: 600 1.25rem var(--mono); color: var(--accent); }
+.mission-panel svg { display: block; width: 100%; height: 5rem; color: var(--accent); margin: .4rem 0 .75rem; }
+.service-copies { padding: 0; margin: 0; list-style: none; }
+.service-copies li {
+    flex: 1;
+    display: grid;
+    justify-items: center;
+    gap: .4rem;
+    font: 600 .9rem var(--mono);
+}
+.service-copies img { width: clamp(2.5rem, 5vw, 3.6rem); }
+.service-copies li:not(.updated) img { opacity: .7; filter: grayscale(1); }
+.service-copies .updated { color: var(--ink-alt); }
+.mission-panel [role=status] { text-align: center; min-height: 3em; font-size: .925rem; }
+@media (max-width: 760px) {
+    .mission-panel svg { height: 3.5rem; }
+    #diagram .trace-path li { font-size: clamp(.69rem, 3.15vw, .95rem); }
+}
+
+/* Release panel in the technical article. The second ink marks the
+   copies that run the new version. */
+.release-panel small { display: block; color: var(--muted); font-weight: 400; }
+.release-panel .updated, .release-panel .updated :is(.pods, code) { color: var(--ink-alt); font-weight: 650; }
+.release-panel .pods { display: block; font-size: .75rem; }
+.version-arrow { display: none; }
+.release-result { margin-top: 1rem; }
+.release-result svg { color: var(--ink-alt); margin-right: .25rem; }
+@media (max-width: 600px) {
+    .release-panel :is(th, td) { padding: .5rem .2rem; }
+}

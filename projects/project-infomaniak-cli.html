@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>infomaniak-cli | VidGuiCode</title>
+    <meta name="description" content="I built infomaniak-cli mainly for AI agents. With one command, ik, an agent reads my Infomaniak mail, kDrive and calendar as JSON.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-infomaniak-cli">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-infomaniak-cli">
+    <meta property="og:title" content="infomaniak-cli | VidGuiCode">
+    <meta property="og:description" content="I built infomaniak-cli mainly for AI agents. With one command, ik, an agent reads my Infomaniak mail, kDrive and calendar as JSON.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/infomaniak-cli.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="infomaniak-cli | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="infomaniak-cli | VidGuiCode">
+    <meta name="twitter:description" content="I built infomaniak-cli mainly for AI agents. With one command, ik, an agent reads my Infomaniak mail, kDrive and calendar as JSON.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/infomaniak-cli.jpg">
+    <meta name="twitter:image:alt" content="infomaniak-cli | VidGuiCode">
+
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/cli-demo.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-infomaniak-cli.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+</head>
+<body class="case-page" data-title-key="project.infomaniak-cli.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="infomaniak-cli">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-17">17 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><img src="../assets/img/logos/infomaniak.png" width="56" height="56" alt=""></span>
+                    <h1 id="story-name" data-i18n="project.infomaniak-cli.title">infomaniak-cli</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.infomaniak-cli.lead">I built infomaniak-cli mainly for AI agents. With one command, ik, an agent can search my Infomaniak mail, kDrive and calendar and read the result as JSON.</p>
+                <p class="case-work" data-i18n="project.infomaniak-cli.work">A script can check my work calendar without switching my personal account. Separate profiles keep the two accounts apart.</p>
+                <div class="case-resources">
+                    <a class="case-source" href="https://github.com/VidGuiCode/infomaniak-cli" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i><span data-i18n="case.source">Source code on GitHub</span><i data-lucide="arrow-up-right"></i></a>
+                    <a class="case-source" href="https://github.com/VidGuiCode/infomaniak-cli/releases/tag/v0.3.5" target="_blank" rel="noopener noreferrer">infomaniak-cli v0.3.5<i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="demo-title">
+            <div>
+                <h2 id="demo-title" data-i18n="project.infomaniak-cli.demo.title">Getting ready for a workshop</h2>
+                <p data-i18n="project.infomaniak-cli.demo.hint">Choose a service to find the invitation, slides or start time. This example uses fictional data.</p>
+                <div class="space-picker" data-picker="row" role="group" aria-labelledby="demo-title">
+                    <button type="button" aria-controls="demo-mail" aria-pressed="true" data-i18n="project.infomaniak-cli.demo.mail">Mail</button>
+                    <button type="button" aria-controls="demo-drive" aria-pressed="false" data-i18n="project.infomaniak-cli.demo.drive">kDrive</button>
+                    <button type="button" aria-controls="demo-calendar" aria-pressed="false" data-i18n="project.infomaniak-cli.demo.calendar">Calendar</button>
+                </div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+                <div class="suite-demo" id="demo-mail">
+                    <div class="cli-output">
+                        <code>ik mail search "workshop" --days 30</code>
+                        <div class="suite-result">
+                            <img src="../assets/img/projects/diagrams/teams-broadcast/sent.png" width="200" height="200" alt="">
+                            <div>
+                                <strong data-i18n="project.infomaniak-cli.demo.invite">Cloud workshop invitation</strong>
+                                <p><span data-i18n="project.infomaniak-cli.demo.message">Please bring your laptop. The slides are in the shared workshop folder.</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="suite-demo" id="demo-drive" hidden>
+                    <div class="cli-output">
+                        <code>ik drive search "workshop"</code>
+                        <div class="suite-result">
+                            <img src="../assets/img/projects/diagrams/unraid-nas/folder.png" width="200" height="200" alt="">
+                            <div>
+                                <strong data-i18n="project.infomaniak-cli.demo.slides">Workshop.pdf</strong>
+                                <p><span data-i18n="project.infomaniak-cli.demo.folder">Shared folder</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="suite-demo" id="demo-calendar" hidden>
+                    <div class="cli-output">
+                        <code>ik calendar upcoming --days 14</code>
+                        <div class="suite-result">
+                            <img src="../assets/img/projects/diagrams/minicfl-az104/delay.png" width="200" height="200" alt="">
+                            <div>
+                                <strong data-i18n="project.infomaniak-cli.demo.event">Cloud workshop</strong>
+                                <p>10:00 · <span data-i18n="project.infomaniak-cli.demo.room">Room 3</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="path-title">
+            <div>
+                <h2 id="path-title" data-i18n="project.infomaniak-cli.path.title">How ik reads kSuite data</h2>
+                <div class="space-picker" role="group" aria-labelledby="path-title">
+                    <button type="button" aria-controls="path-mail" aria-pressed="true" data-i18n="project.infomaniak-cli.path.mail">Mail</button>
+                    <button type="button" aria-controls="path-contacts" aria-pressed="false" data-i18n="project.infomaniak-cli.path.contacts">Contacts</button>
+                    <button type="button" aria-controls="path-calendar" aria-pressed="false" data-i18n="project.infomaniak-cli.path.calendar">Calendar</button>
+                </div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+                <div class="trace-path" id="path-mail">
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/sent.png" width="200" height="200" alt="">Mail</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/search.png" width="200" height="200" alt="">IMAP</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/notes.png" width="200" height="200" alt="">JSON</li>
+                    </ol>
+                    <code>ik mail unread --json</code>
+                    <p data-i18n="project.infomaniak-cli.path.mailText">The API can list mailbox addresses. To read messages, ik connects to the selected mailbox over IMAP with separate credentials.</p>
+                </div>
+                <div class="trace-path" id="path-contacts" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/user.png" width="200" height="200" alt=""><span data-i18n="project.infomaniak-cli.path.contacts">Contacts</span></li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/search.png" width="200" height="200" alt="">CardDAV</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/notes.png" width="200" height="200" alt="">JSON</li>
+                    </ol>
+                    <code>ik contacts list --json</code>
+                    <p data-i18n="project.infomaniak-cli.path.contactsText">During setup, ik finds the address book through CardDAV. It saves the address book URL for later searches.</p>
+                </div>
+                <div class="trace-path" id="path-calendar" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/minicfl-az104/delay.png" width="200" height="200" alt=""><span data-i18n="project.infomaniak-cli.path.calendar">Calendar</span></li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/search.png" width="200" height="200" alt="">CalDAV</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/notes.png" width="200" height="200" alt="">JSON</li>
+                    </ol>
+                    <code>ik calendar today --json</code>
+                    <p data-i18n="project.infomaniak-cli.path.calendarText">The calendar command reads events over CalDAV. With --json, a script can use the results without parsing a table.</p>
+                </div>
+            </div>
+        </section>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="agents" data-reading="overview">
+                    <h2 data-i18n="case.agents.title">Why a CLI and not an MCP server</h2>
+                    <p data-i18n="case.agents.intro">Most coding agents already have a terminal, and a CLI needs nothing more. There is no extra server to host, start or keep up to date.</p>
+                    <ul>
+                        <li data-i18n="case.agents.api" data-i18n-html><strong>Raw HTTPS API</strong>: long requests, and the agent must read the API documentation first.</li>
+                        <li data-i18n="case.agents.mcp" data-i18n-html><strong>MCP server</strong>: one more service to run, secure and keep up to date.</li>
+                        <li data-i18n="case.agents.cli" data-i18n-html><strong>CLI</strong>: one short command, a JSON answer and help on every command.</li>
+                    </ul>
+                    <p data-i18n="project.infomaniak-cli.agents">Infomaniak publishes separate MCP servers for some services, such as Mail, kDrive and kChat. Each one is another server to install and update. ik covers mail, kDrive, calendars, contacts and kChat in one tool, and I can install it inside the agent's own environment.</p>
+                </section>
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.infomaniak-cli.problem.title">One event, three places to look</h2>
+                    <p data-i18n="project.infomaniak-cli.problem">An invitation can arrive by email, while the organiser keeps the slides in kDrive and updates the time in Calendar.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.infomaniak-cli.role.title">One command for each service</h2>
+                    <p data-i18n="project.infomaniak-cli.role">I wrote the unofficial Python client around one command, ik. I can also look up contacts and list kChat channels.</p>
+                    <code class="cli-command">ik chat channels</code>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.infomaniak-cli.result.title">Keep work and personal accounts separate</h2>
+                    <p data-i18n="project.infomaniak-cli.result">For example, this command lists the next two weeks of meetings. The word work selects the profile for this request.</p>
+                    <code class="cli-command">ik --profile work calendar upcoming --days 14</code>
+                </section>
+                <section id="agent-contract" data-reading="technical">
+                    <h2 data-i18n="project.infomaniak-cli.agentContract.title">Short answers for agents</h2>
+                    <p data-i18n="project.infomaniak-cli.agentContract">With --compact, ik returns its answer as one line of slim JSON, so an agent reads fewer tokens. Errors also come back as JSON, and ik removes secrets from every error message.</p>
+                    <code class="cli-command">ik --profile work calendar upcoming --days 14 --compact</code>
+                    <p data-i18n="project.infomaniak-cli.agentContract.detail">A write shows a preview and asks for confirmation. An agent can only skip that question with --yes when it also names a profile, so it cannot write to the wrong account by mistake. Tokens and app passwords stay in the system keyring when one is available.</p>
+                </section>
+                <section id="profiles" data-reading="technical">
+                    <h2 data-i18n="project.infomaniak-cli.profiles.title">How a script selects an account</h2>
+                    <p data-i18n="project.infomaniak-cli.profiles">I use --profile work to read the next 14 days from my work calendar as JSON.</p>
+                    <code class="cli-command">ik --profile work calendar upcoming --days 14 --json</code>
+                    <p data-i18n="project.infomaniak-cli.profiles.detail">For email, the API can list the mailboxes a profile can access. To read messages, I connect to the mailbox separately over IMAP.</p>
+                </section>
+                <section id="engine" data-reading="technical">
+                    <h2 data-i18n="project.infomaniak-cli.engine.title">Mailbox settings in v0.3.5</h2>
+                    <p data-i18n="project.infomaniak-cli.engine">I added commands to read and edit the administrator’s note on a mailbox. I can also allow or block one sender at a time.</p>
+                    <code class="cli-command">ik admin mailbox settings show --help</code>
+                </section>
+                <section id="files" data-reading="technical">
+                    <h2 data-i18n="project.infomaniak-cli.files.title">Why one address needs the whole list</h2>
+                    <p data-i18n="project.infomaniak-cli.files">The API replaces the entire sender list on each update. I made ik request both lists first. If either is missing, ik stops before writing.</p>
+                </section>
+                <section id="tests" data-reading="technical">
+                    <h2 data-i18n="project.infomaniak-cli.tests.title">What the live test caught</h2>
+                    <p data-i18n="project.infomaniak-cli.tests">My local test passed, but the live API returned objects containing an address and a lock flag. It expected plain addresses on updates. I changed the client to extract the addresses before sending the list.</p>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Python · kSuite · IMAP · CalDAV</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

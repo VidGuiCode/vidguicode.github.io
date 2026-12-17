@@ -1,623 +1,548 @@
-/**
- * UnRAID Storage Server (NAS) project page translations.
- * Languages: en, pt, lu, de, fr
- *
- * Keys follow the project.unraid.* convention. Card-listing keys
- * (projects.unraid.title / .desc) live in translations/core.js.
- */
-
-(function () {
-    'use strict';
-    const extra = {
-        /* ---- Two-lens layout: at-a-glance metric chips ---- */
-        "project.unraid.glance.raid.label": {
-            en: "RAID arrays (hardware + software)",
-            pt: "arrays RAID (hardware + software)",
-            lu: "RAID-Arrays (Hardware + Software)",
-            de: "RAID-Arrays (Hardware + Software)",
-            fr: "arrays RAID (matériel + logiciel)"
-        },
-        "project.unraid.glance.shares.label": {
-            en: "multi-user SMB shares",
-            pt: "partilhas SMB multiutilizador",
-            lu: "Multi-User-SMB-Deelungen",
-            de: "Mehrbenutzer-SMB-Freigaben",
-            fr: "partages SMB multi-utilisateurs"
-        },
-        "project.unraid.glance.storage.label": {
-            en: "usable storage",
-            pt: "armazenamento utilizável",
-            lu: "notzbare Späicher",
-            de: "nutzbarer Speicher",
-            fr: "stockage utilisable"
-        },
-        "project.unraid.glance.cores.label": {
-            en: "CPU cores (dual Xeon)",
-            pt: "núcleos de CPU (dois Xeon)",
-            lu: "CPU-Cores (zwee Xeon)",
-            de: "CPU-Kerne (zwei Xeon)",
-            fr: "cœurs CPU (deux Xeon)"
-        },
-
-        /* ---- Architecture diagram (storage stack) ---- */
-        "project.unraid.arch.title": {
-            en: "How the storage stack fits together",
-            pt: "Como a stack de armazenamento se encaixa",
-            lu: "Wéi de Späicher-Stack zesummespillt",
-            de: "Wie der Speicher-Stack zusammenpasst",
-            fr: "Comment s'articule la pile de stockage"
-        },
-        "project.unraid.arch.strip": {
-            en: "Disks to clients",
-            pt: "Dos discos aos clientes",
-            lu: "Vun den Disken bis bei d'Clienten",
-            de: "Von den Disks zu den Clients",
-            fr: "Des disques aux clients"
-        },
-        "project.unraid.arch.sas": {
-            en: "SAS disks",
-            pt: "Discos SAS",
-            lu: "SAS-Disken",
-            de: "SAS-Disks",
-            fr: "Disques SAS"
-        },
-        "project.unraid.arch.sata": {
-            en: "SATA disks",
-            pt: "Discos SATA",
-            lu: "SATA-Disken",
-            de: "SATA-Disks",
-            fr: "Disques SATA"
-        },
-        "project.unraid.arch.volumes": {
-            en: "RAID volumes",
-            pt: "Volumes RAID",
-            lu: "RAID-Volumen",
-            de: "RAID-Volumes",
-            fr: "Volumes RAID"
-        },
-        "project.unraid.arch.disks": {
-            en: "Physical disks",
-            pt: "Discos físicos",
-            lu: "Physesch Disken",
-            de: "Physische Disks",
-            fr: "Disques physiques"
-        },
-        "project.unraid.arch.rack": {
-            en: "Intel SR2600 · UnRAID",
-            pt: "Intel SR2600 · UnRAID",
-            lu: "Intel SR2600 · UnRAID",
-            de: "Intel SR2600 · UnRAID",
-            fr: "Intel SR2600 · UnRAID"
-        },
-        "project.unraid.arch.shares": {
-            en: "Shares & target",
-            pt: "Partilhas e alvo",
-            lu: "Deelungen & Zil",
-            de: "Freigaben & Ziel",
-            fr: "Partages & cible"
-        },
-        "project.unraid.arch.clients": {
-            en: "Family clients",
-            pt: "Clientes da família",
-            lu: "Famill-Clienten",
-            de: "Familien-Clients",
-            fr: "Clients de la famille"
-        },
-        "project.unraid.arch.initiator": {
-            en: "iSCSI initiator",
-            pt: "Iniciador iSCSI",
-            lu: "iSCSI-Initiator",
-            de: "iSCSI-Initiator",
-            fr: "Initiateur iSCSI"
-        },
-        "project.unraid.arch.note": {
-            en: "Per-user permissions gate every share - parents read/write, the child is read-only and can't touch Backup. RAID 5 parity lives in the Areca card, so UnRAID sees one disk; Intel RMM3 manages the box out-of-band even when the OS is down.",
-            pt: "As permissões por utilizador controlam cada partilha - os pais leem/escrevem, a criança é só de leitura e não pode tocar no Backup. A paridade do RAID 5 vive na placa Areca, por isso o UnRAID vê um único disco; o Intel RMM3 gere o servidor out-of-band mesmo com o SO desligado.",
-            lu: "Rechter pro Benotzer kontrolléieren all Deelung - d'Elteren liesen/schreiwen, d'Kand ass nëmme-liesen a kann de Backup net beréieren. D'RAID-5-Paritéit läit op der Areca-Kaart, also gesäit UnRAID eng eenzeg Disk; Intel RMM3 verwalt de Server out-of-band, och wann den OS ënnen ass.",
-            de: "Rechte pro Benutzer steuern jede Freigabe - Eltern lesen/schreiben, das Kind ist nur lesend und kann Backup nicht anfassen. Die RAID-5-Parität liegt auf der Areca-Karte, also sieht UnRAID eine einzige Disk; Intel RMM3 verwaltet den Server out-of-band, selbst wenn das OS aus ist.",
-            fr: "Les permissions par utilisateur contrôlent chaque partage - les parents lisent/écrivent, l'enfant est en lecture seule et ne peut pas toucher à Backup. La parité RAID 5 vit sur la carte Areca, donc UnRAID voit un seul disque ; l'Intel RMM3 gère le serveur hors bande même quand l'OS est éteint."
-        },
-
-        /* ---- Overview "what this server does" cards ---- */
-        "project.unraid.does.title": {
-            en: "What this server does",
-            pt: "O que este servidor faz",
-            lu: "Wat dëse Server mécht",
-            de: "Was dieser Server macht",
-            fr: "Ce que fait ce serveur"
-        },
-        "project.unraid.does.drive.title": {
-            en: "A shared family drive",
-            pt: "Um disco partilhado da família",
-            lu: "E gedeelten Famill-Drive",
-            de: "Ein geteiltes Familienlaufwerk",
-            fr: "Un disque familial partagé"
-        },
-        "project.unraid.does.drive.desc": {
-            en: "Photos, media and documents that everyone in the house can open from any computer.",
-            pt: "Fotos, media e documentos que todos em casa podem abrir a partir de qualquer computador.",
-            lu: "Fotoen, Medien an Dokumenter, déi jiddereen am Haus vun all Computer aus opmaache kann.",
-            de: "Fotos, Medien und Dokumente, die jeder im Haus von jedem Computer aus öffnen kann.",
-            fr: "Photos, médias et documents que tout le monde à la maison peut ouvrir depuis n'importe quel ordinateur."
-        },
-        "project.unraid.does.access.title": {
-            en: "Everyone gets the right access",
-            pt: "Cada um tem o acesso certo",
-            lu: "Jiddereen kritt de richtegen Zougang",
-            de: "Jeder bekommt den richtigen Zugriff",
-            fr: "Chacun a le bon accès"
-        },
-        "project.unraid.does.access.desc": {
-            en: "Parents can edit, the kid is read-only, and the backup folder is locked down - set per person.",
-            pt: "Os pais podem editar, a criança é só de leitura e a pasta de backup está bloqueada - definido por pessoa.",
-            lu: "D'Elteren kënnen änneren, d'Kand ass nëmme-liesen, an den Backup-Dossier ass gespaart - pro Persoun agestallt.",
-            de: "Eltern können bearbeiten, das Kind ist nur lesend, und der Backup-Ordner ist gesperrt - pro Person festgelegt.",
-            fr: "Les parents peuvent éditer, l'enfant est en lecture seule et le dossier de sauvegarde est verrouillé - réglé par personne."
-        },
-        "project.unraid.does.redundant.title": {
-            en: "Survives a dead disk",
-            pt: "Sobrevive a um disco avariado",
-            lu: "Iwwerlieft eng futti Disk",
-            de: "Übersteht eine defekte Disk",
-            fr: "Survit à un disque mort"
-        },
-        "project.unraid.does.redundant.desc": {
-            en: "Drives are mirrored and parity-protected, so if one disk fails, nothing is lost.",
-            pt: "Os discos são espelhados e protegidos por paridade, por isso se um disco falhar, nada se perde.",
-            lu: "D'Disken si gespigelt a paritéits-geschützt, also wann eng Disk ausfält, geet näischt verluer.",
-            de: "Die Disks sind gespiegelt und paritätsgeschützt, also geht beim Ausfall einer Disk nichts verloren.",
-            fr: "Les disques sont en miroir et protégés par parité, donc si un disque tombe en panne, rien n'est perdu."
-        },
-        "project.unraid.does.block.title": {
-            en: "Acts like a local disk too",
-            pt: "Também age como um disco local",
-            lu: "Wierkt och wéi eng lokal Disk",
-            de: "Verhält sich auch wie eine lokale Disk",
-            fr: "Se comporte aussi comme un disque local"
-        },
-        "project.unraid.does.block.desc": {
-            en: "It can also hand a Windows PC raw storage over the network that shows up like a built-in drive (iSCSI).",
-            pt: "Também pode dar a um PC Windows armazenamento bruto pela rede que aparece como um disco interno (iSCSI).",
-            lu: "Et kann engem Windows-PC och réi Späicher iwwer d'Netz ginn, deen wéi eng agebaute Disk erschéngt (iSCSI).",
-            de: "Es kann einem Windows-PC auch rohen Speicher über das Netzwerk geben, der wie ein eingebautes Laufwerk erscheint (iSCSI).",
-            fr: "Il peut aussi fournir à un PC Windows du stockage brut sur le réseau qui apparaît comme un disque interne (iSCSI)."
-        },
-
-        /* ---- Technical layer-stack titles ---- */
-        "project.unraid.stack.title": {
-            en: "Inside the Server",
-            pt: "Por Dentro do Servidor",
-            lu: "Am Server",
-            de: "Im Server",
-            fr: "Dans le serveur"
-        },
-        "project.unraid.stack.raid.title": {
-            en: "Storage & RAID",
-            pt: "Armazenamento e RAID",
-            lu: "Späicher & RAID",
-            de: "Speicher & RAID",
-            fr: "Stockage & RAID"
-        },
-
-        /* ---- Troubleshooting cards (split title/desc) ---- */
-        "project.unraid.trouble.web.title": {
-            en: "When the web UI died",
-            pt: "Quando a interface web morreu",
-            lu: "Wéi d'Web-UI ofgestuerwen ass",
-            de: "Als die Web-UI starb",
-            fr: "Quand l'interface web est tombée"
-        },
-        "project.unraid.trouble.web.desc": {
-            en: "After a config reset, nginx threw a 502 and PHP came back blank. Restarting <code>nginx</code>, <code>php-fpm</code> and <code>emhttp</code> by hand fixed it - and adding the daemon to UnRAID's startup <code>go</code> file made it stick.",
-            pt: "Após um reset de configuração, o nginx dava um 502 e o PHP vinha em branco. Reiniciar <code>nginx</code>, <code>php-fpm</code> e <code>emhttp</code> à mão resolveu - e adicionar o daemon ao ficheiro de arranque <code>go</code> do UnRAID tornou-o permanente.",
-            lu: "No engem Konfig-Reset huet nginx e 502 ginn an PHP koum eidel zréck. <code>nginx</code>, <code>php-fpm</code> an <code>emhttp</code> mat der Hand nei ze starten huet et geléist - an den Daemon an d'Startfichier <code>go</code> vun UnRAID derbäizesetzen huet et permanent gemaach.",
-            de: "Nach einem Konfig-Reset warf nginx einen 502 und PHP kam leer zurück. <code>nginx</code>, <code>php-fpm</code> und <code>emhttp</code> von Hand neu zu starten behob es - und den Daemon zur Startdatei <code>go</code> von UnRAID hinzuzufügen machte es dauerhaft.",
-            fr: "Après une réinitialisation de la config, nginx renvoyait une 502 et PHP revenait vide. Redémarrer <code>nginx</code>, <code>php-fpm</code> et <code>emhttp</code> à la main l'a corrigé - et ajouter le démon au fichier de démarrage <code>go</code> d'UnRAID l'a rendu permanent."
-        },
-        "project.unraid.trouble.btrfs.title": {
-            en: "Reviving the Btrfs pool",
-            pt: "Reanimar o pool Btrfs",
-            lu: "De Btrfs-Pool erëm zum Liewen erwächen",
-            de: "Den Btrfs-Pool wiederbeleben",
-            fr: "Réanimer le pool Btrfs"
-        },
-        "project.unraid.trouble.btrfs.desc": {
-            en: "The mirror refused to start with \"Too many wrong and/or missing disks.\" A fresh disk assignment (New Config, keeping the assignments) and reformatting the unmounted disks brought it back.",
-            pt: "O espelho recusava-se a arrancar com \"Too many wrong and/or missing disks.\" Uma nova atribuição de discos (New Config, mantendo as atribuições) e a reformatação dos discos não montados trouxe-o de volta.",
-            lu: "De Spigel huet refuséiert ze starten mat \"Too many wrong and/or missing disks.\" Eng nei Disk-Zouweisung (New Config, mat den Zouweisungen behalen) an d'Nei-Formatéiere vun den net gemounten Disken huet en zréckbruecht.",
-            de: "Der Spiegel weigerte sich zu starten mit \"Too many wrong and/or missing disks.\" Eine neue Disk-Zuweisung (New Config, unter Beibehaltung der Zuweisungen) und das Neuformatieren der nicht eingehängten Disks brachte ihn zurück.",
-            fr: "Le miroir refusait de démarrer avec \"Too many wrong and/or missing disks.\" Une nouvelle affectation des disques (New Config, en gardant les affectations) et le reformatage des disques non montés l'ont ramené."
-        },
-
-        "project.unraid.meta.title": {
-            en: "UnRAID Storage Server (NAS) | VidGuiCode",
-            pt: "Servidor de Armazenamento UnRAID (NAS) | VidGuiCode",
-            lu: "UnRAID Späicherserver (NAS) | VidGuiCode",
-            de: "UnRAID Speicherserver (NAS) | VidGuiCode",
-            fr: "Serveur de stockage UnRAID (NAS) | VidGuiCode"
-        },
-        "project.unraid.meta.desc": {
-            en: "School NAS project: an Intel 2U rack server running UnRAID with hardware RAID 5, Btrfs RAID 1, SMB shares, per-user permissions, and an iSCSI target.",
-            pt: "Projeto escolar de NAS: um servidor rack Intel 2U com UnRAID, RAID 5 por hardware, RAID 1 Btrfs, partilhas SMB, permissões por utilizador e um alvo iSCSI.",
-            lu: "Schoulprojet NAS: en Intel 2U Rackserver mat UnRAID, Hardware-RAID 5, Btrfs-RAID 1, SMB-Deelungen, Rechter pro Benotzer an engem iSCSI-Zil.",
-            de: "Schul-NAS-Projekt: ein Intel-2U-Rackserver mit UnRAID, Hardware-RAID 5, Btrfs-RAID 1, SMB-Freigaben, Rechten pro Benutzer und einem iSCSI-Ziel.",
-            fr: "Projet scolaire NAS : un serveur rack Intel 2U sous UnRAID avec RAID 5 matériel, RAID 1 Btrfs, partages SMB, permissions par utilisateur et une cible iSCSI."
-        },
-        "project.unraid.badge": {
-            en: "SCHOOL PROJECT",
-            pt: "PROJETO ESCOLAR",
-            lu: "SCHOULPROJET",
-            de: "SCHULPROJEKT",
-            fr: "PROJET SCOLAIRE"
-        },
-        "project.unraid.title": {
-            en: "UnRAID Storage Server (NAS)",
-            pt: "Servidor de Armazenamento UnRAID (NAS)",
-            lu: "UnRAID Späicherserver (NAS)",
-            de: "UnRAID Speicherserver (NAS)",
-            fr: "Serveur de stockage UnRAID (NAS)"
-        },
-        "project.unraid.subtitle": {
-            en: "We turned a bare rack server into a shared file server with per-user access and storage that could tolerate a drive failure. We verified that a Windows PC could use a network disk like a local drive.",
-            pt: "Transformámos um servidor de rack num servidor de ficheiros partilhado, com permissões por utilizador e armazenamento capaz de suportar a falha de um disco. Confirmámos que um PC com Windows conseguia usar um disco de rede como se fosse local.",
-            lu: "Mir hunn e blanke Rackserver an e gemeinsame Fichierserver ëmgebaut, mat Zougrëffsrechter pro Benotzer a Späicher, deen den Ausfall vun enger Festplack verkraafte konnt. Mir hu gepréift, datt e Windows-PC eng Festplack iwwer d’Netzwierk wéi eng lokal Festplack benotze konnt.",
-            de: "Wir bauten einen leeren Rackserver zu einem gemeinsamen Dateiserver mit individuellen Zugriffsrechten und Speicher um, der den Ausfall eines Laufwerks verkraften konnte. Wir prüften, ob ein Windows-PC ein Netzlaufwerk wie einen lokalen Datenträger nutzen konnte.",
-            fr: "Nous avons transformé un serveur rack nu en serveur de fichiers partagé, avec des accès par utilisateur et un stockage capable de supporter la panne d’un disque. Nous avons vérifié qu’un PC Windows pouvait utiliser un disque via le réseau comme un disque local."
-        },
-        "project.unraid.contribution": {
-            en: "I worked with Andrea to fit the drives and RAID controller, install UnRAID, and test file-share permissions and the iSCSI disk from Windows.",
-            pt: "Trabalhei com o Andrea para montar os discos e o controlador RAID, instalar o UnRAID e testar, a partir do Windows, as permissões das pastas partilhadas e o disco iSCSI.",
-            lu: "Ech hu mam Andrea d’Festplacken an de RAID-Controller agebaut, UnRAID installéiert an d’Zougrëffsrechter op déi gedeelt Classeuren an den iSCSI-Disk vu Windows aus getest.",
-            de: "Ich arbeitete mit Andrea daran, die Laufwerke und den RAID-Controller einzubauen, UnRAID zu installieren und die Zugriffsrechte der Dateifreigaben sowie den iSCSI-Datenträger unter Windows zu testen.",
-            fr: "J’ai travaillé avec Andrea pour installer les disques et le contrôleur RAID, mettre en place UnRAID et tester depuis Windows les droits d’accès aux dossiers partagés et le disque iSCSI."
-        },
-        "project.unraid.labBadge": {
-            en: "CLOUD INFRASTRUCTURE 2 · NAS",
-            pt: "CLOUD INFRASTRUCTURE 2 · NAS",
-            lu: "CLOUD INFRASTRUCTURE 2 · NAS",
-            de: "CLOUD INFRASTRUCTURE 2 · NAS",
-            fr: "CLOUD INFRASTRUCTURE 2 · NAS"
-        },
-        "project.unraid.section.overview.title": {
-            en: "Overview",
-            pt: "Visão geral",
-            lu: "Iwwersiicht",
-            de: "Überblick",
-            fr: "Aperçu"
-        },
-        "project.unraid.section.overview.body": {
-            en: "For the Cloud Infrastructure 2 module of my BTS Cloud Computing, my teammate and I turned a bare Intel 2U rack server into a shared storage server. We fitted the hardware, added hardware RAID for resilience, installed UnRAID, mounted it in a rack, and set up family file sharing. We also tested giving a Windows machine its own virtual disk over iSCSI.",
-            pt: "No módulo Cloud Infrastructure 2 do meu BTS Cloud Computing, eu e o meu colega transformámos um servidor rack Intel 2U vazio num servidor de armazenamento partilhado. Montámos o hardware, adicionámos RAID por hardware para resiliência, instalámos o UnRAID, colocámo-lo num rack e configurámos a partilha de ficheiros em família. Também testámos dar a uma máquina Windows o seu próprio disco virtual através de iSCSI.",
-            lu: "Fir de Modul Cloud Infrastructure 2 vu mengem BTS Cloud Computing hunn ech a mäi Teammember e blanke Intel 2U Rackserver an e gemeinsame Späicherserver verwandelt. Mir hunn d'Hardware agebaut, Hardware-RAID fir Resilienz bäigefüügt, UnRAID installéiert, en am Rack montéiert an d'Familljen-Dateideelung ageriicht. Mir hunn och getest enger Windows-Maschinn hiren eegene virtuelle Disk iwwer iSCSI ze ginn.",
-            de: "Für das Modul Cloud Infrastructure 2 meines BTS Cloud Computing verwandelten mein Teampartner und ich einen blanken Intel-2U-Rackserver in einen gemeinsam genutzten Speicher. Wir bauten die Hardware ein, ergänzten Hardware-RAID für Ausfallsicherheit, installierten UnRAID, montierten ihn im Rack und richteten die Familien-Dateifreigabe ein. Außerdem testeten wir, einer Windows-Maschine über iSCSI eine eigene virtuelle Festplatte zu geben.",
-            fr: "Pour le module Cloud Infrastructure 2 de mon BTS Cloud Computing, mon coéquipier et moi avons transformé un serveur rack Intel 2U nu en serveur de stockage partagé. Nous avons monté le matériel, ajouté un RAID matériel pour la résilience, installé UnRAID, placé le serveur dans un rack et configuré le partage de fichiers familial. Nous avons aussi testé l'attribution d'un disque virtuel à une machine Windows via iSCSI."
-        },
-        "project.unraid.section.hardware.title": {
-            en: "The Hardware",
-            pt: "O Hardware",
-            lu: "D'Hardware",
-            de: "Die Hardware",
-            fr: "Le matériel"
-        },
-        "project.unraid.section.hardware.body": {
-            en: "The machine we got is an <strong>Intel SR2600 2U rack server</strong> on an S5520UR board, with <strong>dual Intel Xeon X5650</strong> (12 cores total) and <strong>16 GB of DDR3 ECC</strong> across six channels. Staging meant fitting the RAM, the native SATA disks and the SAS disks, slotting the RAID controller into the PCIe riser, testing the redundant power supplies for failover, and going through the BIOS to make sure everything was detected before any OS touched the disks.",
-            pt: "A máquina que recebemos é um <strong>servidor rack Intel SR2600 2U</strong> com placa S5520UR, com <strong>dois Intel Xeon X5650</strong> (12 núcleos no total) e <strong>16 GB de DDR3 ECC</strong> em seis canais. A preparação envolveu montar a RAM, os discos SATA nativos e os discos SAS, encaixar o controlador RAID no riser PCIe, testar o failover das fontes de alimentação redundantes e percorrer a BIOS para garantir que tudo era detetado antes de qualquer SO tocar nos discos.",
-            lu: "D'Maschinn, déi mir kritt hunn, ass en <strong>Intel SR2600 2U Rackserver</strong> op enger S5520UR-Plack, mat <strong>zwee Intel Xeon X5650</strong> (12 Cores am Ganzen) an <strong>16 GB DDR3 ECC</strong> iwwer sechs Kanäl. De Staging huet bedeit, de RAM, déi native SATA-Disken an d'SAS-Disken anzebauen, de RAID-Controller an de PCIe-Riser ze setzen, d'redundant Stroumversuergung op Failover ze testen an duerch d'BIOS ze goen, fir sécher ze sinn datt alles erkannt gouf, ier en OS d'Disken beréiert huet.",
-            de: "Die Maschine, die wir bekamen, ist ein <strong>Intel-SR2600-2U-Rackserver</strong> auf einem S5520UR-Board, mit <strong>zwei Intel Xeon X5650</strong> (insgesamt 12 Kerne) und <strong>16 GB DDR3 ECC</strong> über sechs Kanäle. Das Staging hieß: den RAM, die nativen SATA-Disks und die SAS-Disks einbauen, den RAID-Controller in den PCIe-Riser setzen, die redundanten Netzteile auf Failover testen und durch das BIOS gehen, um sicherzustellen, dass alles erkannt wurde, bevor ein OS die Disks berührte.",
-            fr: "La machine que nous avons reçue est un <strong>serveur rack Intel SR2600 2U</strong> sur carte S5520UR, avec <strong>deux Intel Xeon X5650</strong> (12 cœurs au total) et <strong>16 Go de DDR3 ECC</strong> répartis sur six canaux. La préparation a consisté à monter la RAM, les disques SATA natifs et les disques SAS, à placer le contrôleur RAID dans le riser PCIe, à tester le basculement des alimentations redondantes et à parcourir le BIOS pour vérifier que tout était détecté avant qu'un OS ne touche aux disques."
-        },
-        "project.unraid.card.raid5.title": {
-            en: "Hardware RAID 5",
-            pt: "RAID 5 por hardware",
-            lu: "Hardware-RAID 5",
-            de: "Hardware-RAID 5",
-            fr: "RAID 5 matériel"
-        },
-        "project.unraid.card.raid5.body": {
-            en: "Three enterprise 15K SAS disks that a dedicated RAID controller presents as one logical volume. All the redundancy happens in hardware, so UnRAID just sees a single disk.",
-            pt: "Três discos SAS empresariais de 15K que um controlador RAID dedicado apresenta como um único volume lógico. Toda a redundância acontece em hardware, por isso o UnRAID vê apenas um disco.",
-            lu: "Dräi Enterprise-15K-SAS-Disken, déi en dedizéierte RAID-Controller als ee logesche Volume presentéiert. D'ganz Redundanz geschitt an der Hardware, also gesäit UnRAID just eng eenzeg Disk.",
-            de: "Drei Enterprise-15K-SAS-Disks, die ein dedizierter RAID-Controller als ein logisches Volume darstellt. Die gesamte Redundanz passiert in Hardware, also sieht UnRAID nur eine einzige Disk.",
-            fr: "Trois disques SAS 15K d'entreprise qu'un contrôleur RAID dédié présente comme un seul volume logique. Toute la redondance se fait en matériel, donc UnRAID ne voit qu'un seul disque."
-        },
-        "project.unraid.card.raid1.title": {
-            en: "Software RAID 1",
-            pt: "RAID 1 por software",
-            lu: "Software-RAID 1",
-            de: "Software-RAID 1",
-            fr: "RAID 1 logiciel"
-        },
-        "project.unraid.card.raid1.body": {
-            en: "Two native SATA disks mirrored as a Btrfs RAID 1 pool. Each disk holds a full copy, so losing one drive loses no data. This is where the Backup share lives.",
-            pt: "Dois discos SATA nativos espelhados como um pool Btrfs RAID 1. Cada disco guarda uma cópia completa, por isso perder um disco não perde dados. É aqui que vive a partilha Backup.",
-            lu: "Zwee native SATA-Disken, gespigelt als Btrfs-RAID-1-Pool. All Disk hält eng komplett Kopie, also verléiert een keng Daten, wann eng Disk ausfält. Hei läit d'Backup-Deelung.",
-            de: "Zwei native SATA-Disks, gespiegelt als Btrfs-RAID-1-Pool. Jede Disk hält eine vollständige Kopie, also gehen beim Ausfall einer Disk keine Daten verloren. Hier liegt die Backup-Freigabe.",
-            fr: "Deux disques SATA natifs en miroir sous forme de pool Btrfs RAID 1. Chaque disque garde une copie complète, donc perdre un disque ne perd aucune donnée. C'est ici que vit le partage Backup."
-        },
-        "project.unraid.section.os.title": {
-            en: "The Software: UnRAID",
-            pt: "O Software: UnRAID",
-            lu: "D'Software: UnRAID",
-            de: "Die Software: UnRAID",
-            fr: "Le logiciel : UnRAID"
-        },
-        "project.unraid.section.os.body": {
-            en: "The module ran as a comparison across teams. Several NAS platforms were on the table and each team took a different one. Ours was <strong>UnRAID</strong> by Lime Technology, a Linux-based NAS OS that is good at mixing disks of different sizes in one parity-protected array, with a friendly web UI, Docker, VMs and a plugin store (Community Apps). Alongside the build we dug into where a NAS fits, how <strong>DAS, NAS and SAN</strong> differ, why compute and storage get separated in production, and the trade-offs of UnRAID's paid licensing.",
-            pt: "O módulo funcionou como uma comparação entre equipas. Estavam disponíveis várias plataformas de NAS e cada equipa escolheu uma diferente. A nossa foi o <strong>UnRAID</strong> da Lime Technology, um SO de NAS baseado em Linux que combina bem discos de tamanhos diferentes num único array com proteção por paridade, com uma interface web amigável, Docker, VMs e uma loja de plugins (Community Apps). A par da construção, explorámos onde se encaixa um NAS, como diferem <strong>DAS, NAS e SAN</strong>, porque é que computação e armazenamento são separados em produção e os compromissos do licenciamento pago do UnRAID.",
-            lu: "De Modul war e Verglach tëscht den Equipen. E puer NAS-Plattforme stoungen zur Verfügung an all Equipe huet eng aner geholl. Eis war <strong>UnRAID</strong> vu Lime Technology, e Linux-baséierten NAS-OS, dee gutt Disken vu verschiddene Gréissten an engem eenzege Paritéits-geschützten Array mëscht, mat enger frëndlecher Web-UI, Docker, VMen an enger Plugin-Boutique (Community Apps). Niewent dem Build hu mir eis ugekuckt, wou e NAS passt, wéi <strong>DAS, NAS a SAN</strong> ënnerscheeden, firwat Berechnung a Späicher an der Produktioun getrennt ginn, an d'Ofwiegunge vun UnRAID sengem bezuelte Lizenzmodell.",
-            de: "Das Modul lief als Vergleich zwischen den Teams. Mehrere NAS-Plattformen standen zur Verfügung und jedes Team nahm eine andere. Unsere war <strong>UnRAID</strong> von Lime Technology, ein Linux-basiertes NAS-OS, das gut darin ist, Disks unterschiedlicher Größe in einem paritätsgeschützten Array zu mischen, mit einer freundlichen Web-UI, Docker, VMs und einem Plugin-Store (Community Apps). Neben dem Aufbau haben wir uns angesehen, wo ein NAS passt, wie sich <strong>DAS, NAS und SAN</strong> unterscheiden, warum Rechenleistung und Speicher in der Produktion getrennt werden, und die Kompromisse von UnRAIDs kostenpflichtigem Lizenzmodell.",
-            fr: "Le module s'est déroulé comme une comparaison entre les équipes. Plusieurs plateformes NAS étaient disponibles et chaque équipe en a pris une différente. La nôtre était <strong>UnRAID</strong> de Lime Technology, un OS de NAS basé sur Linux qui sait bien mélanger des disques de tailles différentes dans un même array protégé par parité, avec une interface web conviviale, Docker, des VM et une boutique de plugins (Community Apps). En parallèle de la construction, nous avons creusé où se situe un NAS, en quoi diffèrent <strong>DAS, NAS et SAN</strong>, pourquoi le calcul et le stockage sont séparés en production, et les compromis de la licence payante d'UnRAID."
-        },
-        "project.unraid.section.sharing.title": {
-            en: "File Sharing & Permissions",
-            pt: "Partilha de Ficheiros e Permissões",
-            lu: "Fichier-Deelung & Rechter",
-            de: "Dateifreigabe & Berechtigungen",
-            fr: "Partage de fichiers et permissions"
-        },
-        "project.unraid.section.sharing.body": {
-            en: "The setup was a family with three accounts and four SMB shares. <code>Photos</code>, <code>Media</code> and <code>Documents</code> live on the big RAID 5 array, and <code>Backup</code> sits on the mirrored RAID 1 pool. The two parent accounts get full read/write, while the child account is read-only on the libraries and can't touch Backup at all. Every share works straight from Windows, Linux and macOS, and we checked both the transfers and the permission limits with real test files.",
-            pt: "O cenário era uma família com três contas e quatro partilhas SMB. <code>Photos</code>, <code>Media</code> e <code>Documents</code> ficam no grande array RAID 5, e <code>Backup</code> fica no pool RAID 1 espelhado. As duas contas de pais têm leitura/escrita total, enquanto a conta da criança é só de leitura nas bibliotecas e não pode tocar no Backup. Cada partilha funciona diretamente a partir de Windows, Linux e macOS, e verificámos tanto as transferências como os limites de permissões com ficheiros de teste reais.",
-            lu: "D'Szenario war eng Famill mat dräi Konten a véier SMB-Deelungen. <code>Photos</code>, <code>Media</code> an <code>Documents</code> leien um grousse RAID-5-Array, an <code>Backup</code> um gespigelte RAID-1-Pool. Déi zwee Elteren-Konten kréien voll Lies-/Schreifrechter, wärend d'Kannerkont nëmme-liesen op de Bibliothéiken ass a guer net op de Backup zougräife kann. All Deelung funktionnéiert direkt vu Windows, Linux a macOS, a mir hunn souwuel d'Transferten wéi och d'Rechtergrenze mat richtegen Testfichiere kontrolléiert.",
-            de: "Das Szenario war eine Familie mit drei Konten und vier SMB-Freigaben. <code>Photos</code>, <code>Media</code> und <code>Documents</code> liegen auf dem großen RAID-5-Array, und <code>Backup</code> sitzt auf dem gespiegelten RAID-1-Pool. Die beiden Elternkonten bekommen vollen Lese-/Schreibzugriff, während das Kinderkonto auf den Bibliotheken nur lesend ist und Backup gar nicht anfassen kann. Jede Freigabe funktioniert direkt von Windows, Linux und macOS, und wir haben sowohl die Übertragungen als auch die Berechtigungsgrenzen mit echten Testdateien geprüft.",
-            fr: "Le scénario était une famille avec trois comptes et quatre partages SMB. <code>Photos</code>, <code>Media</code> et <code>Documents</code> vivent sur le grand array RAID 5, et <code>Backup</code> se trouve sur le pool RAID 1 en miroir. Les deux comptes parents ont un accès complet en lecture/écriture, tandis que le compte enfant est en lecture seule sur les bibliothèques et ne peut pas toucher à Backup. Chaque partage fonctionne directement depuis Windows, Linux et macOS, et nous avons vérifié à la fois les transferts et les limites de permissions avec de vrais fichiers de test."
-        },
-        "project.unraid.section.iscsi.title": {
-            en: "iSCSI Block Storage",
-            pt: "Armazenamento em Bloco iSCSI",
-            lu: "iSCSI-Block-Späicher",
-            de: "iSCSI-Blockspeicher",
-            fr: "Stockage en bloc iSCSI"
-        },
-        "project.unraid.section.iscsi.body": {
-            en: "On top of file shares, we handed out <strong>block storage over iSCSI</strong>. UnRAID has no target built in, so we added a Community Apps plugin, created a file-based LUN on the hardware RAID 5 array, and published it as a target with an ACL locked to one approved Windows initiator (by IQN). On Windows the LUN turns up in Disk Management like a brand-new local disk, so we initialised it, formatted it NTFS, and copied files over to prove the whole path works. The page also breaks down how <strong>iSCSI compares to NFS and SMB</strong>: block versus file, and who actually owns the filesystem.",
-            pt: "Além das partilhas de ficheiros, disponibilizámos <strong>armazenamento em bloco por iSCSI</strong>. O UnRAID não tem alvo integrado, por isso adicionámos um plugin do Community Apps, criámos um LUN baseado em ficheiro no array RAID 5 por hardware e publicámo-lo como alvo com uma ACL restrita a um iniciador Windows aprovado (por IQN). No Windows, o LUN aparece no Gestor de Discos como um disco local novo, por isso inicializámo-lo, formatámos em NTFS e copiámos ficheiros para provar que todo o caminho funciona. A página também explica como o <strong>iSCSI se compara a NFS e SMB</strong>: bloco versus ficheiro, e quem é realmente dono do sistema de ficheiros.",
-            lu: "Niewent de Fichier-Deelunge hu mir <strong>Block-Späicher iwwer iSCSI</strong> zur Verfügung gestallt. UnRAID huet keen agebaute Zil, also hu mir e Community-Apps-Plugin derbäigesat, en Datei-baséierte LUN um Hardware-RAID-5-Array erstallt an et als Zil publizéiert mat enger ACL, déi op ee guttgeheeschene Windows-Initiator (iwwer IQN) limitéiert ass. Op Windows erschéngt de LUN am Disk Management wéi eng nei lokal Disk, also hu mir en initialiséiert, an NTFS formatéiert a Fichiere kopéiert, fir ze beweisen datt de ganze Wee funktionnéiert. D'Säit erkläert och, wéi <strong>iSCSI mat NFS a SMB</strong> vergläicht: Block versus Datei, a wien de Fichiersystem tatsächlech besëtzt.",
-            de: "Zusätzlich zu den Dateifreigaben stellten wir <strong>Blockspeicher über iSCSI</strong> bereit. UnRAID hat kein Ziel eingebaut, also fügten wir ein Community-Apps-Plugin hinzu, erstellten ein dateibasiertes LUN auf dem Hardware-RAID-5-Array und veröffentlichten es als Ziel mit einer ACL, die auf einen freigegebenen Windows-Initiator (per IQN) beschränkt ist. Unter Windows taucht das LUN in der Datenträgerverwaltung wie eine brandneue lokale Disk auf, also initialisierten wir es, formatierten es NTFS und kopierten Dateien hinüber, um zu beweisen, dass der ganze Weg funktioniert. Die Seite erklärt auch, wie sich <strong>iSCSI mit NFS und SMB</strong> vergleicht: Block versus Datei, und wem das Dateisystem tatsächlich gehört.",
-            fr: "En plus des partages de fichiers, nous avons fourni du <strong>stockage en bloc via iSCSI</strong>. UnRAID n'a pas de cible intégrée, nous avons donc ajouté un plugin Community Apps, créé un LUN basé sur fichier sur l'array RAID 5 matériel et l'avons publié comme cible avec une ACL limitée à un seul initiateur Windows approuvé (par IQN). Sous Windows, le LUN apparaît dans le Gestionnaire de disques comme un tout nouveau disque local, nous l'avons donc initialisé, formaté en NTFS et y avons copié des fichiers pour prouver que tout le chemin fonctionne. La page explique aussi comment <strong>iSCSI se compare à NFS et SMB</strong> : bloc contre fichier, et qui possède vraiment le système de fichiers."
-        },
-        "project.unraid.section.management.title": {
-            en: "Rack & Remote Management",
-            pt: "Rack e Gestão Remota",
-            lu: "Rack & Fernverwaltung",
-            de: "Rack & Fernverwaltung",
-            fr: "Rack et gestion à distance"
-        },
-        "project.unraid.section.management.body": {
-            en: "Once it was working on the bench, the server went onto rails in a 24U rack with tidy cabling for the data NIC, the RAID controller's management port and the out-of-band link. Remote management runs over <strong>Intel RMM3</strong> (IPMI 2.0), which gives remote KVM, power control and BIOS access even when the OS is down, next to the UnRAID web interface for everyday admin.",
-            pt: "Assim que ficou a funcionar na bancada, o servidor foi montado em calhas num rack de 24U com cablagem organizada para a NIC de dados, a porta de gestão do controlador RAID e a ligação out-of-band. A gestão remota corre sobre <strong>Intel RMM3</strong> (IPMI 2.0), que dá KVM remoto, controlo de energia e acesso à BIOS mesmo com o SO desligado, ao lado da interface web do UnRAID para a administração do dia a dia.",
-            lu: "Soubal et op der Bench gelaf ass, ass de Server op Schinnen an engem 24U-Rack montéiert ginn, mat propperer Verkabelung fir d'Daten-NIC, de Verwaltungsport vum RAID-Controller an de Out-of-Band-Link. D'Fernverwaltung leeft iwwer <strong>Intel RMM3</strong> (IPMI 2.0), dat Fern-KVM, Stroumkontroll a BIOS-Zougang gëtt, och wann den OS ënnen ass, niewent der UnRAID-Web-Interface fir d'deeglech Administratioun.",
-            de: "Sobald er auf dem Tisch lief, kam der Server auf Schienen in ein 24U-Rack, mit sauberer Verkabelung für die Daten-NIC, den Management-Port des RAID-Controllers und die Out-of-Band-Verbindung. Die Fernverwaltung läuft über <strong>Intel RMM3</strong> (IPMI 2.0), das Remote-KVM, Stromsteuerung und BIOS-Zugriff bietet, selbst wenn das OS aus ist, neben der UnRAID-Weboberfläche für die tägliche Administration.",
-            fr: "Une fois qu'il fonctionnait sur l'établi, le serveur est passé sur rails dans un rack 24U, avec un câblage soigné pour la NIC de données, le port de gestion du contrôleur RAID et le lien hors bande. La gestion à distance s'appuie sur <strong>Intel RMM3</strong> (IPMI 2.0), qui offre le KVM distant, le contrôle de l'alimentation et l'accès au BIOS même quand l'OS est éteint, aux côtés de l'interface web UnRAID pour l'administration quotidienne."
-        },
-        "project.unraid.section.troubleshooting.title": {
-            en: "Problems Worth Remembering",
-            pt: "Problemas que Vale a Pena Lembrar",
-            lu: "Problemer déi sech ze erënnere loune",
-            de: "Probleme, die im Gedächtnis bleiben",
-            fr: "Des problèmes à retenir"
-        },
-        "project.unraid.sidebar.tech.unraid": {
-            en: "UnRAID (Lime Technology)",
-            pt: "UnRAID (Lime Technology)",
-            lu: "UnRAID (Lime Technology)",
-            de: "UnRAID (Lime Technology)",
-            fr: "UnRAID (Lime Technology)"
-        },
-        "project.unraid.sidebar.tech.server": {
-            en: "Intel SR2600 2U · Dual Xeon X5650",
-            pt: "Intel SR2600 2U · Dois Xeon X5650",
-            lu: "Intel SR2600 2U · Zwee Xeon X5650",
-            de: "Intel SR2600 2U · Zwei Xeon X5650",
-            fr: "Intel SR2600 2U · Deux Xeon X5650"
-        },
-        "project.unraid.sidebar.tech.areca": {
-            en: "Areca ARC-1880 RAID 5",
-            pt: "Areca ARC-1880 RAID 5",
-            lu: "Areca ARC-1880 RAID 5",
-            de: "Areca ARC-1880 RAID 5",
-            fr: "Areca ARC-1880 RAID 5"
-        },
-        "project.unraid.sidebar.tech.btrfs": {
-            en: "Btrfs RAID 1 mirror",
-            pt: "Espelho Btrfs RAID 1",
-            lu: "Btrfs-RAID-1-Spigel",
-            de: "Btrfs-RAID-1-Spiegel",
-            fr: "Miroir Btrfs RAID 1"
-        },
-        "project.unraid.sidebar.tech.smb": {
-            en: "SMB file shares",
-            pt: "Partilhas de ficheiros SMB",
-            lu: "SMB-Fichier-Deelungen",
-            de: "SMB-Dateifreigaben",
-            fr: "Partages de fichiers SMB"
-        },
-        "project.unraid.sidebar.tech.iscsi": {
-            en: "iSCSI target / initiator",
-            pt: "Alvo / iniciador iSCSI",
-            lu: "iSCSI-Zil / -Initiator",
-            de: "iSCSI-Ziel / -Initiator",
-            fr: "Cible / initiateur iSCSI"
-        },
-        "project.unraid.sidebar.tech.rmm": {
-            en: "Intel RMM3 (IPMI 2.0)",
-            pt: "Intel RMM3 (IPMI 2.0)",
-            lu: "Intel RMM3 (IPMI 2.0)",
-            de: "Intel RMM3 (IPMI 2.0)",
-            fr: "Intel RMM3 (IPMI 2.0)"
-        },
-        "project.unraid.sidebar.config.title": {
-            en: "Key Configuration",
-            pt: "Configuração Principal",
-            lu: "Haaptkonfiguratioun",
-            de: "Wichtige Konfiguration",
-            fr: "Configuration clé"
-        },
-        "project.unraid.sidebar.config.hwRaid": {
-            en: "Hardware RAID 5 (XFS, 280 GB)",
-            pt: "RAID 5 por hardware (XFS, 280 GB)",
-            lu: "Hardware-RAID 5 (XFS, 280 GB)",
-            de: "Hardware-RAID 5 (XFS, 280 GB)",
-            fr: "RAID 5 matériel (XFS, 280 Go)"
-        },
-        "project.unraid.sidebar.config.swRaid": {
-            en: "Software RAID 1 (Btrfs, 160 GB)",
-            pt: "RAID 1 por software (Btrfs, 160 GB)",
-            lu: "Software-RAID 1 (Btrfs, 160 GB)",
-            de: "Software-RAID 1 (Btrfs, 160 GB)",
-            fr: "RAID 1 logiciel (Btrfs, 160 Go)"
-        },
-        "project.unraid.sidebar.config.shares": {
-            en: "4 SMB shares, multi-platform",
-            pt: "4 partilhas SMB, multiplataforma",
-            lu: "4 SMB-Deelungen, Multi-Plattform",
-            de: "4 SMB-Freigaben, plattformübergreifend",
-            fr: "4 partages SMB, multiplateforme"
-        },
-        "project.unraid.sidebar.config.rbac": {
-            en: "Per-user access control",
-            pt: "Controlo de acesso por utilizador",
-            lu: "Zougangskontroll pro Benotzer",
-            de: "Zugriffskontrolle pro Benutzer",
-            fr: "Contrôle d'accès par utilisateur"
-        },
-        "project.unraid.sidebar.config.iscsi": {
-            en: "iSCSI LUN on RAID 5",
-            pt: "LUN iSCSI no RAID 5",
-            lu: "iSCSI-LUN um RAID 5",
-            de: "iSCSI-LUN auf RAID 5",
-            fr: "LUN iSCSI sur RAID 5"
-        },
-        "project.unraid.sidebar.config.oob": {
-            en: "Out-of-band management",
-            pt: "Gestão out-of-band",
-            lu: "Out-of-Band-Verwaltung",
-            de: "Out-of-Band-Verwaltung",
-            fr: "Gestion hors bande"
-        },
-        "project.unraid.sidebar.learned.title": {
-            en: "What I Practiced",
-            pt: "O Que Pratiquei",
-            lu: "Wat ech geüübt hunn",
-            de: "Was ich geübt habe",
-            fr: "Ce que j'ai pratiqué"
-        },
-        "project.unraid.sidebar.learned.staging": {
-            en: "Bare-metal server staging",
-            pt: "Preparação de servidor bare-metal",
-            lu: "Bare-Metal-Server-Opbau",
-            de: "Bare-Metal-Server-Staging",
-            fr: "Préparation de serveur bare-metal"
-        },
-        "project.unraid.sidebar.learned.raid": {
-            en: "Hardware vs. software RAID",
-            pt: "RAID por hardware vs. software",
-            lu: "Hardware- vs. Software-RAID",
-            de: "Hardware- vs. Software-RAID",
-            fr: "RAID matériel vs. logiciel"
-        },
-        "project.unraid.sidebar.learned.block": {
-            en: "Block vs. file storage",
-            pt: "Armazenamento em bloco vs. ficheiro",
-            lu: "Block- vs. Datei-Späicher",
-            de: "Block- vs. Datei-Speicher",
-            fr: "Stockage en bloc vs. fichier"
-        },
-        "project.unraid.sidebar.learned.rack": {
-            en: "Rack mounting & cabling",
-            pt: "Montagem em rack e cablagem",
-            lu: "Rack-Montage & Verkabelung",
-            de: "Rack-Montage & Verkabelung",
-            fr: "Montage en rack et câblage"
-        },
-        "project.unraid.sidebar.learned.troubleshoot": {
-            en: "Linux service troubleshooting",
-            pt: "Resolução de problemas de serviços Linux",
-            lu: "Linux-Service-Fehlersich",
-            de: "Linux-Dienst-Fehlerbehebung",
-            fr: "Dépannage des services Linux"
-        },
-        "project.unraid.image.server.caption": {
-            en: "The Intel SR2600 opened up during staging, showing the dual-CPU mainboard, the DDR3 modules and the front drive bays.",
-            pt: "O Intel SR2600 aberto durante a preparação, a mostrar a placa principal de dois CPUs, os módulos DDR3 e as baias de discos frontais.",
-            lu: "Den Intel SR2600 opgemaach beim Staging, weist de Mainboard mat zwee CPUen, d'DDR3-Moduler an déi vir Disk-Baien.",
-            de: "Der geöffnete Intel SR2600 während des Stagings, mit dem Dual-CPU-Mainboard, den DDR3-Modulen und den vorderen Laufwerksschächten.",
-            fr: "L'Intel SR2600 ouvert pendant la préparation, montrant la carte mère à deux CPU, les modules DDR3 et les baies de disques avant."
-        },
-        "project.unraid.image.areca.caption": {
-            en: "The Areca ARC-1880 on its PCIe riser. This card is what builds and owns the RAID 5 array in hardware.",
-            pt: "O Areca ARC-1880 no seu riser PCIe. Esta placa é o que constrói e gere o array RAID 5 em hardware.",
-            lu: "De Areca ARC-1880 op sengem PCIe-Riser. Dës Kaart ass dat, wat den RAID-5-Array an der Hardware opbaut a verwalt.",
-            de: "Der Areca ARC-1880 auf seinem PCIe-Riser. Diese Karte baut und verwaltet das RAID-5-Array in Hardware.",
-            fr: "L'Areca ARC-1880 sur son riser PCIe. C'est cette carte qui construit et gère l'array RAID 5 en matériel."
-        },
-        "project.unraid.image.iscsi.caption": {
-            en: "The iSCSI LUN showing up on Windows as a fresh, unallocated local disk, ready to initialise and format.",
-            pt: "O LUN iSCSI a aparecer no Windows como um disco local novo e não alocado, pronto a inicializar e formatar.",
-            lu: "De iSCSI-LUN, deen op Windows als nei, net zougedeelt lokal Disk erschéngt, prett fir z'initialiséieren an ze formatéieren.",
-            de: "Das iSCSI-LUN, das unter Windows als frische, nicht zugewiesene lokale Disk auftaucht, bereit zum Initialisieren und Formatieren.",
-            fr: "Le LUN iSCSI apparaissant sous Windows comme un disque local neuf et non alloué, prêt à être initialisé et formaté."
-        },
-        "project.unraid.section.assets.title": {
-            en: "Deliverables & Material",
-            pt: "Entregáveis e Material",
-            lu: "Liwwerungen & Material",
-            de: "Ergebnisse & Material",
-            fr: "Livrables et matériel"
-        },
-        "project.unraid.section.assets.body": {
-            en: "Public PDF exports of the technical documentation and presentation used for the module delivery.",
-            pt: "Exportações PDF públicas da documentação técnica e da apresentação usadas para a entrega do módulo.",
-            lu: "Ëffentlech PDF-Exporter vun der technescher Dokumentatioun an der Presentatioun, déi fir d'Ofgab vum Modul benotzt goufen.",
-            de: "Öffentliche PDF-Exporte der technischen Dokumentation und der Präsentation, die für die Modulabgabe verwendet wurden.",
-            fr: "Exports PDF publics de la documentation technique et de la présentation utilisées pour la remise du module."
-        },
-        "project.unraid.asset.documentation.title": {
-            en: "Technical Documentation",
-            pt: "Documentação Técnica",
-            lu: "Technesch Dokumentatioun",
-            de: "Technische Dokumentation",
-            fr: "Documentation technique"
-        },
-        "project.unraid.asset.documentation.desc": {
-            en: "The full build documentation, covering research, hardware staging, RAID setup, UnRAID configuration, file sharing and the iSCSI test.",
-            pt: "A documentação completa da construção, abrangendo pesquisa, preparação de hardware, configuração de RAID, configuração do UnRAID, partilha de ficheiros e o teste iSCSI.",
-            lu: "Déi komplett Build-Dokumentatioun, mat Recherche, Hardware-Staging, RAID-Opbau, UnRAID-Konfiguratioun, Fichier-Deelung an dem iSCSI-Test.",
-            de: "Die vollständige Build-Dokumentation, mit Recherche, Hardware-Staging, RAID-Einrichtung, UnRAID-Konfiguration, Dateifreigabe und dem iSCSI-Test.",
-            fr: "La documentation complète de la construction, couvrant la recherche, la préparation du matériel, la configuration RAID, la configuration UnRAID, le partage de fichiers et le test iSCSI."
-        },
-        "project.unraid.asset.documentation.button": {
-            en: "Download Documentation (PDF)",
-            pt: "Descarregar Documentação (PDF)",
-            lu: "Dokumentatioun eroflueden (PDF)",
-            de: "Dokumentation herunterladen (PDF)",
-            fr: "Télécharger la documentation (PDF)"
-        },
-        "project.unraid.asset.presentation.title": {
-            en: "Presentation",
-            pt: "Apresentação",
-            lu: "Presentatioun",
-            de: "Präsentation",
-            fr: "Présentation"
-        },
-        "project.unraid.asset.presentation.desc": {
-            en: "The slide deck used to present and demonstrate the storage server at the end of the module.",
-            pt: "O conjunto de slides usado para apresentar e demonstrar o servidor de armazenamento no final do módulo.",
-            lu: "D'Folie-Set, dat benotzt gouf, fir de Späicherserver um Enn vum Modul ze presentéieren an ze weisen.",
-            de: "Die Foliensammlung, mit der der Speicherserver am Ende des Moduls vorgestellt und demonstriert wurde.",
-            fr: "Le jeu de diapositives utilisé pour présenter et démontrer le serveur de stockage à la fin du module."
-        },
-        "project.unraid.asset.presentation.button": {
-            en: "Download Presentation (PDF)",
-            pt: "Descarregar Apresentação (PDF)",
-            lu: "Presentatioun eroflueden (PDF)",
-            de: "Präsentation herunterladen (PDF)",
-            fr: "Télécharger la présentation (PDF)"
-        }
-    };
-
-    if (typeof translations === 'undefined') {
-        globalThis.translations = {};
+Object.assign(translations, {
+    "project.unraid-nas.problem": {
+        en: "Our lab simulated a family sharing photos and documents. Parents needed to edit files and manage backups. The child account needed to open the files without changing them.",
+        pt: "O exercício simulava uma família que partilha fotografias e documentos. Os pais precisavam de editar ficheiros e gerir cópias de segurança. A conta da criança devia abrir os ficheiros sem os alterar.",
+        lu: "Am Labo hu mir eng Famill simuléiert, déi Fotoen an Dokumenter deelt. D’Eltere sollte Fichieren änneren a Backupe verwalten. Mam Kannerkont sollt een d’Fichiere just kucke kënnen.",
+        de: "Im Labor simulierten wir eine Familie, die Fotos und Dokumente teilt. Die Eltern sollten Dateien bearbeiten und Sicherungen verwalten können. Das Kinderkonto sollte die Dateien nur lesen dürfen.",
+        fr: "Notre exercice simulait une famille qui partage des photos et des documents. Les parents devaient pouvoir modifier les fichiers et gérer les sauvegardes. Le compte enfant devait pouvoir lire les fichiers sans les modifier."
+    },
+    "project.unraid-nas.role": {
+        en: "Andrea and I fitted the drives and storage controller, installed UnRAID and mounted the server in a rack. We set up three accounts and tested the permissions with real files.",
+        pt: "O Andrea e eu montámos os discos e a controladora, instalámos o UnRAID e colocámos o servidor num bastidor. Criámos três contas e testámos as permissões com ficheiros reais.",
+        lu: "Den Andrea an ech hunn d’Disken an de Controller agebaut, UnRAID installéiert an de Server an de Rack gesat. Mir hunn dräi Konten ageriicht an d’Rechter mat richtege Fichiere getest.",
+        de: "Andrea und ich bauten Laufwerke und Controller ein, installierten UnRAID und montierten den Server im Rack. Wir richteten drei Konten ein und prüften die Rechte mit echten Dateien.",
+        fr: "Andrea et moi avons monté les disques et le contrôleur, installé UnRAID et fixé le serveur dans une baie. Nous avons créé trois comptes et testé les droits avec de vrais fichiers."
+    },
+    "project.unraid-nas.result": {
+        en: "The child account could read the shared files and could not open the backup folder. We also gave one Windows computer a separate network disk and copied files to it.",
+        pt: "A conta da criança podia ler os ficheiros partilhados e não tinha acesso às cópias de segurança. Também atribuímos um disco de rede a um computador Windows e copiámos ficheiros para lá.",
+        lu: "De Kannerkont konnt déi gemeinsam Fichiere liesen an hat keen Zougrëff op de Backup-Dossier. Mir hunn och engem Windows-PC eng eegen Netzwierkdisk zougewisen a Fichieren drop kopéiert.",
+        de: "Das Kinderkonto konnte die gemeinsamen Dateien lesen und hatte keinen Zugriff auf den Sicherungsordner. Zusätzlich wiesen wir einem Windows-PC ein eigenes Netzlaufwerk zu und kopierten Dateien darauf.",
+        fr: "Le compte enfant pouvait lire les fichiers partagés sans pouvoir ouvrir le dossier de sauvegarde. Nous avons aussi attribué un disque réseau distinct à un ordinateur Windows et copié des fichiers dessus."
+    },
+    "project.unraid-nas.hardware.title": {
+        en: "Check the hardware before installation",
+        pt: "Verificar o equipamento antes da instalação",
+        lu: "D’Hardware virun der Installatioun kontrolléieren",
+        de: "Hardware vor der Installation prüfen",
+        fr: "Vérifier le matériel avant l’installation"
+    },
+    "project.unraid-nas.arrays.title": {
+        en: "Why we used two disk layouts",
+        pt: "Porque agrupámos os discos de duas formas",
+        lu: "Firwat mir d’Disken anescht gruppéiert hunn",
+        de: "Warum wir die Platten unterschiedlich gruppiert haben",
+        fr: "Pourquoi nous avons séparé les disques en deux groupes"
+    },
+    "project.unraid-nas.sharing.title": {
+        en: "Share a folder or a whole disk",
+        pt: "Partilhar uma pasta ou um disco inteiro",
+        lu: "En Dossier oder eng ganz Disk deelen",
+        de: "Ordner oder ein ganzes Laufwerk freigeben",
+        fr: "Partager un dossier ou un disque entier"
+    },
+    "project.unraid-nas.image1": {
+        en: "Inside the Intel SR2600 before it went into the rack.",
+        pt: "O interior do Intel SR2600 antes da montagem no bastidor.",
+        lu: "Den Intel SR2600 vu bannen, éier en an de Rack koum.",
+        de: "Das Innere des Intel SR2600 vor dem Einbau ins Rack.",
+        fr: "L’intérieur de l’Intel SR2600 avant son montage en baie."
+    },
+    "project.unraid-nas.image2": {
+        en: "The Areca ARC-1880 controller manages the three SAS disks.",
+        pt: "A controladora Areca ARC-1880 gere os três discos SAS.",
+        lu: "Den Areca ARC-1880 geréiert déi dräi SAS-Disken.",
+        de: "Der Areca ARC-1880 verwaltet die drei SAS-Festplatten.",
+        fr: "Le contrôleur Areca ARC-1880 gère les trois disques SAS."
+    },
+    "project.unraid-nas.image3": {
+        en: "Windows sees the network storage as a disk.",
+        pt: "O Windows reconhece o armazenamento de rede como um disco.",
+        lu: "Windows erkennt de Späicher am Reseau als Disk.",
+        de: "Windows erkennt den Netzwerkspeicher als Festplatte.",
+        fr: "Windows reconnaît le stockage réseau comme un disque."
+    },
+    "project.unraid-nas.story.title": {
+        en: "UnRAID NAS",
+        pt: "UnRAID NAS",
+        lu: "UnRAID NAS",
+        de: "UnRAID NAS",
+        fr: "UnRAID NAS"
+    },
+    "project.unraid-nas.story.lead": {
+        en: "In a lab exercise, we built a file server for a family sharing photos and documents.",
+        pt: "Num exercício de laboratório, montámos um servidor para uma família partilhar fotos e documentos.",
+        lu: "Am Labo hu mir e Server gebaut, op deem eng Famill Fotoen an Dokumenter deele kann.",
+        de: "Im Labor haben wir einen Dateiserver für eine Familie gebaut, die Fotos und Dokumente teilen möchte.",
+        fr: "Au laboratoire, nous avons assemblé un serveur pour partager des photos et des documents en famille."
+    },
+    "project.unraid-nas.story.work": {
+        en: "Andrea and I installed the drives and set up access. The child account could view photos without changing them or opening backups.",
+        pt: "Eu e o Andrea instalámos os discos e configurámos os acessos. A conta da criança podia ver as fotos sem as alterar nem abrir as cópias de segurança.",
+        lu: "Den Andrea an ech hunn d’Disken agebaut an d’Rechter ageriicht. De Kannerkont konnt Fotoe kucken, awer weder änneren nach Backuppen opmaachen.",
+        de: "Andrea und ich haben die Platten eingebaut und die Zugriffe eingerichtet. Das Kinderkonto konnte Fotos ansehen, aber weder ändern noch Sicherungen öffnen.",
+        fr: "Avec Andrea, nous avons installé les disques et réglé les accès. Le compte enfant pouvait voir les photos sans les modifier ni ouvrir les sauvegardes."
+    },
+    "project.unraid-nas.story.problem": {
+        en: "One server, different permissions",
+        pt: "Um servidor com permissões diferentes",
+        lu: "Ee Server mat verschiddene Rechter",
+        de: "Ein Server mit verschiedenen Zugriffsrechten",
+        fr: "Un serveur et des droits différents"
+    },
+    "project.unraid-nas.story.role": {
+        en: "From loose drives to a rack",
+        pt: "Dos discos soltos ao bastidor",
+        lu: "Vun eenzelen Diske bis an de Rack",
+        de: "Von einzelnen Platten bis ins Rack",
+        fr: "Des disques au montage en baie"
+    },
+    "project.unraid-nas.story.result": {
+        en: "What the child account could open",
+        pt: "O que a conta da criança podia abrir",
+        lu: "Wat de Kannerkont opmaache konnt",
+        de: "Was das Kinderkonto öffnen konnte",
+        fr: "Ce que le compte enfant pouvait ouvrir"
+    },
+    "project.unraid-nas.demo.title": {
+        en: "Who can open each folder?",
+        pt: "Quem pode abrir cada pasta?",
+        lu: "Wie kann déi eenzel Dossieren opmaachen?",
+        de: "Wer darf welchen Ordner öffnen?",
+        fr: "Qui peut ouvrir chaque dossier ?"
+    },
+    "project.unraid-nas.demo.hint": {
+        en: "Switch accounts to compare the permissions we tested in the lab.",
+        pt: "Muda de conta para comparar as permissões que testámos no laboratório.",
+        lu: "Wiessel de Kont fir d’Rechter ze vergläichen, déi mir am Labo getest hunn.",
+        de: "Wechsle das Konto, um die im Labor getesteten Rechte zu vergleichen.",
+        fr: "Changez de compte pour comparer les droits testés en laboratoire."
+    },
+    "project.unraid-nas.demo.parent": {
+        en: "Parent",
+        pt: "Progenitor",
+        lu: "Elterendeel",
+        de: "Elternteil",
+        fr: "Parent"
+    },
+    "project.unraid-nas.demo.child": {
+        en: "Child",
+        pt: "Criança",
+        lu: "Kand",
+        de: "Kind",
+        fr: "Enfant"
+    },
+    "project.unraid-nas.demo.photos": {
+        en: "Photos",
+        pt: "Fotografias",
+        lu: "Fotoen",
+        de: "Fotos",
+        fr: "Photos"
+    },
+    "project.unraid-nas.demo.media": {
+        en: "Media",
+        pt: "Multimédia",
+        lu: "Medien",
+        de: "Medien",
+        fr: "Médias"
+    },
+    "project.unraid-nas.demo.documents": {
+        en: "Documents",
+        pt: "Documentos",
+        lu: "Dokumenter",
+        de: "Dokumente",
+        fr: "Documents"
+    },
+    "project.unraid-nas.demo.backup": {
+        en: "Backups",
+        pt: "Cópias de segurança",
+        lu: "Backuppen",
+        de: "Sicherungen",
+        fr: "Sauvegardes"
+    },
+    "project.unraid-nas.demo.edit": {
+        en: "Read and write",
+        pt: "Ler e escrever",
+        lu: "Liesen a schreiwen",
+        de: "Lesen und schreiben",
+        fr: "Lecture et écriture"
+    },
+    "project.unraid-nas.demo.read": {
+        en: "Read only",
+        pt: "Só de leitura",
+        lu: "Nëmme liesen",
+        de: "Nur lesen",
+        fr: "Lecture seule"
+    },
+    "project.unraid-nas.demo.denied": {
+        en: "No access",
+        pt: "Sem acesso",
+        lu: "Keen Zougrëff",
+        de: "Kein Zugriff",
+        fr: "Aucun accès"
+    },
+    "project.unraid-nas.path.title": {
+        en: "Where do the files go?",
+        pt: "Onde ficam os ficheiros?",
+        lu: "Wou ginn d’Dateie gespäichert?",
+        de: "Wo liegen die Dateien?",
+        fr: "Où sont stockés les fichiers ?"
+    },
+    "project.unraid-nas.path.sas": {
+        en: "Photos and documents",
+        pt: "Fotografias e documentos",
+        lu: "Fotoen an Dokumenter",
+        de: "Fotos und Dokumente",
+        fr: "Photos et documents"
+    },
+    "project.unraid-nas.path.mirror": {
+        en: "Mirrored backups",
+        pt: "Cópias de segurança em espelho",
+        lu: "Gespigelt Backuppen",
+        de: "Gespiegelte Sicherungen",
+        fr: "Sauvegardes en miroir"
+    },
+    "project.unraid-nas.path.disk": {
+        en: "Windows network disk",
+        pt: "Disco de rede do Windows",
+        lu: "Windows-Netzwierkdisk",
+        de: "Windows-Netzlaufwerk",
+        fr: "Disque réseau Windows"
+    },
+    "project.unraid-nas.path.sasText": {
+        en: "The Areca ARC-1880 combined three SAS disks into a RAID 5 volume. UnRAID shared the photos, media and documents over SMB.",
+        pt: "O controlador Areca ARC-1880 combinou três discos SAS num volume RAID 5. O UnRAID partilhou as fotografias, os conteúdos multimédia e os documentos por SMB.",
+        lu: "Den Areca ARC-1880 huet dräi SAS-Disken zu engem RAID-5-Volume zesummegefaasst. UnRAID huet Fotoen, Medien an Dokumenter iwwer SMB gedeelt.",
+        de: "Der Areca ARC-1880 fasste drei SAS-Festplatten zu einem RAID-5-Volume zusammen. UnRAID gab Fotos, Medien und Dokumente über SMB frei.",
+        fr: "Le contrôleur Areca ARC-1880 a regroupé trois disques SAS en un volume RAID 5. UnRAID a partagé les photos, les médias et les documents via SMB."
+    },
+    "project.unraid-nas.path.mirrorText": {
+        en: "Btrfs wrote each backup to both SATA disks. UnRAID checked the account before allowing access to the backup folder.",
+        pt: "O Btrfs gravou cada cópia de segurança nos dois discos SATA. O UnRAID verificou a conta antes de permitir o acesso à pasta.",
+        lu: "Btrfs huet all Backup op béid SATA-Diske geschriwwen. UnRAID huet de Kont iwwerpréift, éier et den Zougrëff op den Dossier erlaabt huet.",
+        de: "Btrfs schrieb jede Sicherung auf beide SATA-Festplatten. UnRAID prüfte das Konto vor dem Zugriff auf den Sicherungsordner.",
+        fr: "Btrfs a écrit chaque sauvegarde sur les deux disques SATA. UnRAID a vérifié le compte avant d’autoriser l’accès au dossier."
+    },
+    "project.unraid-nas.path.diskText": {
+        en: "We assigned one iSCSI disk to a single Windows computer. Windows formatted it as NTFS and managed the files.",
+        pt: "Atribuímos um disco iSCSI a um único computador Windows. O Windows formatou o disco em NTFS e geriu os ficheiros.",
+        lu: "Mir hunn engem eenzege Windows-Computer eng iSCSI-Disk zougewisen. Windows huet se mat NTFS formatéiert an d’Dateie geréiert.",
+        de: "Wir wiesen einem einzigen Windows-PC eine iSCSI-Festplatte zu. Windows formatierte sie mit NTFS und verwaltete die Dateien.",
+        fr: "Nous avons attribué un disque iSCSI à un seul PC Windows. Windows a formaté le disque en NTFS et géré les fichiers."
+    },
+    "project.unraid-nas.hw.server": {
+        en: "Server",
+        pt: "Servidor",
+        lu: "Server",
+        de: "Server",
+        fr: "Serveur"
+    },
+    "project.unraid-nas.hw.serverValue": {
+        en: "Intel SR2600URBRPR, 2U, board S5520UR",
+        pt: "Intel SR2600URBRPR, 2U, placa S5520UR",
+        lu: "Intel SR2600URBRPR, 2U, Board S5520UR",
+        de: "Intel SR2600URBRPR, 2U, Mainboard S5520UR",
+        fr: "Intel SR2600URBRPR, 2U, carte S5520UR"
+    },
+    "project.unraid-nas.hw.cpu": {
+        en: "Processors",
+        pt: "Processadores",
+        lu: "Prozessoren",
+        de: "Prozessoren",
+        fr: "Processeurs"
+    },
+    "project.unraid-nas.hw.cpuValue": {
+        en: "2 × Xeon X5650, 6 cores each, 2.67 GHz",
+        pt: "2 × Xeon X5650, 6 núcleos cada, 2,67 GHz",
+        lu: "2 × Xeon X5650, all mat 6 Käer, 2,67 GHz",
+        de: "2 × Xeon X5650, je 6 Kerne, 2,67 GHz",
+        fr: "2 × Xeon X5650, 6 cœurs chacun, 2,67 GHz"
+    },
+    "project.unraid-nas.hw.ram": {
+        en: "Memory",
+        pt: "Memória",
+        lu: "Aarbechtsspäicher",
+        de: "Arbeitsspeicher",
+        fr: "Mémoire"
+    },
+    "project.unraid-nas.hw.raid": {
+        en: "RAID controller",
+        pt: "Controlador RAID",
+        lu: "RAID-Controller",
+        de: "RAID-Controller",
+        fr: "Contrôleur RAID"
+    },
+    "project.unraid-nas.hw.raidValue": {
+        en: "Areca ARC-1880 in PCIe slot 1, old battery removed",
+        pt: "Areca ARC-1880 na ranhura PCIe 1, bateria antiga removida",
+        lu: "Areca ARC-1880 am PCIe-Slot 1, al Batterie erausgeholl",
+        de: "Areca ARC-1880 in PCIe-Steckplatz 1, alte Batterie entfernt",
+        fr: "Areca ARC-1880 dans l’emplacement PCIe 1, ancienne batterie retirée"
+    },
+    "project.unraid-nas.hw.disks": {
+        en: "Disks",
+        pt: "Discos",
+        lu: "Disken",
+        de: "Festplatten",
+        fr: "Disques"
+    },
+    "project.unraid-nas.hw.power": {
+        en: "Power",
+        pt: "Alimentação",
+        lu: "Stroum",
+        de: "Stromversorgung",
+        fr: "Alimentation"
+    },
+    "project.unraid-nas.hw.powerValue": {
+        en: "2 × Delta 750 W, redundant",
+        pt: "2 × Delta 750 W, redundantes",
+        lu: "2 × Delta 750 W, redundant",
+        de: "2 × Delta 750 W, redundant",
+        fr: "2 × Delta 750 W, redondantes"
+    },
+    "project.unraid-nas.hw.remote": {
+        en: "Remote access",
+        pt: "Acesso remoto",
+        lu: "Fernzougrëff",
+        de: "Fernzugriff",
+        fr: "Accès à distance"
+    },
+    "project.unraid-nas.hardware.checks": {
+        en: "We checked that the BIOS detected the memory, both SATA disks, the controller and the SAS disks. We pulled each power supply in turn while the server ran. The server kept running both times.",
+        pt: "Verificámos que o BIOS detetava a memória, os dois discos SATA, o controlador e os discos SAS. Retirámos cada fonte de alimentação, uma de cada vez, com o servidor ligado. O servidor continuou a funcionar nas duas vezes.",
+        lu: "Mir hu gepréift, datt de BIOS de Späicher, béid SATA-Disken, de Controller an d’SAS-Disken erkannt huet. Mir hunn all Netzdeel eenzel erausgezunn, während de Server gelaf ass. De Server ass béid Kéiere weidergelaf.",
+        de: "Wir prüften, dass das BIOS den Speicher, beide SATA-Festplatten, den Controller und die SAS-Festplatten erkannte. Wir zogen jedes Netzteil einzeln im laufenden Betrieb. Der Server lief beide Male weiter.",
+        fr: "Nous avons vérifié que le BIOS détectait la mémoire, les deux disques SATA, le contrôleur et les disques SAS. Nous avons retiré chaque alimentation à tour de rôle, serveur allumé. Le serveur a continué de tourner les deux fois."
+    },
+    "project.unraid-nas.hardware.boot": {
+        en: "USB boot priority starts UnRAID from its licensed USB stick. RMM3 controls the power and the BIOS remotely, even when UnRAID is offline.",
+        pt: "A prioridade de arranque USB inicia o UnRAID a partir da sua pen USB licenciada. O RMM3 controla a energia e o BIOS à distância, mesmo com o UnRAID desligado.",
+        lu: "D’USB-Bootprioritéit start UnRAID vu sengem lizenzéierten USB-Stick. RMM3 steiert de Stroum an de BIOS vu wäitem, och wann UnRAID offline ass.",
+        de: "Die USB-Bootpriorität startet UnRAID von seinem lizenzierten USB-Stick. RMM3 steuert Strom und BIOS aus der Ferne, auch wenn UnRAID offline ist.",
+        fr: "La priorité de démarrage USB lance UnRAID depuis sa clé USB sous licence. RMM3 contrôle l’alimentation et le BIOS à distance, même quand UnRAID est hors ligne."
+    },
+    "project.unraid-nas.arrays.hardware": {
+        en: "The Areca controller shows the three SAS disks to UnRAID as one disk. The controller handles all redundancy. A Btrfs RAID 1 pool mirrors the two SATA disks.",
+        pt: "O controlador Areca apresenta os três discos SAS ao UnRAID como um só disco. O controlador gere toda a redundância. Um pool Btrfs RAID 1 espelha os dois discos SATA.",
+        lu: "Den Areca-Controller weist UnRAID déi dräi SAS-Disken als eng eenzeg Disk. De Controller këmmert sech ëm d’ganz Redundanz. E Btrfs-RAID-1-Pool spigelt déi zwou SATA-Disken.",
+        de: "Der Areca-Controller zeigt UnRAID die drei SAS-Festplatten als eine Festplatte. Der Controller übernimmt die gesamte Redundanz. Ein Btrfs-RAID-1-Pool spiegelt die beiden SATA-Festplatten.",
+        fr: "Le contrôleur Areca présente les trois disques SAS à UnRAID comme un seul disque. Le contrôleur gère toute la redondance. Un pool Btrfs RAID 1 met en miroir les deux disques SATA."
+    },
+    "project.unraid-nas.arrays.backup": {
+        en: "We put the Backup share on RAID 1, because each disk keeps a full copy. Photos, Media and Documents use the larger RAID 5 volume.",
+        pt: "Colocámos a partilha Backup no RAID 1, porque cada disco guarda uma cópia completa. Photos, Media e Documents usam o volume RAID 5, que é maior.",
+        lu: "Mir hunn de Backup-Partage op RAID 1 geluecht, well all Disk eng komplett Kopie hält. Photos, Media an Documents benotzen dee méi grousse RAID-5-Volume.",
+        de: "Wir legten die Backup-Freigabe auf RAID 1, weil jede Festplatte eine vollständige Kopie hält. Photos, Media und Documents nutzen das größere RAID-5-Volume.",
+        fr: "Nous avons placé le partage Backup sur le RAID 1, car chaque disque garde une copie complète. Photos, Media et Documents utilisent le volume RAID 5, plus grand."
+    },
+    "project.unraid-nas.sharing.smb": {
+        en: "All four shares use SMB in Private mode, so every connection needs a user name and password. NFS stays off. UnRAID manages the files and checks each user’s access.",
+        pt: "As quatro partilhas usam SMB no modo Private, por isso cada ligação exige nome de utilizador e palavra-passe. O NFS fica desligado. O UnRAID gere os ficheiros e verifica o acesso de cada utilizador.",
+        lu: "All véier Partagen benotzen SMB am Modus Private. All Verbindung brauch dofir e Benotzernumm an e Passwuert. NFS bleift aus. UnRAID geréiert d’Fichieren a kontrolléiert den Zougrëff vun all Benotzer.",
+        de: "Alle vier Freigaben nutzen SMB im Modus Private. Jede Verbindung braucht daher Benutzername und Passwort. NFS bleibt aus. UnRAID verwaltet die Dateien und prüft den Zugriff jedes Benutzers.",
+        fr: "Les quatre partages utilisent SMB en mode Private. Chaque connexion demande donc un nom d’utilisateur et un mot de passe. NFS reste désactivé. UnRAID gère les fichiers et vérifie l’accès de chaque utilisateur."
+    },
+    "project.unraid-nas.perm.title": {
+        en: "SMB permissions and test result",
+        pt: "Permissões SMB e resultado do teste",
+        lu: "SMB-Rechter an Testresultat",
+        de: "SMB-Berechtigungen und Testergebnis",
+        fr: "Droits SMB et résultat du test"
+    },
+    "project.unraid-nas.perm.account": {
+        en: "Account",
+        pt: "Conta",
+        lu: "Kont",
+        de: "Konto",
+        fr: "Compte"
+    },
+    "project.unraid-nas.perm.shares": {
+        en: "Photos, Media, Documents",
+        pt: "Photos, Media, Documents",
+        lu: "Photos, Media, Documents",
+        de: "Photos, Media, Documents",
+        fr: "Photos, Media, Documents"
+    },
+    "project.unraid-nas.perm.backup": {
+        en: "Backup",
+        pt: "Backup",
+        lu: "Backup",
+        de: "Backup",
+        fr: "Backup"
+    },
+    "project.unraid-nas.perm.parents": {
+        en: "Parent 1 and Parent 2",
+        pt: "Pais (contas 1 e 2)",
+        lu: "Elteren 1 an 2",
+        de: "Elternteil 1 und 2",
+        fr: "Parent 1 et parent 2"
+    },
+    "project.unraid-nas.perm.child": {
+        en: "Child",
+        pt: "Filho",
+        lu: "Kand",
+        de: "Kind",
+        fr: "Enfant"
+    },
+    "project.unraid-nas.perm.rw": {
+        en: "Read and write",
+        pt: "Leitura e escrita",
+        lu: "Liesen a schreiwen",
+        de: "Lesen und schreiben",
+        fr: "Lecture et écriture"
+    },
+    "project.unraid-nas.perm.rwOk": {
+        en: "Read and write, confirmed",
+        pt: "Leitura e escrita, confirmado",
+        lu: "Liesen a schreiwen, bestätegt",
+        de: "Lesen und schreiben, bestätigt",
+        fr: "Lecture et écriture, confirmé"
+    },
+    "project.unraid-nas.perm.read": {
+        en: "Read only",
+        pt: "Só leitura",
+        lu: "Just liesen",
+        de: "Nur lesen",
+        fr: "Lecture seule"
+    },
+    "project.unraid-nas.perm.denied": {
+        en: "Access denied, as expected",
+        pt: "Acesso negado, como previsto",
+        lu: "Zougrëff refuséiert, wéi erwaart",
+        de: "Zugriff verweigert, wie erwartet",
+        fr: "Accès refusé, comme prévu"
+    },
+    "project.unraid-nas.iscsi.title": {
+        en: "iSCSI test with one Windows client",
+        pt: "Teste iSCSI com um cliente Windows",
+        lu: "iSCSI-Test mat engem Windows-Client",
+        de: "iSCSI-Test mit einem Windows-Client",
+        fr: "Test iSCSI avec un client Windows"
+    },
+    "project.unraid-nas.iscsi.plugin": {
+        en: "Installed the Unraid iSCSI plugin from Community Applications. UnRAID has no built-in iSCSI target.",
+        pt: "Instalámos o plugin Unraid iSCSI a partir das Community Applications. O UnRAID não tem um alvo iSCSI integrado.",
+        lu: "De Plugin Unraid iSCSI aus de Community Applications installéiert. UnRAID huet keen agebauten iSCSI-Target.",
+        de: "Das Plugin Unraid iSCSI aus den Community Applications installiert. UnRAID hat kein eingebautes iSCSI-Target.",
+        fr: "Installation du plugin Unraid iSCSI depuis Community Applications. UnRAID n’a pas de cible iSCSI intégrée."
+    },
+    "project.unraid-nas.iscsi.lun": {
+        en: "Created a file-based LUN on the RAID 5 volume and attached it to a new target as LUN 0.",
+        pt: "Criámos um LUN baseado em ficheiro no volume RAID 5 e ligámo-lo a um novo alvo como LUN 0.",
+        lu: "E fichierbaséierte LUN um RAID-5-Volume ugeluecht an en un en neien Target als LUN 0 gehaangen.",
+        de: "Eine dateibasierte LUN auf dem RAID-5-Volume angelegt und einem neuen Target als LUN 0 zugeordnet.",
+        fr: "Création d’un LUN de type fichier sur le volume RAID 5, rattaché à une nouvelle cible comme LUN 0."
+    },
+    "project.unraid-nas.iscsi.acl": {
+        en: "Added the Windows initiator IQN to the target. The plugin cannot edit an IQN, so it must be correct the first time.",
+        pt: "Adicionámos o IQN do iniciador Windows ao alvo. O plugin não permite editar um IQN, por isso tem de estar certo à primeira.",
+        lu: "Den IQN vum Windows-Initiator um Target derbäigesat. De Plugin kann keen IQN änneren. Hie muss dofir direkt richteg sinn.",
+        de: "Den IQN des Windows-Initiators beim Target eingetragen. Das Plugin kann keinen IQN bearbeiten. Er muss daher beim ersten Mal stimmen.",
+        fr: "Ajout de l’IQN de l’initiateur Windows à la cible. Le plugin ne peut pas modifier un IQN. Il doit donc être correct dès le départ."
+    },
+    "project.unraid-nas.iscsi.connect": {
+        en: "Connected with Quick Connect in the Windows iSCSI Initiator.",
+        pt: "Ligámos com Quick Connect no iSCSI Initiator do Windows.",
+        lu: "Mat Quick Connect am Windows iSCSI Initiator verbonnen.",
+        de: "Mit Quick Connect im Windows-iSCSI-Initiator verbunden.",
+        fr: "Connexion avec Quick Connect dans l’initiateur iSCSI de Windows."
+    },
+    "project.unraid-nas.iscsi.format": {
+        en: "Initialised the disk, formatted it as NTFS and copied test files to it.",
+        pt: "Inicializámos o disco, formatámo-lo em NTFS e copiámos ficheiros de teste.",
+        lu: "D’Disk initialiséiert, als NTFS formatéiert an Testfichieren drop kopéiert.",
+        de: "Die Festplatte initialisiert, als NTFS formatiert und Testdateien darauf kopiert.",
+        fr: "Initialisation du disque, formatage en NTFS et copie de fichiers de test."
+    },
+    "project.unraid-nas.problems.title": {
+        en: "Two failures after the configuration reset",
+        pt: "Duas falhas após a reposição da configuração",
+        lu: "Zwee Feeler nom Zrécksetze vun der Konfiguratioun",
+        de: "Zwei Fehler nach dem Zurücksetzen der Konfiguration",
+        fr: "Deux pannes après la réinitialisation de la configuration"
+    },
+    "project.unraid-nas.problems.intro": {
+        en: "The USB stick came from a previous team. We deleted its configuration and kept only the licence key file.",
+        pt: "A pen USB vinha de uma equipa anterior. Apagámos a configuração e guardámos apenas o ficheiro da chave de licença.",
+        lu: "Den USB-Stick koum vun enger fréierer Equipe. Mir hunn hir Konfiguratioun geläscht an nëmmen de Lizenzschlëssel behalen.",
+        de: "Der USB-Stick kam von einem früheren Team. Wir löschten dessen Konfiguration und behielten nur die Lizenzschlüsseldatei.",
+        fr: "La clé USB venait d’une équipe précédente. Nous avons supprimé sa configuration et gardé seulement le fichier de licence."
+    },
+    "project.unraid-nas.problems.symptom": {
+        en: "Symptom",
+        pt: "Sintoma",
+        lu: "Symptom",
+        de: "Symptom",
+        fr: "Symptôme"
+    },
+    "project.unraid-nas.problems.cause": {
+        en: "Cause",
+        pt: "Causa",
+        lu: "Ursaach",
+        de: "Ursache",
+        fr: "Cause"
+    },
+    "project.unraid-nas.problems.fix": {
+        en: "Fix",
+        pt: "Correção",
+        lu: "Léisung",
+        de: "Lösung",
+        fr: "Correction"
+    },
+    "project.unraid-nas.problems.s1": {
+        en: "No web interface. nginx returned 502 and PHP showed a blank page.",
+        pt: "Sem interface web. O nginx devolvia 502 e o PHP mostrava uma página em branco.",
+        lu: "Keng Weboberfläch. nginx huet 502 zréckginn a PHP huet eng eidel Säit gewisen.",
+        de: "Keine Weboberfläche. nginx meldete 502 und PHP zeigte eine leere Seite.",
+        fr: "Pas d’interface web. nginx renvoyait 502 et PHP affichait une page blanche."
+    },
+    "project.unraid-nas.problems.c1": {
+        en: "The management service <code>emhttp</code> did not start at boot",
+        pt: "O serviço de gestão <code>emhttp</code> não arrancava no boot",
+        lu: "De Verwaltungsdéngscht <code>emhttp</code> ass beim Booten net gestart",
+        de: "Der Verwaltungsdienst <code>emhttp</code> startete beim Booten nicht",
+        fr: "Le service de gestion <code>emhttp</code> ne démarrait pas au boot"
+    },
+    "project.unraid-nas.problems.f1": {
+        en: "Started it by hand, then added it to <code>/boot/config/go</code>",
+        pt: "Iniciámo-lo à mão e depois adicionámo-lo a <code>/boot/config/go</code>",
+        lu: "Mat der Hand gestart, duerno an <code>/boot/config/go</code> agedroen",
+        de: "Von Hand gestartet, danach in <code>/boot/config/go</code> eingetragen",
+        fr: "Démarré à la main, puis ajouté à <code>/boot/config/go</code>"
+    },
+    "project.unraid-nas.problems.s2": {
+        en: "The array did not start: <code>Too many wrong and/or missing disks!</code>",
+        pt: "O array não arrancava: <code>Too many wrong and/or missing disks!</code>",
+        lu: "Den Array ass net gestart: <code>Too many wrong and/or missing disks!</code>",
+        de: "Das Array startete nicht: <code>Too many wrong and/or missing disks!</code>",
+        fr: "L’array ne démarrait pas : <code>Too many wrong and/or missing disks!</code>"
+    },
+    "project.unraid-nas.problems.c2": {
+        en: "Disk assignments from the previous team",
+        pt: "Atribuições de discos da equipa anterior",
+        lu: "Disk-Zouuerdnunge vun der fréierer Equipe",
+        de: "Festplattenzuordnungen des früheren Teams",
+        fr: "Affectations de disques de l’équipe précédente"
+    },
+    "project.unraid-nas.problems.f2": {
+        en: "Tools, New Config. Assigned the disks again and formatted the pool as Btrfs.",
+        pt: "Tools, New Config. Voltámos a atribuir os discos e formatámos o pool em Btrfs.",
+        lu: "Tools, New Config. D’Disken nei zougewisen an de Pool als Btrfs formatéiert.",
+        de: "Tools, New Config. Festplatten neu zugeordnet und den Pool als Btrfs formatiert.",
+        fr: "Tools, New Config. Disques réaffectés et pool formaté en Btrfs."
+    },
+    "project.unraid-nas.problems.go": {
+        en: "UnRAID runs the go file from the USB stick at every boot:",
+        pt: "O UnRAID executa o ficheiro go da pen USB em cada arranque:",
+        lu: "UnRAID féiert de go-Fichier vum USB-Stick bei all Start aus:",
+        de: "UnRAID führt die go-Datei vom USB-Stick bei jedem Start aus:",
+        fr: "UnRAID exécute le fichier go de la clé USB à chaque démarrage :"
+    },
+    "project.unraid-nas.problems.update": {
+        en: "We then updated UnRAID from 7.1.2 to 7.2.4. We waited for the running parity check to finish first, because a reboot would stop it.",
+        pt: "Depois atualizámos o UnRAID da 7.1.2 para a 7.2.4. Antes, esperámos que a verificação de paridade em curso terminasse, porque um reinício a interromperia.",
+        lu: "Duerno hu mir UnRAID vu 7.1.2 op 7.2.4 aktualiséiert. Virdru hu mir gewaart, bis de lafende Paritéitscheck fäerdeg war, well en Neistart en ofgebrach hätt.",
+        de: "Danach aktualisierten wir UnRAID von 7.1.2 auf 7.2.4. Vorher warteten wir, bis die laufende Paritätsprüfung fertig war, denn ein Neustart hätte sie abgebrochen.",
+        fr: "Nous avons ensuite mis à jour UnRAID de 7.1.2 vers 7.2.4. Nous avons d’abord attendu la fin du contrôle de parité en cours, car un redémarrage l’aurait arrêté."
     }
-    Object.assign(translations, extra);
-})();
+});

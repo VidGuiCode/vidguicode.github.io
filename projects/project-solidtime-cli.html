@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>solidtime-cli | VidGuiCode</title>
+    <meta name="description" content="I built solidtime-cli mainly for AI agents. Each task gets its own timer, so an agent's runtime stays separate from my working hours.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-solidtime-cli">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-solidtime-cli">
+    <meta property="og:title" content="solidtime-cli | VidGuiCode">
+    <meta property="og:description" content="I built solidtime-cli mainly for AI agents. Each task gets its own timer, so an agent's runtime stays separate from my working hours.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/solidtime-cli.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="solidtime-cli | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="solidtime-cli | VidGuiCode">
+    <meta name="twitter:description" content="I built solidtime-cli mainly for AI agents. Each task gets its own timer, so an agent's runtime stays separate from my working hours.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/solidtime-cli.jpg">
+    <meta name="twitter:image:alt" content="solidtime-cli | VidGuiCode">
+
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/cli-demo.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-solidtime-cli.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+    <script defer src="../assets/js/solidtime-demo.js"></script>
+</head>
+<body class="case-page" data-title-key="project.solidtime-cli.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="solidtime-cli">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-17">17 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><img src="../assets/img/logos/solidtime.png" width="56" height="56" alt=""></span>
+                    <h1 id="story-name" data-i18n="project.solidtime-cli.title">solidtime-cli</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.solidtime-cli.lead">I built solidtime-cli mainly so AI agents can log time in Solidtime. When an agent and I work at the same time, each task gets its own timer, so I know how long each one took.</p>
+                <p class="case-work" data-i18n="project.solidtime-cli.work">I can stop one timer and send its time to Solidtime while the other keeps running.</p>
+                <div class="case-resources">
+                    <a class="case-source" href="https://github.com/VidGuiCode/solidtime-cli" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i><span data-i18n="case.source">Source code on GitHub</span><i data-lucide="arrow-up-right"></i></a>
+                    <a class="case-source" href="https://github.com/VidGuiCode/solidtime-cli/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">solidtime-cli v0.2.0<i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="demo-title">
+            <div>
+                <h2 id="demo-title" data-i18n="project.solidtime-cli.demo.title">Two tasks at once</h2>
+                <p data-i18n="project.solidtime-cli.demo.hint">Start both timers. Stop one and watch the other continue. This demo keeps the times on this page only.</p>
+            </div>
+            <div class="cli-output">
+                    <div class="local-timer" role="group" aria-labelledby="human-task">
+                        <strong id="human-task" data-i18n="project.solidtime-cli.demo.human">I review the code</strong>
+                        <span class="elapsed" role="timer">00:00:00</span>
+                        <button type="button" class="case-action" disabled>
+                            <span data-i18n="project.solidtime-cli.demo.start">Start</span>
+                            <span hidden data-i18n="project.solidtime-cli.demo.stop">Stop</span>
+                            <span hidden data-i18n="project.solidtime-cli.demo.reset">Reset</span>
+                        </button>
+                    </div>
+                    <div class="local-timer" role="group" aria-labelledby="agent-task">
+                        <strong id="agent-task" data-i18n="project.solidtime-cli.demo.agent">AI agent runs tests</strong>
+                        <span class="elapsed" role="timer">00:00:00</span>
+                        <button type="button" class="case-action" disabled>
+                            <span data-i18n="project.solidtime-cli.demo.start">Start</span>
+                            <span hidden data-i18n="project.solidtime-cli.demo.stop">Stop</span>
+                            <span hidden data-i18n="project.solidtime-cli.demo.reset">Reset</span>
+                        </button>
+                    </div>
+            </div>
+        </section>
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="path-title">
+            <div>
+                <h2 id="path-title" data-i18n="project.solidtime-cli.path.title">What happens to a timer?</h2>
+                <div class="space-picker" role="group" aria-labelledby="path-title">
+                    <button type="button" aria-controls="path-start" aria-pressed="true" data-i18n="project.solidtime-cli.path.start">Start locally</button>
+                    <button type="button" aria-controls="path-stop" aria-pressed="false" data-i18n="project.solidtime-cli.path.stop">Save the entry</button>
+                    <button type="button" aria-controls="path-retry" aria-pressed="false" data-i18n="project.solidtime-cli.path.retry">Check before retrying</button>
+                </div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+                <div class="trace-path" id="path-start">
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/compose.png" width="200" height="200" alt="">CLI</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/search.png" width="200" height="200" alt="">Solidtime</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/file.png" width="200" height="200" alt="">JSON</li>
+                    </ol>
+                    <code>solidtime track start --description "Review" --project "Demo" --tags human</code>
+                    <p data-i18n="project.solidtime-cli.path.startText">The CLI resolves the project name and saves the timer in a local file. It remembers which account started the timer.</p>
+                </div>
+                <div class="trace-path" id="path-stop" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/file.png" width="200" height="200" alt="">JSON</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/branch.png" width="200" height="200" alt="">POST</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/database.png" width="200" height="200" alt="">Solidtime</li>
+                    </ol>
+                    <code>solidtime track stop ab234567</code>
+                    <p data-i18n="project.solidtime-cli.path.stopText">Stopping the timer sends a completed entry to the original account. The CLI keeps the file until Solidtime accepts the entry.</p>
+                </div>
+                <div class="trace-path" id="path-retry" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/compose.png" width="200" height="200" alt="">CLI</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/search.png" width="200" height="200" alt="">GET</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/database.png" width="200" height="200" alt="">Solidtime</li>
+                    </ol>
+                    <code>solidtime track stop ab234567</code>
+                    <p data-i18n="project.solidtime-cli.path.retryText">If the server may have received a request, the CLI looks for an entry with the same start time and description before retrying.</p>
+                </div>
+            </div>
+        </section>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="agents" data-reading="overview">
+                    <h2 data-i18n="case.agents.title">Why a CLI and not an MCP server</h2>
+                    <p data-i18n="case.agents.intro">Most coding agents already have a terminal, and a CLI needs nothing more. There is no extra server to host, start or keep up to date.</p>
+                    <ul>
+                        <li data-i18n="case.agents.api" data-i18n-html><strong>Raw HTTPS API</strong>: long requests, and the agent must read the API documentation first.</li>
+                        <li data-i18n="case.agents.mcp" data-i18n-html><strong>MCP server</strong>: one more service to run, secure and keep up to date.</li>
+                        <li data-i18n="case.agents.cli" data-i18n-html><strong>CLI</strong>: one short command, a JSON answer and help on every command.</li>
+                    </ul>
+                    <p data-i18n="project.solidtime-cli.agents">The agent only needs the terminal it already uses for code. It starts and stops its own timer without a browser.</p>
+                </section>
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.solidtime-cli.problem.title">Whose time counts?</h2>
+                    <p data-i18n="project.solidtime-cli.problem">If an agent runs tests while I review code, adding both durations would overstate my working time.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.solidtime-cli.role.title">A timer for each task</h2>
+                    <p data-i18n="project.solidtime-cli.role">I added local timers that can run in parallel. Each timer keeps its own description, project and tags.</p>
+                    <code class="cli-command">solidtime track list</code>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.solidtime-cli.result.title">Separate totals in one report</h2>
+                    <p data-i18n="project.solidtime-cli.result">I tag each entry so the report separates my hours from agent runtime. I can use Solidtime Cloud or my own server.</p>
+                </section>
+                <section id="agent-contract" data-reading="technical">
+                    <h2 data-i18n="project.solidtime-cli.agentContract.title">What an agent reads</h2>
+                    <p data-i18n="project.solidtime-cli.agentContract">With --compact the CLI returns JSON without indentation, which keeps an agent's reads short. One discover command lists the projects, tasks, tags and members the agent may use.</p>
+                    <code class="cli-command">solidtime discover all --compact</code>
+                    <p data-i18n="project.solidtime-cli.agentContract.detail">With --no-interactive the CLI never waits for an answer that an agent cannot give. It exits with a code instead, for example 3 for invalid input. The API key stays in a local configuration file.</p>
+                </section>
+                <section id="timers" data-reading="technical">
+                    <h2 data-i18n="project.solidtime-cli.timers.title">How I run several timers at once</h2>
+                    <p data-i18n="project.solidtime-cli.timers">I built track to keep a local file for each timer. When I stop one, the CLI sends a completed entry. The other timers keep running.</p>
+                    <code class="cli-command">solidtime track stop ab234567 --dry-run</code>
+                    <p data-i18n="project.solidtime-cli.timers.detail">Here ab234567 is an example timer ID. With --dry-run I can preview the entry without stopping the timer or sending a request to create it.</p>
+                </section>
+                <section id="engine" data-reading="technical">
+                    <h2 data-i18n="project.solidtime-cli.engine.title">When the server rejects an overlap</h2>
+                    <p data-i18n="project.solidtime-cli.engine">An organisation can block overlapping completed entries for the same person. In that case, the command reports the error and keeps the local timer file.</p>
+                </section>
+                <section id="retries" data-reading="technical">
+                    <h2 data-i18n="project.solidtime-cli.retries.title">When the reply gets lost</h2>
+                    <p data-i18n="project.solidtime-cli.retries">The server can save an entry before the connection drops. Before repeating the POST request, the CLI looks for an entry with the same start time and description. A match prevents a second submission.</p>
+                </section>
+                <section id="files" data-reading="technical">
+                    <h2 data-i18n="project.solidtime-cli.files.title">Counting each entry once</h2>
+                    <p data-i18n="project.solidtime-cli.files">An entry with two tags used to count twice. In v0.2.0 I fixed the report so each entry counts once. If both tags appear, agent takes priority over human.</p>
+                    <code class="cli-command">solidtime report --start 2026-10-01T00:00:00Z --end 2026-10-01T23:59:59Z</code>
+                </section>
+                <section id="tests" data-reading="technical">
+                    <h2 data-i18n="project.solidtime-cli.tests.title">Testing the full command</h2>
+                    <p data-i18n="project.solidtime-cli.tests">I run the CLI against a local test server to check retries, duplicate protection and exit codes. A separate test suite reads from a real server without writing by default.</p>
+                    <code class="cli-command">npm test</code>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">TypeScript · Node.js · Solidtime · REST API</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

@@ -1,195 +1,139 @@
-/**
- * Shared bootstrap for the project case-study pages.
- *
- * Replaces the hand-drifted inline init blocks that used to sit at the bottom
- * of every projects/project-*.html page. Load it after script.js:
- *
- *     <script src="../assets/js/project-page-init.js" defer></script>
- *
- * On DOMContentLoaded:
- *   1. Localises <title> / <meta name="description"> when <body> carries a
- *      data-meta-prefix (e.g. "project.rds.meta"), re-applying on language change.
- *   2. Renders the project category badges, reading the project id from
- *      #category-section[data-project-id].
- *   3. Initializes download cards and renders the inline icons.
- *   4. Connects image links to the shared viewer.
- */
-(function () {
-    'use strict';
+// Keep tool searches separate from the reading mode. The text of
+// the article, image links and downloads work without JavaScript.
+(() => {
+    const project = getProjectById(document.querySelector('main[data-project-id]').dataset.projectId);
+    if (!project) return; // Local preview of a page before catalogue registration.
 
-    var POLL_INTERVAL_MS = 100;
-    var MAX_WAIT_MS = 5000;
-    var imageModalTrigger = null;
-
-    /** Read the project id declared on #category-section. */
-    function getProjectId() {
-        var section = document.getElementById('category-section');
-        if (!section || !section.dataset) return null;
-        return section.dataset.projectId || null;
-    }
-
-    /**
-     * Render the category badges once script.js and projects-data.js are ready.
-     * Both are plain <script> includes, so they are normally available already;
-     * the bounded poll is only a safety net for slow/odd load orders.
-     */
-    function initCategories() {
-        var projectId = getProjectId();
-        if (!projectId) return;
-
-        var waited = 0;
-
-        function attempt() {
-            if (typeof window.updateProjectCategories === 'function' &&
-                typeof getProjectById !== 'undefined') {
-                window.updateProjectCategories(projectId);
-                return;
-            }
-            waited += POLL_INTERVAL_MS;
-            if (waited < MAX_WAIT_MS) {
-                setTimeout(attempt, POLL_INTERVAL_MS);
-            }
-        }
-
-        attempt();
-    }
-
-    /** icons.js is deferred, so renderIcons exists by DOMContentLoaded. */
-    function initIcons() {
-        if (typeof renderIcons !== 'undefined') {
-            renderIcons();
-        }
-    }
-
-    /** Add the shared icons to a card's heading and its link or pending status. */
-    function initAssetCards() {
-        function prependIcon(element, name) {
-            var icon = document.createElement('i');
-            icon.setAttribute('data-lucide', name);
-            element.prepend(icon);
-        }
-
-        document.querySelectorAll('.asset-card[data-asset-icon]').forEach(function (card) {
-            var heading = card.querySelector(':scope > h3');
-            var action = card.querySelector(':scope > a, :scope > span');
-            if (!heading || !action) return;
-            prependIcon(heading, card.dataset.assetIcon);
-            prependIcon(action, action.matches('a') ? 'download' : 'clock');
-        });
-    }
-
-    /**
-     * Localise the document title and meta description for pages whose
-     * translation file provides <prefix>.title / <prefix>.desc keys.
-     */
-    function initMeta() {
-        var prefix = document.body && document.body.dataset
-            ? document.body.dataset.metaPrefix
-            : null;
-        if (!prefix || typeof t !== 'function') return;
-        if (!t(prefix + '.title')) return;
-
-        function applyMeta() {
-            var title = t(prefix + '.title');
-            if (title) document.title = title;
-
-            var meta = document.querySelector('meta[name="description"]');
-            if (meta) {
-                var desc = t(prefix + '.desc');
-                if (desc) meta.setAttribute('content', desc);
-            }
-        }
-
-        applyMeta();
-
-        if (typeof MutationObserver === 'function') {
-            new MutationObserver(applyMeta).observe(document.documentElement, {
-                attributes: true,
-                attributeFilter: ['data-lang']
-            });
-        }
-    }
-
-    /** Open the full-size preview used by case-study figures. */
-    window.openImageModal = function (imageSrc, imageAlt, trigger) {
-        var modal = document.getElementById('image-modal');
-        var modalImage = document.getElementById('modal-image');
-        if (!modal || !modalImage) return;
-
-        imageModalTrigger = trigger || document.activeElement;
-        modalImage.src = imageSrc;
-        modalImage.alt = imageAlt || '';
-        modalImage.onerror = function () {
-            console.error('Failed to load image:', imageSrc);
-            modalImage.alt = 'Image failed to load';
-        };
-
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-        var closeButton = modal.querySelector('.image-modal-close');
-        if (closeButton) closeButton.focus();
-    };
-
-    window.closeImageModal = function (event) {
-        if (event) event.stopPropagation();
-
-        var modal = document.getElementById('image-modal');
-        if (!modal) return;
-
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-        if (imageModalTrigger) imageModalTrigger.focus({ preventScroll: true });
-        imageModalTrigger = null;
-    };
-
-    /** Enhance image links while retaining direct links for new tabs and no-JS use. */
-    function initImageModal() {
-        var links = document.querySelectorAll('a.project-image-wrapper[href]');
-        if (!links.length) return;
-
-        document.body.insertAdjacentHTML('beforeend', `
-            <div id="image-modal" class="image-modal" role="dialog" aria-modal="true" aria-label="Image preview">
-                <button type="button" class="image-modal-close" aria-label="Close image">&times;</button>
-                <img id="modal-image" class="image-modal-content" alt="">
-            </div>
-        `);
-        var modal = document.getElementById('image-modal');
-
-        var closeButton = modal.querySelector('.image-modal-close');
-        links.forEach(function (link) {
-            link.setAttribute('aria-haspopup', 'dialog');
-            link.addEventListener('click', function (event) {
-                if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-
-                var image = link.querySelector('img');
-                var caption = document.getElementById(link.getAttribute('aria-labelledby'));
-                event.preventDefault();
-                window.openImageModal(link.href, image?.alt || caption?.textContent.trim(), link);
-            });
-        });
-
-        document.addEventListener('keydown', function (e) {
-            if (!modal.classList.contains('active')) return;
-            if (e.key === 'Escape') {
-                window.closeImageModal();
-            } else if (e.key === 'Tab' && closeButton) {
-                e.preventDefault();
-                closeButton.focus();
-            }
-        });
-
-        modal.addEventListener('click', function (event) {
-            if (event.target === modal || closeButton.contains(event.target)) {
-                window.closeImageModal();
-            }
-        });
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-        initMeta();
-        initCategories();
-        initAssetCards();
-        initIcons();
-        initImageModal();
+    const updated = document.querySelector('.project-updated time');
+    const tools = document.querySelector('.tool-names');
+    const more = document.querySelector('.tools-toggle');
+    more?.addEventListener('click', () => {
+        const extra = document.getElementById(more.getAttribute('aria-controls'));
+        extra.hidden = !extra.hidden;
+        more.setAttribute('aria-expanded', String(!extra.hidden));
+        const target = extra.hidden ? more : extra;
+        extra.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'nearest' });
     });
+    const training = document.getElementById('training');
+    const credentials = getAllItemsSorted().filter(item => item.relatedProjects?.includes(project.id));
+    const groups = {
+        app: 'layout', editor: 'palette', access: 'key', storage: 'hard-drive', network: 'network',
+        data: 'database', server: 'server', deploy: 'git-branch', monitor: 'activity', engine: 'code-2',
+        tests: 'check', voice: 'audio-waveform', hardware: 'cpu', automation: 'timer', security: 'shield',
+        backup: 'archive', chat: 'message-square', cloud: 'cloud', publish: 'globe', services: 'boxes',
+        graphics: 'image', files: 'folder-open', audio: 'audio-waveform', ai: 'brain', cluster: 'server-cog'
+    };
+
+    function toolGroup({ group, section, tools: names }) {
+        const name = t('case.stack.' + group);
+        const label = `${createIcon(groups[group])}<span>${name}</span>`;
+        return `<div class="stack-row">
+            ${document.documentElement.dataset.view === 'technical'
+                ? `<a class="stack-target" href="#${section}">${label}${createIcon('arrow-right')}</a>`
+                : `<div class="stack-target">${label}</div>`}
+            <div class="stack-names">${names.map(projectToolLink).join(' · ')}</div>
+        </div>`;
+    }
+
+    function renderCredentials() {
+        if (!training || !credentials.length) return;
+        training.querySelector('.credential-links').innerHTML = credentials.map(item => `
+            <a class="sidebar-link" aria-haspopup="dialog" data-credential="${item.id}" href="../certifications#${item.id}">
+                ${credentialImage(item)}
+                <span>${t(item.indexTitleKey || item.nameKey, item.name)}</span>
+                ${createIcon('arrow-up-right')}
+            </a>`).join('');
+        training.hidden = false;
+    }
+
+    function renderProject() {
+        if (updated && project.lastUpdated) {
+            updated.dateTime = project.lastUpdated;
+            updated.textContent = formatUpdate(project.lastUpdated);
+            updated.parentElement.hidden = false;
+        }
+        document.querySelector('meta[name="description"]').content = t(project.descriptionKey, project.description);
+        renderTools();
+        renderCredentials();
+    }
+
+    function renderTools() {
+        if (project.stack?.length) {
+            const rows = project.stack.map(toolGroup);
+            const open = more.getAttribute('aria-expanded') === 'true';
+            more.hidden = rows.length <= 3;
+            more.setAttribute('aria-controls', 'extra-tools');
+            tools.innerHTML = rows.slice(0, 3).join('') +
+                `<div id="extra-tools"${open ? '' : ' hidden'}>${rows.slice(3).join('')}</div>`;
+        }
+    }
+
+    document.addEventListener('portfolio:view', renderTools);
+    document.addEventListener('portfolio:language', renderProject);
+    document.addEventListener('portfolio:theme', renderCredentials);
+})();
+
+// The full-size viewer can browse the entire project. Closing it returns
+// to the same inline image, even after looking through other figures.
+(() => {
+    const article = document.querySelector('main[data-project-id]');
+    const pictures = [...article.querySelectorAll('.project-image-wrapper')];
+    if (!pictures.length) return;
+    const viewer = document.createElement('dialog');
+    viewer.id = 'image-modal';
+    viewer.className = 'image-modal';
+    viewer.setAttribute('aria-labelledby', 'image-caption');
+    const controls = `
+        <button type="button" class="icon-btn" data-step="-1" data-i18n-aria-label="case.previous">${createIcon('arrow-left')}</button>
+        <span class="counter" aria-live="polite"></span>
+        <button type="button" class="icon-btn" data-step="1" data-i18n-aria-label="case.next">${createIcon('arrow-up-right')}</button>`;
+    viewer.innerHTML = `
+        <div class="image-toolbar">
+            ${pictures.length > 1 ? controls : ''}
+            <a class="icon-btn" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="case.open">${createIcon('external-link')}</a>
+            <button type="button" class="icon-btn" data-close data-i18n-aria-label="action.close" autofocus>${createIcon('x')}</button>
+        </div>
+        <img id="modal-image" alt="">
+        <p id="image-caption"></p>`;
+    document.body.append(viewer);
+
+    const fullSize = viewer.querySelector('img');
+    const counter = viewer.querySelector('.counter');
+    const caption = viewer.querySelector('#image-caption');
+    let index = 0;
+    let order = pictures;
+    fullSize.addEventListener('error', () => { fullSize.alt = t('case.imageError'); });
+    function update(next) {
+        index = (next + order.length) % order.length;
+        const link = order[index];
+        const description = link.closest('figure').querySelector('figcaption').textContent;
+        if (counter) counter.textContent = (index + 1) + ' / ' + order.length;
+        fullSize.src = link.href;
+        fullSize.alt = description;
+        viewer.querySelector('a').href = link.href;
+        caption.textContent = description;
+    }
+
+    viewer.addEventListener('click', event => {
+        const button = event.target.closest('[data-step]');
+        if (button) update(index + Number(button.dataset.step));
+    });
+    viewer.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        update(index + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    for (const link of pictures) {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.setAttribute('data-i18n-title', 'case.preview');
+        link.addEventListener('click', event => {
+            if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+            event.preventDefault();
+            order = [...article.querySelectorAll('.project-image-wrapper')];
+            update(order.indexOf(link));
+            openDialog(viewer, link);
+        });
+    }
 })();

@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Theme bootstrap: apply saved/system theme before first paint -->
+    <!-- Apply the theme before the first paint. -->
     <script>
         (function () {
             try {
@@ -14,553 +14,278 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0c">
-    <title>Smart Plant Monitoring (PIF) | VidGuiCode</title>
-    <meta name="description" content="PIF final project: a full IoT plant monitoring system with ESP8266 sensor nodes, a Raspberry Pi LAMP hub, enterprise networking, and a live web dashboard.">
+    <title>Smart Plant Monitoring - Final Project | VidGuiCode</title>
+    <meta name="description" content="Plantimeter checks the soil and waters a plant when it gets too dry. A touchscreen shows the latest readings.">
     <link rel="canonical" href="https://vidguicode.github.io/projects/project-pif">
 
-    <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://vidguicode.github.io/projects/project-pif">
-    <meta property="og:title" content="Smart Plant Monitoring (PIF) | VidGuiCode">
-    <meta property="og:description" content="PIF final project: a full IoT plant monitoring system with ESP8266 sensor nodes, a Raspberry Pi LAMP hub, enterprise networking, and a live web dashboard.">
-    <meta property="og:image" content="https://vidguicode.github.io/assets/img/projects/pif/sensor-wemos-lightstandbulb.webp">
-
-    <!-- Twitter -->
+    <meta property="og:title" content="Smart Plant Monitoring - Final Project | VidGuiCode">
+    <meta property="og:description" content="Plantimeter checks the soil and waters a plant when it gets too dry. A touchscreen shows the latest readings.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/pif.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Smart Plant Monitoring - Final Project | VidGuiCode">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://vidguicode.github.io/projects/project-pif">
-    <meta name="twitter:title" content="Smart Plant Monitoring (PIF) | VidGuiCode">
-    <meta name="twitter:description" content="PIF final project: a full IoT plant monitoring system with ESP8266 sensor nodes, a Raspberry Pi LAMP hub, enterprise networking, and a live web dashboard.">
-    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/projects/pif/sensor-wemos-lightstandbulb.webp">
+    <meta name="twitter:title" content="Smart Plant Monitoring - Final Project | VidGuiCode">
+    <meta name="twitter:description" content="Plantimeter checks the soil and waters a plant when it gets too dry. A touchscreen shows the latest readings.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/pif.jpg">
+    <meta name="twitter:image:alt" content="Smart Plant Monitoring - Final Project | VidGuiCode">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Icons - Load locally (version 0.555.0) -->
-    <script src="../assets/js/icons.js" defer></script>
-
-    <!-- Flags - Load locally -->
-    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
-
-    <!-- Fuse.js for fuzzy search -->
-    <script src="../assets/js/fuse.min.js"></script>
-
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
     <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
-
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <script src="../assets/js/translations/core.js"></script>
-    <script src="../assets/js/translations/project-pif.js"></script>
-    <script src="../assets/js/i18n.js"></script>
-    <script src="../assets/js/navbar.js"></script>
-    <script src="../assets/js/project-view.js" defer></script>
-    <script src="../assets/js/projects-data.js"></script>
-    <script src="../assets/js/certifications-data.js"></script>
-    <script src="../assets/js/search.js"></script>
-    <script src="../assets/js/certifications-techstack.js"></script>
-    <style>
-        /* Typography uses centralized scale - see styles.css */
-        .score-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-            color: #fff;
-            padding: 0.4rem 0.9rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 1.25rem;
-            margin-left: 1rem;
-            vertical-align: middle;
-        }
-
-        /* Mobile: Category filter button */
-        @media (max-width: 768px) {
-            .category-filter-button {
-                padding: 0.65rem !important;
-            }
-        }
-
-        /* Side-by-side layout for intro section (mirrors homelab) */
-        .intro-with-image {
-            display: flex;
-            gap: 2rem;
-            align-items: flex-start;
-            margin-top: 1rem;
-        }
-
-        .intro-with-image .intro-text {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .intro-with-image .intro-text h2 {
-            margin-top: 0;
-        }
-
-        .intro-with-image .intro-image {
-            flex: 0 0 300px;
-            max-width: 300px;
-            margin-top: calc(48px + 1rem);
-        }
-
-        .intro-with-image .intro-image .project-image-wrapper img {
-            max-height: 300px;
-            width: 100%;
-            object-fit: cover;
-            object-position: center;
-        }
-
-        /* Tablet: collapse the article/sidebar grid to a single column.
-           At 769–1024px the 2-col grid couldn't shrink to fit, so the sidebar
-           overflowed the viewport and squeezed the intro text into a sliver. */
-        @media (max-width: 1024px) {
-            .project-meta-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-            .project-sidebar .card {
-                position: static;
-                top: auto;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .intro-with-image {
-                flex-direction: column;
-                margin-top: 0;
-            }
-            .intro-with-image .intro-image {
-                flex: 1;
-                max-width: 100%;
-                margin-top: 1.5rem;
-                text-align: center;
-            }
-            /* Wrapper is inline-block by default, which collapses to the image's
-               intrinsic width and hugs the left edge. Make it block so the image
-               fills (and is centered in) the stacked column. */
-            .intro-with-image .intro-image .project-image-wrapper {
-                display: block;
-                width: 100%;
-            }
-            .intro-with-image .intro-image .project-image-wrapper img {
-                max-height: 280px;
-            }
-        }
-
-        /* Project Images */
-        .project-image-caption {
-            margin-top: 0.75rem;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            text-align: center;
-        }
-
-        /* Two-up "in action" photo strip */
-        .pif-photo-strip {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .pif-photo-strip .project-image-container {
-            margin: 0;
-            text-align: center;
-        }
-
-        .pif-photo-strip .project-image {
-            width: 100%;
-            max-height: 240px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-        }
-
-        @media (max-width: 768px) {
-            .pif-photo-strip {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-        }
-
-        /* Packet-tracer figure (technical) - full width, light backdrop for the diagram */
-        .pif-network-figure {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 1.5rem;
-            margin: 1.5rem 0 0.5rem;
-        }
-
-        .pif-network-figure .project-image {
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-            background: #fff;
-            border-radius: 4px;
-        }
-
-        .pif-network-figure .project-image-caption {
-            text-align: left;
-        }
-
-    </style>
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/plantimeter.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-pif.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
 </head>
-<body data-view="overview">
-    <div class="grid-background"></div>
-
-    <!-- Search Modal (generated by search.js) -->
-    <div id="search-container"></div>
-
-    <!-- Navbar (generated by navbar.js) -->
+<body class="case-page" data-title-key="projects.plant.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
     <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="pif">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-11-20">20 November 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="sprout"></i></span>
+                    <h1 data-i18n="project.pif.story.title">Plantimeter</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.pif.story.lead">Plantimeter waters a plant when the soil gets too dry.</p>
+                <p class="case-work" data-i18n="project.pif.story.work">I soldered the sensor board and wrote the software that starts the pump. I earned 59 out of 60 for this diploma project.</p>
+            </div>
+            <figure class="hero-photo">
+                <a class="project-image-wrapper" href="../assets/img/projects/pif/display-pi4.webp" aria-labelledby="gallery-caption-2">
+                    <img src="../assets/img/projects/pif/display-pi4.webp" width="1600" height="1200" alt="" fetchpriority="high">
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+                <figcaption id="gallery-caption-2" data-i18n="project.pif.image2">The Raspberry Pi touchscreen for the Plantimeter dashboard.</figcaption>
+            </figure>
+        </header>
 
-    <main class="container project-case-study">
-
-        <a href="../projects" class="back-link" data-project-list-back>
-            <i data-lucide="arrow-left"></i>
-            <span data-i18n="project.allProjects">All projects</span>
-        </a>
-
-        <section class="project-hero">
-            <div class="project-title-group">
-                <div class="badge" data-i18n="project.pif.badge">FINAL PROJECT</div>
-                <h1>
-                    <span data-i18n="project.pif.title">Smart Plant Monitoring - Final Project</span>
-                    <span class="score-badge" data-i18n="project.pif.score">59/60</span>
-                </h1>
-                <p class="subtitle" data-i18n="project.pif.subtitle">Plantimeter, my Computer Technician diploma capstone, waters plants when the soil is dry, displays live sensor readings on a touchscreen, and backs up its data every night.</p>
-                <p data-i18n="project.pif.contribution">I built the ESP8266 sensor node and watering hardware, wrote the firmware and the Raspberry Pi dashboard, and configured the network and backup server.</p>
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="plant-path case-visual" id="overview-flow" data-reading="overview" aria-labelledby="care-title">
+            <div class="path-header">
+                <h2 data-i18n="project.pif.flow.title" id="care-title">How Plantimeter responds</h2>
+                <div class="space-picker" role="radiogroup" aria-labelledby="care-title">
+                    <label data-ink="alt"><input type="radio" name="plant-condition" value="dry" checked aria-describedby="condition-dry"><span data-i18n="project.pif.flow.dry">Dry soil</span></label>
+                    <label><input type="radio" name="plant-condition" value="dim" aria-describedby="condition-dim"><span data-i18n="project.pif.flow.dim">Low light</span></label>
+                    <label><input type="radio" name="plant-condition" value="normal" aria-describedby="condition-normal"><span data-i18n="project.pif.flow.normal">All good</span></label>
+                </div>
+            </div>
+            <ol>
+                <li><img src="../assets/img/projects/pif/plant.png" width="200" height="200" alt=""><span data-i18n="project.pif.flow.plant">Plant</span></li>
+                <li><img src="../assets/img/projects/pif/board.png" width="200" height="200" alt=""><span data-i18n="project.pif.flow.board">Controller</span></li>
+                <li><img src="../assets/img/projects/pif/screen.png" width="200" height="200" alt=""><span data-i18n="project.pif.flow.screen">Touchscreen</span></li>
+            </ol>
+            <div class="path-description">
+                <p data-i18n="project.pif.flow.dryText" id="condition-dry">The soil sensor detects dry soil. The controller starts the pump and the touchscreen shows the moisture reading.</p>
+                <p data-i18n="project.pif.flow.dimText" id="condition-dim">The light sensor detects too little light. The controller switches on the grow light. The touchscreen shows the light level.</p>
+                <p data-i18n="project.pif.flow.normalText" id="condition-normal">The plant has enough water and light. The pump and grow light stay off while the dashboard keeps tracking readings.</p>
             </div>
         </section>
-
-        <section class="project-glance">
-            <div class="view-switch-row">
-                <div class="view-toggle" role="group" aria-label="View mode">
-                    <button type="button" data-view-btn="overview" data-i18n="project.view.overview" aria-pressed="true">Overview</button>
-                    <button type="button" data-view-btn="technical" data-i18n="project.view.technical" aria-pressed="false">Technical</button>
-                </div>
-                <span class="view-hint plain-only" data-i18n="project.view.hint.overview">Plain-English view, built for everyone</span>
-                <span class="view-hint tech-only" data-i18n="project.view.hint.technical">Full technical detail</span>
-            </div>
-
-            <div class="glance-grid">
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">3</div>
-                    <div class="glance-label" data-i18n="project.pif.glance.machines.label">networked machines</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">4</div>
-                    <div class="glance-label" data-i18n="project.pif.glance.sensors.label">environmental sensors</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">2</div>
-                    <div class="glance-label" data-i18n="project.pif.glance.zones.label">VLAN-segmented zones</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">100+</div>
-                    <div class="glance-label" data-i18n="project.pif.glance.docs.label">pages of documentation</div>
+        <section class="plant-path case-visual" id="diagram" data-reading="technical" aria-labelledby="path-title">
+            <div class="path-header">
+                <h2 data-i18n="project.pif.arch.title" id="path-title">How Plantimeter works</h2>
+                <div class="space-picker" role="radiogroup" aria-labelledby="path-title">
+                    <label><input type="radio" name="plant-path" value="care" checked aria-describedby="path-care"><span data-i18n="project.pif.arch.care">Plant care</span></label>
+                    <label><input type="radio" name="plant-path" value="display" aria-describedby="path-display"><span data-i18n="project.pif.arch.display">Dashboard</span></label>
+                    <label><input type="radio" name="plant-path" value="copy" aria-describedby="path-copy"><span data-i18n="project.pif.arch.copy">Backups</span></label>
                 </div>
             </div>
-
-            <h2 data-i18n="project.pif.arch.title">How the system fits together</h2>
-            <div class="arch-diagram">
-                <div class="arch-strip">
-                    <span class="led led-g"></span>
-                    <span class="led led-a"></span>
-                    <span class="led led-d"></span>
-                    <span class="arch-strip-label" data-i18n="project.pif.arch.strip">System &amp; network flow</span>
-                </div>
-                <div class="arch-body">
-                    <div class="arch-flow">
-                        <div class="arch-col">
-                            <div class="arch-unit is-external">
-                                <div class="u-top">
-                                    <div class="u-name"><span class="arch-led"></span><span data-i18n="project.pif.arch.plant">Plant + Sensors</span></div>
-                                    <div class="u-meta">4 sensors</div>
-                                </div>
-                                <div class="u-spec">soil · temp · humidity · light</div>
-                            </div>
-                            <div class="arch-conn">&darr;</div>
-                            <div class="arch-unit">
-                                <div class="u-top">
-                                    <div class="u-name"><span class="arch-led"></span><span data-i18n="project.pif.nodes.sensor.title">Sensor Node</span></div>
-                                    <div class="u-meta">ESP8266</div>
-                                </div>
-                                <div class="u-spec">pump + grow LED · MAC auth</div>
-                            </div>
-                        </div>
-
-                        <div class="arch-conn"><span data-i18n="project.pif.arch.wifi">Wi-Fi (WPA2)</span>&nbsp;&#8644;</div>
-
-                        <div class="arch-rack">
-                            <div class="arch-rack-label" data-i18n="project.pif.arch.cabinet">Server &amp; network cabinet</div>
-                            <div class="arch-unit">
-                                <div class="u-top">
-                                    <div class="u-name"><span class="arch-led"></span><span data-i18n="project.pif.nodes.hub.title">Hub Server</span></div>
-                                    <div class="u-meta">Raspberry Pi 4</div>
-                                </div>
-                                <div class="u-spec">Apache · PHP · MariaDB</div>
-                            </div>
-                            <div class="arch-unit">
-                                <div class="u-top">
-                                    <div class="u-name"><span class="arch-led"></span><span data-i18n="project.pif.nodes.backup.title">Backup Server</span></div>
-                                    <div class="u-meta">Ubuntu VM</div>
-                                </div>
-                                <div class="u-spec">RAID1 · rsync / SSH</div>
-                            </div>
-                            <div class="arch-unit">
-                                <div class="u-top">
-                                    <div class="u-name"><span class="arch-led"></span><span data-i18n="project.pif.arch.router">Router</span></div>
-                                    <div class="u-meta">Cisco ISR4331</div>
-                                </div>
-                                <div class="u-spec">NAT/PAT · VLAN 10/20 · ACLs</div>
-                            </div>
-                        </div>
-
-                        <div class="arch-conn">&#8644;</div>
-
-                        <div class="arch-col">
-                            <div class="arch-unit is-internet">
-                                <div class="u-name"><span class="arch-led"></span><span data-i18n="project.pif.arch.internet">Internet (ISP)</span></div>
-                                <div class="u-spec">DNS 8.8.8.8 · fiber uplink</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="arch-note" data-i18n="project.pif.arch.note">Sensor nodes authenticate by MAC address and only reach the hub over the local Wi-Fi; web and FTP access from outside passes through the router's NAT and port-based ACLs.</div>
-                </div>
-            </div>
-
-            <div class="plain-only">
-                <h2 data-i18n="project.pif.does.title">What it actually does</h2>
-                <div class="does-grid">
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="sprout"></i></div>
-                        <h3 data-i18n="project.pif.does.water.title">Waters plants on its own</h3>
-                        <p data-i18n="project.pif.does.water.desc">It senses dry soil and runs the pump automatically, and switches on a grow light when the room gets too dark.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="monitor"></i></div>
-                        <h3 data-i18n="project.pif.does.dashboard.title">Live dashboard on a touchscreen</h3>
-                        <p data-i18n="project.pif.does.dashboard.desc">Real-time charts for temperature, light and moisture - with schedules and history, on a small touchscreen and in any browser.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="network"></i></div>
-                        <h3 data-i18n="project.pif.does.network.title">An enterprise-style network</h3>
-                        <p data-i18n="project.pif.does.network.desc">A complete company-style network - separate secured zones, proper routing and a simulated internet provider - designed and tested end to end in Cisco Packet Tracer.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="hard-drive"></i></div>
-                        <h3 data-i18n="project.pif.does.backup.title">Backs itself up every night</h3>
-                        <p data-i18n="project.pif.does.backup.desc">Every night it copies all its data to a second, mirrored server, so nothing is ever lost.</p>
-                    </div>
-                </div>
+            <ol>
+                <li><img src="../assets/img/projects/pif/plant.png" width="200" height="200" alt=""><span data-i18n="project.pif.arch.sensors">Sensors</span></li>
+                <li><img src="../assets/img/projects/pif/board.png" width="200" height="200" alt="">ESP8266</li>
+                <li><img src="../assets/img/projects/pif/screen.png" width="200" height="200" alt="">Pi 4</li>
+                <li><img src="../assets/img/projects/pif/backup.png" width="200" height="200" alt="">Ubuntu</li>
+            </ol>
+            <div class="path-description">
+                <p data-i18n="project.pif.arch.careText" id="path-care">The ESP8266 reads soil moisture and light levels. It starts the pump when the soil is dry and switches on the grow light when the plant needs more light.</p>
+                <p data-i18n="project.pif.arch.displayText" id="path-display">The ESP8266 sends soil moisture, temperature, humidity and light readings over Wi-Fi. The Raspberry Pi stores them in MariaDB and plots them on the touchscreen.</p>
+                <p data-i18n="project.pif.arch.copyText" id="path-copy">Each night, rsync copies the database, website and logs from the Pi to an Ubuntu VM over SSH. Two mirrored disks hold 30 days of backups.</p>
             </div>
         </section>
-
         <div class="project-meta-grid">
-            <!-- Main Content -->
-            <article>
-                <div class="card">
-                    <div class="intro-with-image">
-                        <div class="intro-text">
-                            <i data-lucide="sprout" class="accent-icon" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
-                            <h2 data-i18n="project.pif.section.system.title">The "Plantimeter" System</h2>
-                            <p data-i18n="project.pif.section.system.body" data-i18n-html="true">This was my <strong>PIF (Projet Intégré Final)</strong> - the capstone project for my Computer Technician diploma. I built a complete IoT plant monitoring and automation system from scratch: hardware nodes, firmware, backend server, web dashboard, and enterprise networking.</p>
-                        </div>
-                        <div class="intro-image project-image-container">
-                            <a class="project-image-wrapper" href="../assets/img/projects/pif/sensor-wemos-lightstandbulb.webp">
-                                <img src="../assets/img/projects/pif/sensor-wemos-lightstandbulb.webp" alt="ESP8266 Sensor Node with Wemos D1 Mini, sensors, and LED light stand" class="project-image" loading="lazy" style="border-radius: 8px; border: 1px solid var(--border-color);">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.pif.story.problem">Why a timer was not enough</h2>
+                    <p data-i18n="project.pif.problem">A fixed watering schedule ignores the moisture already in the soil. For my diploma project, I wanted a sensor to start the pump only when the soil needed water.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.pif.story.role">From the soldering iron to the screen</h2>
+                    <p data-i18n="project.pif.role">I soldered the sensor board, connected the pump and wrote the control software. I built a touchscreen dashboard and set up the network and backup server.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo portrait-photo" data-technical-section="sensing">
+                            <a class="project-image-wrapper" href="../assets/img/projects/pif/sensor-wemos-lightstandbulb.webp" aria-labelledby="gallery-caption-1">
+                                <img src="../assets/img/projects/pif/sensor-wemos-lightstandbulb.webp" width="1080" height="1920" loading="lazy" alt="">
+                                <i data-lucide="arrow-up-right"></i>
                             </a>
-                            <p class="project-image-caption" data-i18n="project.pif.images.sensor">ESP8266 Sensor Node: Wemos D1 Mini with DHT22, BH1750, SEN0193 sensors and LED grow light</p>
-                        </div>
-                    </div>
-
-                    <!-- The build in action - real photos (both lenses) -->
-                    <div class="pif-photo-strip">
-                        <div class="project-image-container">
-                            <a class="project-image-wrapper" href="../assets/img/projects/pif/display-pi4.webp">
-                                <img src="../assets/img/projects/pif/display-pi4.webp" alt="Raspberry Pi 4 with touchscreen display showing the Plantimeter dashboard" class="project-image" loading="lazy">
+                            <figcaption id="gallery-caption-1" data-i18n="project.pif.image1">The sensor board and grow light.</figcaption>
+                        </figure>
+                        <figure class="case-photo portrait-photo" data-technical-section="sensing">
+                            <a class="project-image-wrapper" href="../assets/img/projects/pif/water-dropping-mechanism.webp" aria-labelledby="gallery-caption-3">
+                                <img src="../assets/img/projects/pif/water-dropping-mechanism.webp" width="1080" height="1920" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
                             </a>
-                            <p class="project-image-caption" data-i18n="project.pif.images.display">Raspberry Pi 4 Hub Server with touchscreen display running the kiosk mode interface</p>
-                        </div>
-                        <div class="project-image-container">
-                            <a class="project-image-wrapper" href="../assets/img/projects/pif/water-dropping-mechanism.webp">
-                                <img src="../assets/img/projects/pif/water-dropping-mechanism.webp" alt="Automated water dropping mechanism for plant irrigation" class="project-image" loading="lazy">
+                            <figcaption id="gallery-caption-3" data-i18n="project.pif.image3">The pump supplies water when the soil dries out.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.pif.story.result">59 out of 60 for Plantimeter</h2>
+                    <p data-i18n="project.pif.result">Plantimeter waters the plant, tracks changes in light and moisture and saves a backup each night. I earned 59 out of 60 for this project.</p>
+                </section>
+                <section id="sensing" data-reading="technical">
+                    <h2 data-i18n="project.pif.sensing.title" id="sensing-title">From soil reading to pump control</h2>
+                    <p data-i18n="project.pif.sensing.firmware">I soldered the parts on a custom board and wrote the firmware in Arduino C++. The firmware starts the pump when moisture falls below a set value. It switches on the grow light when the light level drops too low.</p>
+                    <table aria-labelledby="sensing-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.pif.parts.part">Part</th>
+                                <th scope="col" data-i18n="project.pif.parts.job">Job</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Wemos D1 Mini (ESP8266)</th>
+                                <td data-i18n="project.pif.parts.wemos">Reads the sensors, drives the outputs, sends readings over Wi-Fi</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">SEN0193</th>
+                                <td data-i18n="project.pif.parts.soil">Soil moisture, calibrated</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">BH1750</th>
+                                <td data-i18n="project.pif.parts.light">Light level</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">DHT22</th>
+                                <td data-i18n="project.pif.parts.air">Air temperature and humidity</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">ULN2803</th>
+                                <td data-i18n="project.pif.parts.driver">Output driver</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.pif.parts.outputs">Pump, 1 W LED</th>
+                                <td data-i18n="project.pif.parts.outputsJob">Watering and grow light</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.pif.parts.rgb">RGB LED</th>
+                                <td data-i18n="project.pif.parts.status">Status light</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.pif.sensing.debug">Swapped resistors and a part soldered to the wrong pin cost me time on the board. The node identifies itself to the hub by its MAC address.</p>
+                </section>
+                <section id="screen" data-reading="technical">
+                    <h2 data-i18n="project.pif.screen.title">How I fitted the controls on a small screen</h2>
+                    <p data-i18n="project.pif.screen.stack">The Raspberry Pi 4 runs Apache, PHP and MariaDB. FullpageOS shows the dashboard in kiosk mode on the touchscreen. I adapted the charts and controls for touch input.</p>
+                    <ul>
+                        <li data-i18n="project.pif.screen.charts">Live charts with ApexCharts and a log history viewer.</li>
+                        <li data-i18n="project.pif.screen.tasks">Scheduled watering tasks.</li>
+                        <li data-i18n="project.pif.screen.users">Login with separate user and admin views.</li>
+                        <li data-i18n="project.pif.screen.search">Fuzzy search across the dashboard.</li>
+                    </ul>
+                </section>
+                <section id="storage" data-reading="technical">
+                    <h2 data-i18n="project.pif.storage.title" id="storage-title">Keep a month of backups</h2>
+                    <table aria-labelledby="storage-title">
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.pif.backup.target">Target</th>
+                                <td data-i18n="project.pif.backup.targetValue">Ubuntu Server VM, RAID 1 on 2 × 30 GB disks</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.pif.backup.transfer">Transfer</th>
+                                <td data-i18n="project.pif.backup.transferValue">rsync over SSH</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.pif.backup.schedule">Schedule</th>
+                                <td data-i18n="project.pif.backup.scheduleValue">Bash script, nightly cron job</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.pif.backup.content">Content</th>
+                                <td data-i18n="project.pif.backup.contentValue">Database dumps, logs, website</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.pif.backup.retention">Retention</th>
+                                <td data-i18n="project.pif.backup.retentionValue">30 days</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.pif.backup.log">The script logs every run. If one backup disk fails, the mirror still holds all data.</p>
+                </section>
+                <section id="network" data-reading="technical">
+                    <h2 data-i18n="project.pif.network.title">Connect the sensors to an office network</h2>
+                    <p data-i18n="project.pif.network.model">I modelled the network in Cisco Packet Tracer. It has three zones:</p>
+                    <ul>
+                        <li data-i18n="project.pif.network.office">Office: VLANs 10 and 20, DHCP, a Cisco ISR4331 with NAT/PAT and access lists.</li>
+                        <li data-i18n="project.pif.network.sensors">Sensors: a separate WLAN, PlantimeterAP, with WPA2-PSK and MAC authentication.</li>
+                        <li data-i18n="project.pif.network.isp">Internet provider: a router with a fiber link and DNS 8.8.8.8.</li>
+                    </ul>
+                    <p data-i18n="project.pif.network.fiber">One router could not connect directly to the right interface. I added a copper-to-fiber converter to keep the link at Gigabit speed.</p>
+                    <p data-i18n="project.pif.network.hardening">On the Raspberry Pi, I used SSL/TLS, Fail2Ban and a UFW firewall. Prepared statements protect the database against SQL injection.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo">
+                            <a class="project-image-wrapper" href="../assets/img/projects/pif/packet-tracer-example.webp" aria-labelledby="gallery-caption-4">
+                                <img src="../assets/img/projects/pif/packet-tracer-example.webp" width="1969" height="1033" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
                             </a>
-                            <p class="project-image-caption" data-i18n="project.pif.images.water">Automated watering system: Water pump mechanism controlled by soil moisture sensors</p>
-                        </div>
+                            <figcaption id="gallery-caption-4" data-i18n="project.pif.image4">The test network in Cisco Packet Tracer.</figcaption>
+                        </figure>
                     </div>
-
-                    <div class="pif-network-figure plain-only">
-                        <a class="project-image-wrapper" href="../assets/img/projects/pif/packet-tracer-example.webp">
-                            <img src="../assets/img/projects/pif/packet-tracer-example.webp" alt="Cisco Packet Tracer network topology showing VLANs, routers, and network architecture" class="project-image" loading="lazy">
-                        </a>
-                        <p class="project-image-caption" data-i18n="project.pif.images.network.overview">The full test network shows the plant system, office services, and a simulated internet connection working together. I designed and tested it to make sure information could move safely between the separate parts of the system.</p>
-                    </div>
-
-                    <div class="tech-only">
-                        <h2 data-i18n="project.pif.stack.title">What Runs On It</h2>
-                        <p data-i18n="project.pif.stack.body">Four layers, built and wired together by hand: the sensor node and its firmware, the Raspberry Pi web platform, an automated backup server, and the enterprise network that ties them together.</p>
-
-                        <div class="stack-diagram">
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="cpu"></i><h3 data-i18n="project.pif.stack.node.title">Sensor Node &amp; Firmware</h3></div>
-                                <div class="stack-chips"><span>ESP8266</span><span>Arduino C++</span><span>Custom PCB</span><span>DHT22</span><span>BH1750</span><span>SEN0193</span><span>ULN2803</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.pif.section.what.env">Environmental Sensing: Measures soil moisture, air temperature, humidity, and ambient light using calibrated sensors.</li>
-                                    <li data-i18n="project.pif.section.what.watering">Automated Watering: Triggers the water pump based on soil moisture thresholds or scheduled tasks.</li>
-                                    <li data-i18n="project.pif.section.what.light">Grow Light Control: Activates 1W LED when light levels drop below optimal range.</li>
-                                    <li data-i18n="project.pif.stack.node.auth">MAC-address auth &amp; 80°C safety cutoff: each node identifies itself by MAC address before syncing, and the firmware force-stops the heater at 80°C.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="server"></i><h3 data-i18n="project.pif.stack.hub.title">Hub Server &amp; Web Platform</h3></div>
-                                <div class="stack-chips"><span>Raspberry Pi 4</span><span>Apache</span><span>PHP</span><span>MariaDB</span><span>ApexCharts</span><span>FullpageOS</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.pif.section.what.dashboard">Web Dashboard: Admin panel with real-time charts (ApexCharts), task scheduling, user management, and plant variations.</li>
-                                    <li data-i18n="project.pif.section.what.backend">Dynamic Backend: PHP API-driven architecture for real-time updates, log history viewer, and seamless data management.</li>
-                                    <li data-i18n="project.pif.section.what.ux">User Experience: Login security, separated user/admin views, fuzzy search throughout, and modals for improved workflow.</li>
-                                    <li data-i18n="project.pif.section.what.kiosk">Touch Kiosk UI: Optimized interface for the Raspberry Pi touchscreen display, designed for better usability despite the small screen size.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="hard-drive"></i><h3 data-i18n="project.pif.stack.backup.title">Backup &amp; Recovery</h3></div>
-                                <div class="stack-chips"><span>Ubuntu Server</span><span>RAID1</span><span>rsync</span><span>SSH</span><span>cron</span><span>UFW</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.pif.nodes.backup.body">Receives daily backups via rsync over SSH. Stores database dumps, logs, and web content with 30-day rotation.</li>
-                                    <li data-i18n="project.pif.stack.backup.raid">Mirrored RAID1 storage: two 30 GB disks mirror each other, so a single drive failure loses no data.</li>
-                                    <li data-i18n="project.pif.stack.backup.auto">Fully automated: a scheduled Bash job runs every night, keeps a 30-day rotation, and logs every run.</li>
-                                </ul>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="stack-head"><i data-lucide="network"></i><h3 data-i18n="project.pif.stack.net.title">Enterprise Network &amp; Security</h3></div>
-                                <div class="stack-chips"><span>Cisco ISR4331</span><span>VLAN 10/20</span><span>DHCP</span><span>NAT/PAT</span><span>ACLs</span><span>WPA2-PSK</span><span>SSL</span><span>Fail2Ban</span></div>
-                                <ul class="feature-list stack-detail">
-                                    <li data-i18n="project.pif.section.network.firm">Company Network: VLANs (10/20), DHCP server, ISR4331 router with NAT/PAT and ACLs.</li>
-                                    <li data-i18n="project.pif.section.network.home">Home Network: Separate WLAN for nodes (PlantimeterAP) with WPA2-PSK, routed to the company network.</li>
-                                    <li data-i18n="project.pif.section.network.isp">ISP Simulation: Dedicated router simulating internet provider with DNS (Google 8.8.8.8) and fiber link.</li>
-                                    <li data-i18n="project.pif.section.network.security">Security: Port-based ACLs, NAT for web/FTP access, proper routing tables.</li>
-                                    <li data-i18n="project.pif.section.network.gigabit">Gigabit Architecture: Full Gigabit speeds throughout. Implemented copper-to-fiber converter bridge where router interfaces couldn't connect directly, maintaining performance.</li>
-                                    <li data-i18n="project.pif.stack.net.hardening">Server hardening: SSL/TLS, Fail2Ban, a UFW firewall and prepared statements protect the hub against intrusion and SQL injection.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="pif-network-figure">
-                            <a class="project-image-wrapper" href="../assets/img/projects/pif/packet-tracer-example.webp">
-                                <img src="../assets/img/projects/pif/packet-tracer-example.webp" alt="Cisco Packet Tracer network topology showing VLANs, routers, and network architecture" class="project-image" loading="lazy">
-                            </a>
-                            <p class="project-image-caption" data-i18n="project.pif.images.network">The whole network - including the simulated internet/ISP side - designed and tested in Cisco Packet Tracer: the home network (IoT nodes, PlantimeterAP) connects to the company office (servers, VLANs) through an ISR4331 router, with DNS routing to Google Public DNS.</p>
-                        </div>
-                    </div><!-- /.tech-only -->
-
-                    <h2 data-i18n="project.pif.section.why.title">Why I Built It</h2>
-                    <div class="journey">
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">01</span></div>
-                            <div class="journey-body"><p data-i18n="project.pif.section.why.body1" data-i18n-html="true">This was my <strong>final exam project</strong> for the Computer Technician diploma. It had to demonstrate skills across hardware, software, networking, and documentation. I chose to go beyond the requirements - implementing "Should" and "Could" features, plus my own innovations like fuzzy search and an 80°C safety cutoff.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">02</span></div>
-                            <div class="journey-body"><p data-i18n="project.pif.section.why.body2" data-i18n-html="true">The project was developed in sprints (A1–A7 for hardware/firmware, L1–L7 for server/network), each with clear goals, tests, and documented difficulties. The final documentation was over 100 pages.</p></div>
-                        </div>
-                    </div>
-
-                    <h2 data-i18n="project.pif.section.lessons.title">Lessons Learned</h2>
-                    <div class="does-grid">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="cpu"></i></div>
-                            <h3 data-i18n="project.pif.lessons.hardware.title">Hardware debugging is humbling</h3>
-                            <p data-i18n="project.pif.lessons.hardware.desc">Swapped resistors, wrong-pin soldering and sensor calibration taught me patience and attention to detail.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="layout"></i></div>
-                            <h3 data-i18n="project.pif.lessons.fullstack.title">Full-stack means full responsibility</h3>
-                            <p data-i18n="project.pif.lessons.fullstack.desc">From PCB to PHP, every layer had to work together - one bug anywhere breaks everything.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="file-text"></i></div>
-                            <h3 data-i18n="project.pif.lessons.docs.title">Documentation is a skill</h3>
-                            <p data-i18n="project.pif.lessons.docs.desc">Writing 100+ pages of structured documentation with user stories, diagrams and test results was as challenging as the code.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="shield-check"></i></div>
-                            <h3 data-i18n="project.pif.lessons.security.title">Security matters from day one</h3>
-                            <p data-i18n="project.pif.lessons.security.desc">Fail2Ban, SSL, UFW and prepared statements taught me to think about security at every layer.</p>
-                        </div>
-                    </div>
-                </div>
+                </section>
             </article>
-
-            <!-- Sidebar -->
             <aside class="project-sidebar">
-                <div class="card">
-                    <div id="category-section" data-project-id="pif" style="display: none;">
-                        <h3 data-i18n="project.sidebar.category">Category</h3>
-                        <div class="line"></div>
-                        <div id="project-categories" class="project-certifications" style="margin-top: 0.75rem;"></div>
-                    </div>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.techStack">Tech Stack</h3>
-                    <div class="line"></div>
-                    <ul class="tech-stack-list">
-                        <li><i data-lucide="cpu"></i> <span data-i18n="project.pif.sidebar.tech.esp">ESP8266 (Wemos D1 Mini)</span></li>
-                        <li><i data-lucide="server"></i> <span data-i18n="project.pif.sidebar.tech.rpi">Raspberry Pi 4</span></li>
-                        <li><i data-lucide="database"></i> <span data-i18n="project.pif.sidebar.tech.mariadb">MariaDB + phpMyAdmin</span></li>
-                        <li><i data-lucide="globe"></i> <span data-i18n="project.pif.sidebar.tech.apache">Apache + PHP</span></li>
-                        <li><i data-lucide="shield"></i> <span data-i18n="project.pif.sidebar.tech.security">SSL, Fail2Ban, UFW</span></li>
-                        <li><i data-lucide="network"></i> <span data-i18n="project.pif.sidebar.tech.cisco">Cisco Networking (VLANs, NAT)</span></li>
-                        <li><i data-lucide="hard-drive"></i> <span data-i18n="project.pif.sidebar.tech.raid">RAID1 Backup Server</span></li>
-                        <li><i data-lucide="terminal"></i> <span data-i18n="project.pif.sidebar.tech.bash">Bash Automation</span></li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.sensors">Sensors &amp; Actuators</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.pif.sidebar.sensors.dht22">DHT22 (Temp/Humidity)</li>
-                        <li data-i18n="project.pif.sidebar.sensors.bh1750">BH1750 (Light)</li>
-                        <li data-i18n="project.pif.sidebar.sensors.sen0193">SEN0193 (Soil Moisture)</li>
-                        <li data-i18n="project.pif.sidebar.sensors.uln2803">ULN2803 Driver</li>
-                        <li data-i18n="project.pif.sidebar.sensors.pump">Water Pump</li>
-                        <li data-i18n="project.pif.sidebar.sensors.growled">1W Grow LED</li>
-                        <li data-i18n="project.pif.sidebar.sensors.rgb">RGB Status LED</li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.keyFeatures">Key Features</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.pif.sidebar.features.dashboard">Real-time Dashboard</li>
-                        <li data-i18n="project.pif.sidebar.features.scheduling">Task Scheduling</li>
-                        <li data-i18n="project.pif.sidebar.features.backups">Automated Backups</li>
-                        <li data-i18n="project.pif.sidebar.features.search">Fuzzy Search</li>
-                        <li data-i18n="project.pif.sidebar.features.cutoff">80°C Safety Cutoff</li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.certifications">Certifications Used</h3>
-                    <div class="line"></div>
-                    <p class="sidebar-description" style="margin-top: 0.5rem; margin-bottom: 0.75rem;" data-i18n="project.sidebar.certificationsDesc">These certifications helped enhance this project:</p>
-                    <div class="project-certifications" data-project="pif">
-                        <div class="cert-badge-placeholder">badge-Microsoft-PowerPoint-Associate</div>
-                        <div class="cert-badge-placeholder">badge-Microsoft-Word-Associate</div>
-                        <div class="cert-badge-placeholder">badge-Microsoft-Word-Expert</div>
-                    </div>
-                </div>
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">ESP8266 · Raspberry Pi 4 · MariaDB · PHP · Cisco</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
             </aside>
         </div>
-
-        <footer style="margin-top: 4rem;">
-            <p data-i18n="footer.copyright">&copy; 2026 Guilherme Videira Marques.</p>
-        </footer>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
     </main>
-
-    <script src="../assets/js/script.js"></script>
-    <script src="../assets/js/project-page-init.js" defer></script>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
 </body>
 </html>

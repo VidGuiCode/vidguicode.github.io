@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Theme bootstrap: apply saved/system theme before first paint -->
+    <!-- Apply the theme before the first paint. -->
     <script>
         (function () {
             try {
@@ -15,597 +15,431 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0c">
     <title>Server Virtualization Systems | VidGuiCode</title>
-    <meta name="description" content="A BTS Cloud Computing project deploying and comparing VMware ESXi/vCenter and Proxmox VE across four HP servers, with a three-node clustering specialisation.">
+    <meta name="description" content="We compared 17 features in VMware and Proxmox. On both platforms, we moved a running virtual machine between servers.">
     <link rel="canonical" href="https://vidguicode.github.io/projects/project-vircl-virtualization">
 
-    <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://vidguicode.github.io/projects/project-vircl-virtualization">
     <meta property="og:title" content="Server Virtualization Systems | VidGuiCode">
-    <meta property="og:description" content="A BTS Cloud Computing project deploying and comparing VMware ESXi/vCenter and Proxmox VE across four HP servers, with a three-node clustering specialisation.">
-    <meta property="og:image" content="https://vidguicode.github.io/assets/img/projects/vircl-virtualization/esxi-host-client-summary.webp">
-
-    <!-- Twitter -->
+    <meta property="og:description" content="We compared 17 features in VMware and Proxmox. On both platforms, we moved a running virtual machine between servers.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/vircl-virtualization.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Server Virtualization Systems | VidGuiCode">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://vidguicode.github.io/projects/project-vircl-virtualization">
     <meta name="twitter:title" content="Server Virtualization Systems | VidGuiCode">
-    <meta name="twitter:description" content="A BTS Cloud Computing project deploying and comparing VMware ESXi/vCenter and Proxmox VE across four HP servers, with a three-node clustering specialisation.">
-    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/projects/vircl-virtualization/esxi-host-client-summary.webp">
+    <meta name="twitter:description" content="We compared 17 features in VMware and Proxmox. On both platforms, we moved a running virtual machine between servers.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/vircl-virtualization.jpg">
+    <meta name="twitter:image:alt" content="Server Virtualization Systems | VidGuiCode">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Icons - Load locally (version 0.555.0) -->
-    <script src="../assets/js/icons.js" defer></script>
-
-    <!-- Flags - Load locally -->
-    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
-
-    <!-- Fuse.js for fuzzy search -->
-    <script src="../assets/js/fuse.min.js"></script>
-
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
     <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
-
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <script src="../assets/js/translations/core.js"></script>
-    <script src="../assets/js/translations/project-vircl-virtualization.js"></script>
-    <script src="../assets/js/i18n.js"></script>
-    <script src="../assets/js/navbar.js"></script>
-    <script src="../assets/js/project-view.js" defer></script>
-    <script src="../assets/js/projects-data.js"></script>
-    <script src="../assets/js/certifications-data.js"></script>
-    <script src="../assets/js/search.js"></script>
-    <script src="../assets/js/certifications-techstack.js"></script>
-    <style>
-
-        /* The shared storage belongs to neither cluster, so it takes a
-           neutral rail rather than VMware blue or Proxmox orange. */
-        .bp--split .bp-shared {
-            border-top-color: var(--rack-rail);
-        }
-        .bp--split .bp-shared .bp-icon,
-        .bp--split .bp-shared .bp-mono {
-            color: var(--text-secondary);
-        }
-
-        /* Project Images */
-        .project-image-container {
-            margin: 2rem 0;
-            padding: 0;
-            text-align: center;
-        }
-
-        .project-image-caption {
-            margin-top: 0.75rem;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            text-align: center;
-        }
-
-        /* Side-by-side layout for intro section */
-        .intro-with-image {
-            display: flex;
-            gap: 2rem;
-            align-items: flex-start;
-            margin-top: 1rem;
-        }
-
-        .intro-with-image .intro-text {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .intro-with-image .intro-text h2 {
-            margin-top: 0;
-        }
-
-        .intro-with-image .intro-image {
-            flex: 0 0 440px;
-            max-width: 440px;
-            margin-top: calc(48px + 1rem);
-        }
-
-        .intro-with-image .intro-image .project-image-wrapper img {
-            max-height: 280px;
-            width: 100%;
-            object-fit: contain;
-            object-position: top center;
-            background: #0b0b0b;
-        }
-
-        @media (max-width: 768px) {
-            .intro-with-image {
-                flex-direction: column;
-                margin-top: 0;
-            }
-
-            .intro-with-image .intro-image {
-                flex: 1;
-                max-width: 100%;
-                margin-top: 1.5rem;
-            }
-
-            .intro-with-image .intro-image .project-image-wrapper img {
-                max-height: 280px;
-            }
-        }
-
-        /* Two-up image row for the showcase */
-        .image-duo {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-        .image-duo .project-image-container { margin: 0; }
-        .image-duo .project-image-wrapper img {
-            width: 100%;
-            border: 1px solid var(--border-color);
-            background: #0b0b0b;
-        }
-        @media (max-width: 768px) {
-            .image-duo { grid-template-columns: 1fr; }
-        }
-
-        /* Versus chips inside a stack layer */
-        .vs-line { color: var(--text-secondary); font-size: 0.85rem; margin: 0.35rem 0 0.75rem; }
-
-        /* ===== Platform brand theming: ESXi/vSphere blue + Proxmox orange ===== */
-        .project-glance { --esxi: #4aa3df; --pmx: #e57000; }
-
-        /* Blueprint columns carry the platform colour each cluster runs on */
-        .bp--split .bp-col:first-child { --bp-accent: var(--esxi); }
-        .bp--split .bp-col:last-child { --bp-accent: var(--pmx); }
-
-        /* Glance LEDs alternate the two platform colours */
-        .project-glance .glance-grid .glance-stat:nth-child(odd) .glance-led { background: var(--esxi); box-shadow: 0 0 6px var(--esxi); }
-        .project-glance .glance-grid .glance-stat:nth-child(even) .glance-led { background: var(--pmx); box-shadow: 0 0 6px var(--pmx); }
-
-        /* Hero badge: subtle blend of both brand colours */
-        .project-hero .badge {
-            background: linear-gradient(90deg, rgba(74, 163, 223, 0.18), rgba(229, 112, 0, 0.18));
-            border: 1px solid rgba(229, 112, 0, 0.35);
-        }
-
-        /* Intro dashboards: brand-framed ESXi + Proxmox pair under the text */
-        .intro-duo { margin-top: 1.5rem; align-items: start; }
-        .intro-duo .project-image-wrapper img {
-            max-height: 320px;
-            object-fit: contain;
-            object-position: top center;
-        }
-        .image-duo .project-image-wrapper.shot-esxi img { border-color: rgba(74, 163, 223, 0.6); }
-        .image-duo .project-image-wrapper.shot-pmx img { border-color: rgba(229, 112, 0, 0.6); }
-    </style>
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/vircl.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-vircl-virtualization.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
 </head>
-<body data-view="overview">
-    <div class="grid-background"></div>
-
-    <!-- Search Modal (generated by search.js) -->
-    <div id="search-container"></div>
-
-    <!-- Navbar (generated by navbar.js) -->
+<body class="case-page" data-title-key="projects.vircl-virtualization.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
     <div id="navbar-container"></div>
-
-    <main class="container project-case-study">
-
-        <a href="../projects" class="back-link" data-project-list-back>
-            <i data-lucide="arrow-left"></i>
-            <span data-i18n="project.allProjects">All projects</span>
-        </a>
-
-        <section class="project-hero">
-            <div class="project-title-group">
-                <div class="badge" data-i18n="project.vircl-virtualization.badge">VIRTUALIZATION</div>
-                <h1 data-i18n="project.vircl-virtualization.title">Server Virtualization Systems</h1>
-                <p class="subtitle" data-i18n="project.vircl-virtualization.subtitle">Andrea and I built two working three-node clusters across four physical HP servers. We demonstrated that running virtual machines could move between hosts on both VMware and Proxmox.</p>
-                <p data-i18n="project.vircl-virtualization.contribution">I led the Proxmox VE setup on HP14, which also hosted a VMware ESXi node as a virtual machine. Andrea and I shared the ESXi setup on HP15.</p>
-                <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem;">
-                    <i data-lucide="calendar" style="width: 14px; height: 14px;"></i>
-                    <span data-i18n="project.lastUpdated">Last updated:</span> <span>26/06/2026</span>
-                </p>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="vircl-virtualization">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-06-26">26 June 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="server"></i></span>
+                    <h1 id="story-name" data-i18n="project.vircl-virtualization.story.title" data-i18n-html><span class="ink">VMware</span> &amp; <span class="ink" data-ink="alt">Proxmox</span></h1>
+                </div>
+                <p class="case-lead" data-i18n="project.vircl-virtualization.story.lead">We compared 17 features of VMware and Proxmox on four physical servers.</p>
+                <p class="case-work" data-i18n="project.vircl-virtualization.story.work">I led the setup of one Proxmox server. On both platforms, we moved a virtual machine to another server while it kept running.</p>
             </div>
-        </section>
+            <figure class="hero-photo" data-ink="alt">
+                <a class="project-image-wrapper" href="../assets/img/projects/vircl-virtualization/proxmox-online-migration.webp" aria-labelledby="gallery-caption-6">
+                    <img src="../assets/img/projects/vircl-virtualization/proxmox-online-migration.webp" width="601" height="240" alt="" fetchpriority="high">
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+                <figcaption id="gallery-caption-6" data-i18n="project.vircl-virtualization.image6">Proxmox moves a running machine from HP14 to HP16.</figcaption>
+            </figure>
+        </header>
 
-        <section class="project-glance">
-            <div class="view-switch-row">
-                <div class="view-toggle" role="group" aria-label="View mode">
-                    <button type="button" data-view-btn="overview" data-i18n="project.view.overview" aria-pressed="true">Overview</button>
-                    <button type="button" data-view-btn="technical" data-i18n="project.view.technical" aria-pressed="false">Technical</button>
-                </div>
-                <span class="view-hint plain-only" data-i18n="project.view.hint.overview">Plain-English view, built for everyone</span>
-                <span class="view-hint tech-only" data-i18n="project.view.hint.technical">Full technical detail</span>
-            </div>
-
-            <div class="glance-grid">
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">2</div>
-                    <div class="glance-label" data-i18n="project.vircl-virtualization.glance.hypervisors.label">hypervisors, fully compared</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">4</div>
-                    <div class="glance-label" data-i18n="project.vircl-virtualization.glance.servers.label">physical HP servers (HP13–HP16)</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">17</div>
-                    <div class="glance-label" data-i18n="project.vircl-virtualization.glance.features.label">features built on both platforms</div>
-                </div>
-                <div class="glance-stat">
-                    <span class="glance-led"></span>
-                    <div class="glance-num">3</div>
-                    <div class="glance-label" data-i18n="project.vircl-virtualization.glance.cluster.label">nodes per cluster, via nesting</div>
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="demo-title">
+            <div>
+                <h2 id="demo-title" data-i18n="project.vircl-virtualization.demo.title">Move a running virtual machine</h2>
+                <p data-i18n="project.vircl-virtualization.demo.hint">Choose a platform to replay our lab test. The virtual machine keeps running while it changes servers.</p>
+                <div class="space-picker" data-picker="row" role="group" aria-labelledby="demo-title">
+                    <button type="button" aria-controls="demo-VMware" aria-pressed="true" data-ink="main">VMware</button>
+                    <button type="button" aria-controls="demo-Proxmox" aria-pressed="false" data-ink="alt">Proxmox</button>
                 </div>
             </div>
-
-            <h2 data-i18n="project.vircl-virtualization.arch.title">How the two clusters fit together</h2>
-            <div class="bp bp--split">
-                <span class="bp-kicker" data-i18n="project.vircl-virtualization.arch.kicker">Two hypervisors, three votes each</span>
-
-                <div class="bp-cols">
-                    <div class="bp-col">
-                        <div class="bp-col-head"><i data-lucide="boxes" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.vircl-virtualization.arch.esxiCluster">VMware cluster · VIRCL-Cluster (vCenter)</span></div>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="server" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.vircl-virtualization.nodes.hp13.title">HP13 · ESXi + vCenter</span></span>
-                            <span class="bp-mono">10.0.10.131</span>
-                            <span class="bp-spec" data-i18n="project.vircl-virtualization.nodes.hp13.spec">physical host · hosts VCSA</span>
-                        </div>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="server" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.vircl-virtualization.nodes.hp15.title">HP15 · ESXi</span></span>
-                            <span class="bp-mono">10.0.10.151</span>
-                            <span class="bp-spec" data-i18n="project.vircl-virtualization.nodes.hp15.spec">physical host · vMotion target</span>
-                        </div>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="box" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.vircl-virtualization.nodes.esxinested.title">esxi-nested</span></span>
-                            <span class="bp-mono">10.0.10.143 · 3rd vote</span>
-                            <span class="bp-spec" data-i18n="project.vircl-virtualization.nodes.esxinested.spec">nested ESXi VM, runs on HP14 ↗</span>
-                        </div>
+            <div aria-live="polite">
+                <div class="migration" id="demo-VMware">
+                    <input type="checkbox" class="move-vm" id="move-VMware">
+                    <div class="vm-track" aria-hidden="true">
+                        <img src="../assets/img/projects/diagrams/vircl-virtualization/cube.png" width="200" height="200" alt="">
+                        <div><img src="../assets/img/projects/diagrams/vircl-virtualization/edge.png" width="200" height="200" alt="">HP13</div>
+                        <div><img src="../assets/img/projects/diagrams/vircl-virtualization/edge.png" width="200" height="200" alt="">HP15</div>
                     </div>
-
-                    <div class="bp-col">
-                        <div class="bp-col-head"><i data-lucide="boxes" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.vircl-virtualization.arch.pmxCluster">Proxmox cluster · vircl-team4 (Corosync)</span></div>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="server" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.vircl-virtualization.nodes.hp14.title">HP14 · Proxmox VE</span></span>
-                            <span class="bp-mono">10.0.10.141</span>
-                            <span class="bp-spec" data-i18n="project.vircl-virtualization.nodes.hp14.spec">physical host · migration target</span>
-                        </div>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="server" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.vircl-virtualization.nodes.hp16.title">HP16 · Proxmox VE</span></span>
-                            <span class="bp-mono">10.0.10.161</span>
-                            <span class="bp-spec" data-i18n="project.vircl-virtualization.nodes.hp16.spec">physical host · HA manager</span>
-                        </div>
-                        <div class="bp-card">
-                            <span class="bp-card-name"><i data-lucide="box" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.vircl-virtualization.nodes.pvenested.title">pve-nested</span></span>
-                            <span class="bp-mono">3rd vote</span>
-                            <span class="bp-spec" data-i18n="project.vircl-virtualization.nodes.pvenested.spec">nested Proxmox VM, runs on HP13 ↖</span>
-                        </div>
-                    </div>
+                    <p><span data-i18n="project.vircl-virtualization.demo.running">Running on</span> <strong class="before">HP13</strong><strong class="after">HP15</strong></p>
+                    <label class="case-action" for="move-VMware"><span class="before"><span data-i18n="project.vircl-virtualization.demo.move">Move to</span> HP15</span><span class="after" data-i18n="project.vircl-virtualization.demo.reset">Reset demo</span></label>
                 </div>
-
-                <div class="bp-shared">
-                    <span class="bp-card-name"><i data-lucide="hard-drive" class="bp-icon" aria-hidden="true"></i><span data-i18n="project.vircl-virtualization.nodes.storage.title">Unraid shared storage</span></span>
-                    <span class="bp-mono" data-i18n="project.vircl-virtualization.nodes.storage.spec">NFS + iSCSI · CLOIF2</span>
-                    <span class="bp-spec" data-i18n="project.vircl-virtualization.arch.storageNote">shared to both clusters - the foundation for migration &amp; HA</span>
-                </div>
-
-                <p class="bp-note" data-i18n="project.vircl-virtualization.arch.note">Each cluster only has two physical hosts, so a third node was nested inside the opposite hypervisor - Proxmox hosts an ESXi VM and ESXi hosts a Proxmox VM. That gives every cluster three votes, which is what makes quorum (and a real clustering demo) meaningful.</p>
-            </div>
-
-            <div class="plain-only">
-                <h2 data-i18n="project.vircl-virtualization.does.title">What it actually does</h2>
-                <div class="does-grid">
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="git-branch"></i></div>
-                        <h3 data-i18n="project.vircl-virtualization.does.compare.title">Two platforms, side by side</h3>
-                        <p data-i18n="project.vircl-virtualization.does.compare.desc">The same job done on VMware (the industry-standard paid product) and Proxmox (the free open-source one), so you can see exactly where each is easier, harder, or cheaper.</p>
+                <div class="migration" id="demo-Proxmox" data-ink="alt" hidden>
+                    <input type="checkbox" class="move-vm" id="move-Proxmox">
+                    <div class="vm-track" aria-hidden="true">
+                        <img src="../assets/img/projects/diagrams/vircl-virtualization/cubeAlt.png" width="200" height="200" alt="">
+                        <div><img src="../assets/img/projects/diagrams/vircl-virtualization/edgeAlt.png" width="200" height="200" alt="">HP14</div>
+                        <div><img src="../assets/img/projects/diagrams/vircl-virtualization/edgeAlt.png" width="200" height="200" alt="">HP16</div>
                     </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="layers"></i></div>
-                        <h3 data-i18n="project.vircl-virtualization.does.consolidate.title">Many servers on one machine</h3>
-                        <p data-i18n="project.vircl-virtualization.does.consolidate.desc">One physical server safely runs lots of isolated virtual machines - the idea that lets companies replace racks of hardware with a handful of boxes.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="arrow-right"></i></div>
-                        <h3 data-i18n="project.vircl-virtualization.does.migrate.title">Move servers while they run</h3>
-                        <p data-i18n="project.vircl-virtualization.does.migrate.desc">A running virtual machine can hop to another physical host with no shutdown, so hardware can be serviced without anyone noticing downtime.</p>
-                    </div>
-                    <div class="does-card">
-                        <div class="does-icon"><i data-lucide="activity"></i></div>
-                        <h3 data-i18n="project.vircl-virtualization.does.ha.title">Stay online when a host fails</h3>
-                        <p data-i18n="project.vircl-virtualization.does.ha.desc">Our specialisation: group hosts into a cluster so that if one dies, protected machines automatically restart on another - the heart of high availability.</p>
-                    </div>
+                    <p><span data-i18n="project.vircl-virtualization.demo.running">Running on</span> <strong class="before">HP14</strong><strong class="after">HP16</strong></p>
+                    <label class="case-action" for="move-Proxmox"><span class="before"><span data-i18n="project.vircl-virtualization.demo.move">Move to</span> HP16</span><span class="after" data-i18n="project.vircl-virtualization.demo.reset">Reset demo</span></label>
                 </div>
             </div>
         </section>
-
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="path-title">
+            <div>
+                <h2 id="path-title" data-i18n="project.vircl-virtualization.path.title">How the lab fits together</h2>
+                <div class="space-picker" role="group" aria-labelledby="path-title">
+                    <button type="button" aria-controls="path-vmware" aria-pressed="true" data-ink="main" data-i18n="project.vircl-virtualization.path.vmware">VMware vMotion</button>
+                    <button type="button" aria-controls="path-proxmox" aria-pressed="false" data-ink="alt" data-i18n="project.vircl-virtualization.path.proxmox">Proxmox VE</button>
+                    <button type="button" aria-controls="path-storage" aria-pressed="false" data-i18n="project.vircl-virtualization.path.storage">Shared storage</button>
+                </div>
+            </div>
+            <div aria-live="polite">
+                <div class="trace-path" id="path-vmware">
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/vircl-virtualization/edge.png" width="200" height="200" alt="">HP13</li>
+                            <li><img src="../assets/img/projects/diagrams/vircl-virtualization/migrate.png" width="200" height="200" alt="">vMotion</li>
+                            <li><img src="../assets/img/projects/diagrams/vircl-virtualization/edge.png" width="200" height="200" alt="">HP15</li>
+                    </ol>
+                    <p data-i18n="project.vircl-virtualization.path.vmwareText">We used vMotion to move the running VM from HP13 to HP15. A virtual ESXi host on HP14 joined the VMware cluster as its third member.</p>
+                </div>
+                <div class="trace-path" id="path-proxmox" data-ink="alt" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/vircl-virtualization/edgeAlt.png" width="200" height="200" alt="">HP14</li>
+                            <li><img src="../assets/img/projects/diagrams/vircl-virtualization/migrate.png" width="200" height="200" alt="">Proxmox VE</li>
+                            <li><img src="../assets/img/projects/diagrams/vircl-virtualization/edgeAlt.png" width="200" height="200" alt="">HP16</li>
+                    </ol>
+                    <p data-i18n="project.vircl-virtualization.path.proxmoxText">We moved the running VM from HP14 to HP16. A virtual Proxmox node on HP13 gave the cluster its third vote in the quorum exercise.</p>
+                </div>
+                <div class="trace-path" id="path-storage" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/unraid-nas/disks.png" width="200" height="200" alt="">UnRAID</li>
+                            <li><img src="../assets/img/projects/diagrams/vircl-virtualization/edge.png" width="200" height="200" alt="">NFS / iSCSI</li>
+                            <li><img src="../assets/img/projects/diagrams/vircl-virtualization/cluster.png" width="200" height="200" alt="">Clusters</li>
+                    </ol>
+                    <p data-i18n="project.vircl-virtualization.path.storageText">Both clusters used the same UnRAID server for migration and recovery. Each physical host could reach the shared storage over the network.</p>
+                </div>
+            </div>
+        </section>
         <div class="project-meta-grid">
-            <!-- Main Content -->
-            <article>
-                <div class="card">
-                    <div class="intro-text">
-                        <i data-lucide="server" class="accent-icon" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
-                        <h2 data-i18n="project.vircl-virtualization.section.setup.title">Four bare HP servers, two hypervisors</h2>
-                        <p data-i18n="project.vircl-virtualization.section.setup.body">For the VIRCL module of the BTS in Cloud Computing, my teammate Andrea Girotto and I were handed four bare HP ProLiant servers (HP13–HP16) and one rule: become experts in two type-1 hypervisors and prove it. We installed VMware ESXi with vCenter on HP13 and HP15, Proxmox VE on HP14 and HP16, wired an Unraid box as shared NFS/iSCSI storage, and then implemented every required feature on both platforms - installing, configuring, breaking, and documenting each one. The images below are each hypervisor's built-in web dashboard - the ESXi Host Client and the Proxmox VE summary - on the HP hosts right after install.</p>
-                    </div>
-
-                    <div class="image-duo intro-duo">
-                        <div class="project-image-container">
-                            <a class="project-image-wrapper shot-esxi" href="../assets/img/projects/vircl-virtualization/esxi-host-client-summary.webp">
-                                <img src="../assets/img/projects/vircl-virtualization/esxi-host-client-summary.webp" alt="VMware ESXi Host Client summary dashboard on an HP ProLiant DL380 Gen10 host" class="project-image" loading="lazy">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.vircl-virtualization.story.problem">What happens during a server move?</h2>
+                    <p data-i18n="project.vircl-virtualization.problem">A virtual machine runs software on a physical server. We wanted to see if we could move that work to a second server without stopping the software.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.vircl-virtualization.story.role">Four servers and 17 comparisons</h2>
+                    <p data-i18n="project.vircl-virtualization.role">I led the setup of one Proxmox server and shared the work on a VMware server with Andrea. We compared 17 features and documented the tests on both platforms.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo">
+                            <a class="project-image-wrapper" href="../assets/img/projects/vircl-virtualization/esxi-host-client-summary.webp" aria-labelledby="gallery-caption-1">
+                                <img src="../assets/img/projects/vircl-virtualization/esxi-host-client-summary.webp" width="1910" height="911" loading="lazy" alt="">
+                                <i data-lucide="arrow-up-right"></i>
                             </a>
-                            <p class="project-image-caption" data-i18n="project.vircl-virtualization.image.caption">ESXi Host Client on an HP ProLiant DL380 Gen10</p>
-                        </div>
-                        <div class="project-image-container">
-                            <a class="project-image-wrapper shot-pmx" href="../assets/img/projects/vircl-virtualization/proxmox-host-summary.webp">
-                                <img src="../assets/img/projects/vircl-virtualization/proxmox-host-summary.webp" alt="Proxmox VE host summary dashboard on an HP ProLiant DL380 Gen10 host (HP14)" class="project-image" loading="lazy">
+                            <figcaption id="gallery-caption-1" data-i18n="project.vircl-virtualization.image1">The VMware ESXi host dashboard.</figcaption>
+                        </figure>
+                        <figure class="case-photo" data-ink="alt">
+                            <a class="project-image-wrapper" href="../assets/img/projects/vircl-virtualization/proxmox-host-summary.webp" aria-labelledby="gallery-caption-2">
+                                <img src="../assets/img/projects/vircl-virtualization/proxmox-host-summary.webp" width="696" height="320" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
                             </a>
-                            <p class="project-image-caption" data-i18n="project.vircl-virtualization.image.caption.pmx">Proxmox VE host summary (HP14)</p>
-                        </div>
+                            <figcaption id="gallery-caption-2" data-i18n="project.vircl-virtualization.image2">The Proxmox VE dashboard.</figcaption>
+                        </figure>
                     </div>
-
-                    <div class="tech-only">
-                    <h2 data-i18n="project.vircl-virtualization.section.what.title">What we built on both platforms</h2>
-                    <p data-i18n="project.vircl-virtualization.section.what.body">The project is organised feature-by-feature rather than server-by-server: every capability below was implemented on VMware ESXi/vCenter and on Proxmox VE, then compared. These are the layers that result.</p>
-
-                    <div class="stack-diagram">
-                        <div class="stack-layer">
-                            <div class="stack-head"><i data-lucide="download"></i><h3 data-i18n="project.vircl-virtualization.stack.deploy.title">Hypervisor deployment</h3></div>
-                            <div class="stack-chips"><span>ESXi 8.0U2</span><span>VCSA 8.0U3</span><span>Proxmox VE 9</span><span>iLO virtual media</span><span>VMFS</span><span>LVM-thin</span></div>
-                            <div class="vs-line" data-i18n="project.vircl-virtualization.stack.deploy.vs">VMware: split host/domain fields + a separate vCenter appliance · Proxmox: single Debian-based installer, web UI built in</div>
-                            <ul class="feature-list stack-detail">
-                                <li data-i18n="project.vircl-virtualization.stack.deploy.b1" data-i18n-html><strong>Bare-metal installs over iLO</strong>: both ISOs mounted from the school NAS as iLO virtual media - no USB stick, both hosts booted from the virtual CD.</li>
-                                <li data-i18n="project.vircl-virtualization.stack.deploy.b2" data-i18n-html><strong>vCenter Server Appliance</strong>: VCSA deployed on HP13 in two stages; PNID set to the IP (not a hostname) to dodge a reverse-DNS check while lab DNS was incomplete.</li>
-                                <li data-i18n="project.vircl-virtualization.stack.deploy.b3" data-i18n-html><strong>Proxmox post-install</strong>: enterprise repo swapped for the no-subscription repo, <code>apt dist-upgrade</code>, and the 1.09&nbsp;TiB volume turned into an LVM-thin pool for VM disks.</li>
-                            </ul>
-                        </div>
-                        <div class="stack-layer">
-                            <div class="stack-head"><i data-lucide="box"></i><h3 data-i18n="project.vircl-virtualization.stack.lifecycle.title">VM lifecycle - GUI &amp; CLI</h3></div>
-                            <div class="stack-chips"><span>vCenter wizard</span><span>PowerCLI</span><span>qm CLI</span><span>Windows 10</span><span>Lubuntu</span><span>Snapshots</span><span>Templates</span><span>Clone</span><span>OVF export</span></div>
-                            <div class="vs-line" data-i18n="project.vircl-virtualization.stack.lifecycle.vs" data-i18n-html="true">VMware: PowerCLI scripting against vCenter · Proxmox: <code>qm</code> commands straight on the node</div>
-                            <ul class="feature-list stack-detail">
-                                <li data-i18n="project.vircl-virtualization.stack.lifecycle.b1" data-i18n-html><strong>Create both ways</strong>: VMs built through the GUI wizard and again from the CLI (PowerCLI on ESXi, <code>qm</code> on Proxmox), then a Windows client and a Linux server installed inside.</li>
-                                <li data-i18n="project.vircl-virtualization.stack.lifecycle.b2" data-i18n-html><strong>Reconfigure &amp; clone</strong>: live CPU/RAM/disk/NIC changes, full clones, and OVF / vzdump exports - proving the everyday admin workflow on each side.</li>
-                                <li data-i18n="project.vircl-virtualization.stack.lifecycle.b3" data-i18n-html><strong>Snapshots &amp; templates</strong>: point-in-time snapshots and golden templates so new VMs come from a known-good base instead of a fresh install each time.</li>
-                            </ul>
-                        </div>
-                        <div class="stack-layer">
-                            <div class="stack-head"><i data-lucide="network"></i><h3 data-i18n="project.vircl-virtualization.stack.storage.title">Shared storage &amp; live migration</h3></div>
-                            <div class="stack-chips"><span>Unraid</span><span>NFS</span><span>iSCSI</span><span>Storage vMotion</span><span>Online migration</span><span>VMFS</span></div>
-                            <div class="vs-line" data-i18n="project.vircl-virtualization.stack.storage.vs">VMware: vMotion &amp; Storage vMotion · Proxmox: online migration over the Corosync cluster</div>
-                            <ul class="feature-list stack-detail">
-                                <li data-i18n="project.vircl-virtualization.stack.storage.b1" data-i18n-html><strong>Two protocols from one NAS</strong>: the Unraid box exposes NFS and iSCSI so each hypervisor could mount shared datastores its preferred way.</li>
-                                <li data-i18n="project.vircl-virtualization.stack.storage.b2" data-i18n-html><strong>Storage migration</strong>: moving a VM's disk between local and remote storage live - the prerequisite that makes host migration safe.</li>
-                                <li data-i18n="project.vircl-virtualization.stack.storage.b3" data-i18n-html><strong>Host migration</strong>: a running VM moved HP13&nbsp;→&nbsp;HP15 (vMotion) and HP14&nbsp;→&nbsp;HP16 (Proxmox online migration) once its disk lived on shared storage.</li>
-                            </ul>
-                        </div>
-                        <div class="stack-layer">
-                            <div class="stack-head"><i data-lucide="archive"></i><h3 data-i18n="project.vircl-virtualization.stack.ops.title">Backup, users &amp; patching</h3></div>
-                            <div class="stack-chips"><span>vzdump</span><span>ESXi config backup</span><span>vCenter roles</span><span>pveum</span><span>Patching</span></div>
-                            <div class="vs-line" data-i18n="project.vircl-virtualization.stack.ops.vs" data-i18n-html="true">VMware: <code>vim-cmd</code> config bundle + role-based permissions · Proxmox: <code>vzdump</code> + <code>pveum</code> users/ACLs</div>
-                            <ul class="feature-list stack-detail">
-                                <li data-i18n="project.vircl-virtualization.stack.ops.b1" data-i18n-html><strong>Config &amp; VM backups</strong>: host configuration bundles downloaded on the ESXi side, scheduled <code>vzdump</code> archives on the Proxmox side, plus VM-level export/restore.</li>
-                                <li data-i18n="project.vircl-virtualization.stack.ops.b2" data-i18n-html><strong>Users &amp; permissions</strong>: role-based access in vCenter and realm/ACL users in Proxmox, so admin rights are scoped instead of shared-root.</li>
-                                <li data-i18n="project.vircl-virtualization.stack.ops.b3" data-i18n-html><strong>Patching</strong>: both hypervisors brought to the latest updates from their respective repositories.</li>
-                            </ul>
-                        </div>
-                        <div class="stack-layer">
-                            <div class="stack-head"><i data-lucide="boxes"></i><h3 data-i18n="project.vircl-virtualization.stack.cluster.title">Specialisation - Clustering</h3></div>
-                            <div class="stack-chips"><span>VIRCL-Cluster</span><span>vSphere HA</span><span>DRS</span><span>Corosync</span><span>Quorum</span><span>HA groups</span><span>Nested nodes</span></div>
-                            <div class="vs-line" data-i18n="project.vircl-virtualization.stack.cluster.vs">VMware: central vCenter you deploy first · Proxmox: peer-to-peer, any node joins and Corosync handles quorum</div>
-                            <ul class="feature-list stack-detail">
-                                <li data-i18n="project.vircl-virtualization.stack.cluster.b1" data-i18n-html><strong>Real three-node quorum</strong>: with only two physical hosts per platform, a third node was nested inside the other hypervisor so quorum (and split-brain avoidance) could actually be demonstrated.</li>
-                                <li data-i18n="project.vircl-virtualization.stack.cluster.b2" data-i18n-html><strong>vCenter side</strong>: <code>VIRCL-Cluster</code> with HP13, HP15 and the nested ESXi host; vSphere HA on, DRS fully automated, shared datastores visible to all hosts.</li>
-                                <li data-i18n="project.vircl-virtualization.stack.cluster.b3" data-i18n-html><strong>Proxmox side</strong>: cluster <code>vircl-team4</code> with HP14, HP16 and a witness pve-nested node; an HA group keeping real workloads on the physical hosts only.</li>
-                                <li data-i18n="project.vircl-virtualization.stack.cluster.b4" data-i18n-html><strong>Honest limits</strong>: cross-hypervisor moves were treated as export/import (never vMotion), HA restart was never called "zero downtime", and nested nodes were never used as workload targets.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <h2 data-i18n="project.vircl-virtualization.section.cluster.title">The clustering specialisation, in pictures</h2>
-                    <p data-i18n="project.vircl-virtualization.section.cluster.body">Both clusters ended up with three nodes thanks to the cross-platform nesting trick. On VMware, vCenter manages HP13, HP15 and the nested ESXi host as one cluster with HA and DRS; on Proxmox, Corosync ties HP14, HP16 and the witness node together and an HA group protects a VM on shared storage.</p>
-
-                    <div class="image-duo">
-                        <div class="project-image-container">
-                            <a class="project-image-wrapper" href="../assets/img/projects/vircl-virtualization/vcenter-cluster-three-hosts.webp">
-                                <img src="../assets/img/projects/vircl-virtualization/vcenter-cluster-three-hosts.webp" alt="vCenter showing the three-host VIRCL-Cluster with vSphere HA protected" class="project-image" loading="lazy">
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.vircl-virtualization.story.result">The software kept running</h2>
+                    <p data-i18n="project.vircl-virtualization.result">On both platforms, the virtual machine kept running during the move. To switch platforms, we had to export the machine from one and import it into the other.</p>
+                </section>
+                <section id="quorum" data-reading="technical">
+                    <h2 class="illustrated-heading" id="quorum-title"><img src="../assets/img/projects/diagrams/vircl-virtualization/cluster.png" width="200" height="200" alt=""><span data-i18n="project.vircl-virtualization.quorum.title">Build two clusters from four servers</span></h2>
+                    <p data-i18n="project.vircl-virtualization.quorum.why">A cluster with two nodes loses its majority when one node fails. We gave each platform a third node. That node ran as a nested VM on the other platform and only added a vote.</p>
+                    <table aria-labelledby="quorum-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.vircl-virtualization.quorum.cluster">Cluster</th>
+                                <th scope="col" data-i18n="project.vircl-virtualization.quorum.physical">Physical nodes</th>
+                                <th scope="col" data-i18n="project.vircl-virtualization.quorum.third">Third vote</th>
+                                <th scope="col" data-i18n="project.vircl-virtualization.quorum.control">Management</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">VMware ESXi 8.0 U2b</th>
+                                <td>HP13, HP15</td>
+                                <td data-i18n="project.vircl-virtualization.quorum.esxiNested">esxi-nested on HP14</td>
+                                <td>vCenter (VCSA 8.0 U3f)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Proxmox VE 9.2.3</th>
+                                <td>HP14, HP16</td>
+                                <td data-i18n="project.vircl-virtualization.quorum.pveNested">pve-nested on HP13</td>
+                                <td data-i18n="project.vircl-virtualization.quorum.corosync">Corosync, no separate management server</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.vircl-virtualization.quorum.hardware">HP14 and HP16 each had 80 logical CPUs (Intel Xeon Gold 6138) and about 62.5 GiB of RAM. We kept all workloads on the physical hosts.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo">
+                            <a class="project-image-wrapper" href="../assets/img/projects/vircl-virtualization/vcenter-cluster-three-hosts.webp" aria-labelledby="gallery-caption-3">
+                                <img src="../assets/img/projects/vircl-virtualization/vcenter-cluster-three-hosts.webp" width="2612" height="1180" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
                             </a>
-                            <p class="project-image-caption" data-i18n="project.vircl-virtualization.shot.vcenter">vCenter: three ESXi hosts, vSphere HA protected</p>
-                        </div>
-                        <div class="project-image-container">
-                            <a class="project-image-wrapper" href="../assets/img/projects/vircl-virtualization/proxmox-datacenter-cluster.webp">
-                                <img src="../assets/img/projects/vircl-virtualization/proxmox-datacenter-cluster.webp" alt="Proxmox Datacenter tree showing HP14, HP16 and pve-nested in cluster vircl-team4" class="project-image" loading="lazy">
+                            <figcaption id="gallery-caption-3" data-i18n="project.vircl-virtualization.image3">vCenter shows all three ESXi hosts.</figcaption>
+                        </figure>
+                        <figure class="case-photo portrait-photo" data-ink="alt">
+                            <a class="project-image-wrapper" href="../assets/img/projects/vircl-virtualization/proxmox-datacenter-cluster.webp" aria-labelledby="gallery-caption-4">
+                                <img src="../assets/img/projects/vircl-virtualization/proxmox-datacenter-cluster.webp" width="285" height="404" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
                             </a>
-                            <p class="project-image-caption" data-i18n="project.vircl-virtualization.shot.proxmox">Proxmox cluster vircl-team4: HP14, HP16 + nested node</p>
-                        </div>
-                        <div class="project-image-container">
-                            <a class="project-image-wrapper" href="../assets/img/projects/vircl-virtualization/vsphere-drs-automated.webp">
-                                <img src="../assets/img/projects/vircl-virtualization/vsphere-drs-automated.webp" alt="vSphere DRS configured in fully automated mode" class="project-image" loading="lazy">
+                            <figcaption id="gallery-caption-4" data-i18n="project.vircl-virtualization.image4">The Proxmox cluster includes a virtual third node.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <section id="scheduling" data-reading="technical">
+                    <h2 data-i18n="project.vircl-virtualization.scheduling.heading">How we set up high availability</h2>
+                    <ul>
+                        <li data-i18n="project.vircl-virtualization.scheduling.ha">vSphere HA with host monitoring and DRS in Fully Automated mode on all three ESXi hosts.</li>
+                        <li data-i18n="project.vircl-virtualization.scheduling.group">Proxmox HA group physical-hosts-only with HP14 and HP16. pve-nested took no workloads.</li>
+                    </ul>
+                    <p data-i18n="project.vircl-virtualization.scheduling.restart">HA restarts a crashed VM on another host, and the VM loses its memory state. Live migration keeps the VM running. We tested the two features separately.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo">
+                            <a class="project-image-wrapper" href="../assets/img/projects/vircl-virtualization/vsphere-drs-automated.webp" aria-labelledby="gallery-caption-5">
+                                <img src="../assets/img/projects/vircl-virtualization/vsphere-drs-automated.webp" width="1912" height="711" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
                             </a>
-                            <p class="project-image-caption" data-i18n="project.vircl-virtualization.shot.drs">vSphere DRS, fully automated</p>
-                        </div>
-                        <div class="project-image-container">
-                            <a class="project-image-wrapper" href="../assets/img/projects/vircl-virtualization/proxmox-online-migration.webp">
-                                <img src="../assets/img/projects/vircl-virtualization/proxmox-online-migration.webp" alt="Proxmox online migration dialog moving a running VM from HP14 to HP16" class="project-image" loading="lazy">
-                            </a>
-                            <p class="project-image-caption" data-i18n="project.vircl-virtualization.shot.migration">Proxmox online migration, HP14 → HP16</p>
-                        </div>
+                            <figcaption id="gallery-caption-5" data-i18n="project.vircl-virtualization.image5">VMware DRS runs in automatic mode.</figcaption>
+                        </figure>
                     </div>
-
-                    </div><!-- /.tech-only -->
-
-                    <h2 data-i18n="project.vircl-virtualization.section.why.title">How the project ran</h2>
-                    <div class="journey">
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">01</span></div>
-                            <div class="journey-body"><p data-i18n="project.vircl-virtualization.section.why.body1" data-i18n-html>The brief was deliberately broad: <strong>become an expert in two hypervisors and prove it</strong> through a documented report, a video tutorial, and a presentation. Andrea and I split the hosts - he led HP13 (ESXi + vCenter) and HP16 (Proxmox), I led HP14 (Proxmox) and we shared HP15 (ESXi).</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">02</span></div>
-                            <div class="journey-body"><p data-i18n="project.vircl-virtualization.section.why.body2" data-i18n-html>We then worked through <strong>seventeen virtualization features on both platforms</strong> - deployment, VM creation by GUI and CLI, guest installs, resource changes, cloning, export, backups, snapshots, templates, shared storage, storage and host migration, users, and patching - comparing each one and writing down the problems honestly.</p></div>
-                        </div>
-                        <div class="journey-step">
-                            <div class="journey-marker"><span class="journey-num">03</span></div>
-                            <div class="journey-body"><p data-i18n="project.vircl-virtualization.section.why.body3" data-i18n-html>Our chosen specialisation was <strong>Clustering</strong>. Four hosts only give two nodes per platform, which is weak for explaining quorum - so we nested a third node inside the opposite hypervisor on each side, giving both clusters a genuine three-vote design with HA, DRS, and live migration to show off.</p></div>
-                        </div>
-                    </div>
-
-                    <h2 data-i18n="project.vircl-virtualization.section.lessons.title">Lessons learned</h2>
-                    <div class="does-grid">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="network"></i></div>
-                            <h3 data-i18n="project.vircl-virtualization.lessons.subnet.title">/16 vs /24 bites first</h3>
-                            <p data-i18n="project.vircl-virtualization.lessons.subnet.body">Both installers default to a /24 mask, but the lab is /16. Get it wrong and the node is reachable from its own subnet but cut off from everything else. Fixed on HP14, never repeated.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="terminal"></i></div>
-                            <h3 data-i18n="project.vircl-virtualization.lessons.hostname.title">ESXi hates dots</h3>
-                            <p data-i18n="project.vircl-virtualization.lessons.hostname.body" data-i18n-html="true">The ESXi installer splits hostname and domain into two fields - typing <code>hp13.vircl.local</code> in the hostname box fails silently. Short name in one field, domain in the other.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="globe"></i></div>
-                            <h3 data-i18n="project.vircl-virtualization.lessons.pnid.title">vCenter needs DNS</h3>
-                            <p data-i18n="project.vircl-virtualization.lessons.pnid.body">VCSA Stage 2 does a reverse-DNS lookup on the PNID. With lab DNS half-populated, using the IP as the PNID avoided a deployment that would otherwise stall.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="shield-alert"></i></div>
-                            <h3 data-i18n="project.vircl-virtualization.lessons.forged.title">Forged Transmits drops nested traffic</h3>
-                            <p data-i18n="project.vircl-virtualization.lessons.forged.body">A nested Proxmox node went silent because the ESXi vSwitch rejects "Forged Transmits" by default, killing replies from the inner Linux bridge. One setting, a whole troubleshooting session to find.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="hard-drive"></i></div>
-                            <h3 data-i18n="project.vircl-virtualization.lessons.disk.title">Trust size, not /dev/sdX</h3>
-                            <p data-i18n="project.vircl-virtualization.lessons.disk.body">HPE Smart Array re-enumerates disks on the first reboot, so the device letter you installed onto can change. Always pick the target disk by its size.</p>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="layers"></i></div>
-                            <h3 data-i18n="project.vircl-virtualization.lessons.foundation.title">Storage first, features later</h3>
-                            <p data-i18n="project.vircl-virtualization.lessons.foundation.body">vMotion, online migration, HA and templates only ever worked once shared storage, clean networking and central management were all correct at the same time.</p>
-                        </div>
-                    </div>
-
-                    <h2 data-i18n="project.vircl-virtualization.section.deliverables.title">Deliverables</h2>
-                    <div class="does-grid">
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="file-text"></i></div>
-                            <h3 data-i18n="project.vircl-virtualization.deliverables.docs">A feature-by-feature documentation report comparing both hypervisors</h3>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="film"></i></div>
-                            <h3 data-i18n="project.vircl-virtualization.deliverables.video">Video tutorials demonstrating clustering on ESXi/vCenter and Proxmox</h3>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="presentation"></i></div>
-                            <h3 data-i18n="project.vircl-virtualization.deliverables.pres">A live specialisation presentation on clustering</h3>
-                        </div>
-                        <div class="does-card">
-                            <div class="does-icon"><i data-lucide="boxes"></i></div>
-                            <h3 data-i18n="project.vircl-virtualization.deliverables.clusters">Two working three-node clusters across four physical servers</h3>
-                        </div>
-                    </div>
-
-                    <h2 data-i18n="project.vircl-virtualization.section.assets.title">Read the full report</h2>
-                    <p data-i18n="project.vircl-virtualization.section.assets.body">The complete graded deliverables - the feature-by-feature documentation comparing both hypervisors, and the clustering specialisation slides.</p>
-
-                    <div class="asset-card" data-asset-icon="file-text">
-                        <h3>
-                            <span data-i18n="project.vircl-virtualization.asset.documentation.title">Documentation</span>
-                        </h3>
-                        <p data-i18n="project.vircl-virtualization.asset.documentation.desc">The full VIRCL documentation report: all 17 virtualization features implemented and compared on VMware ESXi/vCenter and Proxmox VE, with screenshots, commands, and the clustering specialisation.</p>
-                        <a href="../assets/docs/projects/vircl-virtualization/vircl-documentation.pdf" target="_blank" rel="noopener">
-                            <span data-i18n="project.vircl-virtualization.asset.documentation.button">Download Documentation (PDF)</span>
-                        </a>
-                    </div>
-
-                    <div class="asset-card" data-asset-icon="presentation">
-                        <h3>
-                            <span data-i18n="project.vircl-virtualization.asset.presentation.title">Presentation</span>
-                        </h3>
-                        <p data-i18n="project.vircl-virtualization.asset.presentation.desc">The specialisation presentation on clustering, used for the graded live demonstration on both hypervisors.</p>
-                        <a href="../assets/docs/projects/vircl-virtualization/vircl-presentation.pdf" target="_blank" rel="noopener">
-                            <span data-i18n="project.vircl-virtualization.asset.presentation.button">Download Presentation (PDF)</span>
-                        </a>
-                    </div>
-                </div>
+                </section>
+                <section id="storage" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/vircl-virtualization/migrate.png" width="200" height="200" alt=""><span data-i18n="project.vircl-virtualization.storage.title">Move a running virtual machine</span></h2>
+                    <p data-i18n="project.vircl-virtualization.storage.shared">Both clusters used the same UnRAID NAS over NFS and iSCSI. Proxmox got its own iSCSI target, because two systems must not write to one block device.</p>
+                    <h3 data-i18n="project.vircl-virtualization.storage.needs">What live migration needed</h3>
+                    <ul>
+                        <li data-i18n="project.vircl-virtualization.storage.vmotion">vMotion traffic enabled on the VMkernel adapters of both ESXi hosts.</li>
+                        <li data-i18n="project.vircl-virtualization.storage.iso">No ISO attached from storage that only one host could reach.</li>
+                        <li data-i18n="project.vircl-virtualization.storage.cluster">Both Proxmox nodes in the same cluster.</li>
+                        <li data-i18n="project.vircl-virtualization.storage.disk">The VM disk on shared NFS storage.</li>
+                    </ul>
+                </section>
+                <section id="compare" data-reading="technical">
+                    <h2 data-i18n="project.vircl-virtualization.compare.title" id="compare-title">How the platforms compare on 17 tasks</h2>
+                    <table aria-labelledby="compare-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.vircl-virtualization.compare.task">Task</th>
+                                <th scope="col">VMware ESXi + vCenter</th>
+                                <th scope="col">Proxmox VE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r1">Install</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r1.v">ESXi 10 min, vCenter 60 min more</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r1.p">About 15 to 20 min, no extra server</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r2">VM in the web UI</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r2.v">vCenter wizard and remote console</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r2.p">Create VM wizard and noVNC console</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r3">VM from the command line</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r3.v">PowerCLI through vCenter</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r3.p">qm create over SSH</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r4">Guest OS install</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r4.v">Windows 10 from an ISO</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r4.p">Lubuntu, then boot from scsi0</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r5">Resource change</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r5.v">4 vCPUs, 8 GB, extra disk and NIC</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r5.p">More CPU and RAM, extra disk and NIC</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r6">Clone</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r6.v">Full clone in vCenter</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r6.p">Full clone in the web UI</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r7">Export</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r7.v">OVF package</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r7.p">vzdump archive (.vma.zst)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r8">Host configuration backup</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r8.v">vim-cmd backup_config, .tgz bundle</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r8.p">Script archives /etc/pve to the NAS</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r9">VM backup</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r9.v">OVF export, restored as a new VM</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r9.p">vzdump, restored as a new VM</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r10">Snapshot</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r10.v">Revert removed a test file</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r10.p">Same test, needs qcow2 or LVM-thin</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r11">Template</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r11.v">Clone to Template, then deploy</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r11.p">Convert a spare clone, then clone it</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r12">Remote storage</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r12.v">NFS, and VMFS on iSCSI</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r12.p">NFS, and LVM on iSCSI</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r13">Live disk move</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r13.v">Storage vMotion to NFS</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r13.p">Move Storage to NFS</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r14">Live host move</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r14.v">vMotion, HP13 to HP15</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r14.p">Online migration, HP14 to HP16</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r15">Read-only user</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r15.v">Read-Only role on the datacenter</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r15.p">PVEAuditor role on /</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r16">Patching</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r16.v">Patch level checked only</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r16.p">Both nodes upgraded and rebooted</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.vircl-virtualization.compare.r17">Clustering</th>
+                                <td data-i18n="project.vircl-virtualization.compare.r17.v">HA and DRS on three hosts</td>
+                                <td data-i18n="project.vircl-virtualization.compare.r17.p">Three Corosync votes and an HA group</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="lab" data-reading="technical">
+                    <h2 data-i18n="project.vircl-virtualization.lab.heading" id="lab-title">What went wrong and how we fixed it</h2>
+                    <p data-i18n="project.vircl-virtualization.lab.intro">I found the first problem on HP14, the Proxmox server I set up.</p>
+                    <table aria-labelledby="lab-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.vircl-virtualization.lab.problem">Problem</th>
+                                <th scope="col" data-i18n="project.vircl-virtualization.lab.cause">Cause</th>
+                                <th scope="col" data-i18n="project.vircl-virtualization.lab.fix">Fix</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-i18n="project.vircl-virtualization.lab.p1">HP14 could not reach hosts outside its /24 range</td>
+                                <td data-i18n="project.vircl-virtualization.lab.c1">The installer suggested /24. The lab uses /16.</td>
+                                <td data-i18n="project.vircl-virtualization.lab.f1">Set the mask to /16</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="project.vircl-virtualization.lab.p2">pvcreate refused the 1.09 TiB volume</td>
+                                <td data-i18n="project.vircl-virtualization.lab.c2">A VMFS partition from an earlier ESXi install</td>
+                                <td data-i18n="project.vircl-virtualization.lab.f2" data-i18n-html><code>wipefs -a</code>, then the LVM-thin pool</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="project.vircl-virtualization.lab.p3" data-i18n-html>HP16: <code>no such logical volume pve/data</code></td>
+                                <td data-i18n="project.vircl-virtualization.lab.c3">LVM storage of HP14 was visible to the whole cluster</td>
+                                <td data-i18n="project.vircl-virtualization.lab.f3">Limited that storage to node hp14</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="project.vircl-virtualization.lab.p4" data-i18n-html>HP16: <code>mount.nfs: access denied by server</code></td>
+                                <td data-i18n="project.vircl-virtualization.lab.c4">The NFS export allowed only HP14</td>
+                                <td data-i18n="project.vircl-virtualization.lab.f4">Added HP16 to the export rule</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="project.vircl-virtualization.lab.p5">HP16 in an unknown state after the first migration</td>
+                                <td data-i18n="project.vircl-virtualization.lab.c5">Old cluster state and a stuck iSCSI daemon</td>
+                                <td data-i18n="project.vircl-virtualization.lab.f5">Removed, cleaned, cold-started and rejoined the node</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="project.vircl-virtualization.lab.p6">The nested Proxmox node got no network replies</td>
+                                <td data-i18n="project.vircl-virtualization.lab.c6">The ESXi port group rejects Forged Transmits by default</td>
+                                <td data-i18n="project.vircl-virtualization.lab.f6">Accepted Forged Transmits on that port group</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
             </article>
-
-            <!-- Sidebar -->
             <aside class="project-sidebar">
-                <div class="card">
-                    <div id="category-section" data-project-id="vircl-virtualization" style="display: none;">
-                        <h3 data-i18n="project.sidebar.category">Category</h3>
-                        <div class="line"></div>
-                        <div id="project-categories" class="project-certifications" style="margin-top: 0.75rem;"></div>
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">VMware ESXi · vCenter · Proxmox VE · NFS · iSCSI</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="project-files">
+                    <h2 data-i18n="case.files">Project files</h2>
+                    <div class="asset-card" data-asset-icon="file-text">
+                        <h3 class="sr-only" data-i18n="case.report">Report (PDF)</h3>
+                        <a href="../assets/docs/projects/vircl-virtualization/vircl-documentation.pdf" download><i data-lucide="download"></i><span data-i18n="case.report">Report (PDF)</span></a>
                     </div>
-
-                    <h3 data-i18n="project.sidebar.techStack">Tech Stack</h3>
-                    <div class="line"></div>
-                    <ul class="tech-stack-list">
-                        <li><i data-lucide="server"></i> <span data-i18n="project.vircl-virtualization.sidebar.tech.esxi">VMware ESXi 8.0</span></li>
-                        <li><i data-lucide="layout"></i> <span data-i18n="project.vircl-virtualization.sidebar.tech.vcenter">vCenter Server (VCSA)</span></li>
-                        <li><i data-lucide="box"></i> <span data-i18n="project.vircl-virtualization.sidebar.tech.proxmox">Proxmox VE 9 (KVM + LXC)</span></li>
-                        <li><i data-lucide="terminal"></i> <span data-i18n="project.vircl-virtualization.sidebar.tech.cli">PowerCLI + qm / pveum CLI</span></li>
-                        <li><i data-lucide="boxes"></i> <span data-i18n="project.vircl-virtualization.sidebar.tech.cluster">vSphere HA/DRS + Corosync</span></li>
-                        <li><i data-lucide="hard-drive"></i> <span data-i18n="project.vircl-virtualization.sidebar.tech.storage">Unraid · NFS + iSCSI</span></li>
-                        <li><i data-lucide="database"></i> <span data-i18n="project.vircl-virtualization.sidebar.tech.disks">VMFS · LVM-thin</span></li>
-                        <li><i data-lucide="archive"></i> <span data-i18n="project.vircl-virtualization.sidebar.tech.backup">vzdump + ESXi config backup</span></li>
-                        <li><i data-lucide="cpu"></i> <span data-i18n="project.vircl-virtualization.sidebar.tech.hardware">HP ProLiant DL380 Gen10 + iLO</span></li>
-                        <li><i data-lucide="monitor"></i> <span data-i18n="project.vircl-virtualization.sidebar.tech.guests">Windows 10 + Lubuntu guests</span></li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.vircl-virtualization.sidebar.team.title">Team</h3>
-                    <div class="line"></div>
-                    <ul class="tech-stack-list" style="margin-top: 1rem;">
-                        <li><i data-lucide="users"></i> <span data-i18n="project.vircl-virtualization.sidebar.team.size">Duo project · 2 people</span></li>
-                        <li><i data-lucide="user"></i> <span>Guilherme Videira Marques</span></li>
-                        <li><i data-lucide="user"></i> <span>Andrea Girotto</span></li>
-                    </ul>
-                    <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-secondary);" data-i18n="project.vircl-virtualization.sidebar.team.split">I led HP14 (Proxmox) and shared HP15 (ESXi); Andrea led HP13 (ESXi + vCenter) and HP16 (Proxmox).</p>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.keyFeatures">Key Features</h3>
-                    <div class="line"></div>
-                    <ul class="skill-list" style="margin-top: 1rem;">
-                        <li data-i18n="project.vircl-virtualization.sidebar.features.dual">Two hypervisors fully compared, feature by feature</li>
-                        <li data-i18n="project.vircl-virtualization.sidebar.features.lifecycle">VM creation via GUI and CLI on both</li>
-                        <li data-i18n="project.vircl-virtualization.sidebar.features.snaptpl">Snapshots, templates, clones and exports</li>
-                        <li data-i18n="project.vircl-virtualization.sidebar.features.storage">Shared NFS + iSCSI storage from Unraid</li>
-                        <li data-i18n="project.vircl-virtualization.sidebar.features.migration">Live storage and host migration</li>
-                        <li data-i18n="project.vircl-virtualization.sidebar.features.backup">Hypervisor and VM backups</li>
-                        <li data-i18n="project.vircl-virtualization.sidebar.features.access">Role-based users and permissions</li>
-                        <li data-i18n="project.vircl-virtualization.sidebar.features.cluster">Cross-platform nested three-node clusters</li>
-                        <li data-i18n="project.vircl-virtualization.sidebar.features.ha">vSphere HA/DRS and Proxmox HA groups</li>
-                        <li data-i18n="project.vircl-virtualization.sidebar.features.team">Two-person team, June 2026</li>
-                    </ul>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.certifications">Certifications Used</h3>
-                    <div class="line"></div>
-                    <p class="sidebar-description" style="margin-top: 0.5rem; margin-bottom: 0.75rem;" data-i18n="project.sidebar.certificationsDesc">These certifications helped enhance this project:</p>
-                    <div class="project-certifications" data-project="vircl-virtualization">
-                        <div class="cert-badge-placeholder">badge-Microsoft-Word-Expert</div>
+                    <div class="asset-card" data-asset-icon="presentation">
+                        <h3 class="sr-only" data-i18n="case.slides">Presentation (PDF)</h3>
+                        <a href="../assets/docs/projects/vircl-virtualization/vircl-presentation.pdf" download><i data-lucide="download"></i><span data-i18n="case.slides">Presentation (PDF)</span></a>
                     </div>
-
-                    <h3 style="margin-top: 2rem;" data-i18n="project.sidebar.training">Related Training</h3>
-                    <div class="line"></div>
-                    <p class="sidebar-description" style="margin-top: 0.5rem; margin-bottom: 0.75rem;" data-i18n="project.sidebar.trainingDesc">Training and workshops connected to this project:</p>
-                    <div class="project-certifications" data-project-training="vircl-virtualization">
-                        <div class="formation-badge-placeholder">luxconnect-datacenter-visit</div>
-                        <div class="formation-badge-placeholder">az040-powershell-training</div>
-                    </div>
-                </div>
+                </section>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
             </aside>
         </div>
-
-        <footer style="margin-top: 4rem;">
-            <p data-i18n="footer.copyright">&copy; 2026 Guilherme Videira Marques.</p>
-        </footer>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
     </main>
-
-    <script src="../assets/js/script.js"></script>
-    <script src="../assets/js/project-page-init.js" defer></script>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
 </body>
 </html>

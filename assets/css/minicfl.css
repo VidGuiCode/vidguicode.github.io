@@ -1,0 +1,63 @@
+label[for="train-delay"], .train-board button, .next-station {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+}
+label[for="train-delay"] { margin-top: .8rem; }
+output[for="train-delay"], .train-board button span:last-child {
+    white-space: nowrap;
+    font: 600 .9rem var(--mono);
+}
+.next-station { margin-top: .8rem; flex-direction: column; align-items: flex-start; color: var(--text-secondary); }
+.next-station strong { order: 1; color: var(--accent); }
+.train-board { width: 100%; max-width: 28rem; justify-self: center; }
+.train-board #route-time { margin: 0 0 .45rem; font-size: .88rem; text-align: right; }
+.train-board ol { list-style: none; padding: 0; margin: 0; }
+.train-board li { position: relative; }
+.train-board li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(1.45rem - 1px);
+    height: 100%;
+    width: 2px;
+    background: color-mix(in srgb, var(--accent) 50%, transparent);
+    pointer-events: none;
+}
+.train-board button {
+    position: relative;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-radius: var(--control-radius);
+    color: var(--text-primary);
+    font: 500 .95rem/1.35 var(--body);
+    padding: .5rem .65rem .5rem 3rem;
+}
+.train-board button::before {
+    content: "";
+    position: absolute;
+    left: 1.45rem;
+    transform: translateX(-50%);
+    width: .68rem;
+    height: .68rem;
+    border: 2px solid var(--accent);
+    background: var(--inset);
+    border-radius: 50%;
+}
+.train-board button:hover, .train-board button[aria-pressed=true] {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.train-board button[aria-pressed=true] { font-weight: 700; }
+.train-board button[aria-pressed=true]::before {
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    background: url("../img/projects/diagrams/minicfl-az104/train.png") center / contain no-repeat;
+}
+@media (max-width: 420px) {
+    .train-board button { font-size: .875rem; padding-right: .25rem; }
+    .train-board button span:last-child { font-size: .8rem; }
+}

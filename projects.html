@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark" data-lang="en">
 <head>
+    <meta charset="UTF-8">
     <!-- Theme bootstrap: apply saved/system theme before first paint -->
     <script>
         (function () {
@@ -11,1384 +12,144 @@
             } catch (_) {}
         })();
     </script>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0c">
     <title>Projects | VidGuiCode</title>
-    <meta name="description" content="Portfolio projects by Guilherme Videira Marques - Infrastructure, Web Development, IoT, and School Projects showcasing real-world technical work.">
+    <meta name="description" content="Browse my cloud, software and hardware projects. Read what I built, how it works and what I tested.">
     <meta name="keywords" content="Projects, Portfolio, Infrastructure, Web Development, IoT, Cloud Computing, Homelab, Projects Showcase">
     <link rel="canonical" href="https://vidguicode.github.io/projects">
-    
+
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://vidguicode.github.io/projects">
     <meta property="og:title" content="Projects | VidGuiCode">
-    <meta property="og:description" content="Portfolio projects showcasing technical skills and real-world applications.">
-    <meta property="og:image" content="https://vidguicode.github.io/assets/img/hero-profile.webp">
+    <meta property="og:description" content="Browse my cloud, software and hardware projects. Read what I built, how it works and what I tested.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/projects.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Projects | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Projects | VidGuiCode">
+    <meta name="twitter:description" content="Browse my cloud, software and hardware projects. Read what I built, how it works and what I tested.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/projects.jpg">
+    <meta name="twitter:image:alt" content="Projects | VidGuiCode">
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://vidguicode.github.io/projects">
-    <meta name="twitter:title" content="Projects | VidGuiCode">
-    <meta name="twitter:description" content="Portfolio projects showcasing technical skills and real-world applications.">
-    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/hero-profile.webp">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
-    <script src="assets/js/icons.js" defer></script>
-
-    <!-- Flags - Load locally -->
-    <link rel="stylesheet" href="assets/css/flag-icons-minimal.css">
-
-    <!-- Fuse.js for fuzzy search -->
-    <script src="assets/js/fuse.min.js"></script>
-    
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/img/logos/vidguicode-favicon.svg">
     <link rel="apple-touch-icon" href="assets/img/logos/apple-touch-icon.png">
-
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/flag-icons-minimal.css">
     <link rel="stylesheet" href="assets/css/styles.css">
-    <script src="assets/js/translations/core.js"></script>
-    <script src="assets/js/translations/projects-shared.js"></script>
-    <script src="assets/js/i18n.js"></script>
-    <script src="assets/js/navbar.js"></script>
-    <script src="assets/js/projects-data.js"></script>
-    <script src="assets/js/certifications-data.js"></script>
+    <link rel="stylesheet" href="assets/css/project-themes.css">
+    <link rel="stylesheet" href="assets/css/directory.css">
+    <script defer src="assets/js/fuse.min.js"></script>
+    <script defer src="assets/js/icons.js"></script>
+    <script defer src="assets/js/translations/core.js"></script>
+    <script defer src="assets/js/translations/certifications.js"></script>
+    <script defer src="assets/js/i18n.js"></script>
+    <script defer src="assets/js/navbar.js"></script>
+    <script defer src="assets/js/projects-data.js"></script>
+    <script defer src="assets/js/certifications-data.js"></script>
+    <script defer src="assets/js/search.js"></script>
+    <script defer src="assets/js/script.js"></script>
+    <script defer src="assets/js/credential-modal.js"></script>
+    <script defer src="assets/js/translations/directory.js"></script>
+    <script defer src="assets/js/translations/projects-shared.js"></script>
+    <script defer src="assets/js/directory.js"></script>
 </head>
-<body>
-    <div class="grid-background"></div>
-
-    <!-- Search Modal (generated by search.js) -->
-    <div id="search-container"></div>
-
-    <!-- Navbar (generated by navbar.js) -->
+<body class="directory-page" data-directory="project" data-title-key="directory.projects">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
     <div id="navbar-container"></div>
-
-    <main class="container" style="padding-top: 100px;">
-        <a href="/#home" class="back-link">
-            <i data-lucide="arrow-left"></i>
-            <span data-i18n="projects.back">Back to Portfolio</span>
-        </a>
-
-        <section class="projects-hero">
-            <div class="hero-eyebrow">
-                <span class="badge" data-i18n="projects.badge">PORTFOLIO PROJECTS</span>
-            </div>
-
-            <h1 data-i18n="projects.heading">Projects</h1>
-            <p class="subtitle" data-i18n="projects.subtitle">A project directory spanning infrastructure, open-source tools, web work, AI, and school projects. Use the filters to explore it.</p>
-        </section>
-
-        <section class="featured-projects" id="featured-section" style="display: none;"></section>
-
-        <section class="all-projects">
-            <div class="filter-controls" id="filter-controls">
-                <button class="filter-btn" id="category-all-btn">
-                    <span data-i18n="projects.filter.all">All</span>
-                </button>
-                <button class="filter-btn" id="category-filter-btn" aria-haspopup="dialog" aria-controls="category-filter-modal" aria-expanded="false">
-                    <i data-lucide="filter" style="width: 16px; height: 16px;"></i>
-                    <span data-i18n="projects.filter.label">Filter</span>
-                </button>
-                <button class="filter-btn" id="sort-recent-btn" aria-pressed="false">
-                    <i data-lucide="clock" style="width: 16px; height: 16px;"></i>
-                    <span data-i18n="projects.filter.recent">Recent</span>
-                </button>
-            </div>
-
-            <div id="projects-container" class="projects-grid">
-                <!-- Projects will be dynamically inserted here -->
-            </div>
-        </section>
-
-        <!-- Category Filter Modal -->
-        <dialog id="category-filter-modal" class="category-filter-modal" aria-labelledby="category-filter-title" onclick="closeCategoryFilterModal(event)">
-            <div class="category-filter-modal-content">
-                <div class="filter-modal-head">
-                    <h3 id="category-filter-title">
-                        <i data-lucide="filter"></i>
-                        <span data-i18n="projects.filter.modal.title">Filter Categories</span>
-                    </h3>
-                    <button type="button" class="modal-close" onclick="closeCategoryFilterModal()" aria-label="Close filter" autofocus>
-                        <i data-lucide="x"></i>
-                    </button>
-                </div>
-                <div class="filter-quick-actions">
-                    <button class="filter-link-btn" onclick="clearCategoryFilters()" data-i18n="projects.filter.modal.clear">Clear all</button>
-                    <span class="filter-result-count" id="filter-result-count" role="status">0 selected</span>
-                </div>
-                <div id="category-filter-options" class="category-filter-options"></div>
-                <div class="filter-modal-footer">
-                    <button onclick="applyCategoryFilter()" class="filter-show-btn" data-i18n="projects.filter.modal.showResults">Show results</button>
-                </div>
-            </div>
-        </dialog>
-
-        <!-- Modal for Project Details -->
-        <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-name">
-            <div class="modal-content" role="document">
-                <button class="modal-close" aria-label="Close modal">
-                    <i data-lucide="x"></i>
-                </button>
-                <div class="modal-header">
-                    <h2 id="modal-project-name"></h2>
-                    <div id="modal-project-category"></div>
-                </div>
-                <p id="modal-project-description" class="modal-description"></p>
-                <div id="modal-project-tags" class="modal-skills"></div>
-                <div id="modal-related-projects" style="display: none; margin-top: 1.5rem;"></div>
-                <div id="modal-project-link" style="margin-top: 1.5rem;"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container directory">
+        <h1 class="directory-title" data-i18n="directory.projects">Projects</h1>
+        <div class="directory-toolbar" hidden>
+            <label class="directory-search">
+                <i data-lucide="search"></i>
+                <input type="search" id="query" maxlength="100" autocomplete="off" spellcheck="false"
+                    placeholder="Search projects or tools" aria-label="Search projects or tools"
+                    data-i18n-placeholder="directory.projectSearch" data-i18n-aria-label="directory.projectSearch">
+            </label>
+            <button class="btn" type="button" id="filter-topics" aria-haspopup="dialog" aria-controls="topic-dialog">
+                <i data-lucide="filter"></i><span data-i18n="directory.topics">Topics</span>
+            </button>
+            <select id="sort" aria-label="Sort results" data-i18n-aria-label="directory.sort">
+                <option value="curated" data-i18n="directory.recommended">Featured</option>
+                <option value="recent" data-i18n="directory.recent">Newest</option>
+                <option value="updated" data-i18n="directory.updated">Last updated</option>
+                <option value="name" data-i18n="directory.name">A – Z</option>
+            </select>
+            <div class="layout-options" role="group" aria-label="Layout" data-i18n-aria-label="directory.layout">
+                <button class="icon-btn" type="button" aria-label="Grid view" data-layout="grid" data-i18n-aria-label="directory.grid" aria-pressed="true"><i data-lucide="grid"></i></button>
+                <button class="icon-btn" type="button" aria-label="List view" data-layout="list" data-i18n-aria-label="directory.list" aria-pressed="false"><i data-lucide="list"></i></button>
             </div>
         </div>
-
-        <footer style="margin-top: 4rem;">
-            <p data-i18n="footer.copyright">&copy; 2025 Guilherme Videira Marques.</p>
-        </footer>
+        <div class="result-summary" hidden>
+            <div id="active-filters"></div>
+            <span id="result-count" role="status" aria-atomic="true"></span>
+        </div>
+        <div id="results"></div>
+        <div id="no-results" hidden>
+            <i data-lucide="search-x"></i>
+            <h2 data-i18n="directory.noResults">No matches</h2>
+            <p data-i18n="directory.try">Try a shorter search or remove a filter.</p>
+            <button type="button" class="btn" data-reset data-i18n="directory.reset">Clear filters</button>
+        </div>
+        <noscript>
+            <p data-i18n="directory.fallback">Browse the links below. Search and filters need JavaScript.</p>
+            <ul>
+                <li><a href="projects/project-assemblash">Assemblash</a></li>
+                <li><a href="projects/project-homelab">Home Lab Personal Cloud</a></li>
+                <li><a href="projects/project-cylro">Cylro</a></li>
+                <li><a href="projects/project-pif">Smart Plant Monitoring - Final Project</a></li>
+                <li><a href="projects/project-ai-hermes-agent">Hermes AI Agent</a></li>
+                <li><a href="projects/project-whispflow">WhispFlow</a></li>
+                <li><a href="projects/project-az-where">az-where</a></li>
+                <li><a href="projects/project-hybrid-cloud-devops">Hybrid Cloud DevOps</a></li>
+                <li><a href="projects/project-aws-image-converter">AWS Image Converter</a></li>
+                <li><a href="projects/project-minicfl-az104">MiniCFL - Azure AZ-104 Demonstration</a></li>
+                <li><a href="projects/project-plane-cli">plane-cli</a></li>
+                <li><a href="projects/project-solidtime-cli">solidtime-cli</a></li>
+                <li><a href="projects/project-dolibarr-cli">dolibarr-cli</a></li>
+                <li><a href="projects/project-infomaniak-cli">infomaniak-cli</a></li>
+                <li><a href="projects/project-sentinel">Sentinel</a></li>
+                <li><a href="projects/project-teams-broadcast">Teams Broadcast System</a></li>
+                <li><a href="projects/project-gradingdino">GradingDino</a></li>
+                <li><a href="projects/project-rds-documentation">Remote Desktop Services (RDS) Documentation</a></li>
+                <li><a href="projects/project-unraid-nas">UnRAID Storage Server (NAS)</a></li>
+                <li><a href="projects/project-vircl-virtualization">Server Virtualization Systems</a></li>
+                <li><a href="/">Portfolio Website</a></li>
+            </ul>
+        </noscript>
+        <a class="back-link top-link" href="#main"><i data-lucide="arrow-left"></i><span data-i18n="directory.return">Back to top</span></a>
     </main>
-
-    <script src="assets/js/search.js"></script>
-    <script src="assets/js/script.js"></script>
-    <script>
-        // Listen for language changes
-        document.addEventListener('DOMContentLoaded', () => {
-            // Re-render when language changes
-            document.querySelectorAll('.lang-dropdown button[data-lang]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    setTimeout(() => {
-                        renderCategoryChips();
-                        renderFeatured();
-                        updateFilterButtonState();
-                        rerenderCurrentView();
-                    }, 50);
-                });
-            });
-        });
-
-        // Render projects
-        function renderProjects(filter = 'all') {
-            const container = document.getElementById('projects-container');
-            container.innerHTML = '';
-
-            if (typeof getAllProjects === 'undefined' || typeof getProjectsByCategory === 'undefined') {
-                container.innerHTML = '<div class="empty-state"><i data-lucide="loader"></i><p>Loading projects...</p></div>';
-                renderIcons();
-                setTimeout(() => renderProjects(filter), 100);
-                return;
-            }
-
-            let projects = [];
-            
-            // Apply filter
-            if (filter === 'all') {
-                projects = getAllProjects();
-            } else {
-                projects = getProjectsByCategory(filter);
-            }
-
-            if (projects.length === 0) {
-                const emptyText = t('projects.empty', 'No projects found for this category.');
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <i data-lucide="folder-x"></i>
-                        <p>${emptyText}</p>
-                    </div>
-                `;
-                renderIcons();
-                return;
-            }
-
-            // Update stats
-            const allProjects = getAllProjects();
-            const totalProjects = document.getElementById('total-projects');
-            if (totalProjects) totalProjects.textContent = allProjects.length;
-            updateHeroStats(allProjects);
-
-            // Order the grid via the shared sorter (respects the Recent toggle).
-            projects = sortProjects(projects);
-
-            // Render projects
-            projects.forEach(project => {
-                const card = createProjectCard(project);
-                container.appendChild(card);
-            });
-
-            // Re-initialize Lucide icons
-            renderIcons();
-            
-            // Truncate category badges on mobile if needed
-            if (window.innerWidth <= 768) {
-                truncateCategoryBadges();
-            }
-        }
-        
-        // Function to truncate category badges on mobile (max 2 lines)
-        function truncateCategoryBadges() {
-            const categoryContainers = document.querySelectorAll('.project-meta-categories');
-            
-            categoryContainers.forEach(container => {
-                const categories = Array.from(container.querySelectorAll('.project-category:not(.truncate-badge)'));
-                if (categories.length === 0) return;
-                
-                // Remove existing truncate badge
-                const existingTruncate = container.querySelector('.truncate-badge');
-                if (existingTruncate) {
-                    existingTruncate.remove();
-                }
-                
-                // Reset all categories to visible
-                categories.forEach(cat => {
-                    cat.classList.remove('hidden');
-                    cat.style.display = '';
-                });
-                
-                // Get container width
-                const containerWidth = container.offsetWidth;
-                const firstBadge = categories[0];
-                if (!firstBadge) return;
-                
-                const gap = 8; // 0.5rem gap
-                const badgeHeight = firstBadge.offsetHeight;
-                const maxHeight = (badgeHeight + gap) * 2; // 2 lines max
-                
-                // Create a temporary "..." badge to measure its width
-                const tempTruncate = document.createElement('span');
-                tempTruncate.className = 'project-category truncate-badge';
-                tempTruncate.textContent = '...';
-                tempTruncate.style.position = 'absolute';
-                tempTruncate.style.visibility = 'hidden';
-                container.appendChild(tempTruncate);
-                const truncateWidth = tempTruncate.offsetWidth;
-                tempTruncate.remove();
-                
-                // Measure how many badges fit in 2 lines
-                let currentLine = 1;
-                let currentLineWidth = 0;
-                let visibleCount = 0;
-                let needsTruncation = false;
-                let lastBadgeOnLine2 = null;
-                
-                categories.forEach((cat, index) => {
-                    if (needsTruncation) {
-                        cat.classList.add('hidden');
-                        return;
-                    }
-                    
-                    // Temporarily show to measure
-                    cat.style.display = '';
-                    const catWidth = cat.offsetWidth;
-                    
-                    // Check if adding this badge would exceed container width
-                    const wouldWrap = currentLineWidth + catWidth + gap > containerWidth && currentLineWidth > 0;
-                    
-                    if (wouldWrap) {
-                        // Would wrap to next line
-                        if (currentLine === 2) {
-                            // Already on line 2, can't go to line 3
-                            // Check if "..." fits on current line 2
-                            if (currentLineWidth + truncateWidth + gap <= containerWidth) {
-                                // "..." fits, so hide this badge and add "..." instead
-                                needsTruncation = true;
-                                cat.classList.add('hidden');
-                            } else {
-                                // Even "..." won't fit, hide this badge
-                                needsTruncation = true;
-                                cat.classList.add('hidden');
-                            }
-                        } else {
-                            // Move to next line (line 2)
-                            currentLine++;
-                            currentLineWidth = catWidth;
-                            lastBadgeOnLine2 = cat;
-                            visibleCount++;
-                        }
-                    } else {
-                        // Fits on current line
-                        const newLineWidth = currentLineWidth + catWidth + (currentLineWidth > 0 ? gap : 0);
-                        
-                        if (currentLine === 2) {
-                            // On line 2, check if adding "..." would still fit
-                            if (newLineWidth + truncateWidth + gap > containerWidth) {
-                                // "..." won't fit after this badge, hide this badge
-                                needsTruncation = true;
-                                cat.classList.add('hidden');
-                            } else {
-                                // This badge and "..." will fit
-                                currentLineWidth = newLineWidth;
-                                lastBadgeOnLine2 = cat;
-                                visibleCount++;
-                            }
-                        } else {
-                            // On line 1, just add it
-                            currentLineWidth = newLineWidth;
-                            visibleCount++;
-                        }
-                    }
-                });
-                
-                // If truncation is needed, add "..." badge at the end of line 2
-                if (needsTruncation && visibleCount > 0) {
-                    // Find where to insert the "..." badge
-                    let insertAfter = null;
-                    
-                    if (lastBadgeOnLine2 && !lastBadgeOnLine2.classList.contains('hidden')) {
-                        // Insert after the last visible badge on line 2
-                        insertAfter = lastBadgeOnLine2;
-                    } else {
-                        // Find the last visible badge
-                        const visibleBadges = categories.filter(cat => !cat.classList.contains('hidden'));
-                        if (visibleBadges.length > 0) {
-                            insertAfter = visibleBadges[visibleBadges.length - 1];
-                        }
-                    }
-                    
-                    if (insertAfter) {
-                        // Create truncate badge
-                        const truncateBadge = document.createElement('span');
-                        truncateBadge.className = 'project-category truncate-badge';
-                        truncateBadge.textContent = '...';
-                        
-                        // Insert after the last visible badge on line 2
-                        insertAfter.insertAdjacentElement('afterend', truncateBadge);
-                    }
-                }
-            });
-        }
-        
-        // Re-truncate on window resize
-        let resizeTimeout;
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimeout);
-            resizeTimeout = setTimeout(() => {
-                if (window.innerWidth <= 768) {
-                    truncateCategoryBadges();
-                } else {
-                    // Reset on desktop
-                    document.querySelectorAll('.project-meta-categories').forEach(container => {
-                        container.classList.remove('truncated');
-                        container.style.maxHeight = '';
-                        container.querySelectorAll('.project-category').forEach(cat => {
-                            cat.style.display = '';
-                        });
-                    });
-                }
-            }, 100);
-        });
-
-        // Keep status icons limited to the names supported by assets/js/icons.js.
-        // The renderer replaces <i> with SVG, so size the source element inline
-        // to keep the generated SVG aligned with the status text as well.
-        function getProjectStatusIcon(status) {
-            if (status === 'released') return 'shield-check';
-            if (status === 'maintained') return 'activity';
-            return 'clock';
-        }
-
-        function renderProjectStatusIcon(status) {
-            const icon = getProjectStatusIcon(status);
-            return `<i data-lucide="${icon}" class="status-icon" style="width: 12px; height: 12px; flex: 0 0 12px;" aria-hidden="true"></i>`;
-        }
-
-        function createProjectRow(project) {
-            const row = document.createElement('div');
-            row.className = 'project-row';
-            row.dataset.projectId = project.id;
-
-            // Localized name & description
-            const projectName = project.nameKey ? t(project.nameKey, project.name) : project.name;
-            
-            // Handle multiple categories with mobile truncation
-            let categoryHTML = '';
-            if (project.categories && project.categories.length > 0) {
-                const categoryKeys = project.categoryKeys || [];
-                categoryHTML = project.categories.map((category, index) => {
-                    const categoryKey = categoryKeys[index];
-                    const categoryName = categoryKey ? t(categoryKey, category) : category;
-                    return `<span class="project-category" data-category-index="${index}">${categoryName}</span>`;
-                }).join(' ');
-            } else {
-                const categoryName = project.categoryKey ? t(project.categoryKey, project.category) : project.category;
-                categoryHTML = `<span class="project-category">${categoryName}</span>`;
-            }
-            
-            // Title badges (score, active status) - appear next to project name
-            let titleBadges = '';
-            if (project.score) {
-                titleBadges += ` <span class="score-badge">${project.score}</span>`;
-            }
-            if (project.status && project.status !== 'completed' && project.statusKey) {
-                const statusText = t(project.statusKey, project.status);
-                titleBadges += ` <span class="project-status-badge status-${project.status} title-badge">
-                    ${renderProjectStatusIcon(project.status)}
-                    ${statusText}
-                </span>`;
-            }
-            
-            // Date badge
-            let dateOrStatusBadge = '';
-            
-            // Format date helper - original format
-            const formatDate = (dateValue) => {
-                if (!dateValue) return '';
-                if (/^\d{4}$/.test(dateValue)) {
-                    return dateValue;
-                } else if (/^\d{4}-\d{2}$/.test(dateValue)) {
-                    const [year, month] = dateValue.split('-');
-                    const dateObj = new Date(parseInt(year), parseInt(month) - 1);
-                    return dateObj.toLocaleDateString(getCurrentLang(), { year: 'numeric', month: 'long' });
-                } else {
-                    return new Date(dateValue).toLocaleDateString(getCurrentLang(), { year: 'numeric', month: 'long' });
-                }
-            };
-            
-            // Check if project is ongoing (no dateCompleted or dateCompleted is recent/ongoing)
-            // A project is only ongoing if its status says so. Several finished
-            // projects start and end in the same month, and treating that as
-            // "no end date" advertised them as still running.
-            const isOngoing = project.status !== 'completed' &&
-                (!project.dateCompleted || (project.dateStarted && project.dateCompleted === project.dateStarted));
-            
-            if (project.status === 'in-development' && project.dateStarted) {
-                // For in-development projects, show "Month Year - present"
-                const startedDate = formatDate(project.dateStarted);
-                const presentText = t('projects.present', 'present');
-                dateOrStatusBadge = `<span class="project-category">${startedDate} - ${presentText}</span>`;
-            } else if (isOngoing && project.dateStarted) {
-                // For ongoing projects (like Homelab), show "Month Year - present"
-                const startedDate = formatDate(project.dateStarted);
-                const presentText = t('projects.present', 'present');
-                dateOrStatusBadge = `<span class="project-category">${startedDate} - ${presentText}</span>`;
-            } else {
-                // Completed projects - show completion date
-                let dateStr = '';
-                if (project.dateCompleted) {
-                    dateStr = formatDate(project.dateCompleted);
-                } else if (project.dateStarted) {
-                    dateStr = formatDate(project.dateStarted);
-                }
-                if (dateStr) {
-                    dateOrStatusBadge = `<span class="project-category">${dateStr}</span>`;
-                }
-            }
-
-            // Handle icon rendering
-            let iconHTML = '';
-            if (project.iconImage) {
-                if (project.id === 'cylro') {
-                    // Cylro uses the approved brand app icon
-                    iconHTML = `<img src="${project.iconImage}" alt="${projectName}" style="width: 64px; height: 64px; object-fit: contain;">`;
-                } else {
-                    iconHTML = `<img src="${project.iconImage}" alt="${projectName}" style="width: 48px; height: 48px; object-fit: contain;">`;
-                }
-            } else {
-                iconHTML = `<i data-lucide="${project.icon}"></i>`;
-            }
-
-            row.innerHTML = `
-                <div class="project-icon-thumb">
-                    ${iconHTML}
-                </div>
-                
-                <div class="project-info">
-                    <div class="project-name">${projectName}${titleBadges}</div>
-                    <div class="project-meta">
-                        <div class="project-meta-categories">
-                            ${categoryHTML}
-                        </div>
-                        ${dateOrStatusBadge ? `<div class="project-date-status">${dateOrStatusBadge}</div>` : ''}
-                    </div>
-                </div>
-
-                <div class="project-actions">
-                    ${project.githubUrl ? `
-                        <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="project-action-icon" title="GitHub"
-                           onclick="event.stopPropagation()">
-                            <i data-lucide="github"></i>
-                        </a>
-                    ` : ''}
-                    ${project.link ? `
-                        <a href="${project.link}" class="project-action-icon" data-i18n-title="projects.modal.viewProject"
-                           onclick="event.stopPropagation()">
-                            <i data-lucide="external-link"></i>
-                        </a>
-                    ` : ''}
-                    <button class="project-action-icon" data-i18n-title="projects.viewDetails"
-                            onclick="showProjectModal('${project.id}'); event.stopPropagation();">
-                        <i data-lucide="info"></i>
-                    </button>
-                </div>
-            `;
-
-            // Rows/cards are only opened from their non-action surface. Keep
-            // links and buttons independent so they retain their native action.
-            row.tabIndex = 0;
-            row.setAttribute('aria-label', `${projectName} - ${t('projects.viewDetails', 'View Details')}`);
-            row.addEventListener('click', (event) => {
-                const target = event.target instanceof Element
-                    ? event.target.closest('a, button, [role="button"]')
-                    : null;
-                if (target) return;
-                showProjectModal(project.id, row);
-            });
-            row.addEventListener('keydown', (event) => {
-                if (event.target !== row) return;
-                if (event.key !== 'Enter' && event.key !== ' ') return;
-                event.preventDefault();
-                showProjectModal(project.id, row);
-            });
-
-            return row;
-        }
-
-        // Filter functionality
-        function setupFilters() {
-            if (typeof getCategories === 'undefined') {
-                setTimeout(setupFilters, 100);
-                return;
-            }
-
-            // Setup filter button
-            setupCategoryFilterButton();
-            setupCategoryFilterModal();
-        }
-        
-        // Category filter state
-        let selectedCategories = [];
-        let currentSort = 'default'; // 'default' = curated priority order, 'recent' = newest activity first
-
-        function categorySlug(category) {
-            return category.toLowerCase().replace(/\s+/g, '');
-        }
-
-        function readProjectListState() {
-            const params = new URLSearchParams(location.search);
-            const categories = new Set(params.getAll('category').map(categorySlug));
-            selectedCategories = getCategories().filter(category => categories.has(categorySlug(category)));
-            currentSort = params.get('sort') === 'recent' ? 'recent' : 'default';
-        }
-
-        function writeProjectListState(params) {
-            params.delete('category');
-            selectedCategories.forEach(category => params.append('category', categorySlug(category)));
-            params.delete('sort');
-            if (currentSort === 'recent') params.set('sort', currentSort);
-        }
-
-        function updateProjectList() {
-            const url = new URL(location.href);
-            writeProjectListState(url.searchParams);
-            url.searchParams.delete('project');
-            history.replaceState({ ...history.state, projectListCard: null }, '', url);
-            updateFilterButtonState();
-            rerenderCurrentView();
-        }
-
-        function getCaseStudyUrl(link) {
-            if (!link) return null;
-            const url = new URL(link, location.origin);
-            return url.origin === location.origin && url.pathname.startsWith('/projects/project-') ? url : null;
-        }
-
-        function getProjectLink(project, returnProject = project.id) {
-            const url = getCaseStudyUrl(project.link);
-            if (!url) return project.link;
-            writeProjectListState(url.searchParams);
-            url.searchParams.set('project', returnProject);
-            return url.pathname + url.search + url.hash;
-        }
-
-        document.addEventListener('click', event => {
-            if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-            const link = event.target.closest('a[data-case-study-link]');
-            if (!link) return;
-            const projectId = new URL(link.href).searchParams.get('project');
-            if (!projectId) return;
-            history.replaceState({ ...history.state, projectListCard: projectId }, '');
-            history.scrollRestoration = 'manual';
-        });
-
-        function restoreProjectCard() {
-            const projectId = history.state?.projectListCard || new URLSearchParams(location.search).get('project');
-            if (!projectId) return;
-            const card = document.querySelector(`#projects-container [data-project-id="${CSS.escape(projectId)}"]`);
-            if (!card) return;
-
-            closeProjectModal();
-            requestAnimationFrame(() => {
-                const control = card.querySelector('.project-card-case-link') || card;
-                control.focus({ preventScroll: true });
-                card.scrollIntoView({ block: 'center', behavior: 'instant' });
-                history.scrollRestoration = 'auto';
-            });
-        }
-
-        window.addEventListener('pageshow', event => {
-            if (event.persisted) restoreProjectCard();
-        });
-
-        // Most recent activity date for a project (completion if present, else start).
-        function projectRecencyDate(p) {
-            return p.dateCompleted || p.dateStarted || '';
-        }
-
-        // Single source of truth for ordering the project grid, in either sort mode.
-        function sortProjects(projects) {
-            return projects.slice().sort((a, b) => {
-                if (currentSort === 'recent') {
-                    const ad = projectRecencyDate(a);
-                    const bd = projectRecencyDate(b);
-                    if (ad !== bd) return bd.localeCompare(ad);
-                    // Tie-break: ongoing work first, then curated priority.
-                    const ai = a.status === 'in-development' ? 1 : 0;
-                    const bi = b.status === 'in-development' ? 1 : 0;
-                    if (ai !== bi) return bi - ai;
-                    const ap = Number.isFinite(a.priority) ? a.priority : Number.POSITIVE_INFINITY;
-                    const bp = Number.isFinite(b.priority) ? b.priority : Number.POSITIVE_INFINITY;
-                    return ap - bp;
-                }
-                // Default curated order:
-                //   1. Explicit priority (1 = strongest first impression)
-                //   2. Featured highlights
-                //   3. In-development projects
-                //   4. Newest first (by dateStarted, then dateCompleted as fallback)
-                const ap = Number.isFinite(a.priority) ? a.priority : Number.POSITIVE_INFINITY;
-                const bp = Number.isFinite(b.priority) ? b.priority : Number.POSITIVE_INFINITY;
-                if (ap !== bp) return ap - bp;
-                const af = a.featured ? 1 : 0;
-                const bf = b.featured ? 1 : 0;
-                if (af !== bf) return bf - af;
-                const ai = a.status === 'in-development' ? 1 : 0;
-                const bi = b.status === 'in-development' ? 1 : 0;
-                if (ai !== bi) return bi - ai;
-                const ad = a.dateStarted || a.dateCompleted || '';
-                const bd = b.dateStarted || b.dateCompleted || '';
-                return bd.localeCompare(ad);
-            });
-        }
-
-        function setupCategoryFilterButton() {
-            const filterBtn = document.getElementById('category-filter-btn');
-            const allBtn = document.getElementById('category-all-btn');
-            
-            if (filterBtn) {
-                filterBtn.onclick = function() {
-                    openCategoryFilterModal();
-                };
-            }
-            
-            if (allBtn) {
-                allBtn.onclick = function() {
-                    // Clear all filters (empty array = show all)
-                    selectedCategories = [];
-                    updateProjectList();
-
-                    // Update modal checkboxes if modal is open
-                    const checkboxes = document.querySelectorAll('#category-filter-options input[type="checkbox"]');
-                    checkboxes.forEach(checkbox => {
-                        checkbox.checked = false;
-                    });
-                };
-            }
-
-            const sortBtn = document.getElementById('sort-recent-btn');
-            if (sortBtn) {
-                sortBtn.onclick = function() {
-                    currentSort = currentSort === 'recent' ? 'default' : 'recent';
-                    updateProjectList();
-                };
-            }
-
-            updateFilterButtonState();
-        }
-
-        // Re-render the grid honoring whatever category filter is currently active.
-        function rerenderCurrentView() {
-            if (selectedCategories.length === 0) {
-                renderProjects('all');
-            } else if (selectedCategories.length === 1) {
-                renderProjects(selectedCategories[0]);
-            } else {
-                renderProjectsByMultipleCategories(selectedCategories);
-            }
-        }
-        
-        function setupCategoryFilterModal() {
-            const categories = getCategories();
-            
-            const modal = document.getElementById('category-filter-modal');
-            const optionsContainer = document.getElementById('category-filter-options');
-            
-            if (!modal || !optionsContainer) return;
-            
-            // Clear and populate options
-            optionsContainer.innerHTML = '';
-            
-            // Add category options using PROJECT_CATEGORIES for proper translation keys
-            categories.forEach((category, index) => {
-                const option = document.createElement('div');
-                option.className = 'category-filter-option';
-                
-                const checkbox = document.createElement('input');
-                checkbox.type = 'checkbox';
-                checkbox.id = `category-${index}`;
-                checkbox.value = category;
-                checkbox.checked = selectedCategories.length > 0 && selectedCategories.includes(category);
-                
-                const label = document.createElement('label');
-                label.htmlFor = `category-${index}`;
-                
-                // Use PROJECT_CATEGORIES to get the correct translation key
-                let categoryKey = null;
-                if (typeof PROJECT_CATEGORIES !== 'undefined' && PROJECT_CATEGORIES[category]) {
-                    categoryKey = PROJECT_CATEGORIES[category].key;
-                } else {
-                    // Fallback to old pattern if PROJECT_CATEGORIES not available
-                    categoryKey = `projects.category.${category.toLowerCase().replace(/\s+/g, '')}`;
-                }
-                
-                // Store translation key as data attribute for dynamic updates
-                label.setAttribute('data-category-key', categoryKey);
-                label.setAttribute('data-category-name', category);
-                
-                // Set initial translation
-                label.textContent = t(categoryKey, category);
-                
-                // Get project count
-                const projectsInCategory = typeof getProjectsByCategory !== 'undefined' 
-                    ? getProjectsByCategory(category)
-                    : [];
-                if (projectsInCategory.length > 0) {
-                    const count = document.createElement('span');
-                    count.className = 'category-count';
-                    count.className = 'category-count';
-                    count.style.cssText = 'margin-left: auto;';
-                    count.textContent = `(${projectsInCategory.length})`;
-                    label.appendChild(count);
-                }
-                
-                option.appendChild(checkbox);
-                option.appendChild(label);
-                optionsContainer.appendChild(option);
-            });
-        }
-        
-        const categoryFilterDialog = document.getElementById('category-filter-modal');
-        const categoryFilterTrigger = document.getElementById('category-filter-btn');
-
-        function openCategoryFilterModal() {
-            if (categoryFilterDialog.open) return;
-            setupCategoryFilterModal();
-            updateFilterResultCount();
-            categoryFilterDialog.querySelector('.modal-close').setAttribute('aria-label', t('projects.filter.modal.close', 'Close filter'));
-            categoryFilterDialog.showModal();
-            categoryFilterTrigger.setAttribute('aria-expanded', 'true');
-        }
-        
-        // Instant apply + live counter when toggling filters in the modal
-        document.addEventListener('change', function(e) {
-            if (e.target.matches('#category-filter-options input[type="checkbox"]')) {
-                updateFilterResultCount();
-                applyCategoryFilter(false);
-            }
-        });
-        
-        categoryFilterDialog.addEventListener('keydown', event => {
-            // Keep page shortcuts out of the modal and leave Escape to the native dialog.
-            event.stopPropagation();
-            if (event.key !== 'Tab') return;
-
-            const controls = categoryFilterDialog.querySelectorAll('button:not(:disabled), input:not(:disabled)');
-            const first = controls[0];
-            const last = controls[controls.length - 1];
-            if (event.shiftKey && document.activeElement === first) {
-                event.preventDefault();
-                last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-                event.preventDefault();
-                first.focus();
-            }
-        });
-
-        categoryFilterDialog.addEventListener('close', () => {
-            categoryFilterTrigger.setAttribute('aria-expanded', 'false');
-            categoryFilterTrigger.focus({ preventScroll: true });
-        });
-        
-        function closeCategoryFilterModal(event) {
-            if (event && event.target !== event.currentTarget) return;
-            categoryFilterDialog.close();
-        }
-        
-        function applyCategoryFilter(closeModal = true) {
-            const checkboxes = document.querySelectorAll('#category-filter-options input[type="checkbox"]');
-            selectedCategories = [];
-            
-            // Get selected categories
-            checkboxes.forEach(checkbox => {
-                if (checkbox.checked) {
-                    selectedCategories.push(checkbox.value);
-                }
-            });
-            
-            updateProjectList();
-            if (closeModal) closeCategoryFilterModal();
-        }
-        
-        function clearCategoryFilters() {
-            selectedCategories = [];
-            document.querySelectorAll('#category-filter-options input[type="checkbox"]').forEach(cb => {
-                cb.checked = false;
-            });
-            updateFilterResultCount();
-            applyCategoryFilter(false);
-        }
-        
-        function updateFilterResultCount() {
-            const countEl = document.getElementById('filter-result-count');
-            if (!countEl) return;
-            const checked = document.querySelectorAll('#category-filter-options input[type="checkbox"]:checked').length;
-            const total = document.querySelectorAll('#category-filter-options input[type="checkbox"]').length;
-            if (checked === 0) {
-                countEl.textContent = t('projects.filter.modal.noneSelected', 'None selected');
-            } else if (checked === total) {
-                countEl.textContent = t('projects.filter.modal.allSelected', 'All selected');
-            } else {
-                countEl.textContent = t('projects.filter.modal.selectedCount', '{count} selected').replace('{count}', checked);
-            }
-        }
-        
-        function renderProjectsByMultipleCategories(categories) {
-            const container = document.getElementById('projects-container');
-            if (!container) return;
-            
-            const allProjects = getAllProjects();
-            let filteredProjects = allProjects.filter(project => {
-                const projectCategories = project.categories || [project.category];
-                return categories.some(cat => projectCategories.includes(cat));
-            });
-            
-            container.innerHTML = '';
-            
-            if (filteredProjects.length === 0) {
-                const emptyText = t('projects.empty', 'No projects found for this category.');
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <i data-lucide="folder-x"></i>
-                        <p>${emptyText}</p>
-                    </div>
-                `;
-                renderIcons();
-                return;
-            }
-            
-            // Update stats
-            const totalProjects = document.getElementById('total-projects');
-            if (totalProjects) totalProjects.textContent = allProjects.length;
-            updateHeroStats(allProjects);
-            
-            // Same sort order as renderProjects (respects the Recent toggle).
-            filteredProjects = sortProjects(filteredProjects);
-            
-            filteredProjects.forEach(project => {
-                const card = createProjectCard(project);
-                container.appendChild(card);
-            });
-            
-            renderIcons();
-            
-            if (window.innerWidth <= 768) {
-                truncateCategoryBadges();
-            }
-        }
-        
-        function updateFilterButtonState() {
-            const allBtn = document.getElementById('category-all-btn');
-            const filterBtn = document.getElementById('category-filter-btn');
-            
-            // Update "All" button active state (active when no filters applied)
-            if (allBtn) {
-                if (selectedCategories.length === 0) {
-                    allBtn.classList.add('active');
-                } else {
-                    allBtn.classList.remove('active');
-                }
-            }
-            
-            // Update filter button to show count if filtered
-            if (filterBtn) {
-                const filterText = filterBtn.querySelector('span:last-child');
-                if (filterText) {
-                    if (selectedCategories.length === 0) {
-                        filterText.textContent = t('projects.filter.label', 'Filter');
-                    } else {
-                        filterText.textContent = `${t('projects.filter.label', 'Filter')} (${selectedCategories.length})`;
-                    }
-                }
-            }
-
-            // Reflect the Recent sort toggle state
-            const sortBtn = document.getElementById('sort-recent-btn');
-            if (sortBtn) {
-                const isRecent = currentSort === 'recent';
-                sortBtn.classList.toggle('active', isRecent);
-                sortBtn.setAttribute('aria-pressed', isRecent ? 'true' : 'false');
-            }
-        }
-
-        // Modal functionality
-        let lastProjectModalTrigger = null;
-
-        function showProjectModal(projectId, trigger) {
-            const project = getProjectById(projectId);
-            if (!project) return;
-
-            const modal = document.getElementById('project-modal');
-            if (!modal) return;
-            
-            if (trigger instanceof HTMLElement) {
-                lastProjectModalTrigger = trigger;
-            }
-            document.body.style.overflow = 'hidden';
-            
-            const modalName = document.getElementById('modal-project-name');
-            const modalCategory = document.getElementById('modal-project-category');
-            const modalDescription = document.getElementById('modal-project-description');
-            const modalTags = document.getElementById('modal-project-tags');
-            const modalRelatedProjects = document.getElementById('modal-related-projects');
-            const modalLink = document.getElementById('modal-project-link');
-
-            // Localized name & description
-            const projectName = project.nameKey ? t(project.nameKey, project.name) : project.name;
-            const projectDescription = project.descriptionKey
-                ? t(project.descriptionKey, project.description)
-                : project.description;
-            
-            // Handle multiple categories in modal
-            let modalCategoryHTML = '';
-            if (project.categories && project.categories.length > 0) {
-                const categoryKeys = project.categoryKeys || [];
-                modalCategoryHTML = project.categories.map((category, index) => {
-                    const categoryKey = categoryKeys[index];
-                    const categoryName = categoryKey ? t(categoryKey, category) : category;
-                    return `<span class="project-category">${categoryName}</span>`;
-                }).join(''); // No space between, gap is handled by CSS
-            } else {
-                const categoryName = project.categoryKey ? t(project.categoryKey, project.category) : project.category;
-                modalCategoryHTML = `<span class="project-category">${categoryName}</span>`;
-            }
-
-            modalName.textContent = projectName;
-            modalCategory.innerHTML = modalCategoryHTML;
-            modalDescription.textContent = projectDescription;
-            
-            // Render tags
-            modalTags.innerHTML = project.tags.map(tag => 
-                `<span class="skill-tag">${tag}</span>`
-            ).join('');
-
-            // Render related projects if configured in projects-data.js
-            if (modalRelatedProjects) {
-                const relatedProjects = (project.relatedProjectIds || [])
-                    .map(id => getProjectById(id))
-                    .filter(Boolean);
-
-                if (relatedProjects.length > 0) {
-                    modalRelatedProjects.style.display = 'block';
-                    modalRelatedProjects.innerHTML = `
-                        <h3 data-i18n="projects.modal.relatedProjects" style="margin: 0 0 0.75rem; color: var(--text-primary);">Related Projects</h3>
-                        <ul class="project-list">
-                            ${relatedProjects.map(relatedProject => {
-                                const relatedName = relatedProject.nameKey ? t(relatedProject.nameKey, relatedProject.name) : relatedProject.name;
-                                return `
-                                    <li>
-                                        <a href="#" onclick="showProjectModal('${relatedProject.id}'); event.preventDefault(); return false;">
-                                            <i data-lucide="${relatedProject.icon || 'folder'}"></i>
-                                            <span>${relatedName}</span>
-                                        </a>
-                                    </li>
-                                `;
-                            }).join('')}
-                        </ul>
-                    `;
-                } else {
-                    modalRelatedProjects.style.display = 'none';
-                    modalRelatedProjects.innerHTML = '';
-                }
-            }
-
-            // Render link(s) if available
-            let linkHTML = '';
-            if (project.githubUrl) {
-                linkHTML += `
-                    <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn secondary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
-                        <i data-lucide="github"></i>
-                        <span>GitHub</span>
-                    </a>
-                `;
-            }
-            if (project.link) {
-                const originCard = lastProjectModalTrigger?.closest('[data-project-id]');
-                const link = getProjectLink(project, originCard?.dataset.projectId);
-                linkHTML += `
-                    <a href="${link}" data-case-study-link class="btn primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
-                        <span data-i18n="projects.modal.viewProject">View Project</span>
-                        <i data-lucide="external-link"></i>
-                    </a>
-                `;
-            }
-            modalLink.innerHTML = linkHTML ? `<div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">${linkHTML}</div>` : '';
-
-            modal.classList.add('active');
-            renderIcons();
-            
-            // Apply translations to the newly added modal content
-            if (typeof translations !== 'undefined') {
-                var lang = getCurrentLang();
-                modal.querySelectorAll('[data-i18n]').forEach(element => {
-                    const key = element.getAttribute('data-i18n');
-                    const entry = translations[key];
-                    if (entry && entry[lang]) {
-                        element.textContent = entry[lang];
-                    }
-                });
-            }
-
-            requestAnimationFrame(() => {
-                const closeButton = modal.querySelector('.modal-close');
-                if (closeButton) closeButton.focus();
-            });
-        }
-
-        function closeProjectModal() {
-            const modal = document.getElementById('project-modal');
-            if (!modal || !modal.classList.contains('active')) return;
-
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
-
-            const trigger = lastProjectModalTrigger;
-            lastProjectModalTrigger = null;
-            if (trigger && trigger.isConnected) {
-                trigger.focus();
-            }
-        }
-
-        // Close modal using event delegation
-        document.addEventListener('click', (e) => {
-            if (e.target.closest('#project-modal .modal-close')) {
-                e.preventDefault();
-                e.stopPropagation();
-                closeProjectModal();
-            }
-        });
-
-        // Close modal on background click
-        const projectModal = document.getElementById('project-modal');
-        if (projectModal) {
-            projectModal.addEventListener('click', (e) => {
-                if (e.target.id === 'project-modal' || e.target === projectModal) {
-                    closeProjectModal();
-                }
-            });
-        }
-
-        // Close modal on Escape key
-        document.addEventListener('keydown', (e) => {
-            const modal = document.getElementById('project-modal');
-            if (e.key === 'Escape') {
-                if (modal && modal.classList.contains('active')) {
-                    closeProjectModal();
-                }
-            }
-
-            if (e.key === 'Tab' && modal && modal.classList.contains('active')) {
-                const focusable = Array.from(modal.querySelectorAll(
-                    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-                )).filter(element => !element.hasAttribute('hidden'));
-                if (!focusable.length) return;
-
-                const first = focusable[0];
-                const last = focusable[focusable.length - 1];
-                if (e.shiftKey && document.activeElement === first) {
-                    e.preventDefault();
-                    last.focus();
-                } else if (!e.shiftKey && document.activeElement === last) {
-                    e.preventDefault();
-                    first.focus();
-                }
-            }
-        });
-
-        // ---- Project card (unified renderer for the grid) ----
-        function formatDateLabel(project) {
-            const formatDate = (dateValue) => {
-                if (!dateValue) return '';
-                if (/^\d{4}$/.test(dateValue)) return dateValue;
-                if (/^\d{4}-\d{2}$/.test(dateValue)) {
-                    const [year, month] = dateValue.split('-');
-                    const dateObj = new Date(parseInt(year), parseInt(month) - 1);
-                    return dateObj.toLocaleDateString(getCurrentLang(), { year: 'numeric', month: 'long' });
-                }
-                return new Date(dateValue).toLocaleDateString(getCurrentLang(), { year: 'numeric', month: 'long' });
-            };
-            // A project is only ongoing if its status says so. Several finished
-            // projects start and end in the same month, and treating that as
-            // "no end date" advertised them as still running.
-            const isOngoing = project.status !== 'completed' &&
-                (!project.dateCompleted || (project.dateStarted && project.dateCompleted === project.dateStarted));
-            const presentText = t('projects.present', 'present');
-            if (project.status === 'in-development' && project.dateStarted) {
-                return `${formatDate(project.dateStarted)} – ${presentText}`;
-            }
-            if (isOngoing && project.dateStarted) {
-                return `${formatDate(project.dateStarted)} – ${presentText}`;
-            }
-            if (project.dateCompleted) return formatDate(project.dateCompleted);
-            if (project.dateStarted) return formatDate(project.dateStarted);
-            return '';
-        }
-
-        function createProjectCard(project) {
-            const card = document.createElement('article');
-            card.className = 'project-card';
-            card.dataset.projectId = project.id;
-            if (project.status) card.dataset.status = project.status;
-
-            const projectName = project.nameKey ? t(project.nameKey, project.name) : project.name;
-            const projectDesc = project.descriptionKey
-                ? t(project.descriptionKey, project.description)
-                : (project.description || '');
-            const cardDescription = t('projects.card.' + project.id, projectDesc);
-
-            const primaryCat = (project.categories && project.categories[0]) || project.category || '';
-            const primaryKey = (project.categoryKeys && project.categoryKeys[0]) || project.categoryKey;
-            const catLabel = primaryKey ? t(primaryKey, primaryCat) : primaryCat;
-
-            const tags = (project.tags || []).slice(0, 4);
-            const tagHTML = tags.map(tag => `<span class="featured-tag">${tag}</span>`).join('');
-
-            let iconHTML;
-            if (project.iconImage) {
-                iconHTML = `<img src="${project.iconImage}" alt="${projectName}">`;
-            } else {
-                iconHTML = `<i data-lucide="${project.icon || 'folder'}"></i>`;
-            }
-
-            const pills = [];
-            if (project.status && project.status !== 'completed' && project.statusKey) {
-                const statusText = t(project.statusKey, project.status);
-                pills.push(`<span class="featured-status">${renderProjectStatusIcon(project.status)}${statusText}</span>`);
-            }
-            if (project.score) {
-                pills.push(`<span class="featured-score">${project.score}</span>`);
-            }
-
-            const dateLabel = formatDateLabel(project);
-
-            const hasCaseStudy = Boolean(getCaseStudyUrl(project.link));
-            const actions = [];
-            const detailsText = t('projects.viewDetails', 'View Details');
-            const githubText = t('projects.githubRepository', 'GitHub repository');
-            const caseStudyText = t('projects.caseStudy', 'Case study');
-            const title = hasCaseStudy
-                ? `<a href="${getProjectLink(project)}" class="project-card-case-link" data-case-study-link aria-label="${caseStudyText}: ${projectName}">${projectName}</a>`
-                : projectName;
-            if (project.githubUrl) {
-                actions.push(`<a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="project-action-icon project-github-link" aria-label="${githubText}: ${projectName}"><i data-lucide="github" aria-hidden="true"></i><span>GitHub</span></a>`);
-            }
-            if (project.link && !hasCaseStudy) {
-                const viewProjectText = t('projects.modal.viewProject', 'View Project');
-                actions.push(`<a href="${project.link}" class="project-action-icon" title="${viewProjectText}" aria-label="${viewProjectText}: ${projectName}"><i data-lucide="external-link"></i></a>`);
-            }
-            actions.push(`<button type="button" class="project-action-icon project-details-button" title="${detailsText}" aria-label="${detailsText}: ${projectName}"><i data-lucide="info"></i></button>`);
-
-            card.innerHTML = `
-                <div class="featured-card-top">
-                    <div class="featured-icon">${iconHTML}</div>
-                    <div class="featured-pills">${pills.join('')}</div>
-                </div>
-                <div class="featured-card-body">
-                    <div class="featured-cat">${catLabel}${dateLabel ? ` · <span class="featured-date">${dateLabel}</span>` : ''}</div>
-                    <h3 class="featured-title">${title}</h3>
-                    <p class="featured-desc">${cardDescription}</p>
-                </div>
-                <div class="featured-card-foot">
-                    <div class="featured-tags">${tagHTML}</div>
-                    <div class="featured-actions">${actions.join('')}</div>
-                </div>
-            `;
-
-            // A case-study card uses its native title link. Cards without one still open Details.
-            if (!hasCaseStudy) {
-                card.tabIndex = 0;
-                card.setAttribute('aria-label', `${projectName} - ${detailsText}`);
-                card.addEventListener('click', (event) => {
-                    if (event.target.closest('a, button')) return;
-                    showProjectModal(project.id, card);
-                });
-                card.addEventListener('keydown', (event) => {
-                    if (event.target !== card || (event.key !== 'Enter' && event.key !== ' ')) return;
-                    event.preventDefault();
-                    showProjectModal(project.id, card);
-                });
-            }
-
-            const detailsButton = card.querySelector('.project-details-button');
-            if (detailsButton) {
-                detailsButton.addEventListener('click', (event) => {
-                    event.stopPropagation();
-                    showProjectModal(project.id, detailsButton);
-                });
-            }
-            return card;
-        }
-
-        // ---- Hero stats / Featured / Chip row helpers ----
-        function updateHeroStats(allProjects) {
-            const catEl = document.getElementById('total-categories');
-            if (catEl && typeof getCategories !== 'undefined') {
-                const usedCategories = new Set();
-                allProjects.forEach(p => {
-                    const cats = (p.categories && p.categories.length) ? p.categories : [p.category];
-                    cats.forEach(c => c && usedCategories.add(c));
-                });
-                catEl.textContent = usedCategories.size;
-            }
-
-            const yearsEl = document.getElementById('years-active');
-            const rangeEl = document.getElementById('hero-year-range');
-            let earliest = null;
-            allProjects.forEach(p => {
-                const d = p.dateStarted || p.dateCompleted;
-                if (!d) return;
-                const y = parseInt(String(d).slice(0, 4), 10);
-                if (!isNaN(y) && (earliest === null || y < earliest)) earliest = y;
-            });
-            const now = new Date().getFullYear();
-            if (yearsEl && earliest) {
-                const span = Math.max(1, (now - earliest) + 1);
-                yearsEl.textContent = span;
-            }
-            if (rangeEl && earliest) {
-                rangeEl.textContent = `${earliest} → ${now}`;
-            }
-        }
-
-        function renderFeatured() {
-            // Featured projects are now rendered inline at the top of the main grid
-            // (sorted via the `featured` flag in renderProjects). This kept-for-compat
-            // function simply hides the legacy featured section if it exists.
-            const section = document.getElementById('featured-section');
-            if (section) section.style.display = 'none';
-        }
-
-        function createFeaturedCard(project) {
-            const card = document.createElement('div');
-            card.className = 'featured-card';
-            card.dataset.projectId = project.id;
-
-            const projectName = project.nameKey ? t(project.nameKey, project.name) : project.name;
-            const projectDesc = project.descriptionKey
-                ? t(project.descriptionKey, project.description)
-                : (project.description || '');
-
-            // Primary category badge only (cleaner card)
-            const primaryCat = (project.categories && project.categories[0]) || project.category || '';
-            const primaryKey = (project.categoryKeys && project.categoryKeys[0]) || project.categoryKey;
-            const catLabel = primaryKey ? t(primaryKey, primaryCat) : primaryCat;
-
-            // Tags: limit to 4 for card readability
-            const tags = (project.tags || []).slice(0, 4);
-            const tagHTML = tags.map(tag => `<span class="featured-tag">${tag}</span>`).join('');
-
-            let iconHTML;
-            if (project.iconImage) {
-                iconHTML = `<img src="${project.iconImage}" alt="${projectName}">`;
-            } else {
-                iconHTML = `<i data-lucide="${project.icon || 'folder'}"></i>`;
-            }
-
-            // Active status pill shown subtly
-            let statusPill = '';
-            if (project.status && project.status !== 'completed' && project.statusKey) {
-                const statusText = t(project.statusKey, project.status);
-                statusPill = `<span class="featured-status">${renderProjectStatusIcon(project.status)}${statusText}</span>`;
-            }
-
-            card.innerHTML = `
-                <div class="featured-card-top">
-                    <div class="featured-icon">${iconHTML}</div>
-                    ${statusPill}
-                </div>
-                <div class="featured-card-body">
-                    <div class="featured-cat">${catLabel}</div>
-                    <h3 class="featured-title">${projectName}</h3>
-                    <p class="featured-desc">${projectDesc}</p>
-                </div>
-                <div class="featured-card-foot">
-                    <div class="featured-tags">${tagHTML}</div>
-                    <span class="featured-cta" aria-hidden="true">
-                        <i data-lucide="arrow-right"></i>
-                    </span>
-                </div>
-            `;
-
-            const detailsText = t('projects.viewDetails', 'View Details');
-            card.tabIndex = 0;
-            card.setAttribute('aria-label', `${projectName} - ${detailsText}`);
-            card.addEventListener('click', () => showProjectModal(project.id, card));
-            card.addEventListener('keydown', (event) => {
-                if (event.key !== 'Enter' && event.key !== ' ') return;
-                event.preventDefault();
-                showProjectModal(project.id, card);
-            });
-            card.style.cursor = 'pointer';
-            return card;
-        }
-
-        function renderCategoryChips() {
-            // Chip row was removed; the All + Filter modal is the only filter UI.
-        }
-
-        // Wait for projects-data.js to load before initial render
-        function waitForProjectsData() {
-            if (typeof getAllProjects !== 'undefined' && typeof PROJECTS !== 'undefined') {
-                // Data is loaded, setup filters and render projects
-                readProjectListState();
-                setupFilters();
-                renderCategoryChips();
-                renderFeatured();
-                rerenderCurrentView();
-                restoreProjectCard();
-                
-                // Initialize Lucide icons
-                if (typeof renderIcons !== 'undefined') {
-                    renderIcons();
-                } else {
-                    // Wait for Lucide to load
-                    window.addEventListener('load', () => {
-                        if (typeof renderIcons !== 'undefined') {
-                            renderIcons();
-                        }
-                    });
-                }
-            } else {
-                // Data not loaded yet, wait a bit and retry
-                setTimeout(waitForProjectsData, 50);
-            }
-        }
-        
-        // Start after the shared language initializer has restored the saved locale.
-        // Rendering earlier makes data-driven cards flash/fall back to English on
-        // direct visits even though the surrounding page is already translated.
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', waitForProjectsData);
-        } else {
-            waitForProjectsData();
-        }
-    </script>
+    <dialog class="panel" id="topic-dialog" aria-labelledby="topics-title">
+        <header class="panel-head">
+            <h2 id="topics-title" data-i18n="directory.choose">Filter by topic</h2>
+            <button class="icon-btn" type="button" data-close data-i18n-aria-label="action.close" aria-label="Close"><i data-lucide="x"></i></button>
+        </header>
+        <form id="topic-form">
+            <p data-i18n="directory.match">Show results for any topic you select.</p>
+            <div id="topic-options"></div>
+            <div class="topic-actions">
+                <button type="button" class="text-link" id="clear-topics" data-i18n="directory.clear">Clear all</button>
+                <button type="submit" class="btn primary"><span data-i18n="directory.show">Show results</span><output id="topic-count"></output></button>
+            </div>
+        </form>
+    </dialog>
+    <dialog class="panel" id="quick-view" aria-labelledby="quick-title">
+        <header class="panel-head">
+            <span class="quick-mark" aria-hidden="true"></span>
+            <h2 id="quick-title" tabindex="-1"></h2>
+            <button class="icon-btn" type="button" data-close data-i18n-aria-label="action.close" aria-label="Close"><i data-lucide="x"></i></button>
+        </header>
+        <div id="quick-content"></div>
+    </dialog>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
 </body>
 </html>

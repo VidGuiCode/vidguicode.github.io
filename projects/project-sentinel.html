@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>Sentinel | VidGuiCode</title>
+    <meta name="description" content="I built Sentinel to see how my Linux servers are doing from one terminal, even on a Raspberry Pi. An AI agent can read the same data as JSON.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-sentinel">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-sentinel">
+    <meta property="og:title" content="Sentinel | VidGuiCode">
+    <meta property="og:description" content="I built Sentinel to see how my Linux servers are doing from one terminal, even on a Raspberry Pi. An AI agent can read the same data as JSON.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/sentinel.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sentinel | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sentinel | VidGuiCode">
+    <meta name="twitter:description" content="I built Sentinel to see how my Linux servers are doing from one terminal, even on a Raspberry Pi. An AI agent can read the same data as JSON.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/sentinel.jpg">
+    <meta name="twitter:image:alt" content="Sentinel | VidGuiCode">
+
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/sentinel.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-sentinel.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+</head>
+<body class="case-page" data-title-key="project.sentinel.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="sentinel">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-17">17 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="activity"></i></span>
+                    <h1 id="story-name" data-i18n="project.sentinel.title">Sentinel</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.sentinel.lead">I built Sentinel to spot a failing service across several Linux servers. I can compare the machines in one terminal, even on a Raspberry Pi.</p>
+                <p class="case-work" data-i18n="project.sentinel.work">I can check processor use, memory and containers together. If a service stops responding, I can see which check failed.</p>
+                <div class="case-resources">
+                    <a class="case-source" href="https://github.com/VidGuiCode/sentinel" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i><span data-i18n="case.source">Source code on GitHub</span><i data-lucide="arrow-up-right"></i></a>
+                    <a class="case-source" href="https://github.com/VidGuiCode/sentinel/releases/tag/v0.6.6" target="_blank" rel="noopener noreferrer">Sentinel v0.6.6<i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow diagram case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow diagram case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="demo-title">
+            <div>
+                <h2 id="demo-title" data-i18n="project.sentinel.demo.title">A server under load</h2>
+                <p data-i18n="project.sentinel.demo.hint">Follow a simulated CPU alert over ten minutes. The example uses a five-minute reminder interval.</p>
+                <div class="space-picker" role="group" aria-labelledby="demo-title">
+                    <button type="button" aria-controls="demo-fired" aria-pressed="true" data-i18n="project.sentinel.demo.fired">Load rises</button>
+                    <button type="button" aria-controls="demo-still" aria-pressed="false" data-i18n="project.sentinel.demo.still">Five minutes later</button>
+                    <button type="button" aria-controls="demo-clear" aria-pressed="false" data-i18n="project.sentinel.demo.clear">Back to normal</button>
+                </div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+                <div class="host-demo" id="demo-fired">
+                    <div class="cpu-chart">
+                        <div><time>10:00</time><strong>CPU 89%</strong></div>
+                        <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0 50H300 M0 75H300 M0 99H300" stroke="currentColor" opacity=".14"/>
+                            <path d="M0 15H300" stroke="currentColor" stroke-dasharray="4 4" opacity=".65"/>
+                            <polygon points="0,100 0,81 20,78 40,82 60,76 80,71 100,75 120,76 140,70 160,62 180,65 200,49 220,41 240,43 260,32 280,24 300,11 300,100" fill="currentColor" opacity=".10"/>
+                            <polyline points="0,81 20,78 40,82 60,76 80,71 100,75 120,76 140,70 160,62 180,65 200,49 220,41 240,43 260,32 280,24 300,11" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <code>cpu_high · fired</code>
+                    </div>
+                    <p data-i18n="project.sentinel.demo.first">Processor use passes the 85% warning threshold. Sentinel sends the first alert.</p>
+                </div>
+                <div class="host-demo" id="demo-still" hidden>
+                    <div class="cpu-chart">
+                        <div><time>10:05</time><strong>CPU 91%</strong></div>
+                        <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0 50H300 M0 75H300 M0 99H300" stroke="currentColor" opacity=".14"/>
+                            <path d="M0 15H300" stroke="currentColor" stroke-dasharray="4 4" opacity=".65"/>
+                            <polygon points="0,100 0,43 20,32 40,24 60,11 80,10 100,13 120,9 140,8 160,11 180,12 200,8 220,10 240,7 260,11 280,10 300,9 300,100" fill="currentColor" opacity=".10"/>
+                            <polyline points="0,43 20,32 40,24 60,11 80,10 100,13 120,9 140,8 160,11 180,12 200,8 220,10 240,7 260,11 280,10 300,9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <code>cpu_high · still firing</code>
+                    </div>
+                    <p data-i18n="project.sentinel.demo.second">The load stayed high. Sentinel sends a reminder after the waiting period.</p>
+                </div>
+                <div class="host-demo" id="demo-clear" hidden>
+                    <div class="cpu-chart">
+                        <div><time>10:10</time><strong>CPU 27%</strong></div>
+                        <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0 50H300 M0 75H300 M0 99H300" stroke="currentColor" opacity=".14"/>
+                            <path d="M0 15H300" stroke="currentColor" stroke-dasharray="4 4" opacity=".65"/>
+                            <polygon points="0,100 0,10 20,7 40,11 60,10 80,9 100,28 120,35 140,42 160,49 180,46 200,54 220,64 240,61 260,69 280,66 300,73 300,100" fill="currentColor" opacity=".10"/>
+                            <polyline points="0,10 20,7 40,11 60,10 80,9 100,28 120,35 140,42 160,49 180,46 200,54 220,64 240,61 260,69 280,66 300,73" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <code>cpu_high · resolved</code>
+                    </div>
+                    <p data-i18n="project.sentinel.demo.last">Processor use has dropped below the threshold. Sentinel reports that the alert has cleared.</p>
+                </div>
+            </div>
+        </section>
+        <section class="trace-demo case-visual" id="diagram" data-reading="technical" aria-labelledby="path-title">
+            <div>
+                <h2 id="path-title" data-i18n="project.sentinel.path.title">From Linux to the terminal</h2>
+                <div class="space-picker" role="group" aria-labelledby="path-title">
+                    <button type="button" aria-controls="path-local" aria-pressed="true" data-i18n="project.sentinel.path.local">Read CPU usage</button>
+                    <button type="button" aria-controls="path-fleet" aria-pressed="false" data-i18n="project.sentinel.path.fleet">Compare servers</button>
+                    <button type="button" aria-controls="path-alert" aria-pressed="false" data-i18n="project.sentinel.path.alert">Send an alert</button>
+                </div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+                <div class="trace-path" id="path-local">
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/file.png" width="200" height="200" alt="">/proc/stat</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/branch.png" width="200" height="200" alt="">Python</li>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/pulse.png" width="200" height="200" alt="">TUI</li>
+                    </ol>
+                    <p data-i18n="project.sentinel.path.localText">Sentinel reads the CPU counters in /proc/stat once per sample. It reuses that data for the individual core graphs.</p>
+                </div>
+                <div class="trace-path" id="path-fleet" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/unraid-nas/desktop.png" width="200" height="200" alt="">SSH</li>
+                            <li><img src="../assets/img/projects/diagrams/whispflow/notes.png" width="200" height="200" alt="">JSON</li>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/pulse.png" width="200" height="200" alt="">TUI</li>
+                    </ol>
+                    <p data-i18n="project.sentinel.path.fleetText">The fleet view connects over SSH. Each host runs Sentinel once and returns a single line of JSON.</p>
+                </div>
+                <div class="trace-path" id="path-alert" hidden>
+                    <ol>
+                            <li><img src="../assets/img/projects/diagrams/hybrid-cloud-devops/pulse.png" width="200" height="200" alt="">CPU</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/branch.png" width="200" height="200" alt="">POST</li>
+                            <li><img src="../assets/img/projects/diagrams/teams-broadcast/sent.png" width="200" height="200" alt="">Webhook</li>
+                    </ol>
+                    <p data-i18n="project.sentinel.path.alertText">With notifications enabled, Sentinel sends a JSON message to each configured webhook when an alert changes state.</p>
+                </div>
+            </div>
+        </section>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.sentinel.problem.title">Which machine needs attention?</h2>
+                    <p data-i18n="project.sentinel.problem">When an app feels slow, I want to know which server to check first. Opening a separate terminal for every machine makes comparison difficult.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.sentinel.role.title">One row per server</h2>
+                    <p data-i18n="project.sentinel.role">I built a fleet view that puts each server’s readings and alerts on one line. I can select a machine and open a remote session from there.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.sentinel.result.title">Is the app responding?</h2>
+                    <p data-i18n="project.sentinel.result">A container can keep running while its app stops answering. I added optional checks so I can see both results together.</p>
+                </section>
+                <section id="agents" data-reading="overview">
+                    <h2 data-i18n="project.sentinel.agents.title">For people and for AI agents</h2>
+                    <p data-i18n="project.sentinel.agents">I built Sentinel to be easy to read for a person and for an AI agent. I read the dashboard. An agent with SSH access runs sentinel --dump and reads one line of JSON with the same CPU, memory and container data.</p>
+                    <code class="cli-command">sentinel --dump</code>
+                    <p data-i18n="project.sentinel.agents.detail">That one line costs the agent few tokens. Sentinel needs only Python, with no extra packages and no account. --dump needs no background service and calls no outside endpoint.</p>
+                </section>
+                <section id="engine" data-reading="technical">
+                    <h2 data-i18n="project.sentinel.engine.title">Why one Python file</h2>
+                    <p data-i18n="project.sentinel.engine">I kept the monitor in one file and used only the Python standard library. I can run it on a small Linux host without installing extra packages.</p>
+                </section>
+                <section id="collection" data-reading="technical">
+                    <h2 data-i18n="project.sentinel.collection.title">How the fleet view collects data</h2>
+                    <p data-i18n="project.sentinel.collection">Each host runs sentinel --dump over SSH and returns one line of JSON. I use the same command locally to inspect the data behind a single row of the fleet view.</p>
+                    <code class="cli-command">sentinel --dump</code>
+                </section>
+                <section id="files" data-reading="technical">
+                    <h2 data-i18n="project.sentinel.files.title">What happens when a host times out?</h2>
+                    <p data-i18n="project.sentinel.files">Sentinel shows the timeout in that host’s row. I can still compare CPU, memory, Docker containers and Kubernetes pods on the other hosts.</p>
+                    <code class="cli-command">sentinel --host sentinel-hosts.json</code>
+                </section>
+                <section id="lifecycle" data-reading="technical">
+                    <h2 data-i18n="project.sentinel.lifecycle.title">How an alert fires, repeats and clears</h2>
+                    <ol>
+                        <li data-i18n="project.sentinel.lifecycle.step1" data-i18n-html><code>fired</code>: CPU use crosses the configured threshold. The webhook receives a new alert.</li>
+                        <li data-i18n="project.sentinel.lifecycle.step2" data-i18n-html><code>still firing</code>: CPU use stays high. Sentinel sends a reminder after the reminder interval.</li>
+                        <li data-i18n="project.sentinel.lifecycle.step3" data-i18n-html><code>resolved</code>: CPU use drops below the threshold. Sentinel sends a resolved event.</li>
+                    </ol>
+                    <h3 data-i18n="project.sentinel.lifecycle.rules">Notification rules in v0.6.6</h3>
+                    <ul>
+                        <li data-i18n="project.sentinel.lifecycle.rule1">Notifications are off by default. I enable them in the dashboard or the service.</li>
+                        <li data-i18n="project.sentinel.lifecycle.rule2">Sentinel tracks the reminder interval separately for each alert name.</li>
+                        <li data-i18n="project.sentinel.lifecycle.rule3">Fleet queries and one-time snapshots never send notifications.</li>
+                    </ul>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Python · Linux · Docker · Kubernetes</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

@@ -1,305 +1,184 @@
-/**
- * Projects list page translations - loaded only on projects.html
- * Languages: English (en), Portuguese (pt), Luxembourgish (lu), German (de), French (fr)
- */
-
-(function() {
-    'use strict';
-    const extra = {
-        "projects.badge": {
-            en: "PORTFOLIO PROJECTS",
-            pt: "PROJETOS DO PORTFÓLIO",
-            lu: "PORTFOLIO PROJETEN",
-            de: "PORTFOLIO-PROJEKTE",
-            fr: "PROJETS PORTFOLIO"
-        },
-        "projects.heading": {
-            en: "Projects",
-            pt: "Projetos",
-            lu: "Projeten",
-            de: "Projekte",
-            fr: "Projets"
-        },
-        "projects.assemblash.title": {
-            en: "Assemblash",
-            pt: "Assemblash",
-            lu: "Assemblash",
-            de: "Assemblash",
-            fr: "Assemblash"
-        },
-        "projects.assemblash.desc": {
-            en: "An open-source, local-first visual document engine where people and AI agents can work on the same editable document through a web editor, CLI, HTTP API, or MCP.",
-            pt: "Um motor de documentos visuais, open source e local-first, onde pessoas e agentes de IA podem trabalhar no mesmo documento editável através de um editor web, CLI, API HTTP ou MCP.",
-            lu: "En Open-Source, local-first Engine fir visuell Dokumenter, wou Mënschen an AI-Agenten um selwechten editéierbare Dokument iwwer e Web-Editor, CLI, HTTP API oder MCP kënne schaffen.",
-            de: "Eine Open-Source- und Local-first-Engine für visuelle Dokumente, in der Menschen und KI-Agenten über Web-Editor, CLI, HTTP-API oder MCP am selben bearbeitbaren Dokument arbeiten können.",
-            fr: "Un moteur de documents visuels open source et local-first, où humains et agents IA peuvent travailler sur le même document modifiable via un éditeur web, une CLI, une API HTTP ou MCP."
-        },
-        "projects.subtitle": {
-            en: "A project directory spanning infrastructure, open-source tools, web work, AI, and school projects. Use the filters to explore it.",
-            pt: "Um diretório de projetos com infraestrutura, ferramentas open source, trabalho web, IA e projetos escolares. Usa os filtros para o explorar.",
-            lu: "E Projet-Dossier mat Infrastruktur, Open-Source-Tools, Web-Aarbecht, AI a Schoulprojeten. Benotz d'Filtere fir en z'entdecken.",
-            de: "Ein Projektverzeichnis mit Infrastruktur, Open-Source-Tools, Webarbeit, KI und Schulprojekten. Nutze die Filter, um es zu erkunden.",
-            fr: "Un répertoire de projets couvrant l’infrastructure, les outils open source, le web, l’IA et les projets scolaires. Utilisez les filtres pour l’explorer."
-        },
-        "projects.back": {
-            en: "Back to Portfolio",
-            pt: "Voltar ao Portfólio",
-            lu: "Zréck op de Portfolio",
-            de: "Zurück zum Portfolio",
-            fr: "Retour au Portfolio"
-        },
-        "projects.filter.all": {
-            en: "All",
-            pt: "Todos",
-            lu: "All",
-            de: "Alle",
-            fr: "Tous"
-        },
-        "projects.filter.recent": {
-            en: "Recent",
-            pt: "Recentes",
-            lu: "Rezent",
-            de: "Neueste",
-            fr: "Récents"
-        },
-        "projects.empty": {
-            en: "No projects found for this category.",
-            pt: "Nenhum projeto encontrado para esta categoria.",
-            lu: "Keng Projeten fir dës Kategorie fonnt.",
-            de: "Keine Projekte für diese Kategorie gefunden.",
-            fr: "Aucun projet trouvé pour cette catégorie."
-        },
-        "projects.modal.viewProject": {
-            en: "View Project",
-            pt: "Ver Projeto",
-            lu: "Projet kucken",
-            de: "Projekt ansehen",
-            fr: "Voir le Projet"
-        },
-        "projects.viewDetails": {
-            en: "View Details",
-            pt: "Ver Detalhes",
-            lu: "Detailer kucken",
-            de: "Details ansehen",
-            fr: "Voir les Détails"
-        },
-        "projects.githubRepository": {
-            en: "GitHub repository",
-            pt: "Repositório GitHub",
-            lu: "GitHub-Repository",
-            de: "GitHub-Repository",
-            fr: "Dépôt GitHub"
-        },
-        "projects.caseStudy": {
-            en: "Case study",
-            pt: "Estudo de caso",
-            lu: "Case Study",
-            de: "Fallstudie",
-            fr: "Étude de cas"
-        },
-        "projects.filter.label": {
-            en: "Filter",
-            pt: "Filtrar",
-            lu: "Filteren",
-            de: "Filter",
-            fr: "Filtrer"
-        },
-        "projects.filter.modal.title": {
-            en: "Filter Categories",
-            pt: "Filtrar Categorias",
-            lu: "Kategorien filteren",
-            de: "Kategorien filtern",
-            fr: "Filtrer les Catégories"
-        },
-        "projects.filter.modal.clear": {
-            en: "Clear all",
-            pt: "Limpar tudo",
-            lu: "Alläi läschen",
-            de: "Alle zurücksetzen",
-            fr: "Tout effacer"
-        },
-        "projects.filter.modal.showResults": {
-            en: "Show results",
-            pt: "Mostrar resultados",
-            lu: "Resultater weisen",
-            de: "Ergebnisse anzeigen",
-            fr: "Afficher les résultats"
-        },
-        "projects.filter.modal.noneSelected": {
-            en: "None selected",
-            pt: "Nenhum selecionado",
-            lu: "Nichts ausgewielt",
-            de: "Keine ausgewählt",
-            fr: "Aucune sélection"
-        },
-        "projects.filter.modal.allSelected": {
-            en: "All selected",
-            pt: "Todos selecionados",
-            lu: "Alles ausgewielt",
-            de: "Alle ausgewählt",
-            fr: "Tout sélectionné"
-        },
-        "projects.filter.modal.close": {
-            en: "Close filter",
-            pt: "Fechar filtro",
-            lu: "Filter zoumaachen",
-            de: "Filter schließen",
-            fr: "Fermer le filtre"
-        },
-        "projects.filter.modal.selectedCount": {
-            en: "{count} selected",
-            pt: "{count} selecionado(s)",
-            lu: "{count} ausgewielt",
-            de: "{count} ausgewählt",
-            fr: "{count} sélectionné(s)"
-        },
-        "projects.card.assemblash": {
-            en: "An open-source design tool where people and AI agents can edit the same local document.",
-            pt: "Uma ferramenta de design de código aberto onde pessoas e agentes de IA podem editar o mesmo documento local.",
-            lu: "En Open-Source-Designtool, mat deem Mënschen an AI-Agenten dat selwecht lokaalt Dokument beaarbechte kënnen.",
-            de: "Ein Open-Source-Designtool, mit dem Menschen und KI-Agenten dasselbe lokale Dokument bearbeiten können.",
-            fr: "Un outil de création open source où humains et agents IA peuvent modifier le même document local."
-        },
-        "projects.card.cylro": {
-            en: "A platform in development for managing access, content, and publishing across multiple websites from one workspace.",
-            pt: "Uma plataforma em desenvolvimento para gerir acessos, conteúdos e publicações de vários sites num só espaço.",
-            lu: "Eng Plattform an Entwécklung fir Zougrëff, Inhalt a Publikatioune vu méi Websäiten an engem Aarbechtsberäich ze geréieren.",
-            de: "Eine Plattform in Entwicklung, um Zugriffe, Inhalte und Veröffentlichungen mehrerer Websites zentral zu verwalten.",
-            fr: "Une plateforme en développement pour gérer les accès, les contenus et la publication de plusieurs sites depuis un même espace."
-        },
-        "projects.card.pif": {
-            en: "A self-watering plant monitor with live touchscreen readings and nightly backups.",
-            pt: "Um sistema de monitorização de plantas com rega automática, leituras num ecrã tátil e cópias de segurança noturnas.",
-            lu: "E Planzemonitor mat automatescher Bewässerung, Live-Moosswäerter um Touchscreen an nuetleche Backups.",
-            de: "Eine Pflanzenüberwachung mit automatischer Bewässerung, Live-Messwerten auf dem Touchscreen und nächtlichen Backups.",
-            fr: "Un système de suivi des plantes avec arrosage automatique, relevés en direct sur écran tactile et sauvegardes nocturnes."
-        },
-        "projects.card.ai-hermes-agent": {
-            en: "A self-hosted assistant that remembers Matrix conversations, runs scheduled tasks, and sends homelab alerts.",
-            pt: "Um assistente autoalojado que se lembra das conversas no Matrix, executa tarefas agendadas e envia alertas do homelab.",
-            lu: "En Assistent, deen ech selwer hosten, dee Matrix-Gespréicher behält, geplangten Aufgaben ausféiert an Homelab-Alarmer schéckt.",
-            de: "Ein selbst gehosteter Assistent, der Matrix-Gespräche im Gedächtnis behält, geplante Aufgaben ausführt und Homelab-Warnungen sendet.",
-            fr: "Un assistant auto-hébergé qui se souvient des conversations Matrix, exécute des tâches planifiées et envoie des alertes du homelab."
-        },
-        "projects.card.whispflow": {
-            en: "A desktop app that records meetings and creates searchable transcripts and summaries, with local processing by default.",
-            pt: "Uma aplicação de computador que grava reuniões e cria transcrições pesquisáveis e resumos, com processamento local por defeito.",
-            lu: "Eng Desktop-App, déi Sëtzungen ophëlt an duerchsichbar Transkriptiounen a Resuméë erstellt. D’Veraarbechtung leeft standardméisseg lokal.",
-            de: "Eine Desktop-App für Meetingaufnahmen, durchsuchbare Transkripte und Zusammenfassungen. Die Verarbeitung läuft standardmäßig lokal.",
-            fr: "Une application de bureau qui enregistre les réunions et crée des transcriptions consultables et des résumés, avec traitement local par défaut."
-        },
-        "projects.card.az-where": {
-            en: "Checks Azure regions and VM quotas before deployment, including checks for Terraform and Bicep files.",
-            pt: "Verifica regiões e quotas de VMs no Azure antes da implementação, incluindo verificações de ficheiros Terraform e Bicep.",
-            lu: "Préift Azure-Regiounen a VM-Quote virum Deployment, och an Terraform- a Bicep-Dateien.",
-            de: "Prüft Azure-Regionen und VM-Kontingente vor der Bereitstellung, auch anhand von Terraform- und Bicep-Dateien.",
-            fr: "Vérifie les régions Azure et les quotas de VM avant le déploiement, y compris à partir de fichiers Terraform et Bicep."
-        },
-        "projects.card.aws-image-converter": {
-            en: "An AWS lab portal that converts and resizes images, previews the result, and provides a temporary download link.",
-            pt: "Um portal de laboratório AWS que converte e redimensiona imagens, mostra o resultado e fornece uma ligação temporária para o descarregar.",
-            lu: "En AWS-Laboportal, dat Biller konvertéiert a skaléiert, d’Resultat virweist an en temporären Downloadlink ubitt.",
-            de: "Ein AWS-Laborportal, das Bilder konvertiert und skaliert, das Ergebnis in einer Vorschau zeigt und einen temporären Downloadlink bereitstellt.",
-            fr: "Un portail de laboratoire AWS qui convertit et redimensionne les images, affiche le résultat et fournit un lien de téléchargement temporaire."
-        },
-        "projects.card.minicfl-az104": {
-            en: "A CFL train simulator that demonstrates Azure administration across two regions, from permissions to monitoring.",
-            pt: "Um simulador de comboios CFL que demonstra a administração do Azure em duas regiões, das permissões à monitorização.",
-            lu: "En CFL-Zuchsimulator, deen d’Azure-Administratioun an zwou Regioune weist, vun de Rechter bis zur Iwwerwaachung.",
-            de: "Ein CFL-Zugsimulator, der Azure-Administration in zwei Regionen zeigt, von Berechtigungen bis zur Überwachung.",
-            fr: "Un simulateur de train CFL qui illustre l’administration Azure dans deux régions, de la gestion des accès à la supervision."
-        },
-        "projects.card.plane-cli": {
-            en: "Manage Plane issues, projects, and cycles from the terminal, including on self-hosted instances.",
-            pt: "Gere tarefas, projetos e ciclos do Plane a partir do terminal, incluindo em instâncias autoalojadas.",
-            lu: "Verwalt Plane-Issuen, Projeten an Zyklen am Terminal, och op selwer gehosten Instanzen.",
-            de: "Verwalte Plane-Issues, Projekte und Zyklen im Terminal, auch auf selbst gehosteten Instanzen.",
-            fr: "Gérez les tickets, projets et cycles de Plane depuis le terminal, y compris sur les instances auto-hébergées."
-        },
-        "projects.card.solidtime-cli": {
-            en: "Track time and manage tasks and projects from the terminal on self-hosted Solidtime or Solidtime Cloud.",
-            pt: "Regista horas e gere tarefas e projetos no terminal, no Solidtime autoalojado ou no Solidtime Cloud.",
-            lu: "Erfaass Zäit a verwalt Aufgaben a Projeten am Terminal, op selwer gehostetem Solidtime oder an der Solidtime Cloud.",
-            de: "Erfasse Zeiten und verwalte Aufgaben und Projekte im Terminal, mit selbst gehostetem Solidtime oder Solidtime Cloud.",
-            fr: "Suivez le temps et gérez les tâches et projets dans le terminal, avec Solidtime auto-hébergé ou Solidtime Cloud."
-        },
-        "projects.card.dolibarr-cli": {
-            en: "Manage Dolibarr ERP records from the terminal, with machine-readable output and a dry-run option.",
-            pt: "Gere registos do ERP Dolibarr no terminal, com saída legível por máquina e uma opção de simulação.",
-            lu: "Verwalt Dolibarr-ERP-Donnéeën am Terminal, mat enger Ausgab fir Scripten an enger Optioun fir en Testlaf.",
-            de: "Verwalte Datensätze im Dolibarr-ERP im Terminal, mit maschinenlesbarer Ausgabe und einem Testlauf ohne Änderungen.",
-            fr: "Gérez les données de l’ERP Dolibarr depuis le terminal, avec une sortie exploitable par des scripts et un mode simulation."
-        },
-        "projects.card.infomaniak-cli": {
-            en: "Manage Infomaniak mail, files, contacts, calendars, and kChat from the terminal.",
-            pt: "Gere o correio, os ficheiros, os contactos, os calendários e o kChat da Infomaniak a partir do terminal.",
-            lu: "Verwalt E-Mailen, Fichieren, Kontakter, Kalenneren a kChat vun Infomaniak am Terminal.",
-            de: "Verwalte Infomaniak-Mails, Dateien, Kontakte, Kalender und kChat im Terminal.",
-            fr: "Gérez les e-mails, fichiers, contacts, calendriers et kChat d’Infomaniak depuis le terminal."
-        },
-        "projects.card.sentinel": {
-            en: "A Linux terminal monitor for system metrics, containers, and security logs, designed for low-power devices.",
-            pt: "Um monitor de terminal para Linux que acompanha métricas do sistema, contentores e registos de segurança em dispositivos de baixo consumo.",
-            lu: "En Linux-Monitor am Terminal fir Systemmetrieken, Container a Sécherheetsloggen, fir Apparater mat nidderegem Stroumverbrauch.",
-            de: "Ein Linux-Terminalmonitor für Systemmetriken, Container und Sicherheitsprotokolle auf stromsparenden Geräten.",
-            fr: "Un outil de supervision Linux dans le terminal pour les métriques, conteneurs et journaux de sécurité, conçu pour les appareils basse consommation."
-        },
-        "projects.card.teams-broadcast": {
-            en: "Send one announcement to 20+ Teams channels and check delivery for each channel.",
-            pt: "Envia um anúncio para mais de 20 canais do Teams e verifica a entrega em cada canal.",
-            lu: "Schéck eng Ukënnegung un iwwer 20 Teams-Kanäl a préif fir all Kanal, ob se ukomm ass.",
-            de: "Sende eine Ankündigung an mehr als 20 Teams-Kanäle und prüfe die Zustellung für jeden Kanal.",
-            fr: "Diffusez une annonce dans plus de 20 canaux Teams et vérifiez sa livraison dans chaque canal."
-        },
-        "projects.card.gradingdino": {
-            en: "A working Django app for teachers to enter grades and students to track their progress.",
-            pt: "Uma aplicação funcional em Django que permite aos professores lançar notas e aos alunos acompanhar o seu progresso.",
-            lu: "Eng funktionéierend Django-App, mat där Enseignanten Notten androen a Schüler hire Fortschrëtt verfollegen.",
-            de: "Eine funktionsfähige Django-App, mit der Lehrkräfte Noten eintragen und Lernende ihren Fortschritt verfolgen können.",
-            fr: "Une application Django fonctionnelle pour saisir les notes côté enseignants et suivre les progrès côté élèves."
-        },
-        "projects.card.rds-documentation": {
-            en: "A Windows Server lab that lets students open managed desktops and apps from their own laptops.",
-            pt: "Um laboratório Windows Server onde os alunos podem abrir ambientes de trabalho e aplicações geridos a partir dos seus portáteis.",
-            lu: "E Windows-Server-Labo, an deem Schüler geréiert Desktopen an Apps vun hirem eegene Laptop aus opmaache kënnen.",
-            de: "Ein Windows-Server-Labor, in dem Lernende verwaltete Desktops und Apps auf ihrem eigenen Laptop öffnen können.",
-            fr: "Un laboratoire Windows Server où les élèves peuvent ouvrir des bureaux et applications administrés depuis leur propre ordinateur."
-        },
-        "projects.card.unraid-nas": {
-            en: "A shared file server with per-user permissions, fault-tolerant storage, and an iSCSI disk tested from Windows.",
-            pt: "Um servidor de ficheiros partilhado com permissões por utilizador, armazenamento tolerante a falhas e um disco iSCSI testado no Windows.",
-            lu: "E gemeinsame Fichierserver mat Rechter pro Benotzer, feelertolerantem Späicher an engem iSCSI-Disk, dee vu Windows aus getest gouf.",
-            de: "Ein gemeinsamer Dateiserver mit individuellen Zugriffsrechten, fehlertolerantem Speicher und einem unter Windows getesteten iSCSI-Datenträger.",
-            fr: "Un serveur de fichiers partagé avec droits par utilisateur, stockage tolérant aux pannes et disque iSCSI testé depuis Windows."
-        },
-        "projects.card.vircl-virtualization": {
-            en: "Two three-node clusters on four physical servers, with live migration demonstrated on VMware and Proxmox.",
-            pt: "Dois clusters de três nós em quatro servidores físicos, com migração em direto demonstrada no VMware e no Proxmox.",
-            lu: "Zwee Cluster mat jee dräi Noden op véier physesche Serveren, mat enger Demo vu Live-Migratioun op VMware a Proxmox.",
-            de: "Zwei Cluster mit je drei Knoten auf vier physischen Servern, mit demonstrierter Live-Migration auf VMware und Proxmox.",
-            fr: "Deux clusters de trois nœuds sur quatre serveurs physiques, avec une démonstration de migration à chaud sur VMware et Proxmox."
-        },
-        "projects.card.portfolio": {
-            en: "A five-language portfolio built with HTML, CSS, and JavaScript, with global search and light and dark themes.",
-            pt: "Um portfólio em cinco línguas, feito com HTML, CSS e JavaScript, com pesquisa global e temas claro e escuro.",
-            lu: "E Portfolio a fënnef Sproochen, gebaut mat HTML, CSS a JavaScript, mat enger globaler Sich an hellem an donkelem Design.",
-            de: "Ein Portfolio in fünf Sprachen, gebaut mit HTML, CSS und JavaScript, mit globaler Suche sowie hellem und dunklem Design.",
-            fr: "Un portfolio en cinq langues réalisé en HTML, CSS et JavaScript, avec une recherche globale et des thèmes clair et sombre."
-        },
-        "projects.status.released": {
-            en: "Released",
-            pt: "Lançado",
-            lu: "Verëffentlecht",
-            de: "Veröffentlicht",
-            fr: "Publié"
-        },
-        "projects.status.maintained": {
-            en: "Maintained",
-            pt: "Mantido",
-            lu: "Gepfleegt",
-            de: "Gepflegt",
-            fr: "Maintenu"
-        }
-    };
-    Object.assign(translations, extra);
-})();
+Object.assign(translations, {
+    "projects.detail.az-where": {
+        en: "This read-only tool checks Azure policy, regional availability and the limits on my subscription. I can catch a blocked server size before I start a deployment.",
+        pt: "Esta ferramenta de consulta verifica as políticas do Azure, a disponibilidade por região e os limites da minha subscrição. Assim, deteto um tamanho de servidor bloqueado antes de iniciar a instalação.",
+        lu: "Dëst Tool liest d’Reegelen an Azure, d’Disponibilitéit pro Regioun an d’Limitte vu mengem Abonnement. Ech gesi virum Deploiement, ob eng Servergréisst gespaart ass.",
+        de: "Das Tool liest Azure-Richtlinien, regionale Verfügbarkeit und die Grenzen meines Abonnements. Ich erkenne vor der Bereitstellung, ob eine Servergröße gesperrt ist.",
+        fr: "Cet outil en lecture seule vérifie les règles Azure, les disponibilités par région et les limites de mon abonnement. Je vois si une taille de serveur est bloquée avant de lancer le déploiement."
+    },
+    "projects.detail.plane-cli": {
+        en: "I built this tool for my own Plane server. I can create an issue, assign it to a project and plan a work cycle in the terminal. The access key stays in a local configuration file.",
+        pt: "Criei a ferramenta para o meu servidor Plane. No terminal, posso criar uma tarefa, associá-la a um projeto e planear um ciclo de trabalho. A chave de acesso fica num ficheiro local.",
+        lu: "Ech hunn dëst Tool fir mäin eegene Plane-Server entwéckelt. Am Terminal kann ech eng Aufgab erstellen, se engem Projet zouweisen an en Aarbechtszyklus plangen. Den Zougrëffsschlëssel bleift an enger lokaler Datei.",
+        de: "Ich entwickelte das Tool für meinen Plane-Server. Im Terminal kann ich eine Aufgabe anlegen, einem Projekt zuordnen und einen Arbeitszyklus planen. Der Zugangsschlüssel bleibt in einer lokalen Konfigurationsdatei.",
+        fr: "J’ai créé cet outil pour mon serveur Plane. Dans le terminal, je peux créer une tâche, l’affecter à un projet et planifier un cycle de travail. La clé d’accès reste dans un fichier local."
+    },
+    "projects.detail.solidtime-cli": {
+        en: "I wanted to record my time while I worked in the terminal. Now I can add an entry, attach it to a task and organise entries with tags.",
+        pt: "Queria registar o tempo sem sair do terminal. Agora posso adicionar um registo, associá-lo a uma tarefa e organizar os registos com etiquetas.",
+        lu: "Ech wollt meng Zäit direkt am Terminal erfaassen. Elo kann ech en Entrée bäisetzen, e mat enger Aufgab verbannen an d’Entréeë mat Etiquetten organiséieren.",
+        de: "Ich wollte meine Arbeitszeit direkt im Terminal erfassen. Jetzt kann ich einen Eintrag anlegen, einer Aufgabe zuordnen und meine Einträge mit Schlagwörtern ordnen.",
+        fr: "Je voulais enregistrer mon temps de travail depuis le terminal. Je peux maintenant ajouter une entrée, la lier à une tâche et classer les entrées par étiquette."
+    },
+    "projects.detail.dolibarr-cli": {
+        en: "A preview lets me check a change before I send it to Dolibarr. I can read the results in a table or export them as JSON or CSV for another tool.",
+        pt: "A pré-visualização permite-me confirmar uma alteração antes de a enviar para o Dolibarr. Posso consultar os resultados numa tabela ou exportá-los em JSON ou CSV.",
+        lu: "An der Virschau kann ech eng Ännerung iwwerpréiwen, éier ech se un Dolibarr schécken. D’Resultater kréien ech als Tabell, JSON oder CSV.",
+        de: "In der Vorschau prüfe ich eine Änderung, bevor ich sie an Dolibarr sende. Die Ergebnisse kann ich als Tabelle lesen oder als JSON oder CSV exportieren.",
+        fr: "Un aperçu me permet de vérifier une modification avant de l’envoyer à Dolibarr. Je peux lire les résultats dans un tableau ou les exporter en JSON ou CSV."
+    },
+    "projects.detail.infomaniak-cli": {
+        en: "I built a Python tool that connects to kDrive, mail, kChat, contacts and calendars. I can read the output in the terminal or pass JSON to a script.",
+        pt: "Criei uma ferramenta em Python que liga o kDrive, o correio, o kChat, os contactos e os calendários. Posso ler os resultados no terminal ou enviar JSON para um script.",
+        lu: "Ech hunn e Python-Tool entwéckelt, dat kDrive, E-Mail, kChat, Kontakter a Kalennere verbënnt. Ech kann d’Resultater am Terminal liesen oder als JSON un e Skript ginn.",
+        de: "Mein Python-Tool verbindet kDrive, E-Mail, kChat, Kontakte und Kalender. Ich lese die Ergebnisse im Terminal oder gebe sie als JSON an ein Skript weiter.",
+        fr: "J’ai créé un outil Python qui relie kDrive, la messagerie, kChat, les contacts et les calendriers. Je peux consulter les résultats dans le terminal ou les transmettre à un script en JSON."
+    },
+    "projects.detail.sentinel": {
+        en: "I can check a graph for a spike in activity, inspect Docker and Kubernetes workloads and review Linux security logs in the same terminal.",
+        pt: "No mesmo terminal, posso procurar picos de atividade num gráfico, verificar aplicações em Docker e Kubernetes e consultar os registos de segurança do Linux.",
+        lu: "Am selwechten Terminal kann ech Spëtzten an enger Grafik fannen, Docker a Kubernetes iwwerpréiwen an d’Sécherheetslogbicher vu Linux liesen.",
+        de: "Im selben Terminal kann ich Lastspitzen im Diagramm erkennen, Docker- und Kubernetes-Anwendungen prüfen und Linux-Sicherheitsprotokolle lesen.",
+        fr: "Dans le même terminal, je peux repérer un pic d’activité, examiner les applications Docker et Kubernetes et consulter les journaux de sécurité Linux."
+    },
+    "projects.detail.portfolio": {
+        en: "I built this site with HTML, CSS and JavaScript. One search covers projects, certifications and training in five languages. Each case study has a short overview and technical details.",
+        pt: "Criei este site com HTML, CSS e JavaScript. A pesquisa abrange projetos, certificações e formação em cinco línguas. Cada projeto documentado tem um resumo e detalhes técnicos.",
+        lu: "Ech hunn dës Säit mat HTML, CSS an JavaScript entwéckelt. D’Sich fënnt Projeten, Zertifikater a Formatiounen a fënnef Sproochen. All dokumentéierte Projet huet eng Iwwersiicht an technesch Detailer.",
+        de: "Diese Website habe ich mit HTML, CSS und JavaScript gebaut. Die Suche findet Projekte, Zertifikate und Kurse in fünf Sprachen. Jeder Projektbericht hat einen Überblick und technische Details.",
+        fr: "J’ai créé ce site en HTML, CSS et JavaScript. La recherche couvre les projets, les certifications et les formations en cinq langues. Chaque étude de cas propose un résumé et des détails techniques."
+    },
+    "projects.brief.cylro": {
+        en: "I co-founded Cylro to help teams manage several websites in one place.",
+        pt: "Cofundei a Cylro para ajudar as equipas a gerir vários sites num só lugar.",
+        lu: "Ech hunn Cylro matgegrënnt, fir datt Ekippe méi Websäiten op enger Plaz geréiere kënnen.",
+        de: "Ich habe Cylro mitgegründet, damit Teams mehrere Websites an einem Ort verwalten können.",
+        fr: "J’ai cofondé Cylro pour aider les équipes à gérer plusieurs sites au même endroit."
+    },
+    "projects.brief.pif": {
+        en: "A soil sensor tells a pump when to water the plant.",
+        pt: "Um sensor de humidade indica à bomba quando regar a planta.",
+        lu: "E Buedemsensor weist der Pompel, wéini se d’Planz nätze soll.",
+        de: "Ein Bodensensor steuert, wann die Pumpe die Pflanze gießt.",
+        fr: "Un capteur indique à la pompe quand arroser la plante."
+    },
+    "projects.brief.ai-hermes-agent": {
+        en: "My assistant handles voice notes, reminders and alerts from my servers.",
+        pt: "O meu assistente gere mensagens de voz, lembretes e alertas dos meus servidores.",
+        lu: "Mäin Assistent geréiert Stëmmmessagen, Erënnerungen an Alarmer vu menge Serveren.",
+        de: "Mein Assistent verarbeitet Sprachnachrichten, Erinnerungen und Servermeldungen.",
+        fr: "Mon assistant traite les messages vocaux, les rappels et les alertes de mes serveurs."
+    },
+    "projects.brief.whispflow": {
+        en: "Turn meeting recordings into notes you can search on your computer.",
+        pt: "Converta gravações de reuniões em notas pesquisáveis no computador.",
+        lu: "Aus enger Reunioun ginn Notizen, déi een um Computer duerchsiche kann.",
+        de: "Durchsuchbare Notizen aus Besprechungen direkt auf dem eigenen Rechner erstellen.",
+        fr: "Transformez un enregistrement de réunion en notes consultables sur votre ordinateur."
+    },
+    "projects.brief.az-where": {
+        en: "Check where an Azure server can run and what it could cost.",
+        pt: "Confirme onde pode executar um servidor Azure e quanto poderá custar.",
+        lu: "Kuckt, wou en Azure-Server lafe kann a wat e kaschte kéint.",
+        de: "Vorab prüfen, wo ein Azure-Server laufen kann und was er kosten könnte.",
+        fr: "Vérifiez où déployer un serveur Azure et estimez son coût."
+    },
+    "projects.brief.hybrid-cloud-devops": {
+        en: "I used Kubernetes to update the service behind Mission Control. The dashboard kept showing live readings as each copy changed version.",
+        pt: "Usei o Kubernetes para atualizar o serviço do Mission Control. O painel continuou a mostrar novas leituras enquanto cada cópia mudava de versão.",
+        lu: "Ech hu mat Kubernetes den Dateservice vu Mission Control aktualiséiert. Den Tableau huet beim Wiessel vun all Kopie weider nei Wäerter gewisen.",
+        de: "Ich habe den Datendienst von Mission Control mit Kubernetes aktualisiert. Während des Versionswechsels zeigte das Dashboard weiter aktuelle Messwerte an.",
+        fr: "J’ai mis à jour le service de données de Mission Control avec Kubernetes. Le tableau de bord a continué à afficher les mesures pendant le déploiement."
+    },
+    "projects.brief.aws-image-converter": {
+        en: "We made one image 91.6% smaller in a web conversion test.",
+        pt: "Num teste de conversão para a web, reduzimos uma imagem em 91,6%.",
+        lu: "An engem Web-Test hu mir d’Gréisst vun engem Bild ëm 91,6 % reduzéiert.",
+        de: "Im Test verkleinerten wir eine Bilddatei fürs Web um 91,6 %.",
+        fr: "Lors d’un test, nous avons réduit de 91,6 % le poids d’une image pour le web."
+    },
+    "projects.brief.minicfl-az104": {
+        en: "Track a simulated train across six stations in Luxembourg.",
+        pt: "Acompanhe um comboio simulado em seis estações no Luxemburgo.",
+        lu: "E simuléierten Zuch duerch sechs Gare Lëtzebuergs suivéieren.",
+        de: "Einen simulierten Zug über sechs Bahnhöfe in Luxemburg verfolgen.",
+        fr: "Suivez un train simulé sur six gares au Luxembourg."
+    },
+    "projects.brief.plane-cli": {
+        en: "I plan projects and assign tasks in Plane from the terminal.",
+        pt: "Planeio projetos e atribuo tarefas no Plane a partir do terminal.",
+        lu: "Ech plange Projeten a verdeelen Aufgaben am Plane iwwer den Terminal.",
+        de: "Im Terminal plane ich Projekte in Plane und weise Aufgaben zu.",
+        fr: "Je planifie des projets et attribue des tâches dans Plane depuis le terminal."
+    },
+    "projects.brief.solidtime-cli": {
+        en: "I log time against tasks as I work in the terminal.",
+        pt: "Registo o tempo por tarefa enquanto trabalho no terminal.",
+        lu: "Ech hale meng Aarbechtszäit pro Aufgab am Terminal fest.",
+        de: "Ich erfasse meine Arbeitszeit pro Aufgabe direkt im Terminal.",
+        fr: "Je note le temps passé par tâche depuis le terminal."
+    },
+    "projects.brief.dolibarr-cli": {
+        en: "Preview changes to customer records and invoices before saving them.",
+        pt: "Verifique as alterações aos dados de clientes e às faturas antes de guardar.",
+        lu: "Ännerunge vu Clientsdaten a Rechnunge virum Späicheren iwwerpréiwen.",
+        de: "Änderungen an Kundendaten und Rechnungen vor dem Speichern prüfen.",
+        fr: "Vérifiez les modifications des fiches clients et des factures avant de les enregistrer."
+    },
+    "projects.brief.infomaniak-cli": {
+        en: "I manage email, contacts, files and calendars from one terminal.",
+        pt: "Giro o correio, os contactos, os ficheiros e os calendários num único terminal.",
+        lu: "Ech geréieren E-Mailen, Kontakter, Fichieren a Kalenneren an engem Terminal.",
+        de: "Ich verwalte E-Mails, Kontakte, Dateien und Kalender in einem Terminal.",
+        fr: "Je gère mes courriels, contacts, fichiers et calendriers dans un même terminal."
+    },
+    "projects.brief.sentinel": {
+        en: "Check live performance graphs and container activity on Linux.",
+        pt: "Veja gráficos de desempenho e a atividade dos contentores Linux em direto.",
+        lu: "Live-Grafike fir Leeschtung a Containeren op Linux kucken.",
+        de: "Leistung und Containeraktivität unter Linux live verfolgen.",
+        fr: "Suivez en direct les performances et les conteneurs sous Linux."
+    },
+    "projects.brief.teams-broadcast": {
+        en: "Send one announcement to over 20 channels and check each delivery.",
+        pt: "Envie um aviso para mais de 20 canais e verifique cada entrega.",
+        lu: "Eng Noriicht an iwwer 20 Kanäl schécken an all Liwwerung kontrolléieren.",
+        de: "Eine Nachricht an über 20 Kanäle senden und jede Zustellung prüfen.",
+        fr: "Envoyez une annonce à plus de 20 canaux et vérifiez chaque envoi."
+    },
+    "projects.brief.gradingdino": {
+        en: "Teachers record marks and students follow their progress.",
+        pt: "Os professores registam notas e os alunos acompanham o progresso.",
+        lu: "Léierkräfte benotzen den Nottebuch an d’Schüler suivéieren hir Fortschrëtter.",
+        de: "Lehrkräfte tragen Noten ein und Lernende verfolgen ihre Fortschritte.",
+        fr: "Les enseignants saisissent les notes et les élèves suivent leurs progrès."
+    },
+    "projects.brief.rds-documentation": {
+        en: "Students can open school software on a personal laptop.",
+        pt: "Os alunos podem abrir programas da escola no portátil pessoal.",
+        lu: "Schüler kënne Schoulprogrammer um private Laptop opmaachen.",
+        de: "Schüler öffnen Schulprogramme auf dem eigenen Laptop.",
+        fr: "Les élèves peuvent ouvrir les logiciels de l’école sur leur ordinateur personnel."
+    },
+    "projects.brief.unraid-nas": {
+        en: "We set up shared family folders and a separate backup drive.",
+        pt: "Criámos pastas partilhadas para a família e um disco separado para cópias de segurança.",
+        lu: "Mir hu gemeinsam Dossiere fir d’Famill an eng separat Backup-Disk ageriicht.",
+        de: "Wir richteten gemeinsame Familienordner und einen getrennten Sicherungsspeicher ein.",
+        fr: "Nous avons configuré des dossiers familiaux partagés et un espace de sauvegarde distinct."
+    },
+    "projects.brief.vircl-virtualization": {
+        en: "We moved running virtual machines between servers on two platforms.",
+        pt: "Movemos máquinas virtuais em funcionamento entre servidores em duas plataformas.",
+        lu: "Op zwou Plattforme hu mir lafend virtuell Maschinnen tëscht Servere verréckelt.",
+        de: "Auf zwei Plattformen verschoben wir laufende virtuelle Maschinen zwischen Servern.",
+        fr: "Nous avons déplacé des machines virtuelles en marche entre serveurs sur deux plateformes."
+    },
+    "projects.brief.portfolio": {
+        en: "I built this site with five languages and one shared search.",
+        pt: "Criei este site em cinco línguas com uma pesquisa comum.",
+        lu: "Ech hunn dëse Site mat fënnef Sproochen an enger gemeinsamer Sich gebaut.",
+        de: "Ich habe diese Website mit fünf Sprachen und einer gemeinsamen Suche gebaut.",
+        fr: "J’ai créé ce site en cinq langues avec une recherche commune."
+    }
+});
