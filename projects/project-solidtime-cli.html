@@ -179,6 +179,11 @@
                     <h2 data-i18n="project.solidtime-cli.result.title">Separate totals in one report</h2>
                     <p data-i18n="project.solidtime-cli.result">I tag each entry so the report separates my hours from agent runtime. I can use Solidtime Cloud or my own server.</p>
                 </section>
+                <section id="dashboard" data-reading="overview">
+                    <h2 data-i18n="project.solidtime-cli.dashboard.title">Next: a dashboard in the terminal</h2>
+                    <p data-i18n="project.solidtime-cli.dashboard">For people, I added solidtime dashboard, a keyboard-driven view built in Rust for macOS, Linux and Windows. It uses the same profiles and local timers as the CLI. It is on the main branch and ships in the next release.</p>
+                    <code class="cli-command">solidtime dashboard</code>
+                </section>
                 <section id="agent-contract" data-reading="technical">
                     <h2 data-i18n="project.solidtime-cli.agentContract.title">What an agent reads</h2>
                     <p data-i18n="project.solidtime-cli.agentContract">With --compact the CLI returns JSON without indentation, which keeps an agent's reads short. One discover command lists the projects, tasks, tags and members the agent may use.</p>
@@ -209,12 +214,16 @@
                     <p data-i18n="project.solidtime-cli.tests">I run the CLI against a local test server to check retries, duplicate protection and exit codes. A separate test suite reads from a real server without writing by default.</p>
                     <code class="cli-command">npm test</code>
                 </section>
+                <section id="latest" data-reading="technical">
+                    <h2 data-i18n="project.solidtime-cli.latest.title">New on main since v0.2.0</h2>
+                    <p data-i18n="project.solidtime-cli.latest">Solidtime 0.22 rejects some timer changes with an error code. The CLI turns each code into a clear one-line message and exit code 3. It also rejects an end time before the start time locally, even in a dry run.</p>
+                </section>
             </article>
             <aside class="project-sidebar">
                 <details class="case-tools" id="tools">
                     <summary data-i18n="case.tools">Tools and technologies</summary>
                     <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
-                    <div class="tool-names">TypeScript · Node.js · Solidtime · REST API</div>
+                    <div class="tool-names">TypeScript · Node.js · Solidtime · REST API · Rust</div>
                     <button class="tools-toggle" type="button" aria-expanded="false" hidden>
                         <span data-i18n="case.moreTools">More tools</span>
                         <span data-i18n="case.lessTools">Show fewer tools</span>

@@ -79,7 +79,7 @@
                 <p class="case-work" data-i18n="project.infomaniak-cli.work">A script can check my work calendar without switching my personal account. Separate profiles keep the two accounts apart.</p>
                 <div class="case-resources">
                     <a class="case-source" href="https://github.com/VidGuiCode/infomaniak-cli" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i><span data-i18n="case.source">Source code on GitHub</span><i data-lucide="arrow-up-right"></i></a>
-                    <a class="case-source" href="https://github.com/VidGuiCode/infomaniak-cli/releases/tag/v0.3.5" target="_blank" rel="noopener noreferrer">infomaniak-cli v0.3.5<i data-lucide="arrow-up-right"></i></a>
+                    <a class="case-source" href="https://github.com/VidGuiCode/infomaniak-cli/releases/tag/v0.3.6" target="_blank" rel="noopener noreferrer">infomaniak-cli v0.3.6<i data-lucide="arrow-up-right"></i></a>
                 </div>
             </div>
         </header>
@@ -226,6 +226,11 @@
                 <section id="tests" data-reading="technical">
                     <h2 data-i18n="project.infomaniak-cli.tests.title">What the live test caught</h2>
                     <p data-i18n="project.infomaniak-cli.tests">My local test passed, but the live API returned objects containing an address and a lock flag. It expected plain addresses on updates. I changed the client to extract the addresses before sending the list.</p>
+                </section>
+                <section id="doctor" data-reading="technical">
+                    <h2 data-i18n="project.infomaniak-cli.doctor.title">Mail checks in v0.3.6</h2>
+                    <p data-i18n="project.infomaniak-cli.doctor">ik now sends mail over STARTTLS on port 587, the port Infomaniak recommends. ik mail doctor checks DNS, the IMAP and SMTP connections and TLS without sending anything. A blocked port is never reported as a wrong password.</p>
+                    <code class="cli-command">ik --profile work mail doctor</code>
                 </section>
             </article>
             <aside class="project-sidebar">

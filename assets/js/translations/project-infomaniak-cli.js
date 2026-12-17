@@ -278,5 +278,19 @@ Object.assign(translations, {
         lu: "Eng Ännerung weist eng Virschau a freet no enger Bestätegung. En Agent kann dës Fro mat --yes just iwwersprangen, wann en och e Profil nennt. Sou kann en net aus Versinn an de falsche Kont schreiwen. Tokens an App-Passwierder bleiwen am Schlësselbund vum System, wann et een gëtt.",
         de: "Ein Schreibvorgang zeigt eine Vorschau und fragt nach einer Bestätigung. Ein Agent kann diese Frage mit --yes nur überspringen, wenn er auch ein Profil nennt. So schreibt er nicht versehentlich in das falsche Konto. Tokens und App-Passwörter bleiben im Schlüsselbund des Systems, wenn einer vorhanden ist.",
         fr: "Une écriture affiche un aperçu et demande une confirmation. Un agent ne peut passer cette question avec --yes que s’il indique aussi un profil. Il ne peut donc pas écrire par erreur dans le mauvais compte. Les jetons et les mots de passe d’application restent dans le trousseau du système, s’il existe."
+    },
+    "project.infomaniak-cli.doctor.title": {
+        en: "Mail checks in v0.3.6",
+        pt: "Verificação do correio na v0.3.6",
+        lu: "Mail-Kontroll an der v0.3.6",
+        de: "Mail-Prüfung in v0.3.6",
+        fr: "Vérification du courriel dans la v0.3.6"
+    },
+    "project.infomaniak-cli.doctor": {
+        en: "ik now sends mail over STARTTLS on port 587, the port Infomaniak recommends. ik mail doctor checks DNS, the IMAP and SMTP connections and TLS without sending anything. A blocked port is never reported as a wrong password.",
+        pt: "O ik envia agora o correio com STARTTLS na porta 587, a porta que o Infomaniak recomenda. ik mail doctor verifica o DNS, as ligações IMAP e SMTP e o TLS sem enviar nada. Uma porta bloqueada nunca aparece como palavra-passe errada.",
+        lu: "ik schéckt Mailen elo mat STARTTLS iwwer de Port 587, deen Infomaniak recommandéiert. ik mail doctor kontrolléiert DNS, d’IMAP- an SMTP-Verbindungen an TLS, ouni eppes ze schécken. E gespaarte Port gëtt ni als falscht Passwuert gemellt.",
+        de: "ik sendet E-Mails jetzt mit STARTTLS über Port 587, den Infomaniak empfiehlt. ik mail doctor prüft DNS, die IMAP- und SMTP-Verbindungen und TLS, ohne etwas zu senden. Ein gesperrter Port wird nie als falsches Passwort gemeldet.",
+        fr: "ik envoie désormais les courriels avec STARTTLS sur le port 587, celui que recommande Infomaniak. ik mail doctor vérifie le DNS, les connexions IMAP et SMTP et le TLS sans rien envoyer. Un port bloqué n’est jamais signalé comme un mauvais mot de passe."
     }
 });

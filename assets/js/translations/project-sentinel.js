@@ -285,5 +285,19 @@ Object.assign(translations, {
         lu: "Déi eng Zeil kascht den Agent wéineg Tokens. Sentinel brauch just Python, ouni zousätzlech Packagen an ouni Kont. --dump brauch keen Hannergrondservice a kontaktéiert keen externe Service.",
         de: "Diese eine Zeile kostet den Agenten wenige Tokens. Sentinel braucht nur Python, ohne zusätzliche Pakete und ohne Konto. --dump braucht keinen Hintergrunddienst und ruft keinen externen Dienst auf.",
         fr: "Cette ligne coûte peu de tokens à l’agent. Sentinel n’a besoin que de Python, sans paquet supplémentaire ni compte. --dump n’a besoin d’aucun service en arrière-plan et n’appelle aucun service externe."
+    },
+    "project.sentinel.hardening.title": {
+        en: "Security fixes in v0.6.7",
+        pt: "Correções de segurança na v0.6.7",
+        lu: "Sécherheetskorrekturen an der v0.6.7",
+        de: "Sicherheitskorrekturen in v0.6.7",
+        fr: "Correctifs de sécurité dans la v0.6.7"
+    },
+    "project.sentinel.hardening": {
+        en: "I fixed the findings from a security audit of v0.6.6. Fleet mode refuses host names that SSH could read as options, and the URL check also covers redirects and IPv6 addresses. New configuration files are readable only by their owner. A CI pipeline now runs every test suite on Ubuntu and Windows.",
+        pt: "Corrigi os problemas encontrados numa auditoria de segurança da v0.6.6. O modo de frota recusa nomes de servidor que o SSH possa ler como opções, e a verificação de URL cobre também redirecionamentos e endereços IPv6. Os novos ficheiros de configuração só podem ser lidos pelo dono. Um pipeline de CI corre agora todos os testes em Ubuntu e Windows.",
+        lu: "Ech hunn d’Feeler aus engem Sécherheetsaudit vun der v0.6.6 verbessert. De Flottemodus refuséiert Servernimm, déi SSH als Optioune liese kéint, an d’URL-Kontroll deckt och Weiderleedungen an IPv6-Adressen of. Nei Konfiguratiounsdateie ka just hire Besëtzer liesen. Eng CI-Pipeline leeft elo all Testserie op Ubuntu a Windows.",
+        de: "Ich habe die Befunde eines Sicherheitsaudits von v0.6.6 behoben. Der Flottenmodus lehnt Hostnamen ab, die SSH als Optionen lesen könnte, und die URL-Prüfung deckt auch Weiterleitungen und IPv6-Adressen ab. Neue Konfigurationsdateien kann nur ihr Besitzer lesen. Eine CI-Pipeline führt jetzt alle Testreihen unter Ubuntu und Windows aus.",
+        fr: "J’ai corrigé les problèmes relevés par un audit de sécurité de la v0.6.6. Le mode flotte refuse les noms d’hôte que SSH pourrait lire comme des options, et le contrôle des URL couvre aussi les redirections et les adresses IPv6. Les nouveaux fichiers de configuration ne sont lisibles que par leur propriétaire. Un pipeline CI lance désormais toutes les séries de tests sous Ubuntu et Windows."
     }
 });

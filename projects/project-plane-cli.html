@@ -195,6 +195,11 @@
                     <p data-i18n="project.plane-cli.result">I can list my tasks and deadlines in one command. The tool works with Plane Cloud and self-hosted installations.</p>
                     <code class="cli-command">plane issue mine --columns id,title,due</code>
                 </section>
+                <section id="dashboard" data-reading="overview">
+                    <h2 data-i18n="project.plane-cli.dashboard.title">Next: a dashboard in the terminal</h2>
+                    <p data-i18n="project.plane-cli.dashboard">For people, I added plane dashboard, a keyboard-driven view built in Rust. It shows a board with workflow lanes, filters and saved views, and it runs the same CLI commands underneath. It is on the main branch and ships in the next release.</p>
+                    <code class="cli-command">plane dashboard --demo</code>
+                </section>
                 <section id="agent-contract" data-reading="technical">
                     <h2 data-i18n="project.plane-cli.agentContract.title">What the agent sends and reads</h2>
                     <p data-i18n="project.plane-cli.agentContract">Each command wraps a request to the Plane REST API. The agent writes one line and reads a JSON result. It does not have to build the HTTPS request or read the API documentation.</p>
@@ -222,12 +227,17 @@
                     <p data-i18n="project.plane-cli.tests">This command previews a batch update. When I apply it, the CLI checks each API response. Plane may have saved a change even if verification fails, so I check the issue before retrying.</p>
                     <code class="cli-command">plane issue update --from-json updates.json --dry-run</code>
                 </section>
+                <section id="latest" data-reading="technical">
+                    <h2 data-i18n="project.plane-cli.latest.title">New on main since v0.6.0</h2>
+                    <p data-i18n="project.plane-cli.latest">With --search an agent finds a keyword in titles, references and descriptions. --project ALL runs the same filters across every project in one call. --description-markdown turns Markdown into a Plane description.</p>
+                    <code class="cli-command">plane issue list --project ALL --search release</code>
+                </section>
             </article>
             <aside class="project-sidebar">
                 <details class="case-tools" id="tools">
                     <summary data-i18n="case.tools">Tools and technologies</summary>
                     <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
-                    <div class="tool-names">TypeScript · Node.js · Plane · REST API</div>
+                    <div class="tool-names">TypeScript · Node.js · Plane · REST API · Rust</div>
                     <button class="tools-toggle" type="button" aria-expanded="false" hidden>
                         <span data-i18n="case.moreTools">More tools</span>
                         <span data-i18n="case.lessTools">Show fewer tools</span>

@@ -271,5 +271,33 @@ Object.assign(translations, {
         lu: "E Feeler kënnt als JSON zréck. Hie seet, wat de Problem ass, ob en neie Versuch Sënn mécht, a proposéiert eng Korrektur. Wann den Agent e Kommando net kennt, setzt en --help derbäi. Mäin API-Schlëssel bleift an enger lokaler Konfiguratiounsdatei an ass ni an de Kommandoe vum Agent ze gesinn.",
         de: "Ein Fehler kommt als JSON zurück. Er nennt das Problem, sagt, ob ein neuer Versuch sinnvoll ist, und schlägt eine Korrektur vor. Kennt der Agent einen Befehl nicht, hängt er --help an. Mein API-Schlüssel bleibt in einer lokalen Konfigurationsdatei und erscheint nie in den Befehlen des Agenten.",
         fr: "Une erreur revient en JSON. Elle nomme le problème, indique si une nouvelle tentative a du sens et propose une correction. Quand l’agent ne connaît pas une commande, il ajoute --help. Ma clé d’API reste dans un fichier de configuration local et n’apparaît jamais dans les commandes de l’agent."
+    },
+    "project.plane-cli.dashboard.title": {
+        en: "Next: a dashboard in the terminal",
+        pt: "A seguir: um painel no terminal",
+        lu: "Als Nächst: en Dashboard am Terminal",
+        de: "Als Nächstes: ein Dashboard im Terminal",
+        fr: "Prochainement : un tableau de bord dans le terminal"
+    },
+    "project.plane-cli.dashboard": {
+        en: "For people, I added plane dashboard, a keyboard-driven view built in Rust. It shows a board with workflow lanes, filters and saved views, and it runs the same CLI commands underneath. It is on the main branch and ships in the next release.",
+        pt: "Para pessoas, adicionei o plane dashboard, uma vista controlada pelo teclado e feita em Rust. Mostra um quadro com colunas de fluxo, filtros e vistas guardadas, e usa por baixo os mesmos comandos da CLI. Já está no ramo principal e sai na próxima versão.",
+        lu: "Fir Mënschen hunn ech plane dashboard bäigesat, eng Usiicht, déi een mat der Tastatur bedéngt an déi a Rust gebaut ass. Si weist e Board mat Aarbechtsschrëtter, Filteren a gespäichert Usiichten, an dorënner lafen déi selwecht CLI-Kommandoen. Et ass schonn am Haaptzweig a kënnt mat der nächster Versioun.",
+        de: "Für Menschen habe ich plane dashboard ergänzt, eine Ansicht für die Tastatur, gebaut in Rust. Sie zeigt ein Board mit Arbeitsschritten, Filtern und gespeicherten Ansichten und nutzt darunter dieselben CLI-Befehle. Sie liegt bereits im Hauptzweig und erscheint mit der nächsten Version.",
+        fr: "Pour les personnes, j’ai ajouté plane dashboard, une vue pilotée au clavier et écrite en Rust. Elle affiche un tableau avec les étapes du flux, des filtres et des vues enregistrées, et elle utilise les mêmes commandes de la CLI. Elle est déjà sur la branche principale et sortira avec la prochaine version."
+    },
+    "project.plane-cli.latest.title": {
+        en: "New on main since v0.6.0",
+        pt: "Novo no ramo principal desde a v0.6.0",
+        lu: "Nei am Haaptzweig zënter v0.6.0",
+        de: "Neu im Hauptzweig seit v0.6.0",
+        fr: "Nouveau sur la branche principale depuis la v0.6.0"
+    },
+    "project.plane-cli.latest": {
+        en: "With --search an agent finds a keyword in titles, references and descriptions. --project ALL runs the same filters across every project in one call. --description-markdown turns Markdown into a Plane description.",
+        pt: "Com --search, um agente encontra uma palavra nos títulos, referências e descrições. --project ALL aplica os mesmos filtros a todos os projetos numa só chamada. --description-markdown transforma Markdown numa descrição do Plane.",
+        lu: "Mat --search fënnt en Agent e Wuert an Titelen, Referenzen a Beschreiwungen. --project ALL setzt déi selwecht Filteren an engem Opruff op all Projet. --description-markdown mécht aus Markdown eng Beschreiwung fir Plane.",
+        de: "Mit --search findet ein Agent ein Stichwort in Titeln, Referenzen und Beschreibungen. --project ALL wendet dieselben Filter in einem Aufruf auf alle Projekte an. --description-markdown macht aus Markdown eine Beschreibung in Plane.",
+        fr: "Avec --search, un agent trouve un mot dans les titres, les références et les descriptions. --project ALL applique les mêmes filtres à tous les projets en un seul appel. --description-markdown transforme du Markdown en description Plane."
     }
 });

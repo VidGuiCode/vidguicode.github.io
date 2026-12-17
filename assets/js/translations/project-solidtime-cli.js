@@ -264,5 +264,33 @@ Object.assign(translations, {
         lu: "Mat --no-interactive waart d’CLI ni op eng Äntwert, déi en Agent net ka ginn. Amplaz gëtt se en Exit-Code zréck, zum Beispill 3 fir ongülteg Donnéeën. Den API-Schlëssel bleift an enger lokaler Konfiguratiounsdatei.",
         de: "Mit --no-interactive wartet die CLI nie auf eine Antwort, die ein Agent nicht geben kann. Stattdessen endet sie mit einem Code, zum Beispiel 3 für ungültige Eingaben. Der API-Schlüssel bleibt in einer lokalen Konfigurationsdatei.",
         fr: "Avec --no-interactive, la CLI n’attend jamais une réponse qu’un agent ne peut pas donner. Elle s’arrête avec un code, par exemple 3 pour une saisie invalide. La clé d’API reste dans un fichier de configuration local."
+    },
+    "project.solidtime-cli.dashboard.title": {
+        en: "Next: a dashboard in the terminal",
+        pt: "A seguir: um painel no terminal",
+        lu: "Als Nächst: en Dashboard am Terminal",
+        de: "Als Nächstes: ein Dashboard im Terminal",
+        fr: "Prochainement : un tableau de bord dans le terminal"
+    },
+    "project.solidtime-cli.dashboard": {
+        en: "For people, I added solidtime dashboard, a keyboard-driven view built in Rust for macOS, Linux and Windows. It uses the same profiles and local timers as the CLI. It is on the main branch and ships in the next release.",
+        pt: "Para pessoas, adicionei o solidtime dashboard, uma vista controlada pelo teclado e feita em Rust para macOS, Linux e Windows. Usa os mesmos perfis e cronómetros locais da CLI. Já está no ramo principal e sai na próxima versão.",
+        lu: "Fir Mënschen hunn ech solidtime dashboard bäigesat, eng Usiicht fir d’Tastatur, a Rust gebaut fir macOS, Linux a Windows. Si benotzt déi selwecht Profiller a lokal Timer wéi d’CLI. Et ass schonn am Haaptzweig a kënnt mat der nächster Versioun.",
+        de: "Für Menschen habe ich solidtime dashboard ergänzt, eine Ansicht für die Tastatur, gebaut in Rust für macOS, Linux und Windows. Sie nutzt dieselben Profile und lokalen Timer wie die CLI. Sie liegt bereits im Hauptzweig und erscheint mit der nächsten Version.",
+        fr: "Pour les personnes, j’ai ajouté solidtime dashboard, une vue pilotée au clavier et écrite en Rust pour macOS, Linux et Windows. Elle utilise les mêmes profils et minuteurs locaux que la CLI. Elle est déjà sur la branche principale et sortira avec la prochaine version."
+    },
+    "project.solidtime-cli.latest.title": {
+        en: "New on main since v0.2.0",
+        pt: "Novo no ramo principal desde a v0.2.0",
+        lu: "Nei am Haaptzweig zënter v0.2.0",
+        de: "Neu im Hauptzweig seit v0.2.0",
+        fr: "Nouveau sur la branche principale depuis la v0.2.0"
+    },
+    "project.solidtime-cli.latest": {
+        en: "Solidtime 0.22 rejects some timer changes with an error code. The CLI turns each code into a clear one-line message and exit code 3. It also rejects an end time before the start time locally, even in a dry run.",
+        pt: "O Solidtime 0.22 recusa algumas alterações de cronómetro com um código de erro. A CLI transforma cada código numa mensagem clara de uma linha e no código de saída 3. Também recusa localmente uma hora de fim anterior à de início, mesmo numa simulação.",
+        lu: "Solidtime 0.22 refuséiert verschidden Timer-Ännerunge mat engem Feelercode. D’CLI mécht aus all Code eng kloer Meldung vun enger Zeil an den Exit-Code 3. Si refuséiert och lokal en Enn virum Ufank, och bei enger Simulatioun.",
+        de: "Solidtime 0.22 lehnt manche Timer-Änderungen mit einem Fehlercode ab. Die CLI macht daraus eine klare einzeilige Meldung und den Exit-Code 3. Sie lehnt auch lokal ein Ende vor dem Start ab, sogar im Testlauf.",
+        fr: "Solidtime 0.22 refuse certaines modifications de minuteur avec un code d’erreur. La CLI transforme chaque code en un message clair d’une ligne et en code de sortie 3. Elle refuse aussi localement une fin avant le début, même en simulation."
     }
 });

@@ -79,7 +79,7 @@
                 <p class="case-work" data-i18n="project.sentinel.work">I can check processor use, memory and containers together. If a service stops responding, I can see which check failed.</p>
                 <div class="case-resources">
                     <a class="case-source" href="https://github.com/VidGuiCode/sentinel" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i><span data-i18n="case.source">Source code on GitHub</span><i data-lucide="arrow-up-right"></i></a>
-                    <a class="case-source" href="https://github.com/VidGuiCode/sentinel/releases/tag/v0.6.6" target="_blank" rel="noopener noreferrer">Sentinel v0.6.6<i data-lucide="arrow-up-right"></i></a>
+                    <a class="case-source" href="https://github.com/VidGuiCode/sentinel/releases/tag/v0.6.7" target="_blank" rel="noopener noreferrer">Sentinel v0.6.7<i data-lucide="arrow-up-right"></i></a>
                 </div>
             </div>
         </header>
@@ -223,6 +223,10 @@
                         <li data-i18n="project.sentinel.lifecycle.rule2">Sentinel tracks the reminder interval separately for each alert name.</li>
                         <li data-i18n="project.sentinel.lifecycle.rule3">Fleet queries and one-time snapshots never send notifications.</li>
                     </ul>
+                </section>
+                <section id="hardening" data-reading="technical">
+                    <h2 data-i18n="project.sentinel.hardening.title">Security fixes in v0.6.7</h2>
+                    <p data-i18n="project.sentinel.hardening">I fixed the findings from a security audit of v0.6.6. Fleet mode refuses host names that SSH could read as options, and the URL check also covers redirects and IPv6 addresses. New configuration files are readable only by their owner. A CI pipeline now runs every test suite on Ubuntu and Windows.</p>
                 </section>
             </article>
             <aside class="project-sidebar">
