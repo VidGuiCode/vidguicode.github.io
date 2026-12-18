@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>Kubernetes Rolling Updates and Rollbacks | VidGuiCode</title>
+    <meta name="description" content="In a class workshop, our team updated a website on Kubernetes from v1 to v2, one Pod at a time. Then we read the revision history and rolled back to v1.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-kubernetes-rolling-updates">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-kubernetes-rolling-updates">
+    <meta property="og:title" content="Kubernetes Rolling Updates and Rollbacks | VidGuiCode">
+    <meta property="og:description" content="In a class workshop, our team updated a website on Kubernetes from v1 to v2, one Pod at a time. Then we read the revision history and rolled back to v1.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/kubernetes-rolling-updates.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kubernetes Rolling Updates and Rollbacks | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kubernetes Rolling Updates and Rollbacks | VidGuiCode">
+    <meta name="twitter:description" content="In a class workshop, our team updated a website on Kubernetes from v1 to v2, one Pod at a time. Then we read the revision history and rolled back to v1.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/kubernetes-rolling-updates.jpg">
+    <meta name="twitter:image:alt" content="Kubernetes Rolling Updates and Rollbacks | VidGuiCode">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-kubernetes-rolling-updates.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+</head>
+<body class="case-page" data-title-key="project.kubernetes-rolling-updates.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="kubernetes-rolling-updates">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-17">17 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="layers"></i></span>
+                    <h1 id="story-name" data-i18n="project.kubernetes-rolling-updates.title">Kubernetes Rolling Updates and Rollbacks</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.kubernetes-rolling-updates.lead">Our team showed how Kubernetes moves a website from version 1 to version 2, one Pod at a time. Then we read the revision history and went back to version 1 with one command.</p>
+                <p class="case-work" data-i18n="project.kubernetes-rolling-updates.work">This was a class workshop for teams of two on the Kubernetes cluster in Docker Desktop. I set up our shared repository, ran the lab, saved the terminal evidence and built the slide deck. Our team also built a browser view for the live demo.</p>
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.kubernetes-rolling-updates.problem.title">Release a new version without stopping the site</h2>
+                    <p data-i18n="project.kubernetes-rolling-updates.problem">The scenario was a company website with version numbers. A new release must not stop all Pods at the same time. If a release is bad, the team must go back to the last good version. Each team of two studied one Kubernetes topic and taught it to the class in 10 minutes. Our topic was rolling updates and rollbacks.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.kubernetes-rolling-updates.role.title">What I did</h2>
+                    <p data-i18n="project.kubernetes-rolling-updates.role">I set up the shared Git repository for our team. I ran the lab on the Kubernetes cluster in Docker Desktop and saved the terminal output as evidence. I built the slide theme and the slide deck for the presentation. As a team, we agreed on the order of the live demo, wrote the research answers and built the browser view.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.kubernetes-rolling-updates.result.title">From v1 to v2 and back</h2>
+                    <p data-i18n="project.kubernetes-rolling-updates.result">Kubernetes replaced the three v1 Pods with three v2 Pods, one at a time. The website then answered “Release v2”. One rollback command brought v1 back. With a broken image, the new Pod could not start, and the site still answered v1 until I rolled back. In a scripted run, 864 requests to the site got an answer and none failed.</p>
+                </section>
+
+                <section id="setup" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/kubernetes-rolling-updates/pods.png" width="200" height="200" alt=""><span data-i18n="project.kubernetes-rolling-updates.setup.title">The lab setup</span></h2>
+                    <p data-i18n="project.kubernetes-rolling-updates.setup.body" data-i18n-html>All work ran in its own namespace, <code>team-updates</code>, on the single-node cluster in Docker Desktop. A Deployment ran three copies of an Apache web server. A start command wrote the value of the <code>RELEASE</code> variable into the home page. A ClusterIP Service sent requests to the three Pods.</p>
+                    <pre><code>containers:
+  - name: web
+    image: httpd:2.4
+    args:
+      - |
+        printf 'Release %s\n' "$RELEASE" &gt; /usr/local/apache2/htdocs/index.html
+        exec httpd-foreground
+    env:
+      - name: RELEASE
+        value: v1</code></pre>
+                    <p data-i18n="project.kubernetes-rolling-updates.setup.trigger" data-i18n-html>A change to the Pod template starts a new rollout. A new value for <code>RELEASE</code> is such a change. A new replica count is not.</p>
+                    <p data-i18n="project.kubernetes-rolling-updates.setup.client" data-i18n-html>To test from inside the cluster, I started a small BusyBox Pod and requested the page with <code>wget</code>. The answer was one line: <code>Release v1</code> or <code>Release v2</code>.</p>
+                </section>
+                <section id="browser" data-reading="technical">
+                    <h2 class="illustrated-heading" id="browser-title"><img src="../assets/img/projects/diagrams/kubernetes-rolling-updates/browser.png" width="200" height="200" alt=""><span data-i18n="project.kubernetes-rolling-updates.browser.title">A browser view for the live demo</span></h2>
+                    <p data-i18n="project.kubernetes-rolling-updates.browser.body">For the live demo, our team added a browser view of the same Deployment. Version 1 shows a light page and version 2 shows a dark page. Each page shows the Pod that sent it.</p>
+                    <div class="table-scroll">
+                        <table aria-labelledby="browser-title">
+                            <thead>
+                                <tr>
+                                    <th scope="col" data-i18n="project.kubernetes-rolling-updates.browser.th.part">Part</th>
+                                    <th scope="col" data-i18n="project.kubernetes-rolling-updates.browser.th.does">What it does</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row" data-i18n="project.kubernetes-rolling-updates.browser.app.name">3 application Pods</th>
+                                    <td data-i18n="project.kubernetes-rolling-updates.browser.app" data-i18n-html>Apache sends the page. A small <code>release.json</code> file gives the version and the Pod name. The readiness probe checks this file.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" data-i18n="project.kubernetes-rolling-updates.browser.gateway.name">Nginx gateway</th>
+                                    <td data-i18n="project.kubernetes-rolling-updates.browser.gateway">Sends website requests to the Service and stops browser caching. Each reload is a new request.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" data-i18n="project.kubernetes-rolling-updates.browser.viewer.name">Pod viewer</th>
+                                    <td data-i18n="project.kubernetes-rolling-updates.browser.viewer" data-i18n-html>A Python container next to Nginx lists the application Pods for the live Pod cards. Its Role allows only <code>list</code> on Pods in this namespace.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" data-i18n="project.kubernetes-rolling-updates.browser.access.name">Access</th>
+                                    <td data-i18n="project.kubernetes-rolling-updates.browser.access" data-i18n-html><code>kubectl port-forward</code> opens the gateway on <code>localhost:8081</code>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p data-i18n="project.kubernetes-rolling-updates.browser.reload">Only the Pod cards update by themselves, once per second. The page itself changes only on a manual reload. During a rollout, a reload can reach a v1 Pod or a v2 Pod.</p>
+                </section>
+                <section id="strategy" data-reading="technical">
+                    <h2 class="illustrated-heading" id="strategy-title"><img src="../assets/img/projects/diagrams/kubernetes-rolling-updates/rolling.png" width="200" height="200" alt=""><span data-i18n="project.kubernetes-rolling-updates.strategy.title">The rollout settings</span></h2>
+                    <p data-i18n="project.kubernetes-rolling-updates.strategy.body" data-i18n-html>The Deployment uses the standard <code>RollingUpdate</code> strategy:</p>
+                    <pre><code>replicas: 3
+minReadySeconds: 8
+progressDeadlineSeconds: 180
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 0</code></pre>
+                    <div class="table-scroll">
+                        <table aria-labelledby="strategy-title">
+                            <thead>
+                                <tr>
+                                    <th scope="col" data-i18n="project.kubernetes-rolling-updates.strategy.th.setting">Setting</th>
+                                    <th scope="col" data-i18n="project.kubernetes-rolling-updates.strategy.th.effect">Effect in this lab</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row"><code>replicas: 3</code></th>
+                                    <td data-i18n="project.kubernetes-rolling-updates.strategy.replicas">Three application Pods. The BusyBox test Pod does not count.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>maxSurge: 1</code></th>
+                                    <td data-i18n="project.kubernetes-rolling-updates.strategy.surge">Kubernetes can start one extra Pod, so four Pods can run for a short time.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>maxUnavailable: 0</code></th>
+                                    <td data-i18n="project.kubernetes-rolling-updates.strategy.unavailable">Kubernetes does not remove an old Pod before a new Pod is available.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>minReadySeconds: 8</code></th>
+                                    <td data-i18n="project.kubernetes-rolling-updates.strategy.minready">A new Pod must stay Ready for 8 seconds before it counts as available. This makes the rollout slow enough to watch.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>progressDeadlineSeconds: 180</code></th>
+                                    <td data-i18n="project.kubernetes-rolling-updates.strategy.deadline">Kubernetes reports a rollout that makes no progress for 180 seconds. It does not roll back by itself.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>readinessProbe</code></th>
+                                    <td data-i18n="project.kubernetes-rolling-updates.strategy.probe">An HTTP check on port 80 every 3 seconds. A Pod gets traffic from the Service only when it is Ready.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p data-i18n="project.kubernetes-rolling-updates.strategy.observed" data-i18n-html><code>rollout status</code> showed the steps: 1 of 3 new Pods, then 2 of 3, then a complete rollout. At the end, the new ReplicaSet had 3 Pods and the old one had 0.</p>
+                    <p data-i18n="project.kubernetes-rolling-updates.strategy.limit">These settings do not guarantee zero downtime. Low capacity, a weak readiness check or a bad release can still affect users.</p>
+                </section>
+                <section id="rollback" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/kubernetes-rolling-updates/rollback.png" width="200" height="200" alt=""><span data-i18n="project.kubernetes-rolling-updates.rollback.title">Revision history and rollback</span></h2>
+                    <p data-i18n="project.kubernetes-rolling-updates.rollback.history">Each change to the Pod template makes a new revision. After the update, the history showed two revisions:</p>
+                    <pre><code>$ kubectl -n team-updates rollout history deployment/version-demo
+REVISION  CHANGE-CAUSE
+1         &lt;none&gt;
+2         &lt;none&gt;</code></pre>
+                    <p data-i18n="project.kubernetes-rolling-updates.rollback.numbers" data-i18n-html>Revision numbers are not the same as our release names v1 and v2. The <code>CHANGE-CAUSE</code> column was empty because we did not annotate the commands.</p>
+                    <p data-i18n="project.kubernetes-rolling-updates.rollback.undo" data-i18n-html><code>rollout undo</code> brings back the previous Pod template. Kubernetes then does a normal rolling update back to v1.</p>
+                    <pre><code>$ kubectl -n team-updates rollout undo deployment/version-demo
+deployment.apps/version-demo rolled back
+$ kubectl -n team-updates get replicasets
+NAME                      DESIRED   CURRENT   READY   AGE
+version-demo-6bc9bb4458   3         3         3       15m
+version-demo-bcddf6c87    0         0         0       3m</code></pre>
+                    <p data-i18n="project.kubernetes-rolling-updates.rollback.reuse" data-i18n-html>The rollback used the first ReplicaSet again. Its name, <code>version-demo-6bc9bb4458</code>, is the same as before the update, because the Pod template is the same.</p>
+                    <p data-i18n="project.kubernetes-rolling-updates.rollback.manual">Kubernetes does not roll back a failed rollout by itself. A person must start the recovery.</p>
+                </section>
+                <section id="checks" data-reading="technical">
+                    <h2 class="illustrated-heading" id="checks-title"><img src="../assets/img/projects/diagrams/kubernetes-rolling-updates/broken.png" width="200" height="200" alt=""><span data-i18n="project.kubernetes-rolling-updates.checks.title">How I tested it</span></h2>
+                    <table aria-labelledby="checks-title">
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.kubernetes-rolling-updates.checks.before">Start state</th>
+                                <td data-i18n="project.kubernetes-rolling-updates.checks.before.result" data-i18n-html>One ReplicaSet with 3 Ready Pods. The Service answered <code>Release v1</code>.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.kubernetes-rolling-updates.checks.update">Update to v2</th>
+                                <td data-i18n="project.kubernetes-rolling-updates.checks.update.result" data-i18n-html><code>set env RELEASE=v2</code> created a new ReplicaSet. All 3 new Pods became Ready, and the Service answered <code>Release v2</code>.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.kubernetes-rolling-updates.checks.history">History</th>
+                                <td data-i18n="project.kubernetes-rolling-updates.checks.history.result" data-i18n-html><code>rollout history</code> listed revisions 1 and 2.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.kubernetes-rolling-updates.checks.undo">Rollback</th>
+                                <td data-i18n="project.kubernetes-rolling-updates.checks.undo.result" data-i18n-html><code>rollout undo</code> finished, and the Service answered <code>Release v1</code> again.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.kubernetes-rolling-updates.checks.broken">Broken image</th>
+                                <td data-i18n="project.kubernetes-rolling-updates.checks.broken.result" data-i18n-html>I set the image to <code>httpd:tag-that-does-not-exist</code>. The new Pod stopped at <code>ErrImagePull</code>. The site still answered v1.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.kubernetes-rolling-updates.checks.recover">Recovery</th>
+                                <td data-i18n="project.kubernetes-rolling-updates.checks.recover.result" data-i18n-html>A second <code>rollout undo</code> finished. The Deployment showed 3 of 3 Pods Ready.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.kubernetes-rolling-updates.checks.requests">Requests</th>
+                                <td data-i18n="project.kubernetes-rolling-updates.checks.requests.result">A script sent requests to the site through the gateway during the whole run. 864 requests got an answer: 478 from v1 and 386 from v2. None failed.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.kubernetes-rolling-updates.checks.note">I ran the lab and saved the terminal output on 16 November 2026. On the same day, a script repeated the update and rollback steps and added the broken-image test. The request count is a local measurement only. It does not prove zero downtime.</p>
+                </section>
+                <section id="issues" data-reading="technical">
+                    <h2 data-i18n="project.kubernetes-rolling-updates.issues.title">Problems we solved</h2>
+                    <h3 data-i18n="project.kubernetes-rolling-updates.issues.helper.title">The first browser version hid the real rolling update</h3>
+                    <p data-i18n="project.kubernetes-rolling-updates.issues.helper" data-i18n-html>Our first version used a helper script. It moved all traffic to a temporary helper Pod while the main Pods changed, and it changed the rollout settings of the Deployment. That is not the default behavior of Kubernetes. We replaced it with the standard <code>RollingUpdate</code>, so the demo shows what Kubernetes does.</p>
+                    <h3 data-i18n="project.kubernetes-rolling-updates.issues.warning.title">A warning after each rollback</h3>
+                    <p data-i18n="project.kubernetes-rolling-updates.issues.warning" data-i18n-html><code>rollout undo</code> showed a warning about the <code>last-applied-configuration</code> annotation. The rollback still worked. The warning means that a later <code>kubectl apply</code> can give unexpected results. We used <code>rollout status</code> to confirm each rollback.</p>
+                    <h3 data-i18n="project.kubernetes-rolling-updates.issues.count.title">More Pods on screen than expected</h3>
+                    <p data-i18n="project.kubernetes-rolling-updates.issues.count" data-i18n-html>During a rollout, a fourth application Pod is normal because of <code>maxSurge: 1</code>. Pods that are shutting down also stay visible for a short time. They are not part of the three replicas.</p>
+                    <h3 data-i18n="project.kubernetes-rolling-updates.issues.forward.title">Port forwarding after a gateway restart</h3>
+                    <p data-i18n="project.kubernetes-rolling-updates.issues.forward" data-i18n-html>When the gateway Pod is replaced, the port forward must start again. We restarted <code>kubectl port-forward</code> and reloaded the page once.</p>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Kubernetes · Docker Desktop · kubectl · Apache · Nginx · Python</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

@@ -826,6 +826,90 @@ const translations = {
         de: "Vor dem Anlegen eines Azure-Servers prüfe ich die verfügbaren Regionen und die voraussichtlichen Kosten. Ich kann auch Terraform- und Bicep-Dateien prüfen.",
         fr: "Avant de créer un serveur Azure, je vérifie quelles régions l’autorisent et combien il pourrait coûter. Je peux aussi vérifier les fichiers Terraform et Bicep."
     },
+    "projects.network-monitoring.title": {
+        en: "Network Monitoring with Prometheus",
+        pt: "Monitorização de rede com Prometheus",
+        lu: "Netzwierk-Monitoring mat Prometheus",
+        de: "Netzwerküberwachung mit Prometheus",
+        fr: "Supervision réseau avec Prometheus"
+    },
+    "projects.network-monitoring.desc": {
+        en: "Our team built a monitoring system with Prometheus, Grafana and Alertmanager for school services. We caused four failures, and each one raised the expected alert.",
+        pt: "A nossa equipa criou um sistema de monitorização com Prometheus, Grafana e Alertmanager para serviços da escola. Provocámos quatro falhas, e cada uma gerou o alerta esperado.",
+        lu: "Eis Equipe huet e Monitoring-System mat Prometheus, Grafana an Alertmanager fir Servicer vun der Schoul opgebaut. Mir hunn véier Feeler provozéiert, an all Feeler huet de virgesinnen Alarm ausgeléist.",
+        de: "Unser Team hat ein Überwachungssystem mit Prometheus, Grafana und Alertmanager für Schuldienste aufgebaut. Wir verursachten vier Störungen, und jede löste den erwarteten Alarm aus.",
+        fr: "Notre équipe a construit un système de supervision avec Prometheus, Grafana et Alertmanager pour des services de l’école. Nous avons provoqué quatre pannes, et chacune a déclenché l’alerte attendue."
+    },
+    "projects.gcp-infrastructure-challenge.title": {
+        en: "Google Cloud Website and Private Backup",
+        pt: "Site no Google Cloud com cópia privada",
+        lu: "Websäit op Google Cloud mat privater Kopie",
+        de: "Website auf Google Cloud mit privater Sicherung",
+        fr: "Site web sur Google Cloud avec sauvegarde privée"
+    },
+    "projects.gcp-infrastructure-challenge.desc": {
+        en: "I put a public website on a Compute Engine virtual machine with one targeted firewall rule. A copy of the page went to a private Cloud Storage bucket.",
+        pt: "Coloquei um site público numa máquina virtual do Compute Engine com uma única regra de firewall dirigida. Uma cópia da página foi para um bucket privado do Cloud Storage.",
+        lu: "Ech hunn eng ëffentlech Websäit op eng virtuell Maschinn vu Compute Engine mat enger eenzeger geziilter Firewallregel gesat. Eng Kopie vun der Säit ass an e private Bucket vu Cloud Storage gaangen.",
+        de: "Ich habe eine öffentliche Website auf einer virtuellen Maschine von Compute Engine mit einer gezielten Firewallregel bereitgestellt. Eine Kopie der Seite kam in einen privaten Bucket von Cloud Storage.",
+        fr: "J’ai mis un site web public sur une machine virtuelle Compute Engine avec une seule règle de pare-feu ciblée. Une copie de la page est allée dans un bucket Cloud Storage privé."
+    },
+    "projects.kubernetes-rolling-updates.title": {
+        en: "Kubernetes Rolling Updates and Rollbacks",
+        pt: "Rolling updates e rollbacks no Kubernetes",
+        lu: "Rolling Updates a Rollbacks mat Kubernetes",
+        de: "Rolling Updates und Rollbacks mit Kubernetes",
+        fr: "Rolling updates et rollbacks avec Kubernetes"
+    },
+    "projects.kubernetes-rolling-updates.desc": {
+        en: "In a class workshop, our team updated a website on Kubernetes from v1 to v2, one Pod at a time. Then we read the revision history and rolled back to v1.",
+        pt: "Num workshop de turma, a nossa equipa atualizou um site no Kubernetes da v1 para a v2, um Pod de cada vez. Depois lemos o histórico de revisões e fizemos rollback para a v1.",
+        lu: "An engem Workshop an der Klass huet eis Equipe eng Websäit op Kubernetes vu v1 op v2 aktualiséiert, ee Pod nom aneren. Duerno hu mir d’Revisiounsgeschicht gelies an e Rollback op v1 gemaach.",
+        de: "In einem Workshop im Unterricht aktualisierte unser Team eine Website auf Kubernetes von v1 auf v2, einen Pod nach dem anderen. Danach lasen wir den Revisionsverlauf und machten einen Rollback auf v1.",
+        fr: "Lors d’un atelier en classe, notre équipe a mis à jour un site sur Kubernetes de la v1 à la v2, un Pod à la fois. Ensuite, nous avons lu l’historique des révisions et fait un rollback vers la v1."
+    },
+    "projects.semaphore-ansible.title": {
+        en: "Semaphore UI for Ansible",
+        pt: "Semaphore UI para Ansible",
+        lu: "Semaphore UI fir Ansible",
+        de: "Semaphore UI für Ansible",
+        fr: "Semaphore UI pour Ansible"
+    },
+    "projects.semaphore-ansible.desc": {
+        en: "Our team ran an Ansible lab playbook from Semaphore UI. It starts on a click or every night, and the task history keeps the output of each run.",
+        pt: "A nossa equipa executou um playbook Ansible do laboratório a partir do Semaphore UI. Inicia com um clique ou todas as noites, e o histórico de tarefas guarda o resultado de cada execução.",
+        lu: "Eist Team huet e Playbook vum Ansible-Labo aus Semaphore UI lafe gelooss. E start mat engem Klick oder all Nuecht, an d’Task-Historik hält d’Ausgab vun all Laf fest.",
+        de: "Unser Team hat ein Ansible-Labor-Playbook aus Semaphore UI ausgeführt. Es startet per Klick oder jede Nacht, und der Task-Verlauf speichert die Ausgabe jedes Laufs.",
+        fr: "Notre équipe a exécuté un playbook Ansible du lab depuis Semaphore UI. Il démarre en un clic ou chaque nuit, et l’historique des tâches garde la sortie de chaque exécution."
+    },
+    "projects.lab-pilot.title": {
+        en: "Lab Pilot",
+        pt: "Lab Pilot",
+        lu: "Lab Pilot",
+        de: "Lab Pilot",
+        fr: "Lab Pilot"
+    },
+    "projects.lab-pilot.desc": {
+        en: "A small Azure lab that one command deploys with Terraform. My tool az-where selects the region and the VM size. The first deployment works, and the scenarios are next.",
+        pt: "Um pequeno laboratório Azure que um único comando implementa com Terraform. A minha ferramenta az-where escolhe a região e o tamanho da VM. A primeira implementação funciona, e os cenários vêm a seguir.",
+        lu: "E klengen Azure-Labo, deen ee Kommando mat Terraform deployéiert. Mäin Tool az-where wielt d’Regioun an d’VM-Gréisst. Den éischten Deployment geet, an d’Szenarie kommen als nächst.",
+        de: "Ein kleines Azure-Labor, das ein einziger Befehl mit Terraform bereitstellt. Mein Tool az-where wählt die Region und die VM-Größe. Die erste Bereitstellung funktioniert, und die Szenarien folgen.",
+        fr: "Un petit lab Azure qu’une seule commande déploie avec Terraform. Mon outil az-where choisit la région et la taille de la VM. Le premier déploiement fonctionne, et les scénarios suivent."
+    },
+    "projects.azure-bicep.title": {
+        en: "Azure Bicep Live Deployment",
+        pt: "Implementação ao vivo com Azure Bicep",
+        lu: "Azure Bicep live deployéiert",
+        de: "Live-Deployment mit Azure Bicep",
+        fr: "Déploiement en direct avec Azure Bicep"
+    },
+    "projects.azure-bicep.desc": {
+        en: "Sven Kugner and I explained Azure Bicep with code and a terminal only. One template deploys a Linux VM and its network, and one command removes it.",
+        pt: "O Sven Kugner e eu explicámos o Azure Bicep só com código e um terminal. Um template implementa uma VM Linux e a sua rede, e um comando remove tudo.",
+        lu: "De Sven Kugner an ech hunn Azure Bicep nëmme mat Code an engem Terminal erkläert. Eng Virlag deployéiert eng Linux-VM mat hirem Netzwierk, an ee Kommando läscht alles erëm.",
+        de: "Sven Kugner und ich erklärten Azure Bicep nur mit Code und einem Terminal. Eine Vorlage stellt eine Linux-VM mit ihrem Netzwerk bereit, und ein Befehl entfernt alles wieder.",
+        fr: "Sven Kugner et moi avons expliqué Azure Bicep avec seulement du code et un terminal. Un modèle déploie une VM Linux et son réseau, et une commande supprime tout."
+    },
     "projects.ansible-web-infrastructure.title": {
         en: "Ansible Web Infrastructure",
         pt: "Infraestrutura web com Ansible",

@@ -86,6 +86,36 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vidguicode.github.io/projects/project-network-monitoring</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vidguicode.github.io/projects/project-gcp-infrastructure-challenge</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vidguicode.github.io/projects/project-kubernetes-rolling-updates</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vidguicode.github.io/projects/project-semaphore-ansible</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vidguicode.github.io/projects/project-lab-pilot</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vidguicode.github.io/projects/project-azure-bicep</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vidguicode.github.io/projects/project-ansible-web-infrastructure</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.6</priority>

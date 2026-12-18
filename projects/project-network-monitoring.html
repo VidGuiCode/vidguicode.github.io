@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>Network Monitoring with Prometheus | VidGuiCode</title>
+    <meta name="description" content="Our team built a monitoring system with Prometheus, Grafana and Alertmanager for school services. We caused four failures, and each one raised the expected alert.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-network-monitoring">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-network-monitoring">
+    <meta property="og:title" content="Network Monitoring with Prometheus | VidGuiCode">
+    <meta property="og:description" content="Our team built a monitoring system with Prometheus, Grafana and Alertmanager for school services. We caused four failures, and each one raised the expected alert.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/network-monitoring.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Network Monitoring with Prometheus | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Network Monitoring with Prometheus | VidGuiCode">
+    <meta name="twitter:description" content="Our team built a monitoring system with Prometheus, Grafana and Alertmanager for school services. We caused four failures, and each one raised the expected alert.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/network-monitoring.jpg">
+    <meta name="twitter:image:alt" content="Network Monitoring with Prometheus | VidGuiCode">
+
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/network-monitoring.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-network-monitoring.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+</head>
+<body class="case-page" data-title-key="project.network-monitoring.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="network-monitoring">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-17">17 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="activity"></i></span>
+                    <h1 id="story-name" data-i18n="project.network-monitoring.title">Network Monitoring with Prometheus</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.network-monitoring.lead">Our team built a monitoring system for the school’s IT services. Every minute, it checks the school website, the mail server and our two virtual machines. When a check fails, an alert goes to Discord.</p>
+                <p class="case-work" data-i18n="project.network-monitoring.work">This was a two-person project in the ITMOS module of my BTS Cloud Computing. Eric built and tested the running system. I picked the tools, drew the diagrams, assembled the report and made the slides.</p>
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="flow-title">
+            <div>
+                <h2 id="flow-title" data-i18n="project.network-monitoring.flow.title">What happens when a web service stops</h2>
+                <p data-i18n="project.network-monitoring.flow.intro">In test T1, we stopped the web server on our demo virtual machine. The machine still answered ping. Only the web page check failed.</p>
+            </div>
+            <div>
+                <ol class="nm-steps">
+                    <li>
+                        <span class="nm-time">0 s</span>
+                        <code class="nm-state">service-down.sh</code>
+                        <p data-i18n="project.network-monitoring.flow.stop">We stop nginx.</p>
+                    </li>
+                    <li>
+                        <span class="nm-time">33 s</span>
+                        <code class="nm-state">pending</code>
+                        <p data-i18n="project.network-monitoring.flow.pending">The web page check fails.</p>
+                    </li>
+                    <li data-ink="alt">
+                        <span class="nm-time">95 s</span>
+                        <code class="nm-state">firing</code>
+                        <p data-i18n="project.network-monitoring.flow.firing">Prometheus sends the alert to Alertmanager.</p>
+                    </li>
+                    <li>
+                        <span class="nm-time">+53 s</span>
+                        <code class="nm-state">resolved</code>
+                        <p data-i18n="project.network-monitoring.flow.resolved">After the restart, the check passes again.</p>
+                    </li>
+                </ol>
+                <p class="nm-note" data-i18n="project.network-monitoring.flow.note">Times from test T1 on 29 October 2026. We tested the Discord messages in a separate test.</p>
+            </div>
+        </section>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.network-monitoring.problem.title">Find the fault before the users do</h2>
+                    <p data-i18n="project.network-monitoring.problem">The brief asked our team to plan, install, configure and present a network monitoring system for the school’s IT services. Good monitoring finds a problem before a user reports it. We could only read from the school servers. We could not install software on them or change them.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.network-monitoring.role.title">What I did</h2>
+                    <p data-i18n="project.network-monitoring.role">We split the work into two halves. Eric built the running system: the virtual machines, the Docker Compose stack, the exporters, the alert rules, the dashboard and the incident tests. I picked the tools and got the teacher’s approval. I drew the network plan and the architecture diagram, merged our chapters into one report and made the slides.</p>
+                    <p data-i18n="project.network-monitoring.role.checks" data-i18n-html>Before the presentation, I checked the configuration with <code>promtool</code> and <code>amtool</code>. I ran a copy of the stack on my laptop to rehearse both live demos, and I added a dashboard group for network devices.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.network-monitoring.result.title">Four failures, four alerts</h2>
+                    <p data-i18n="project.network-monitoring.result">Prometheus checks 14 targets every minute, and all 14 were up after the deployment. We caused four failures on our own demo machine. Each failure raised the expected alert in the expected time, and each alert cleared after the fix. When someone deleted our demo machine, we rebuilt it from our own installation guide in about 30 minutes.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo wide-photo" data-technical-section="dashboard">
+                            <a class="project-image-wrapper" href="../assets/img/projects/network-monitoring/status-overview.webp" aria-labelledby="gallery-caption-1">
+                                <img src="../assets/img/projects/network-monitoring/status-overview.webp" width="1367" height="691" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-1" data-i18n="project.network-monitoring.image1">The Status overview dashboard on 10 December 2026. The long red bars belong to the deleted demo machine. The short red gap is test T1 on the rebuilt machine.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <section id="architecture" data-reading="technical">
+                    <h2 class="illustrated-heading" id="components-title"><img src="../assets/img/projects/diagrams/network-monitoring/machines.png" width="200" height="200" alt=""><span data-i18n="project.network-monitoring.arch.title">Two virtual machines, one Compose file</span></h2>
+                    <p data-i18n="project.network-monitoring.arch.body">Both virtual machines run on a Proxmox server that the school gave us. The nms machine runs the whole stack in Docker Compose. The demo machine runs nginx and node_exporter, and we break it on purpose in the tests.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo wide-photo">
+                            <a class="project-image-wrapper" href="../assets/img/projects/network-monitoring/architecture.webp" aria-labelledby="gallery-caption-2">
+                                <img src="../assets/img/projects/network-monitoring/architecture.webp" width="1600" height="824" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-2" data-i18n="project.network-monitoring.image2">The architecture diagram that I drew for the report, without the addresses. Prometheus probes the school servers read-only and scrapes both virtual machines. Alerts go to Discord.</figcaption>
+                        </figure>
+                    </div>
+                    <table aria-labelledby="components-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.network-monitoring.comp.component">Component</th>
+                                <th scope="col" data-i18n="project.network-monitoring.comp.role">What it does</th>
+                                <th scope="col" data-i18n="project.network-monitoring.comp.where">Runs on</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Prometheus</th>
+                                <td data-i18n="project.network-monitoring.comp.prometheus">Pulls metrics every minute, stores them and checks the alert rules</td>
+                                <td data-i18n="project.network-monitoring.where.docker">nms, in Docker</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Blackbox exporter</th>
+                                <td data-i18n="project.network-monitoring.comp.blackbox">Tests ping, open ports and web pages from the outside</td>
+                                <td data-i18n="project.network-monitoring.where.docker">nms, in Docker</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">SNMP exporter</th>
+                                <td data-i18n="project.network-monitoring.comp.snmp">Reads the interface traffic of network devices</td>
+                                <td data-i18n="project.network-monitoring.where.docker">nms, in Docker</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">node_exporter</th>
+                                <td data-i18n="project.network-monitoring.comp.node">Reports CPU, memory, disk and network of a Linux machine</td>
+                                <td data-i18n="project.network-monitoring.where.both">nms and demo, as a system package</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Alertmanager</th>
+                                <td data-i18n="project.network-monitoring.comp.alertmanager">Groups the alerts and sends them to Discord</td>
+                                <td data-i18n="project.network-monitoring.where.docker">nms, in Docker</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Grafana</th>
+                                <td data-i18n="project.network-monitoring.comp.grafana">Shows dashboards that query Prometheus</td>
+                                <td data-i18n="project.network-monitoring.where.docker">nms, in Docker</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.network-monitoring.arch.versions" data-i18n-html>The image versions are fixed: Prometheus <code>v3.1.0</code>, Alertmanager <code>v0.28.0</code>, Grafana <code>11.4.0</code>, blackbox exporter <code>v0.25.0</code> and SNMP exporter <code>v0.26.0</code>.</p>
+                </section>
+                <section id="plan" data-reading="technical">
+                    <h2 class="illustrated-heading" id="plan-title"><img src="../assets/img/projects/diagrams/network-monitoring/gauge.png" width="200" height="200" alt=""><span data-i18n="project.network-monitoring.plan.title">What we monitor</span></h2>
+                    <p data-i18n="project.network-monitoring.plan.body">We monitor the two school services that the brief names: the website and the mail server. We also monitor the health of our own two machines.</p>
+                    <table aria-labelledby="plan-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.network-monitoring.plan.service">Service</th>
+                                <th scope="col" data-i18n="project.network-monitoring.plan.checks">Checks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.network-monitoring.plan.website">School website</th>
+                                <td data-i18n="project.network-monitoring.plan.website.checks">Ping, TCP ports 80 and 443, web page (HTTP 2xx), SNMP traffic</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.network-monitoring.plan.mail">Mail server</th>
+                                <td data-i18n="project.network-monitoring.plan.mail.checks">Ping, SMTP port 25, IMAPS port 993</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.network-monitoring.plan.demo">Demo web service</th>
+                                <td data-i18n="project.network-monitoring.plan.demo.checks">Ping, web page, CPU, memory, disk, traffic</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.network-monitoring.plan.nms">Monitoring server</th>
+                                <td data-i18n="project.network-monitoring.plan.nms.checks">Prometheus and Alertmanager up, CPU, memory, disk, traffic</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.network-monitoring.plan.scope">We first planned more checks. The printers did not answer from our network, and the mail server did not answer SNMP. We left them out and wrote down why.</p>
+                </section>
+                <section id="decisions" data-reading="technical">
+                    <h2 data-i18n="project.network-monitoring.decisions.title">Key decisions</h2>
+                    <ul>
+                        <li data-i18n="project.network-monitoring.decisions.poll" data-i18n-html><strong>Poll every minute.</strong> The course suggests 5 minutes for CPU and memory and 15 minutes for disk. Prometheus marks a series as stale after 5 minutes without a sample, so the graphs get gaps. We poll everything every minute and put the longer window in the <code>for:</code> time of each rule.</li>
+                        <li data-i18n="project.network-monitoring.decisions.exporters" data-i18n-html><strong>Exporters on school servers, not agents.</strong> We may not install software on the school servers. The blackbox and SNMP exporters test them from the outside. node_exporter runs only on our own machines.</li>
+                        <li data-i18n="project.network-monitoring.decisions.code" data-i18n-html><strong>Configuration as code.</strong> Targets, rules, dashboards and alert routing are text files in Git. Another group can rebuild the same setup from the files and our guide.</li>
+                        <li data-i18n="project.network-monitoring.decisions.secrets" data-i18n-html><strong>Secrets in separate files.</strong> The exporters and Alertmanager do not read environment variables in their configuration. The Grafana password, the SNMP community and the Discord webhook are in three files that Git ignores.</li>
+                    </ul>
+                    <h3 data-i18n="project.network-monitoring.decisions.add.title">Add a host without a restart</h3>
+                    <p data-i18n="project.network-monitoring.decisions.add" data-i18n-html>A new host is one entry in a target file. Prometheus reads the file again without a restart, and the <code>ProbeFailed</code> rule covers the new host at once. We prepared this step with the school gateway as the first live demo.</p>
+                    <pre><code># prometheus/targets/icmp.yml
+- targets: ['&lt;gateway-address&gt;']
+  labels: {name: fortigate, role: gateway, criticality: critical}</code></pre>
+                </section>
+                <section id="alerts" data-reading="technical">
+                    <h2 class="illustrated-heading" id="alerts-title"><img src="../assets/img/projects/diagrams/network-monitoring/bell.png" width="200" height="200" alt=""><span data-i18n="project.network-monitoring.alerts.title">Alert rules and notifications</span></h2>
+                    <p data-i18n="project.network-monitoring.alerts.body">Prometheus checks 8 alert rules every 30 seconds. Two levels, warning and critical, show how serious a problem is.</p>
+                    <table aria-labelledby="alerts-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.network-monitoring.alerts.alert">Alert</th>
+                                <th scope="col" data-i18n="project.network-monitoring.alerts.warning">Warning</th>
+                                <th scope="col" data-i18n="project.network-monitoring.alerts.critical">Critical</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.network-monitoring.alerts.down">Host or service down</th>
+                                <td data-i18n="project.network-monitoring.alerts.none">None</td>
+                                <td data-i18n="project.network-monitoring.alerts.down.critical">Down for more than 1 min</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">CPU</th>
+                                <td>&gt; 80 % · 5 min</td>
+                                <td>&gt; 95 % · 2 min</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.network-monitoring.alerts.memory">Memory</th>
+                                <td>&gt; 85 % · 5 min</td>
+                                <td>&gt; 95 % · 2 min</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.network-monitoring.alerts.disk">Disk</th>
+                                <td>&gt; 80 % · 1 min</td>
+                                <td>&gt; 90 % · 1 min</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.network-monitoring.alerts.discord" data-i18n-html>Alertmanager groups the alerts by name and host and sends them to the Discord channel <code>#alerts</code>. When the problem ends, it sends a resolved message. A test on 12 November 2026 delivered both messages.</p>
+                </section>
+                <section id="dashboard" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/network-monitoring/dashboard.png" width="200" height="200" alt=""><span data-i18n="project.network-monitoring.dashboard.title">The Status overview dashboard</span></h2>
+                    <p data-i18n="project.network-monitoring.dashboard.body">Grafana loads the data source and our dashboard from files when it starts. The dashboard goes from general to specific: summary numbers first, then the state of each group over time, then the resources of our machines and the network traffic.</p>
+                    <p data-i18n="project.network-monitoring.dashboard.mine">In my rehearsal, the new gateway target appeared in no group of the dashboard. I added a fourth group, Network devices, and tested it on my local copy.</p>
+                </section>
+                <section id="tests" data-reading="technical">
+                    <h2 class="illustrated-heading" id="tests-title"><img src="../assets/img/projects/diagrams/network-monitoring/fault.png" width="200" height="200" alt=""><span data-i18n="project.network-monitoring.tests.title">How we tested it</span></h2>
+                    <p data-i18n="project.network-monitoring.tests.body">We caused every failure on our own demo machine, never on a school server. During each test, we read the alert state every 10 seconds. The table gives the times from the start of the failure and from the start of the fix.</p>
+                    <table aria-labelledby="tests-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.network-monitoring.tests.test">Test</th>
+                                <th scope="col"><code>pending</code></th>
+                                <th scope="col"><code>firing</code></th>
+                                <th scope="col"><code>resolved</code></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.network-monitoring.tests.t1">T1: web service stopped</th>
+                                <td>33 s</td>
+                                <td>95 s</td>
+                                <td>53 s</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.network-monitoring.tests.t2">T2: disk filled to 95 %</th>
+                                <td>64 s</td>
+                                <td>126 s</td>
+                                <td>53 s</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.network-monitoring.tests.t3">T3: CPU at 100 %</th>
+                                <td>139 s</td>
+                                <td>254 s</td>
+                                <td>64 s</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.network-monitoring.tests.t4">T4: network cable pulled</th>
+                                <td>~40 s</td>
+                                <td>~95 s</td>
+                                <td>35–65 s</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.network-monitoring.tests.detect" data-i18n-html>The detection time has three parts: up to 1 minute until the next poll, the <code>for:</code> time of the rule, and up to 30 seconds until the next rule check. The CPU alert is the slowest, because its rule averages the load over 2 minutes first.</p>
+                    <p data-i18n="project.network-monitoring.tests.learn">T1 and T4 show the difference between a service and a host. When nginx stopped, only the web page check failed. When the cable was pulled, every check of the machine failed together.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo wide-photo">
+                            <a class="project-image-wrapper" href="../assets/img/projects/network-monitoring/probe-failed-firing.webp" aria-labelledby="gallery-caption-3">
+                                <img src="../assets/img/projects/network-monitoring/probe-failed-firing.webp" width="1400" height="345" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-3" data-i18n="project.network-monitoring.image3">The Prometheus alerts page during the repeat of T1 on 10 December 2026. ProbeFailed is firing.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <section id="issues" data-reading="technical">
+                    <h2 data-i18n="project.network-monitoring.issues.title">Problems we solved</h2>
+                    <h3 data-i18n="project.network-monitoring.issues.disk.title">The disk test filled the disk to 100 %</h3>
+                    <p data-i18n="project.network-monitoring.issues.disk">The first disk script calculated from the total size. But ext4 keeps 5 % of the disk for root, so the disk filled up completely. The script now calculates from the free space.</p>
+                    <h3 data-i18n="project.network-monitoring.issues.overlap.title">Two people tested at the same time</h3>
+                    <p data-i18n="project.network-monitoring.issues.overlap">In our first runs, another person ran the same scripts on the demo machine. Alerts were already firing when our test started, so the times were wrong. We repeated the tests on an idle machine. Now only one person tests at a time, and the alerts page must be empty first.</p>
+                    <h3 data-i18n="project.network-monitoring.issues.deleted.title">Someone deleted our demo machine</h3>
+                    <p data-i18n="project.network-monitoring.issues.deleted">The Proxmox server has a shared root account. On 9 December 2026, someone used it to delete our demo machine. We rebuilt the machine from our installation guide, changed its address in three target files and repeated T1.</p>
+                    <h3 data-i18n="project.network-monitoring.issues.oid.title">SNMP did not know the object name</h3>
+                    <p data-i18n="project.network-monitoring.issues.oid" data-i18n-html>The Ubuntu <code>snmp</code> package has no MIB files, so <code>snmpwalk</code> could not find <code>sysName</code>. We used the numeric OID <code>1.3.6.1.2.1.1.5.0</code> instead.</p>
+                </section>
+                <section id="limits" data-reading="technical">
+                    <h2 data-i18n="project.network-monitoring.limits.title">Limits</h2>
+                    <ul>
+                        <li data-i18n="project.network-monitoring.limits.hostlist">There is no built-in host list. To add a host, we edit a YAML file.</li>
+                        <li data-i18n="project.network-monitoring.limits.parts">To follow one alert, we must look at several tools: Prometheus, Alertmanager and Discord.</li>
+                        <li data-i18n="project.network-monitoring.limits.promql">We had to learn PromQL to write the rules.</li>
+                        <li data-i18n="project.network-monitoring.limits.login">The Prometheus and Alertmanager web pages have no login.</li>
+                    </ul>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Prometheus · Grafana · Alertmanager · Docker Compose · Proxmox VE · Discord</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

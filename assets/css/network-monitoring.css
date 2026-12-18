@@ -1,0 +1,64 @@
+/* Network monitoring case study.
+   The main ink is the healthy green of a passing check. The second ink
+   marks the firing alert. Frames and tokens come from project.css. */
+[data-project-id="network-monitoring"] { --paper-ink: #1d6a36; --night-ink: #7fd48c; --paper-alt: #b3261e; --night-alt: #ff7b70; }
+
+/* Incident timeline of test T1: four steps on one line. */
+.nm-steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.nm-steps::before {
+    content: "";
+    position: absolute;
+    top: .4rem;
+    left: .4rem;
+    right: .4rem;
+    height: 2px;
+    background: var(--case-edge);
+}
+.nm-steps li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: .3rem;
+    padding-top: 1.5rem;
+}
+.nm-steps li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: .8rem;
+    height: .8rem;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.nm-time {
+    font: 700 clamp(1.25rem, 2.3vw, 1.7rem)/1.1 var(--display);
+    letter-spacing: -.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+}
+.nm-steps .nm-state {
+    justify-self: start;
+    font-size: .8rem;
+}
+.trace-demo .nm-steps p {
+    margin-top: .1rem;
+    font-size: .9rem;
+}
+.trace-demo .nm-note {
+    margin-top: 1.1rem;
+    font-size: .85rem;
+}
+
+@media (max-width: 600px) {
+    .nm-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.4rem; }
+    .nm-steps::before { display: none; }
+}

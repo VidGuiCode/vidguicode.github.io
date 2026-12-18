@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>Lab Pilot | VidGuiCode</title>
+    <meta name="description" content="My AZ-104 school project: a small Azure lab that one command deploys with Terraform. My tool az-where selects the region and the VM size. The first deployment works. The scenarios are next.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-lab-pilot">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-lab-pilot">
+    <meta property="og:title" content="Lab Pilot | VidGuiCode">
+    <meta property="og:description" content="My AZ-104 school project: a small Azure lab that one command deploys with Terraform. My tool az-where selects the region and the VM size. The first deployment works. The scenarios are next.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/lab-pilot.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lab Pilot | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lab Pilot | VidGuiCode">
+    <meta name="twitter:description" content="My AZ-104 school project: a small Azure lab that one command deploys with Terraform. My tool az-where selects the region and the VM size. The first deployment works. The scenarios are next.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/lab-pilot.jpg">
+    <meta name="twitter:image:alt" content="Lab Pilot | VidGuiCode">
+
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-lab-pilot.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+</head>
+<body class="case-page" data-title-key="project.lab-pilot.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="lab-pilot">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-17">17 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="cloud-cog"></i></span>
+                    <h1 id="story-name" data-i18n="project.lab-pilot.title">Lab Pilot</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.lab-pilot.lead">Lab Pilot is my AZ-104 school project: a small Azure lab that one command deploys with Terraform. Before each deployment, my own tool az-where selects a region and a VM size that my student subscription can use.</p>
+                <p class="case-work" data-i18n="project.lab-pilot.work">I defined the project, its limits and its milestones. The first minimum deployment ran on 12 November 2026. The break-and-repair scenarios are still open.</p>
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.lab-pilot.problem.title">A fixed region would fail</h2>
+                    <p data-i18n="project.lab-pilot.problem">My student subscription can use only 2 of the 17 EU regions. The usual student VM size, B1s, is not available in any of them. A fixed region or size in the code can make the deployment fail. What the subscription can use also changes over time.</p>
+                    <p data-i18n="project.lab-pilot.problem.plan">The plan has short scenarios. In each one, I set something up, break it on purpose, find the cause with Azure tools and repair it. I keep proof of each step.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.lab-pilot.role.title">What I did myself</h2>
+                    <p data-i18n="project.lab-pilot.role">I chose the scope: one Ubuntu VM with a web page, one network and a small budget. I set the limits: Terraform only, no Azure Bastion and a low cost. I ran az-where on my subscription to get real data for the proposal.</p>
+                    <p data-i18n="project.lab-pilot.role.ai">I worked with an AI coding assistant on the proposal and the lab code. The teacher accepted the proposal. On 12 November 2026, I showed the class how I made it.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.lab-pilot.result.title">Where the project is now</h2>
+                    <p data-i18n="project.lab-pilot.result">The first minimum deployment worked. The web page answered from the VM in Azure. After the test, the VM was stopped to save cost. Storage, monitoring and backup are not built yet. I have not done the scenarios myself yet.</p>
+                </section>
+                <section id="design" data-reading="technical">
+                    <h2 class="illustrated-heading" id="design-title"><img src="../assets/img/projects/diagrams/lab-pilot/layers.png" width="200" height="200" alt=""><span data-i18n="project.lab-pilot.design.title">Two layers and one command</span></h2>
+                    <p data-i18n="project.lab-pilot.design.body">The lab has two Terraform layers. The base layer holds the network, the firewall rules and the budgets. The VM layer holds one Ubuntu 24.04 VM and its public IP address. I can remove and recreate the VM layer, and the base stays.</p>
+                    <table aria-labelledby="design-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.lab-pilot.cmd.command">Command</th>
+                                <th scope="col" data-i18n="project.lab-pilot.cmd.does">What it does</th>
+                                <th scope="col" data-i18n="project.lab-pilot.cmd.state">State</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><code>lab up</code></th>
+                                <td data-i18n="project.lab-pilot.cmd.up">Selects the region and the size, then deploys the base and the VM layer</td>
+                                <td data-i18n="project.lab-pilot.cmd.used">Used on 12 November 2026</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>lab vm down</code> · <code>lab vm up</code></th>
+                                <td data-i18n="project.lab-pilot.cmd.vm">Removes or recreates only the VM layer</td>
+                                <td data-i18n="project.lab-pilot.cmd.untested">Written, not tested yet</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>lab down</code></th>
+                                <td data-i18n="project.lab-pilot.cmd.down">Removes everything, budgets included</td>
+                                <td data-i18n="project.lab-pilot.cmd.untested">Written, not tested yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.lab-pilot.design.access">SSH is open only from my IP address. Run Command is the emergency way in. I do not use Azure Bastion, because it costs too much for this lab.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo">
+                            <a class="project-image-wrapper" href="../assets/img/projects/lab-pilot/lab-pilot-architecture.webp" aria-labelledby="lab-pilot-caption-1">
+                                <img src="../assets/img/projects/lab-pilot/lab-pilot-architecture.webp" width="1600" height="658" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="lab-pilot-caption-1" data-i18n="project.lab-pilot.image1">The planned lab from my proposal. The first deployment built only the network, the firewall rules, the budgets and the VM.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <section id="region-choice" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/lab-pilot/region.png" width="200" height="200" alt=""><span data-i18n="project.lab-pilot.region.title">az-where selects the region and the size</span></h2>
+                    <p data-i18n="project.lab-pilot.region.body" data-i18n-html>The Terraform code has no fixed region and no fixed VM size. Before each deployment, the lab script runs <a href="project-az-where">az-where</a>, my open-source command-line tool.</p>
+                    <ol>
+                        <li data-i18n="project.lab-pilot.region.step1">az-where scans all EU regions for the two accepted sizes: B2als v2 first, B2ats v2 second.</li>
+                        <li data-i18n="project.lab-pilot.region.step2">A region counts only if Azure offers the size there, the quota has room and Azure Policy allows the region.</li>
+                        <li data-i18n="project.lab-pilot.region.step3">The first size on the list that works wins. If it works in more than one region, the script compares the hourly prices and takes the cheapest region.</li>
+                        <li data-i18n="project.lab-pilot.region.step4">The script gives the region and the size to Terraform and adds one line to a decision log.</li>
+                    </ol>
+                    <pre><code>azw compare vm "B2als_v2,B2ats_v2" --eu</code></pre>
+                    <p data-i18n="project.lab-pilot.region.price" data-i18n-html>On its own, <code>azw pick</code> returns the first region that works. In my test, it returned Norway East, but Sweden Central is cheaper. For this reason, the script compares the prices.</p>
+                </section>
+                <section id="milestones" data-reading="technical">
+                    <h2 class="illustrated-heading" id="milestones-title"><img src="../assets/img/projects/diagrams/lab-pilot/milestone.png" width="200" height="200" alt=""><span data-i18n="project.lab-pilot.milestones.title">Milestones</span></h2>
+                    <p data-i18n="project.lab-pilot.milestones.intro">The teacher said that the plan had too many scenarios for the time. I made Compute and Storage optional. The core is the deployment, Networking, Governance and Cost. Monitoring stays in scope if time allows.</p>
+                    <table aria-labelledby="milestones-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.lab-pilot.ms.step">Step</th>
+                                <th scope="col" data-i18n="project.lab-pilot.ms.done">Done when</th>
+                                <th scope="col" data-i18n="project.lab-pilot.ms.state">State</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.lab-pilot.ms.proposal">Proposal</th>
+                                <td data-i18n="project.lab-pilot.ms.proposal.done">The proposal is submitted as a PDF.</td>
+                                <td data-i18n="project.lab-pilot.ms.proposal.state">Done. The teacher accepted it.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.lab-pilot.ms.m1">M1 Lab deploys</th>
+                                <td data-i18n="project.lab-pilot.ms.m1.done">One command deploys the lab in the region that az-where selects. The budgets are active.</td>
+                                <td data-i18n="project.lab-pilot.ms.m1.state">Partly done. First minimum deployment on 12 November 2026.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.lab-pilot.ms.m2">M2 Networking and Governance</th>
+                                <td data-i18n="project.lab-pilot.ms.m2.done">Proof exists for each scenario.</td>
+                                <td data-i18n="project.lab-pilot.ms.m2.state">Networking is prepared. I have not done it myself yet.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.lab-pilot.ms.m3">M3 Cost, then Monitoring if time allows</th>
+                                <td data-i18n="project.lab-pilot.ms.m3.done">Proof exists for each scenario done.</td>
+                                <td data-i18n="project.lab-pilot.ms.notStarted">Not started</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.lab-pilot.ms.m4">M4 Demo</th>
+                                <td data-i18n="project.lab-pilot.ms.m4.done">The report, the README and the demo are ready. The lab is deleted.</td>
+                                <td data-i18n="project.lab-pilot.ms.notStarted">Not started</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="first-deploy" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/lab-pilot/deploy.png" width="200" height="200" alt=""><span data-i18n="project.lab-pilot.deploy.title">What the first deployment proved</span></h2>
+                    <ul>
+                        <li data-i18n="project.lab-pilot.deploy.select" data-i18n-html><code>lab up</code> selected the B2als v2 size in Sweden Central at €0.0349 per hour. Norway East cost €0.0426 per hour.</li>
+                        <li data-i18n="project.lab-pilot.deploy.resources">Terraform created the resource group, the network, the firewall rules and the VM with its public IP address. The VM shuts down every day at 22:00.</li>
+                        <li data-i18n="project.lab-pilot.deploy.budgets">Two budgets are active on the resource group: €20 and a €2 test budget. The €2 budget must prove that an alert email arrives.</li>
+                        <li data-i18n="project.lab-pilot.deploy.page">cloud-init installed Docker and started an Nginx container with the Lab Pilot page. The page answered with HTTP 200.</li>
+                        <li data-i18n="project.lab-pilot.deploy.stopped">After the test, the VM was stopped (deallocated). Nothing was deleted.</li>
+                    </ul>
+                    <p data-i18n="project.lab-pilot.deploy.log">The decision log line from this deployment:</p>
+                    <pre><code>2026-11-12 02:19  B2als_v2 -&gt; swedencentral  EUR 0.0349/h  (norwayeast EUR 0.0426/h)  quota 10/10 free  policy OK</code></pre>
+                    <h3 data-i18n="project.lab-pilot.deploy.priority.title">The deny rule needed a new priority</h3>
+                    <p data-i18n="project.lab-pilot.deploy.priority">Azure accepts firewall rule priorities from 100 to 4096 only. The first plan put the test deny rule at 90, which is not possible. The web rule now uses 110, and the test deny rule will use 100.</p>
+                    <h3 data-i18n="project.lab-pilot.deploy.rescan.title">One scan returned no quota</h3>
+                    <p data-i18n="project.lab-pilot.deploy.rescan">One scan returned no quota data for Sweden Central and selected the more expensive region. The script now scans again, up to 3 times, when a region returns an unknown quota.</p>
+                </section>
+                <section id="next-steps" data-reading="technical">
+                    <h2 data-i18n="project.lab-pilot.next.title">Next steps</h2>
+                    <ul>
+                        <li data-i18n="project.lab-pilot.next.network" data-i18n-html><strong>Networking.</strong> Block HTTP with a firewall rule, find the rule with IP flow verify in Network Watcher and repair it. Then block SSH and use Run Command. The steps are written. I still have to do them myself.</li>
+                        <li data-i18n="project.lab-pilot.next.governance" data-i18n-html><strong>Governance.</strong> A policy blocks the current region, and az-where moves the lab to the other region. I also test allowed and denied access with RBAC and add a delete lock.</li>
+                        <li data-i18n="project.lab-pilot.next.cost" data-i18n-html><strong>Cost.</strong> Show the cost per tag and receive the email from the €2 test budget.</li>
+                        <li data-i18n="project.lab-pilot.next.base" data-i18n-html><strong>Base layer.</strong> Add the storage account, the Log Analytics workspace, the heartbeat alert and the backup vault.</li>
+                        <li data-i18n="project.lab-pilot.next.demo" data-i18n-html><strong>Demo.</strong> Write the report and the README and give a live demo. Then <code>lab down</code> deletes the whole lab.</li>
+                    </ul>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Azure · Terraform · az-where · PowerShell · cloud-init · Docker · Nginx</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

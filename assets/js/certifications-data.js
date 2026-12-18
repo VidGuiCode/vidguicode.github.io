@@ -282,7 +282,7 @@ const FORMATIONS = [
         format: 'In-person', // Format: 'In-person', 'Online', 'Hybrid'
         location: 'Lycée Guillaume Kroll (LGK)', // Location/context
         relatedCertifications: ['azure-az900'], // Linked to AZ-900 certification
-        relatedProjects: ['minicfl-az104'], // Azure Fundamentals knowledge applied in AZ-104 demo
+        relatedProjects: ['azure-bicep', 'minicfl-az104'], // Azure Fundamentals knowledge applied in AZ-104 demo
         skills: ['Cloud Concepts', 'Azure Services', 'Security & Compliance', 'Azure Pricing'],
         skillsKeys: ['cert.azure.az900.skills.cloud', 'cert.azure.az900.skills.services', 'cert.azure.az900.skills.security', 'cert.azure.az900.skills.pricing'],
         logo: 'assets/img/logos/azure-logo.webp', // Azure logo (certification issuer)

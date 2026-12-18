@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>Google Cloud Website and Private Backup | VidGuiCode</title>
+    <meta name="description" content="I put a public website on a Compute Engine virtual machine in Google Cloud. A copy of the page went to a private Cloud Storage bucket.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-gcp-infrastructure-challenge">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-gcp-infrastructure-challenge">
+    <meta property="og:title" content="Google Cloud Website and Private Backup | VidGuiCode">
+    <meta property="og:description" content="I put a public website on a Compute Engine virtual machine in Google Cloud. A copy of the page went to a private Cloud Storage bucket.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/gcp-infrastructure-challenge.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Google Cloud Website and Private Backup | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Google Cloud Website and Private Backup | VidGuiCode">
+    <meta name="twitter:description" content="I put a public website on a Compute Engine virtual machine in Google Cloud. A copy of the page went to a private Cloud Storage bucket.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/gcp-infrastructure-challenge.jpg">
+    <meta name="twitter:image:alt" content="Google Cloud Website and Private Backup | VidGuiCode">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <link rel="stylesheet" href="../assets/css/gcp-infrastructure-challenge.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-gcp-infrastructure-challenge.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+</head>
+<body class="case-page" data-title-key="project.gcp-infrastructure-challenge.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="gcp-infrastructure-challenge">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-17">17 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="cloud"></i></span>
+                    <h1 id="story-name" data-i18n="project.gcp-infrastructure-challenge.title">Google Cloud Website and Private Backup</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.gcp-infrastructure-challenge.lead">I put a public website on a Compute Engine virtual machine in Google Cloud. A copy of the page went to a private Cloud Storage bucket.</p>
+                <p class="case-work" data-i18n="project.gcp-infrastructure-challenge.work">This was an individual school lab in a temporary Google Cloud sandbox. The brief set the names, the network range and the firewall rule. I built each part, tested it against the brief and recorded the evidence in a report.</p>
+            </div>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="overview-flow case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="overview-flow case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <section class="trace-demo case-visual" id="overview-flow" data-reading="overview" aria-labelledby="flow-title">
+            <div>
+                <h2 id="flow-title" data-i18n="project.gcp-infrastructure-challenge.flow.title">Two paths, two rules</h2>
+                <p data-i18n="project.gcp-infrastructure-challenge.flow.intro">Visitors reach the website through one firewall rule. The backup takes a separate path to private storage. Pick a path.</p>
+                <div class="space-picker" role="group" aria-labelledby="flow-title">
+                    <button type="button" aria-controls="path-site" aria-pressed="true" data-i18n="project.gcp-infrastructure-challenge.flow.site">Open the website</button>
+                    <button type="button" aria-controls="path-backup" aria-pressed="false" data-i18n="project.gcp-infrastructure-challenge.flow.backup">Back up the page</button>
+                </div>
+            </div>
+            <div aria-live="polite">
+                <div class="trace-path" id="path-site">
+                    <ol>
+                        <li><img src="../assets/img/projects/gcp-infrastructure-challenge/icon-ip.png" width="200" height="200" alt="">IPv4</li>
+                        <li><img src="../assets/img/projects/gcp-infrastructure-challenge/icon-firewall.png" width="200" height="200" alt="">tcp:80</li>
+                        <li><img src="../assets/img/projects/gcp-infrastructure-challenge/icon-compute.png" width="200" height="200" alt="">Nginx</li>
+                    </ol>
+                    <p data-i18n="project.gcp-infrastructure-challenge.flow.siteText">The firewall lets web traffic on port 80 reach only the server with the web tag. Nginx on that server returns the page.</p>
+                    <code>bts-allow-http · tag bts-web → bts-web-vm</code>
+                </div>
+                <div class="trace-path" id="path-backup" hidden>
+                    <ol>
+                        <li><img src="../assets/img/projects/gcp-infrastructure-challenge/icon-shell.png" width="200" height="200" alt="">Cloud Shell</li>
+                        <li><img src="../assets/img/projects/gcp-infrastructure-challenge/icon-compute.png" width="200" height="200" alt="">curl</li>
+                        <li><img src="../assets/img/projects/gcp-infrastructure-challenge/icon-storage.png" width="200" height="200" alt="">Cloud Storage</li>
+                    </ol>
+                    <p data-i18n="project.gcp-infrastructure-challenge.flow.backupText">Cloud Shell downloads the public page and uploads the copy to the bucket. The bucket stays closed to the public.</p>
+                    <code>gcloud storage cp → backup/website-backup.html</code>
+                </div>
+            </div>
+        </section>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.gcp-infrastructure-challenge.problem.title">A public site with a private copy</h2>
+                    <p data-i18n="project.gcp-infrastructure-challenge.problem">The brief described a small organization that needs a simple public website. The site had to run on Google Cloud in its own network, with only the web port open. A copy of the page had to stay in private storage.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.gcp-infrastructure-challenge.role.title">What I did</h2>
+                    <p data-i18n="project.gcp-infrastructure-challenge.role">I worked alone in the sandbox. I created the network, the firewall rule, the virtual machine and the storage bucket in the Google Cloud console. I used Cloud Shell for the backup and tested each requirement of the brief.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.gcp-infrastructure-challenge.result.title">What the tests showed</h2>
+                    <p data-i18n="project.gcp-infrastructure-challenge.result">The website answered over HTTP at the public address of the server. The bucket stayed private, and the backup copy contained my lab code. One check stayed incomplete: the sandbox did not show me the firewall policies above the project.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo" data-technical-section="architecture">
+                            <a class="project-image-wrapper" href="../assets/img/projects/gcp-infrastructure-challenge/architecture.webp" aria-labelledby="gallery-caption-1">
+                                <img src="../assets/img/projects/gcp-infrastructure-challenge/architecture.webp" width="1600" height="725" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-1" data-i18n="project.gcp-infrastructure-challenge.image.architecture">The architecture from my report. Blue paths reach the server, and the green path writes the backup. I removed the project ID and the address.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <section id="architecture" data-reading="technical">
+                    <h2 id="resources-title" data-i18n="project.gcp-infrastructure-challenge.arch.title">One project, one region</h2>
+                    <p data-i18n="project.gcp-infrastructure-challenge.arch.body" data-i18n-html>All resources ran in one sandbox project in the <code>europe-west1</code> region. The virtual machine ran in the zone <code>europe-west1-b</code>.</p>
+                    <div class="case-gallery"></div>
+                    <table aria-labelledby="resources-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.gcp-infrastructure-challenge.arch.col.resource">Resource</th>
+                                <th scope="col" data-i18n="project.gcp-infrastructure-challenge.arch.col.name">Name</th>
+                                <th scope="col" data-i18n="project.gcp-infrastructure-challenge.arch.col.setting">Settings</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.gcp-infrastructure-challenge.arch.vpc">VPC network</th>
+                                <td><code>bts-gcp-vpc</code></td>
+                                <td data-i18n="project.gcp-infrastructure-challenge.arch.vpc.setting">Custom subnet mode</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.gcp-infrastructure-challenge.arch.subnet">Subnet</th>
+                                <td><code>bts-web-subnet</code></td>
+                                <td data-i18n="project.gcp-infrastructure-challenge.arch.subnet.setting" data-i18n-html><code>europe-west1</code>, range <code>10.20.10.0/24</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.gcp-infrastructure-challenge.arch.rule">Firewall rule</th>
+                                <td><code>bts-allow-http</code></td>
+                                <td data-i18n="project.gcp-infrastructure-challenge.arch.rule.setting" data-i18n-html>Incoming <code>tcp:80</code> from any address, tag <code>bts-web</code> only</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.gcp-infrastructure-challenge.arch.vm">Virtual machine</th>
+                                <td><code>bts-web-vm</code></td>
+                                <td data-i18n="project.gcp-infrastructure-challenge.arch.vm.setting" data-i18n-html><code>e2-micro</code>, Debian 13, 10 GB balanced boot disk, temporary public address</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.gcp-infrastructure-challenge.arch.bucket">Storage bucket</th>
+                                <td data-i18n="project.gcp-infrastructure-challenge.arch.bucket.name">Not shown, it contains the project ID</td>
+                                <td data-i18n="project.gcp-infrastructure-challenge.arch.bucket.setting" data-i18n-html>Standard class, <code>europe-west1</code>, uniform access, public access prevention</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="network" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/gcp-infrastructure-challenge/firewall.png" width="200" height="200" alt=""><span data-i18n="project.gcp-infrastructure-challenge.network.title">Network and firewall</span></h2>
+                    <p data-i18n="project.gcp-infrastructure-challenge.network.body" data-i18n-html>I created the custom VPC network <code>bts-gcp-vpc</code> and the regional subnet <code>bts-web-subnet</code>.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo gcp-crop">
+                            <a class="project-image-wrapper" href="../assets/img/projects/gcp-infrastructure-challenge/vpc-subnet.webp" aria-labelledby="gallery-caption-2">
+                                <img src="../assets/img/projects/gcp-infrastructure-challenge/vpc-subnet.webp" width="776" height="90" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-2" data-i18n="project.gcp-infrastructure-challenge.image.network">The console shows custom subnet mode, the region and the IPv4 range.</figcaption>
+                        </figure>
+                    </div>
+                    <p data-i18n="project.gcp-infrastructure-challenge.network.rule" data-i18n-html>The rule <code>bts-allow-http</code> allows incoming TCP port 80 from all addresses. It applies only to virtual machines with the network tag <code>bts-web</code>. No other VPC rule opens a port.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo gcp-crop">
+                            <a class="project-image-wrapper" href="../assets/img/projects/gcp-infrastructure-challenge/firewall-rule.webp" aria-labelledby="gallery-caption-3">
+                                <img src="../assets/img/projects/gcp-infrastructure-challenge/firewall-rule.webp" width="745" height="178" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-3" data-i18n="project.gcp-infrastructure-challenge.image.firewall">The only VPC firewall rule targets the web tag and allows tcp:80.</figcaption>
+                        </figure>
+                    </div>
+                    <p data-i18n="project.gcp-infrastructure-challenge.network.http">HTTP was enough for a lab page with no sensitive content. For a production site, I would use HTTPS. I did not open SSH to the internet, because that would expose an administrative login.</p>
+                </section>
+                <section id="compute" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/gcp-infrastructure-challenge/vm.png" width="200" height="200" alt=""><span data-i18n="project.gcp-infrastructure-challenge.compute.title">The web server</span></h2>
+                    <p data-i18n="project.gcp-infrastructure-challenge.compute.body" data-i18n-html>I created <code>bts-web-vm</code> in the custom subnet and added the <code>bts-web</code> tag. It used an <code>e2-micro</code> machine with Debian 13 and a 10 GB balanced boot disk.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo gcp-crop">
+                            <a class="project-image-wrapper" href="../assets/img/projects/gcp-infrastructure-challenge/vm-settings.webp" aria-labelledby="gallery-caption-4">
+                                <img src="../assets/img/projects/gcp-infrastructure-challenge/vm-settings.webp" width="812" height="215" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-4" data-i18n="project.gcp-infrastructure-challenge.image.vm">The creation form shows the machine type, the Debian version and the web tag.</figcaption>
+                        </figure>
+                    </div>
+                    <p data-i18n="project.gcp-infrastructure-challenge.compute.script" data-i18n-html>The brief supplied an example startup script. I used it with my lab code in the page. The script installed Nginx, wrote the page to <code>/var/www/html/index.html</code> and started the service. I opened the public address over HTTP and saw my lab code.</p>
+                </section>
+                <section id="storage" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/gcp-infrastructure-challenge/bucket.png" width="200" height="200" alt=""><span data-i18n="project.gcp-infrastructure-challenge.storage.title">A private bucket</span></h2>
+                    <p data-i18n="project.gcp-infrastructure-challenge.storage.body">I created a Standard bucket in europe-west1. Uniform bucket-level access applies one permission model to the whole bucket. Public access prevention blocks all public grants.</p>
+                    <p data-i18n="project.gcp-infrastructure-challenge.storage.files" data-i18n-html>I uploaded two text files. <code>readme.txt</code> gives the purpose and the date. <code>operations.txt</code> lists three checks for the web server: the homepage, the Nginx service and the Nginx error log.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo gcp-crop">
+                            <a class="project-image-wrapper" href="../assets/img/projects/gcp-infrastructure-challenge/bucket-access.webp" aria-labelledby="gallery-caption-5">
+                                <img src="../assets/img/projects/gcp-infrastructure-challenge/bucket-access.webp" width="388" height="80" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-5" data-i18n="project.gcp-infrastructure-challenge.image.bucket">Uniform access, enforced public access prevention and the status Not public.</figcaption>
+                        </figure>
+                        <figure class="case-photo gcp-crop">
+                            <a class="project-image-wrapper" href="../assets/img/projects/gcp-infrastructure-challenge/operations-files.webp" aria-labelledby="gallery-caption-6">
+                                <img src="../assets/img/projects/gcp-infrastructure-challenge/operations-files.webp" width="474" height="71" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-6" data-i18n="project.gcp-infrastructure-challenge.image.files">Both text files in the bucket, each marked Not public.</figcaption>
+                        </figure>
+                    </div>
+                    <p data-i18n="project.gcp-infrastructure-challenge.storage.disk">The boot disk is block storage. It holds Debian, Nginx and the live page. The bucket keeps separate objects. Authorized users can read them when the virtual machine is off.</p>
+                </section>
+                <section id="backup" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/gcp-infrastructure-challenge/terminal.png" width="200" height="200" alt=""><span data-i18n="project.gcp-infrastructure-challenge.backup.title">The backup from Cloud Shell</span></h2>
+                    <p data-i18n="project.gcp-infrastructure-challenge.backup.body">The sandbox did not allow changes to IAM permissions. As the brief suggested, I ran the backup in Cloud Shell. Cloud Shell used the existing sandbox identity, so the virtual machine needed no storage access.</p>
+                    <p data-i18n="project.gcp-infrastructure-challenge.backup.chain" data-i18n-html>I joined the commands with <code>&amp;&amp;</code>, so each step runs only when the previous step succeeds. <code>test -s</code> stops the upload if the download is empty. The last command reads the stored copy back and looks for my lab code. Here, variables replace the address, the bucket name and the lab code.</p>
+                    <pre><code>OBJECT="gs://$BUCKET/backup/website-backup.html"
+curl -fsS "http://$EXTERNAL_IP" -o website-backup.html &amp;&amp;
+test -s website-backup.html &amp;&amp;
+gcloud storage cp website-backup.html "$OBJECT" &amp;&amp;
+gcloud storage ls "gs://$BUCKET/backup/" &amp;&amp;
+gcloud storage cat "$OBJECT" | grep -F "$LAB_CODE"</code></pre>
+                    <p data-i18n="project.gcp-infrastructure-challenge.backup.result">The upload copied 176 bytes. The read-back returned the line with my lab code.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo gcp-crop">
+                            <a class="project-image-wrapper" href="../assets/img/projects/gcp-infrastructure-challenge/backup-object.webp" aria-labelledby="gallery-caption-7">
+                                <img src="../assets/img/projects/gcp-infrastructure-challenge/backup-object.webp" width="537" height="63" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-7" data-i18n="project.gcp-infrastructure-challenge.image.backup">The 176-byte HTML copy under the backup prefix.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <section id="checks" data-reading="technical">
+                    <h2 class="illustrated-heading" id="checks-title"><img src="../assets/img/projects/diagrams/gcp-infrastructure-challenge/check.png" width="200" height="200" alt=""><span data-i18n="project.gcp-infrastructure-challenge.checks.title">How I tested it</span></h2>
+                    <table aria-labelledby="checks-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.gcp-infrastructure-challenge.checks.test">Test</th>
+                                <th scope="col" data-i18n="project.gcp-infrastructure-challenge.checks.expected">Expected</th>
+                                <th scope="col" data-i18n="project.gcp-infrastructure-challenge.checks.observed">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.gcp-infrastructure-challenge.checks.web">Website</th>
+                                <td data-i18n="project.gcp-infrastructure-challenge.checks.web.expected">HTTP returns my page.</td>
+                                <td data-i18n="project.gcp-infrastructure-challenge.checks.web.result">Pass. The browser showed my lab code.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.gcp-infrastructure-challenge.checks.rule">HTTP rule</th>
+                                <td data-i18n="project.gcp-infrastructure-challenge.checks.rule.expected">Port 80 opens only to tagged servers.</td>
+                                <td data-i18n="project.gcp-infrastructure-challenge.checks.rule.result" data-i18n-html>Pass. The rule targets the <code>bts-web</code> tag.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.gcp-infrastructure-challenge.checks.ports">Other ports</th>
+                                <td data-i18n="project.gcp-infrastructure-challenge.checks.ports.expected">No broad rule opens TCP port 22 or 8080.</td>
+                                <td data-i18n="project.gcp-infrastructure-challenge.checks.ports.result">Incomplete. No such rule in the VPC list. The policies above the project were not visible.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.gcp-infrastructure-challenge.checks.storage">Storage</th>
+                                <td data-i18n="project.gcp-infrastructure-challenge.checks.storage.expected">The bucket and its files stay private.</td>
+                                <td data-i18n="project.gcp-infrastructure-challenge.checks.storage.result">Pass. Public access prevention was enforced.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.gcp-infrastructure-challenge.checks.backup">Backup</th>
+                                <td data-i18n="project.gcp-infrastructure-challenge.checks.backup.expected">The stored copy contains my lab code.</td>
+                                <td data-i18n="project.gcp-infrastructure-challenge.checks.backup.result">Pass. The object existed, and the read-back found the lab code.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section id="issues" data-reading="technical">
+                    <h2 data-i18n="project.gcp-infrastructure-challenge.issues.title">Limits and troubleshooting</h2>
+                    <h3 data-i18n="project.gcp-infrastructure-challenge.issues.policy.title">Firewall policies I could not see</h3>
+                    <p data-i18n="project.gcp-infrastructure-challenge.issues.policy">The console showed a permission warning for hierarchical firewall policies. These policies apply above the project. I could check the VPC rules, but not those policies. For this reason, I did not mark the port test as a pass.</p>
+                    <h3 data-i18n="project.gcp-infrastructure-challenge.issues.timeout.title">If the site does not answer</h3>
+                    <p data-i18n="project.gcp-infrastructure-challenge.issues.timeout">This case is hypothetical. The deployment had no real failure. For an HTTP timeout, I would first check that the virtual machine runs and note its current public address. Then I would check the web tag and the firewall rule. If both are correct, I would read the startup logs for Nginx errors, fix the failed step and try HTTP again.</p>
+                    <h3 data-i18n="project.gcp-infrastructure-challenge.issues.app.title">What the firewall does not cover</h3>
+                    <p data-i18n="project.gcp-infrastructure-challenge.issues.app">The firewall controls which traffic reaches the virtual machine. Nginx still needs security updates, and only HTTPS protects traffic in transit.</p>
+                    <h3 data-i18n="project.gcp-infrastructure-challenge.issues.cleanup.title">Cleanup</h3>
+                    <p data-i18n="project.gcp-infrastructure-challenge.issues.cleanup">I did not verify the cleanup of the sandbox resources when I wrote the report.</p>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Google Cloud · Compute Engine · Cloud Storage · Cloud Shell · Nginx · Debian</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

@@ -20,6 +20,12 @@
 [data-project-id="dolibarr-cli"]          { --paper-ink: #4a508f; --night-ink: #b4bbf7; }
 [data-project-id="infomaniak-cli"]        { --paper-ink: #00647b; --night-ink: #81d8f1; }
 [data-project-id="sentinel"]              { --paper-ink: #6a3d8f; --night-ink: #d8a6ff; }
+[data-project-id="network-monitoring"]      { --paper-ink: #1d6a36; --night-ink: #7fd48c; --paper-alt: #b3261e; --night-alt: #ff7b70; }
+[data-project-id="gcp-infrastructure-challenge"]{ --paper-ink: #1a5bb5; --night-ink: #8ab4f8; --paper-alt: #137333; --night-alt: #81c995; }
+[data-project-id="kubernetes-rolling-updates"]{ --paper-ink: #2c52a8; --night-ink: #9db6ff; }
+[data-project-id="semaphore-ansible"]       { --paper-ink: #0c625f; --night-ink: #6fd8cf; }
+[data-project-id="lab-pilot"]               { --paper-ink: #005f8f; --night-ink: #74c8f2; --paper-alt: #6a4fb0; --night-alt: #c3b2ff; }
+[data-project-id="azure-bicep"]             { --paper-ink: #1e5fa2; --night-ink: #8fc3f7; }
 [data-project-id="ansible-web-infrastructure"] { --paper-ink: #a11d6c; --night-ink: #ff8fcf; --paper-alt: #8a5100; --night-alt: #ffbd5c; }
 
 /* --ink-main and --ink-alt hold the two inks for the current theme.

@@ -1,0 +1,7 @@
+/* Google Cloud Website and Private Backup: page-scoped layout.
+   The console crops are small. Show each crop at its own size or smaller,
+   so the browser does not enlarge the text and make it blurred. */
+.gcp-crop .project-image-wrapper img {
+    width: auto;
+    max-width: 100%;
+}

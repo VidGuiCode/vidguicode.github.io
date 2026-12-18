@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>Azure Bicep Live Deployment | VidGuiCode</title>
+    <meta name="description" content="Sven Kugner and I explained Azure Bicep with code and a terminal only. One template deploys a Linux VM and its network, and one command removes it.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-azure-bicep">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-azure-bicep">
+    <meta property="og:title" content="Azure Bicep Live Deployment | VidGuiCode">
+    <meta property="og:description" content="Sven Kugner and I explained Azure Bicep with code and a terminal only. One template deploys a Linux VM and its network, and one command removes it.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/azure-bicep.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Azure Bicep Live Deployment | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Azure Bicep Live Deployment | VidGuiCode">
+    <meta name="twitter:description" content="Sven Kugner and I explained Azure Bicep with code and a terminal only. One template deploys a Linux VM and its network, and one command removes it.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/azure-bicep.jpg">
+    <meta name="twitter:image:alt" content="Azure Bicep Live Deployment | VidGuiCode">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-azure-bicep.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+</head>
+<body class="case-page" data-title-key="project.azure-bicep.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="azure-bicep">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-17">17 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="file-code-2"></i></span>
+                    <h1 id="story-name" data-i18n="project.azure-bicep.title">Azure Bicep Live Deployment</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.azure-bicep.lead">Sven Kugner and I gave a technical meeting on Azure Bicep with no slides, only code and a terminal. We explained Infrastructure as Code and prepared a live deployment of a real virtual machine in Azure.</p>
+                <p class="case-work" data-i18n="project.azure-bicep.work">I presented what Bicep is, why Infrastructure as Code matters and how a Bicep file is built. Sven presented the VM template, the Azure CLI queries and the live deployment.</p>
+            </div>
+            <figure class="hero-photo">
+                <a class="project-image-wrapper" href="../assets/img/projects/azure-bicep/vm-dependencies.webp" aria-labelledby="gallery-caption-1">
+                    <img src="../assets/img/projects/azure-bicep/vm-dependencies.webp" width="1132" height="1196" fetchpriority="high" alt="">
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+                <figcaption id="gallery-caption-1" data-i18n="project.azure-bicep.image1">The VM template as a dependency graph. The VM uses a network interface. The interface uses a public IP address and a virtual network. A security group protects the network.</figcaption>
+            </figure>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.azure-bicep.problem.title">Why not click in the Azure portal?</h2>
+                    <p data-i18n="project.azure-bicep.problem">Our course asked for a technical meeting with no PowerPoint, only code and a terminal. Our topic was Azure Bicep. A virtual machine made by hand in the portal needs many settings. Manual work is slow, and errors are easy. Nobody can review the clicks, and the next deployment starts from zero.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.azure-bicep.role.title">What I did</h2>
+                    <p data-i18n="project.azure-bicep.role" data-i18n-html>I explained that Bicep is a simpler way to write ARM templates. The Azure CLI converts each Bicep file to ARM JSON before Azure deploys it. With a small storage account template, I showed the four parts of a Bicep file: <code>param</code>, <code>var</code>, <code>resource</code> and <code>output</code>. I compared a hardcoded template with a dynamic one. I also wrote the one-page command sheet for the live deployment.</p>
+                    <p data-i18n="project.azure-bicep.role.shared">Sven and I wrote the research notes, the speaker script and a full written guide together.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.azure-bicep.result.title">One file builds six resources</h2>
+                    <p data-i18n="project.azure-bicep.result">The VM template creates six connected resources from one file. One parameter sets the name of each resource. A preview shows every change before Azure creates anything. After the demo, one command deletes all of it.</p>
+                </section>
+                <section id="template" data-reading="technical">
+                    <h2 class="illustrated-heading" id="template-title"><img src="../assets/img/projects/diagrams/azure-bicep/template.png" width="200" height="200" alt=""><span data-i18n="project.azure-bicep.template.title">The VM template</span></h2>
+                    <p data-i18n="project.azure-bicep.template.body">The template deploys into a resource group that already exists. The Azure CLI command gives the group name, not the file. The template then creates these resources:</p>
+                    <table aria-labelledby="template-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.azure-bicep.template.col.resource">Resource</th>
+                                <th scope="col" data-i18n="project.azure-bicep.template.col.prefix">Name prefix</th>
+                                <th scope="col" data-i18n="project.azure-bicep.template.col.job">Job</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.azure-bicep.template.nsg">Network security group</th>
+                                <td><code>nsg</code></td>
+                                <td data-i18n="project.azure-bicep.template.nsg.job">Allows SSH on port 22</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.azure-bicep.template.vnet">Virtual network</th>
+                                <td><code>vnet</code></td>
+                                <td data-i18n="project.azure-bicep.template.vnet.job">Private network for the VM</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.azure-bicep.template.snet">Subnet</th>
+                                <td><code>snet</code></td>
+                                <td data-i18n="project.azure-bicep.template.snet.job">Part of the network that the security group protects</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.azure-bicep.template.pip">Public IP address</th>
+                                <td><code>pip</code></td>
+                                <td data-i18n="project.azure-bicep.template.pip.job">Static address to reach the VM</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.azure-bicep.template.nic">Network interface</th>
+                                <td><code>nic</code></td>
+                                <td data-i18n="project.azure-bicep.template.nic.job">Connects the VM to the subnet and the public IP</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.azure-bicep.template.vm">Virtual machine</th>
+                                <td><code>vm</code></td>
+                                <td data-i18n="project.azure-bicep.template.vm.job">Ubuntu 24.04 LTS, size Standard_B2ts_v2, with Secure Boot and a virtual TPM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.azure-bicep.template.excerpt">The live template builds each name from parameters. The password parameter is secure: Azure does not log or show its value.</p>
+                    <pre><code>param iamUsername string
+param purpose string = 'demo'
+param adminUsername string = 'azureuser'
+
+@secure()
+param adminPassword string
+
+var classPrefix = 'b1clc'
+var vmName      = 'vm-${classPrefix}-${iamUsername}-${purpose}'
+var nicName     = 'nic-${classPrefix}-${iamUsername}-${purpose}'
+var tags        = { project: '${classPrefix}-${purpose}' }
+
+output sshCommand string = 'ssh ${adminUsername}@${pip.properties.ipAddress}'</code></pre>
+                    <p data-i18n="project.azure-bicep.template.order">The file does not set an order. The network interface refers to the subnet and the public IP, so Bicep creates them first. The VM refers to the network interface, so it comes last.</p>
+                </section>
+                <section id="naming" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/azure-bicep/naming.png" width="200" height="200" alt=""><span data-i18n="project.azure-bicep.naming.title">One parameter names everything</span></h2>
+                    <p data-i18n="project.azure-bicep.naming.body">The teacher set a naming pattern for the class: resource type, class code, IAM user name and purpose. The template builds every name from two parameters. Change the user name in the parameter file, and every name changes with it.</p>
+                    <pre><code>{type}-b1clc-{iam}-{purpose}
+st{b1clc}{iam}{purpose}</code></pre>
+                    <p data-i18n="project.azure-bicep.naming.storage" data-i18n-html>Storage account names cannot contain hyphens and must be lowercase. The storage template therefore uses <code>st</code> and the same parts without hyphens.</p>
+                    <p data-i18n="project.azure-bicep.naming.versions">Each demo has two versions. The hardcoded version writes every value in the resource blocks. It is easy to read but hard to reuse. The dynamic version takes its values from parameters and variables. The same file can deploy a second VM for another user without a name conflict.</p>
+                    <p data-i18n="project.azure-bicep.naming.tags" data-i18n-html>Each resource also gets the tag <code>project</code>, built from the purpose. One CLI query can then find all resources of the demo.</p>
+                </section>
+                <section id="deployment" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/azure-bicep/deploy.png" width="200" height="200" alt=""><span data-i18n="project.azure-bicep.deploy.title">Deployment steps</span></h2>
+                    <p data-i18n="project.azure-bicep.deploy.intro">The deployment uses the Azure CLI in PowerShell. The CLI converts the Bicep file to ARM JSON and sends it to Azure Resource Manager. Each step is one command.</p>
+                    <ol>
+                        <li data-i18n="project.azure-bicep.deploy.step1" data-i18n-html><code>az login</code> signs in and selects the subscription.</li>
+                        <li data-i18n="project.azure-bicep.deploy.step2" data-i18n-html><code>az group create</code> creates the resource group with the project tag.</li>
+                        <li data-i18n="project.azure-bicep.deploy.step3" data-i18n-html><code>az deployment group what-if</code> shows what the template will create, change or delete. Azure creates nothing in this step.</li>
+                        <li data-i18n="project.azure-bicep.deploy.step4" data-i18n-html><code>az deployment group create</code> deploys the template. The password goes on the command line only, never into a file.</li>
+                        <li data-i18n="project.azure-bicep.deploy.step5" data-i18n-html><code>az resource list</code> with <code>--query</code> shows only the fields we need, in a table.</li>
+                    </ol>
+                    <pre><code>az deployment group create `
+  --resource-group &lt;resource group&gt; `
+  --template-file vm.bicep `
+  --parameters '@vm.parameters.json' `
+  --parameters adminPassword=&lt;password&gt;</code></pre>
+                    <p data-i18n="project.azure-bicep.deploy.outputs">At the end, the template returns the VM name, the public IP address and a ready SSH command. Nobody has to search the portal for them.</p>
+                </section>
+                <section id="cleanup" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/azure-bicep/cleanup.png" width="200" height="200" alt=""><span data-i18n="project.azure-bicep.cleanup.title">Clean up after the demo</span></h2>
+                    <p data-i18n="project.azure-bicep.cleanup.body" data-i18n-html>Each deployed resource costs money. The resource group holds all demo resources, so one command deletes the group and everything in it. The OS disk and the network interface use <code>deleteOption: 'Delete'</code>, so they go with the VM.</p>
+                    <pre><code>az group delete --name &lt;resource group&gt; --yes --no-wait</code></pre>
+                    <p data-i18n="project.azure-bicep.cleanup.check" data-i18n-html><code>az group list</code> then confirms that the group is gone. Before the meeting, our checklist asked for one full test run: preview, deploy, then delete.</p>
+                </section>
+                <section id="export" data-reading="technical">
+                    <h2 data-i18n="project.azure-bicep.export.title">A portal export needed fixes</h2>
+                    <p data-i18n="project.azure-bicep.export.body">The meeting pack also holds a template that Azure exported from a VM made in the portal. The export copied live resource IDs into the security rules, the subnet and the network interface.</p>
+                    <p data-i18n="project.azure-bicep.export.fix">These IDs make a cycle: a resource asks for an ID that exists only after the resource itself. A corrected copy removes the four lines and explains each removal in a comment. Bicep finds the IDs itself during the deployment.</p>
+                </section>
+                <section id="limits" data-reading="technical">
+                    <h2 data-i18n="project.azure-bicep.limits.title">Benefits and limits</h2>
+                    <h3 data-i18n="project.azure-bicep.limits.benefits">Benefits</h3>
+                    <ul>
+                        <li data-i18n="project.azure-bicep.limits.b1">Shorter and easier to read than ARM JSON</li>
+                        <li data-i18n="project.azure-bicep.limits.b2">The same file gives the same result each time</li>
+                        <li data-i18n="project.azure-bicep.limits.b3">The infrastructure lives in Git and goes through review like code</li>
+                        <li data-i18n="project.azure-bicep.limits.b4">Names and tags come from parameters, not from manual typing</li>
+                    </ul>
+                    <h3 data-i18n="project.azure-bicep.limits.limits">Limits</h3>
+                    <ul>
+                        <li data-i18n="project.azure-bicep.limits.l1">Bicep works only with Azure, not with AWS or GCP</li>
+                        <li data-i18n="project.azure-bicep.limits.l2">The account that deploys still needs the correct Azure roles</li>
+                        <li data-i18n="project.azure-bicep.limits.l3">Deployed resources cost money, so each demo ends with a cleanup</li>
+                    </ul>
+                </section>
+                <section id="terraform" data-reading="technical">
+                    <h2 class="illustrated-heading" id="terraform-title"><img src="../assets/img/projects/diagrams/azure-bicep/compare.png" width="200" height="200" alt=""><span data-i18n="project.azure-bicep.terraform.title">Bicep and Terraform</span></h2>
+                    <p data-i18n="project.azure-bicep.terraform.intro" data-i18n-html>Later in the same course, I deployed a similar Ubuntu VM with Terraform. My tool <a href="project-az-where">az-where</a> picked a region where the VM size was available. The steps stay the same. The files and commands change.</p>
+                    <table aria-labelledby="terraform-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.azure-bicep.terraform.col.step">Step</th>
+                                <th scope="col">Bicep</th>
+                                <th scope="col">Terraform</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.azure-bicep.terraform.row.files">Files</th>
+                                <td data-i18n="project.azure-bicep.terraform.files.bicep" data-i18n-html>A <code>.bicep</code> file and a JSON parameter file</td>
+                                <td data-i18n="project.azure-bicep.terraform.files.tf" data-i18n-html><code>main.tf</code>, <code>variables.tf</code> and a local <code>terraform.tfvars</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.azure-bicep.terraform.row.group">Resource group</th>
+                                <td data-i18n="project.azure-bicep.terraform.group.bicep" data-i18n-html>Created with <code>az group create</code> before the deployment</td>
+                                <td data-i18n="project.azure-bicep.terraform.group.tf">A resource in the configuration</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.azure-bicep.terraform.row.preview">Preview</th>
+                                <td><code>az deployment group what-if</code></td>
+                                <td><code>terraform plan</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.azure-bicep.terraform.row.deploy">Deploy</th>
+                                <td><code>az deployment group create</code></td>
+                                <td><code>terraform apply</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.azure-bicep.terraform.row.secret">VM password</th>
+                                <td data-i18n="project.azure-bicep.terraform.secret.bicep" data-i18n-html>A <code>@secure()</code> parameter, given on the command line</td>
+                                <td data-i18n="project.azure-bicep.terraform.secret.tf">A sensitive variable in a local file. A later step stores it in Azure Key Vault.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.azure-bicep.terraform.row.cleanup">Clean up</th>
+                                <td><code>az group delete</code></td>
+                                <td><code>terraform destroy</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.azure-bicep.terraform.state">Terraform also keeps a state file. This file can contain sensitive values, even with Key Vault, so real projects protect it.</p>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Bicep · Azure CLI · Azure Resource Manager · Azure VM · Terraform</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>

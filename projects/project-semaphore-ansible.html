@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Apply the theme before the first paint. -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
+            } catch (_) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>Semaphore UI for Ansible | VidGuiCode</title>
+    <meta name="description" content="Our team ran an Ansible lab playbook from Semaphore UI. It starts on a click or every night, and the task history keeps the output of each run.">
+    <link rel="canonical" href="https://vidguicode.github.io/projects/project-semaphore-ansible">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vidguicode.github.io/projects/project-semaphore-ansible">
+    <meta property="og:title" content="Semaphore UI for Ansible | VidGuiCode">
+    <meta property="og:description" content="Our team ran an Ansible lab playbook from Semaphore UI. It starts on a click or every night, and the task history keeps the output of each run.">
+    <meta property="og:image" content="https://vidguicode.github.io/assets/img/share/semaphore-ansible.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Semaphore UI for Ansible | VidGuiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Semaphore UI for Ansible | VidGuiCode">
+    <meta name="twitter:description" content="Our team ran an Ansible lab playbook from Semaphore UI. It starts on a click or every night, and the task history keeps the output of each run.">
+    <meta name="twitter:image" content="https://vidguicode.github.io/assets/img/share/semaphore-ansible.jpg">
+    <meta name="twitter:image:alt" content="Semaphore UI for Ansible | VidGuiCode">
+
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logos/vidguicode-favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/img/logos/apple-touch-icon.png">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/flag-icons-minimal.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/project-themes.css">
+    <link rel="stylesheet" href="../assets/css/project.css">
+    <script defer src="../assets/js/fuse.min.js"></script>
+    <script defer src="../assets/js/icons.js"></script>
+    <script defer src="../assets/js/translations/core.js"></script>
+    <script defer src="../assets/js/translations/certifications.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
+    <script defer src="../assets/js/navbar.js"></script>
+    <script defer src="../assets/js/projects-data.js"></script>
+    <script defer src="../assets/js/certifications-data.js"></script>
+    <script defer src="../assets/js/search.js"></script>
+    <script defer src="../assets/js/script.js"></script>
+    <script defer src="../assets/js/credential-modal.js"></script>
+    <script defer src="../assets/js/translations/project-semaphore-ansible.js"></script>
+    <script defer src="../assets/js/project-view.js"></script>
+    <script defer src="../assets/js/project-page-init.js"></script>
+</head>
+<body class="case-page" data-title-key="project.semaphore-ansible.title">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="navbar-container"></div>
+    <div id="search-container"></div>
+    <main id="main" class="container project-case-study" data-project-id="semaphore-ansible">
+        <div class="case-navigation">
+            <a class="back-link" data-project-list-back href="../projects"><i data-lucide="arrow-left"></i><span data-i18n="project.allProjects">All projects</span></a>
+            <p class="project-updated">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="project.lastUpdated">Last updated</span>
+                <time datetime="2026-12-17">17 December 2026</time>
+            </p>
+        </div>
+        <header class="project-hero">
+            <div class="case-intro">
+                <div class="case-title">
+                    <span class="case-icon" aria-hidden="true"><i data-lucide="timer"></i></span>
+                    <h1 id="story-name" data-i18n="project.semaphore-ansible.title">Semaphore UI for Ansible</h1>
+                </div>
+                <p class="case-lead" data-i18n="project.semaphore-ansible.lead">In a pair project, we ran our Ansible lab from a web interface instead of a terminal. Semaphore UI starts the playbook on a click or every night and keeps the output of each run.</p>
+                <p class="case-work" data-i18n="project.semaphore-ansible.work">This was the first mini project of an infrastructure-as-code course. I prepared the shared repository, imported our lab playbook and started Semaphore in Docker. My teammate set up the Semaphore project and ran the tests.</p>
+            </div>
+            <figure class="hero-photo">
+                <a class="project-image-wrapper" href="../assets/img/projects/semaphore-ansible/task-output.webp" aria-labelledby="gallery-caption-1">
+                    <img src="../assets/img/projects/semaphore-ansible/task-output.webp" width="1004" height="839" fetchpriority="high" alt="">
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+                <figcaption id="gallery-caption-1" data-i18n="project.semaphore-ansible.image.output" data-i18n-html>Task #4 in Semaphore: all three lab servers report <code>changed=0</code> and <code>failed=0</code>.</figcaption>
+            </figure>
+        </header>
+
+        <div class="view-toggle" id="technical" hidden role="group" aria-label="Reading options" data-i18n-aria-label="case.mode">
+            <button type="button" data-view-btn="overview" aria-pressed="true" aria-controls="case-article" data-i18n="project.view.overview">Overview</button>
+            <button type="button" data-view-btn="technical" aria-pressed="false" aria-controls="case-article" data-i18n="project.view.technical">Technical details</button>
+        </div>
+        <div class="project-meta-grid">
+            <article id="case-article">
+                <section id="problem" data-reading="overview">
+                    <h2 data-i18n="project.semaphore-ansible.problem.title">Who ran the playbook, and what changed?</h2>
+                    <p data-i18n="project.semaphore-ansible.problem">In Week 08 we ran our lab playbook from a terminal on the course’s Ansible manager. One person logged in over SSH, and the manager held the credentials. Only that terminal showed the output. The brief asked us to run and schedule the same playbook from Semaphore UI and to check each run in the task history.</p>
+                </section>
+                <section id="my-contribution" data-reading="overview">
+                    <h2 data-i18n="project.semaphore-ansible.role.title">What I did</h2>
+                    <p data-i18n="project.semaphore-ansible.role">I prepared our shared Git repository and imported the playbook, inventory and roles from our Week 08 lab. I started Semaphore in Docker on the Ansible manager and checked that it answered. I also prepared the requirements checklist from the brief, a setup handoff for my teammate and the slides for our demo. My teammate wrote the Docker Compose file, set up the Semaphore project, ran ansible-lint and took the screenshots.</p>
+                </section>
+                <section id="result" data-reading="overview">
+                    <h2 data-i18n="project.semaphore-ansible.result.title">A repeat run changed nothing</h2>
+                    <p data-i18n="project.semaphore-ansible.result">Semaphore ran the playbook on all three lab servers from the browser. A later run reported no changes and no failures on every server, so the servers already matched the playbook. A schedule starts the same template every night at 02:00, Luxembourg time. We tagged the hand-in in Git on 8 December 2026.</p>
+                </section>
+                <section id="setup" data-reading="technical">
+                    <h2 class="illustrated-heading" id="setup-title"><img src="../assets/img/projects/diagrams/semaphore-ansible/container.png" width="200" height="200" alt=""><span data-i18n="project.semaphore-ansible.setup.title">One container on the Ansible manager</span></h2>
+                    <p data-i18n="project.semaphore-ansible.setup.body">Semaphore runs in one Docker container on the course’s Ansible manager. It gets the playbook from our private GitHub repository with a read-only deploy key. Ansible then connects to three lab servers over SSH.</p>
+                    <p data-i18n="project.semaphore-ansible.setup.compose" data-i18n-html>The Compose file pins Semaphore <code>v2.20.24</code> and keeps its SQLite database in a Docker volume. The web interface uses port <code>3000</code>.</p>
+                    <table aria-labelledby="setup-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.semaphore-ansible.roles.role">Role</th>
+                                <th scope="col" data-i18n="project.semaphore-ansible.roles.hosts">Servers</th>
+                                <th scope="col" data-i18n="project.semaphore-ansible.roles.does">What it does</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><code>common</code></th>
+                                <td data-i18n="project.semaphore-ansible.roles.all">All three</td>
+                                <td data-i18n="project.semaphore-ansible.roles.common">Packages, time zone, login message, admin accounts and no root login over SSH</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>webserver</code></th>
+                                <td><code>worker1</code>, <code>worker2</code></td>
+                                <td data-i18n="project.semaphore-ansible.roles.webserver">NGINX with a start page from a template</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>loadbalancer</code></th>
+                                <td><code>worker3</code></td>
+                                <td data-i18n="project.semaphore-ansible.roles.loadbalancer">HAProxy, which sends requests to both web servers in turn</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>database</code></th>
+                                <td><code>worker3</code></td>
+                                <td data-i18n="project.semaphore-ansible.roles.database">MariaDB with the application database and user</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.semaphore-ansible.setup.origin">The roles come from our Week 08 lab. We changed how the playbook gets its credentials, so it runs the same way from Semaphore and from the terminal.</p>
+                </section>
+                <section id="project" data-reading="technical">
+                    <h2 data-i18n="project.semaphore-ansible.project.title" id="project-title">The Semaphore project</h2>
+                    <p data-i18n="project.semaphore-ansible.project.body">The task template connects the other parts. One click then runs the playbook with the correct code, servers and passwords.</p>
+                    <table aria-labelledby="project-title">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="project.semaphore-ansible.project.where">Where</th>
+                                <th scope="col" data-i18n="project.semaphore-ansible.project.name">Name</th>
+                                <th scope="col" data-i18n="project.semaphore-ansible.project.settings">Settings</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.project.keystore">Key Store</th>
+                                <td><code>lab-ssh</code></td>
+                                <td data-i18n="project.semaphore-ansible.project.ssh">SSH key for the lab servers</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.project.keystore">Key Store</th>
+                                <td><code>github-deploy</code></td>
+                                <td data-i18n="project.semaphore-ansible.project.deploy">Private part of the read-only GitHub deploy key</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.project.keystore">Key Store</th>
+                                <td><code>vault</code></td>
+                                <td data-i18n="project.semaphore-ansible.project.vault">Only the Ansible Vault password</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.project.repo">Repository</th>
+                                <td><code>icode-repo</code></td>
+                                <td data-i18n="project.semaphore-ansible.project.repoSettings" data-i18n-html>Our private repository, branch <code>main</code>, key <code>github-deploy</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.project.inventory">Inventory</th>
+                                <td><code>lab</code></td>
+                                <td data-i18n="project.semaphore-ansible.project.inventorySettings" data-i18n-html>File <code>inventory.ini</code>, key <code>lab-ssh</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.project.template">Task template</th>
+                                <td><code>Deploy site</code></td>
+                                <td data-i18n="project.semaphore-ansible.project.templateSettings" data-i18n-html>Runs <code>site.yml</code> with the repository, the inventory and the Vault password</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.project.schedule">Schedule</th>
+                                <td><code>nightly</code></td>
+                                <td data-i18n="project.semaphore-ansible.project.scheduleSettings" data-i18n-html>Cron <code>0 2 * * *</code>: every day at 02:00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="case-gallery">
+                        <figure class="case-photo">
+                            <a class="project-image-wrapper" href="../assets/img/projects/semaphore-ansible/template.webp" aria-labelledby="gallery-caption-2">
+                                <img src="../assets/img/projects/semaphore-ansible/template.webp" width="1206" height="748" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-2" data-i18n="project.semaphore-ansible.image.template">The Deploy site template with its repository, playbook path, inventory and Vault password.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <section id="run" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/semaphore-ansible/run.png" width="200" height="200" alt=""><span data-i18n="project.semaphore-ansible.run.title">What happens on Run</span></h2>
+                    <ol>
+                        <li data-i18n="project.semaphore-ansible.run.step1">Semaphore gets the playbook from GitHub with the deploy key.</li>
+                        <li data-i18n="project.semaphore-ansible.run.step2" data-i18n-html>It installs the collections in <code>requirements.yml</code> with <code>ansible-galaxy</code>.</li>
+                        <li data-i18n="project.semaphore-ansible.run.step3">It reads the SSH key and the Vault password from the Key Store.</li>
+                        <li data-i18n="project.semaphore-ansible.run.step4" data-i18n-html>It starts <code>ansible-playbook</code> with <code>site.yml</code> and the lab inventory.</li>
+                        <li data-i18n="project.semaphore-ansible.run.step5">It saves the output in the task history, also when the run fails.</li>
+                    </ol>
+                    <p data-i18n="project.semaphore-ansible.run.note" data-i18n-html>Semaphore turns off SSH host key checking for its runs. New lab servers therefore work without a <code>known_hosts</code> file.</p>
+                </section>
+                <section id="schedule" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/semaphore-ansible/schedule.png" width="200" height="200" alt=""><span data-i18n="project.semaphore-ansible.schedule.title">A run every night</span></h2>
+                    <p data-i18n="project.semaphore-ansible.schedule.body" data-i18n-html>The <code>nightly</code> schedule starts the same template with the cron expression <code>0 2 * * *</code>: every day at 02:00.</p>
+                    <p data-i18n="project.semaphore-ansible.schedule.tz" data-i18n-html>Without a setting, Semaphore uses UTC for schedules. The Compose file sets <code>SEMAPHORE_SCHEDULE_TIMEZONE</code> to <code>Europe/Luxembourg</code>.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo portrait-photo">
+                            <a class="project-image-wrapper" href="../assets/img/projects/semaphore-ansible/schedule.webp" aria-labelledby="gallery-caption-3">
+                                <img src="../assets/img/projects/semaphore-ansible/schedule.webp" width="507" height="837" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-3" data-i18n="project.semaphore-ansible.image.schedule">The nightly schedule and its next run time in Luxembourg time.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <section id="secrets" data-reading="technical">
+                    <h2 class="illustrated-heading"><img src="../assets/img/projects/diagrams/semaphore-ansible/key.png" width="200" height="200" alt=""><span data-i18n="project.semaphore-ansible.secrets.title">Where the credentials are</span></h2>
+                    <ul>
+                        <li data-i18n="project.semaphore-ansible.secrets.vault" data-i18n-html><strong>Database password.</strong> Ansible Vault encrypts it in <code>group_vars/db/vault.yml</code>.</li>
+                        <li data-i18n="project.semaphore-ansible.secrets.keystore" data-i18n-html><strong>Vault password and SSH keys.</strong> Semaphore keeps them in its Key Store. They are not in Git.</li>
+                        <li data-i18n="project.semaphore-ansible.secrets.env" data-i18n-html><strong>Semaphore admin password and encryption key.</strong> Docker reads them from a <code>.env</code> file that Git ignores.</li>
+                    </ul>
+                    <p data-i18n="project.semaphore-ansible.secrets.key">Semaphore encrypts the Key Store with that encryption key. If the key changes after the first start, Semaphore cannot decrypt the stored keys.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo wide-photo">
+                            <a class="project-image-wrapper" href="../assets/img/projects/semaphore-ansible/key-store.webp" aria-labelledby="gallery-caption-4">
+                                <img src="../assets/img/projects/semaphore-ansible/key-store.webp" width="1600" height="381" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-4" data-i18n="project.semaphore-ansible.image.keystore">The Key Store shows the name and type of each key, not its value.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <section id="tests" data-reading="technical">
+                    <h2 data-i18n="project.semaphore-ansible.tests.title" id="tests-title">How we tested it</h2>
+                    <table aria-labelledby="tests-title">
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.tests.first">First run</th>
+                                <td data-i18n="project.semaphore-ansible.tests.first.result" data-i18n-html>Task #1 failed: Semaphore could not find <code>site.yml</code>.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.tests.fixed">Tasks #2 and #3</th>
+                                <td data-i18n="project.semaphore-ansible.tests.fixed.result">Both runs succeeded after we typed the playbook path again.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.tests.repeat">Repeat run</th>
+                                <td data-i18n="project.semaphore-ansible.tests.repeat.result" data-i18n-html>Task #4 reported <code>changed=0</code> and <code>failed=0</code> on all three servers.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.tests.lint">Code check</th>
+                                <td data-i18n="project.semaphore-ansible.tests.lint.result" data-i18n-html><code>ansible-lint</code> with the <code>production</code> profile: 0 failures and 0 warnings.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.tests.schedule">Schedule</th>
+                                <td data-i18n="project.semaphore-ansible.tests.schedule.result">Semaphore showed the next run at 02:00, Luxembourg time.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.semaphore-ansible.tests.skips" data-i18n-html>The lint settings skip <code>var-naming[no-role-prefix]</code>, because several roles share variables such as <code>web_port</code>. They exclude <code>vault.yml</code>, because that file is encrypted.</p>
+                    <div class="case-gallery">
+                        <figure class="case-photo wide-photo">
+                            <a class="project-image-wrapper" href="../assets/img/projects/semaphore-ansible/history.webp" aria-labelledby="gallery-caption-5">
+                                <img src="../assets/img/projects/semaphore-ansible/history.webp" width="1600" height="397" alt="" loading="lazy">
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                            <figcaption id="gallery-caption-5" data-i18n="project.semaphore-ansible.image.history">The task history: task #1 failed, tasks #2 and #3 succeeded.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <section id="issues" data-reading="technical">
+                    <h2 data-i18n="project.semaphore-ansible.issues.title">Problems we solved</h2>
+                    <h3 data-i18n="project.semaphore-ansible.issues.tab.title">An invisible tab in the playbook path</h3>
+                    <p data-i18n="project.semaphore-ansible.issues.tab" data-i18n-html>The first run failed with <code>site.yml could not be found</code>. The playbook path field contained an invisible tab. We typed the name again.</p>
+                    <h3 data-i18n="project.semaphore-ansible.issues.key.title">GitHub rejected the deploy key</h3>
+                    <p data-i18n="project.semaphore-ansible.issues.key" data-i18n-html>Only the public key goes to GitHub: the one line in the <code>.pub</code> file. The private key goes into the Semaphore Key Store.</p>
+                    <h3 data-i18n="project.semaphore-ansible.issues.mysql.title">A collection version failed the lint check</h3>
+                    <p data-i18n="project.semaphore-ansible.issues.mysql" data-i18n-html>The database role uses the <code>community.mysql</code> module names. Version 4 of the collection moves these modules, and <code>ansible-lint</code> reported <code>fqcn[canonical]</code>. We kept the version below 4.0 in <code>requirements.yml</code>.</p>
+                    <h3 data-i18n="project.semaphore-ansible.issues.creds.title">Credential paths from the manager</h3>
+                    <p data-i18n="project.semaphore-ansible.issues.creds">The Week 08 settings pointed to key and password files on the manager. The shared playbook now gets its credentials from the task template, or from the command on the manager.</p>
+                </section>
+                <section id="awx" data-reading="technical">
+                    <h2 class="illustrated-heading" id="awx-title"><img src="../assets/img/projects/diagrams/semaphore-ansible/compare.png" width="200" height="200" alt=""><span data-i18n="project.semaphore-ansible.awx.title">Why Semaphore and not AWX</span></h2>
+                    <p data-i18n="project.semaphore-ansible.awx.body">AWX can link jobs into a workflow with different paths after success or failure. For a small lab, the installation was more important. Semaphore runs in one container next to our manager.</p>
+                    <table aria-labelledby="awx-title">
+                        <thead>
+                            <tr>
+                                <td></td>
+                                <th scope="col">Semaphore</th>
+                                <th scope="col">AWX</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.awx.install">Installation</th>
+                                <td data-i18n="project.semaphore-ansible.awx.install.sem">One container or one binary</td>
+                                <td data-i18n="project.semaphore-ansible.awx.install.awx">Kubernetes with the AWX Operator</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.awx.resources">Resources</th>
+                                <td data-i18n="project.semaphore-ansible.awx.resources.sem">Small, runs next to our manager</td>
+                                <td data-i18n="project.semaphore-ansible.awx.resources.awx">Needs much more CPU and RAM</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.awx.tools">Tools</th>
+                                <td data-i18n="project.semaphore-ansible.awx.tools.sem">Ansible, Terraform and shell scripts</td>
+                                <td>Ansible</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" data-i18n="project.semaphore-ansible.awx.background">Background</th>
+                                <td data-i18n="project.semaphore-ansible.awx.background.sem">Independent open-source project</td>
+                                <td data-i18n="project.semaphore-ansible.awx.background.awx">Upstream project of Red Hat’s automation controller</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p data-i18n="project.semaphore-ansible.awx.when">A team can choose AWX when its process needs a series of jobs with different paths after success or failure.</p>
+                </section>
+            </article>
+            <aside class="project-sidebar">
+                <details class="case-tools" id="tools">
+                    <summary data-i18n="case.tools">Tools and technologies</summary>
+                    <p data-i18n="case.toolHint">Underlined tools show other projects that use them.</p>
+                    <div class="tool-names">Semaphore UI · Ansible · Ansible Vault · ansible-lint · Docker · Nginx · HAProxy · MariaDB</div>
+                    <button class="tools-toggle" type="button" aria-expanded="false" hidden>
+                        <span data-i18n="case.moreTools">More tools</span>
+                        <span data-i18n="case.lessTools">Show fewer tools</span>
+                    </button>
+                </details>
+                <section class="related-training" id="training" hidden>
+                    <h2 data-i18n="case.related">Related training and certifications</h2>
+                    <div class="credential-links"></div>
+                </section>
+            </aside>
+        </div>
+        <a class="back-link bottom-back" data-project-list-back href="../projects"><span data-i18n="case.more">Browse more projects</span><i data-lucide="arrow-right"></i></a>
+    </main>
+    <footer class="site-footer container">
+        <p data-i18n="footer.copyright">© 2026 Guilherme Videira Marques.</p>
+        <a href="../links" data-i18n="contact.allLinks">All my links</a>
+    </footer>
+</body>
+</html>
