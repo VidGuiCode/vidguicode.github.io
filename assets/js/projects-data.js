@@ -201,7 +201,7 @@ const PROJECTS = [
         score: '59/60',
         link: 'projects/project-pif',
         featured: true,
-        priority: 4
+        priority: 13
     },
     {
         id: 'ai-hermes-agent',
@@ -230,7 +230,7 @@ const PROJECTS = [
         lastUpdated: '2026-12-16',
         link: 'projects/project-ai-hermes-agent',
         featured: true,
-        priority: 3
+        priority: 4
     },
     {
         id: 'whispflow',
@@ -258,7 +258,7 @@ const PROJECTS = [
         lastUpdated: '2026-12-16',
         link: 'projects/project-whispflow',
         featured: true,
-        priority: 5
+        priority: 11
     },
     {
         id: 'az-where',
@@ -318,7 +318,7 @@ const PROJECTS = [
         lastUpdated: '2026-12-17',
         link: 'projects/project-network-monitoring',
         featured: false,
-        priority: 22
+        priority: 8
     },
     {
         id: 'gcp-infrastructure-challenge',
@@ -347,7 +347,7 @@ const PROJECTS = [
         lastUpdated: '2026-12-17',
         link: 'projects/project-gcp-infrastructure-challenge',
         featured: false,
-        priority: 23
+        priority: 19
     },
     {
         id: 'kubernetes-rolling-updates',
@@ -376,7 +376,7 @@ const PROJECTS = [
         lastUpdated: '2026-12-17',
         link: 'projects/project-kubernetes-rolling-updates',
         featured: false,
-        priority: 24
+        priority: 15
     },
     {
         id: 'semaphore-ansible',
@@ -407,7 +407,7 @@ const PROJECTS = [
         lastUpdated: '2026-12-17',
         link: 'projects/project-semaphore-ansible',
         featured: false,
-        priority: 25
+        priority: 12
     },
     {
         id: 'lab-pilot',
@@ -436,7 +436,7 @@ const PROJECTS = [
         lastUpdated: '2026-12-17',
         link: 'projects/project-lab-pilot',
         featured: false,
-        priority: 26
+        priority: 16
     },
     {
         id: 'azure-bicep',
@@ -465,7 +465,7 @@ const PROJECTS = [
         lastUpdated: '2026-12-17',
         link: 'projects/project-azure-bicep',
         featured: false,
-        priority: 27
+        priority: 20
     },
     {
         id: 'ansible-web-infrastructure',
@@ -494,7 +494,7 @@ const PROJECTS = [
         lastUpdated: '2026-12-17',
         link: 'projects/project-ansible-web-infrastructure',
         featured: false,
-        priority: 21
+        priority: 6
     },
     {
         id: 'hybrid-cloud-devops',
@@ -523,7 +523,7 @@ const PROJECTS = [
         lastUpdated: '2026-12-15',
         link: 'projects/project-hybrid-cloud-devops',
         featured: false,
-        priority: 20
+        priority: 5
     },
     {
         id: 'aws-image-converter',
@@ -550,7 +550,7 @@ const PROJECTS = [
         lastUpdated: '2026-11-20',
         link: 'projects/project-aws-image-converter',
         featured: false,
-        priority: 19
+        priority: 10
     },
     {
         id: 'minicfl-az104',
@@ -580,7 +580,7 @@ const PROJECTS = [
         lastUpdated: '2026-06-26',
         link: 'projects/project-minicfl-az104',
         featured: true,
-        priority: 6
+        priority: 7
     },
     {
         id: 'plane-cli',
@@ -609,7 +609,7 @@ const PROJECTS = [
             { group: 'tests', section: 'tests', tools: ['Vitest'] }
         ],
         featured: false,
-        priority: 12
+        priority: 18
     },
     {
         id: 'solidtime-cli',
@@ -639,7 +639,7 @@ const PROJECTS = [
             { group: 'tests', section: 'tests', tools: ['Vitest'] }
         ],
         featured: false,
-        priority: 15
+        priority: 24
     },
     {
         id: 'dolibarr-cli',
@@ -668,7 +668,7 @@ const PROJECTS = [
             { group: 'tests', section: 'tests', tools: ['Vitest'] }
         ],
         featured: false,
-        priority: 14
+        priority: 23
     },
     {
         id: 'infomaniak-cli',
@@ -698,7 +698,7 @@ const PROJECTS = [
             { group: 'data', section: 'profiles', tools: ['JSON'] }
         ],
         featured: false,
-        priority: 13
+        priority: 22
     },
     {
         id: 'sentinel',
@@ -727,7 +727,7 @@ const PROJECTS = [
             { group: 'automation', section: 'lifecycle', tools: ['Webhooks'] }
         ],
         featured: false,
-        priority: 10
+        priority: 17
     },
     {
         id: 'teams-broadcast',
@@ -755,7 +755,7 @@ const PROJECTS = [
         lastUpdated: '2026-06-26',
         link: 'projects/project-teams-broadcast',
         featured: false,
-        priority: 11
+        priority: 26
     },
     {
         id: 'gradingdino',
@@ -784,7 +784,7 @@ const PROJECTS = [
         lastUpdated: '2026-06-26',
         link: 'projects/project-gradingdino',
         featured: true,
-        priority: 16
+        priority: 25
     },
     {
         id: 'rds-documentation',
@@ -811,7 +811,7 @@ const PROJECTS = [
         lastUpdated: '2026-06-26',
         link: 'projects/project-rds-documentation',
         featured: false,
-        priority: 17
+        priority: 27
     },
     {
         id: 'unraid-nas',
@@ -839,7 +839,7 @@ const PROJECTS = [
         lastUpdated: '2026-11-20',
         link: 'projects/project-unraid-nas',
         featured: true,
-        priority: 8
+        priority: 21
     },
     {
         id: 'vircl-virtualization',
@@ -869,7 +869,7 @@ const PROJECTS = [
         lastUpdated: '2026-06-26',
         link: 'projects/project-vircl-virtualization',
         featured: true,
-        priority: 7
+        priority: 14
     },
     {
         id: 'portfolio',
@@ -891,7 +891,7 @@ const PROJECTS = [
         lastUpdated: '2026-12-15',
         link: '/',
         featured: false,
-        priority: 18
+        priority: 28
     }
 ];
 
